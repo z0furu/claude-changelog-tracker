@@ -29,9 +29,8 @@ concurrency:
 
 jobs:
   sync:
-    # 僅在手動觸發／排程且已設定 ANTHROPIC_API_KEY 時於雲端同步；
-    # 本機 Claude Pro 訂閱排程模式會直接 push data.json 並觸發下方 build + deploy
-    if: github.event_name != 'push' && secrets.ANTHROPIC_API_KEY != ''
+    # 僅在手動觸發／排程時執行；本機 Claude Pro 訂閱排程模式會直接 push data.json 並觸發下方 build + deploy
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -56,6 +55,10 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SITE_URL: ${{ secrets.SITE_URL }}
         run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "ANTHROPIC_API_KEY not set; skipping cloud sync (handled by local Claude Pro CLI)."
+            exit 0
+          fi
           if [ -n "${{ github.event.inputs.since }}" ]; then
             python scripts/sync_changelog.py --backend anthropic-api --since "${{ github.event.inputs.since }}"
           else

@@ -654,7 +654,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Discover and print new updates without calling Anthropic API, writing data.json, or sending notifications.",
+        help="Discover and print new updates without calling LLM, writing data.json, or sending notifications.",
+    )
+    parser.add_argument(
+        "--test-telegram",
+        action="store_true",
+        help="Send a test Telegram notification using the latest item in data.json and exit.",
     )
     parser.add_argument(
         "--data",
@@ -698,6 +703,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     load_dotenv_file(Path(__file__).resolve().parent.parent / ".env")
     args = parse_args(argv)
+
+    if args.test_telegram:
+        data = load_data(args.data)
+        sample = data.get("items", [])[:1] or [
+            {
+                "date": datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d"),
+                "title": "Claude Changelog Tracker 測試通知",
+                "status": "整合上線",
+                "url": CHANGELOG_INDEX_URL,
+            }
+        ]
+        if not os.getenv("TELEGRAM_BOT_TOKEN", "").strip() or not os.getenv("TELEGRAM_CHAT_ID", "").strip():
+            print(
+                "Error: Please set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env before testing.",
+                file=sys.stderr,
+            )
+            return 1
+        send_telegram_notification(sample)
+        return 0
 
     since_date: date | None = None
     explicit_since = False
