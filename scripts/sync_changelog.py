@@ -20,6 +20,8 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 from dataclasses import dataclass
@@ -36,6 +38,7 @@ from bs4 import BeautifulSoup
 DEFAULT_RSS_URL = "https://claude.com/changelog/rss.xml"
 CHANGELOG_INDEX_URL = "https://claude.com/changelog"
 DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5"
+DEFAULT_CLAUDE_CLI_MODEL = "sonnet"
 VALID_STATUSES = ["GA", "Beta", "整合上線", "退役", "改版", "政策更新"]
 TAIPEI_TZ = timezone(timedelta(hours=8))
 
@@ -369,17 +372,63 @@ def fetch_detail_page(session: requests.Session, candidate: CandidateEntry) -> d
     }
 
 
-def summarize_with_claude(
-    client: Any,
-    model: str,
-    detail: dict[str, Any],
-) -> dict[str, Any]:
-    """Call Anthropic Claude API with forced Tool Use to generate structured Traditional Chinese summary."""
+def load_dotenv_file(env_path: Path) -> None:
+    """Load simple KEY=VALUE lines from .env without overriding existing environment variables."""
+    if not env_path.exists():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
+            val = val[1:-1]
+        if key and key not in os.environ:
+            os.environ[key] = val
+
+
+def find_claude_cli() -> str | None:
+    """Locate the local Claude Code CLI executable."""
+    explicit = os.getenv("CLAUDE_CLI_PATH", "").strip()
+    if explicit and Path(explicit).is_file():
+        return explicit
+    which_path = shutil.which("claude")
+    if which_path:
+        return which_path
+    fallback = Path.home() / ".local" / "bin" / "claude"
+    if fallback.is_file():
+        return str(fallback)
+    return None
+
+
+def build_summary_record(detail: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
+    status = result.get("status", "整合上線")
+    if status not in VALID_STATUSES:
+        status = "整合上線"
+    tags = [str(t).strip() for t in result.get("tags", []) if str(t).strip()]
+    if not tags:
+        tags = ["Claude"]
+    return {
+        "id": f"{detail['date']}-{extract_slug(detail['url'])}",
+        "date": detail["date"],
+        "title": detail["title"],
+        "status": status,
+        "tags": tags,
+        "summary": str(result.get("summary", "")).strip(),
+        "mechanism": str(result.get("mechanism", "")).strip(),
+        "plans": str(result.get("plans", "")).strip(),
+        "setup": str(result.get("setup", "")).strip(),
+        "url": detail["url"],
+    }
+
+
+def build_user_prompt(detail: dict[str, Any]) -> str:
     meta_lines = [f"- {k}: {', '.join(v)}" for k, v in detail.get("meta", {}).items()]
     meta_block = "\n".join(meta_lines) if meta_lines else "（無額外中繼資料）"
-
-    user_prompt = (
-        f"請閱讀以下 Claude 官方 Changelog 更新原文，並呼叫 `record_changelog_summary` 產出繁體中文深度摘要：\n\n"
+    return (
+        f"請閱讀以下 Claude 官方 Changelog 更新原文，產出繁體中文深度摘要：\n\n"
         f"日期：{detail['date']}\n"
         f"標題：{detail['title']}\n"
         f"官方網址：{detail['url']}\n"
@@ -387,6 +436,83 @@ def summarize_with_claude(
         f"官方分類中繼資料：\n{meta_block}\n\n"
         f"正文全文：\n{detail.get('body') or detail.get('lead') or detail['title']}"
     )
+
+
+def summarize_with_claude_cli(
+    cli_path: str,
+    model: str,
+    detail: dict[str, Any],
+) -> dict[str, Any]:
+    """Use local Claude Code CLI (Claude Pro/Max subscription, $0 API cost) with JSON Schema output."""
+    full_prompt = (
+        f"{SYSTEM_PROMPT}\n\n"
+        "請直接回傳符合 JSON Schema 的結構化繁體中文摘要。\n\n"
+        f"{build_user_prompt(detail)}"
+    )
+    schema_json = json.dumps(SUMMARY_TOOL["input_schema"], ensure_ascii=False)
+    cmd = [
+        cli_path,
+        "-p",
+        "--output-format",
+        "json",
+        "--no-session-persistence",
+        "--tools",
+        "",
+        "--model",
+        model,
+        "--json-schema",
+        schema_json,
+        full_prompt,
+    ]
+    # Ensure Claude CLI authenticates with the local Pro/Max subscription instead of API billing
+    env = os.environ.copy()
+    env.pop("ANTHROPIC_API_KEY", None)
+
+    last_err: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            proc = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=120,
+                env=env,
+            )
+            if proc.returncode != 0:
+                raise RuntimeError(
+                    f"claude CLI exited {proc.returncode}: {(proc.stderr or proc.stdout).strip()[:400]}"
+                )
+            envelope = json.loads(proc.stdout)
+            if envelope.get("is_error"):
+                raise RuntimeError(f"claude CLI returned error: {envelope.get('result')}")
+            structured = envelope.get("structured_output")
+            if isinstance(structured, dict):
+                return build_summary_record(detail, structured)
+            raw_result = envelope.get("result")
+            if isinstance(raw_result, str) and raw_result.strip():
+                parsed = json.loads(raw_result)
+                if isinstance(parsed, dict):
+                    return build_summary_record(detail, parsed)
+            raise RuntimeError("claude CLI response did not contain structured_output JSON.")
+        except Exception as exc:
+            last_err = exc
+            if attempt < 3:
+                wait = 3 * attempt
+                print(
+                    f"  [WARN] Claude CLI attempt {attempt} failed ({exc}); retrying in {wait}s...",
+                    file=sys.stderr,
+                )
+                time.sleep(wait)
+    raise RuntimeError(f"Failed to summarize '{detail['title']}' via claude CLI: {last_err}")
+
+
+def summarize_with_claude(
+    client: Any,
+    model: str,
+    detail: dict[str, Any],
+) -> dict[str, Any]:
+    """Call Anthropic Claude API with forced Tool Use to generate structured Traditional Chinese summary."""
+    user_prompt = build_user_prompt(detail)
 
     last_err: Exception | None = None
     for attempt in range(1, 4):
@@ -402,25 +528,7 @@ def summarize_with_claude(
             )
             for block in response.content:
                 if getattr(block, "type", None) == "tool_use" and block.name == "record_changelog_summary":
-                    result = dict(block.input)
-                    status = result.get("status", "整合上線")
-                    if status not in VALID_STATUSES:
-                        status = "整合上線"
-                    tags = [str(t).strip() for t in result.get("tags", []) if str(t).strip()]
-                    if not tags:
-                        tags = ["Claude"]
-                    return {
-                        "id": f"{detail['date']}-{extract_slug(detail['url'])}",
-                        "date": detail["date"],
-                        "title": detail["title"],
-                        "status": status,
-                        "tags": tags,
-                        "summary": str(result.get("summary", "")).strip(),
-                        "mechanism": str(result.get("mechanism", "")).strip(),
-                        "plans": str(result.get("plans", "")).strip(),
-                        "setup": str(result.get("setup", "")).strip(),
-                        "url": detail["url"],
-                    }
+                    return build_summary_record(detail, dict(block.input))
             raise RuntimeError("Anthropic response did not contain a tool_use block.")
         except Exception as exc:
             last_err = exc
@@ -561,10 +669,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help=f"Official RSS URL (default: {DEFAULT_RSS_URL}).",
     )
     parser.add_argument(
+        "--backend",
+        choices=["auto", "claude-cli", "anthropic-api"],
+        default=os.getenv("LLM_BACKEND", "auto"),
+        help="Summarization backend: auto, claude-cli (local Pro/Max subscription, $0 API cost), or anthropic-api.",
+    )
+    parser.add_argument(
         "--model",
         type=str,
-        default=os.getenv("ANTHROPIC_MODEL", DEFAULT_ANTHROPIC_MODEL),
-        help=f"Anthropic model ID (default: {DEFAULT_ANTHROPIC_MODEL}).",
+        default=None,
+        help="Model override (default: 'sonnet' for claude-cli, 'claude-sonnet-5-5' for anthropic-api).",
     )
     parser.add_argument(
         "--max-pages",
@@ -582,6 +696,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def main(argv: list[str] | None = None) -> int:
+    load_dotenv_file(Path(__file__).resolve().parent.parent / ".env")
     args = parse_args(argv)
 
     since_date: date | None = None
@@ -694,24 +809,57 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - [{d['date']}] {d['title']} ({d['url']})")
         return 0
 
+    backend = args.backend
     api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
-    if not api_key:
-        print(
-            "Error: ANTHROPIC_API_KEY environment variable is required to generate summaries.",
-            file=sys.stderr,
-        )
-        return 1
+    cli_path = find_claude_cli()
 
-    from anthropic import Anthropic
+    if backend == "auto":
+        if api_key:
+            backend = "anthropic-api"
+        elif cli_path:
+            backend = "claude-cli"
+        else:
+            print(
+                "Error: Neither ANTHROPIC_API_KEY nor local 'claude' CLI was found.",
+                file=sys.stderr,
+            )
+            return 1
 
-    client = Anthropic(api_key=api_key)
     new_items: list[dict[str, Any]] = []
-    print(f"Summarizing {len(new_details)} new update(s) with Anthropic model '{args.model}'...")
-    for idx, detail in enumerate(new_details, 1):
-        print(f"  [{idx}/{len(new_details)}] [{detail['date']}] {detail['title']}")
-        summarized = summarize_with_claude(client, args.model, detail)
-        new_items.append(summarized)
-        existing_keys.add(normalize_url(summarized["url"]))
+    if backend == "claude-cli":
+        if not cli_path:
+            print(
+                "Error: --backend claude-cli selected, but 'claude' CLI was not found.",
+                file=sys.stderr,
+            )
+            return 1
+        model = args.model or os.getenv("CLAUDE_CLI_MODEL", DEFAULT_CLAUDE_CLI_MODEL)
+        print(
+            f"Summarizing {len(new_details)} new update(s) via local Claude CLI "
+            f"(model='{model}', subscription auth)..."
+        )
+        for idx, detail in enumerate(new_details, 1):
+            print(f"  [{idx}/{len(new_details)}] [{detail['date']}] {detail['title']}")
+            summarized = summarize_with_claude_cli(cli_path, model, detail)
+            new_items.append(summarized)
+            existing_keys.add(normalize_url(summarized["url"]))
+    else:
+        if not api_key:
+            print(
+                "Error: ANTHROPIC_API_KEY environment variable is required for anthropic-api backend.",
+                file=sys.stderr,
+            )
+            return 1
+        from anthropic import Anthropic
+
+        model = args.model or os.getenv("ANTHROPIC_MODEL", DEFAULT_ANTHROPIC_MODEL)
+        client = Anthropic(api_key=api_key)
+        print(f"Summarizing {len(new_details)} new update(s) with Anthropic API model '{model}'...")
+        for idx, detail in enumerate(new_details, 1):
+            print(f"  [{idx}/{len(new_details)}] [{detail['date']}] {detail['title']}")
+            summarized = summarize_with_claude(client, model, detail)
+            new_items.append(summarized)
+            existing_keys.add(normalize_url(summarized["url"]))
 
     combined_items = existing_items + new_items
     # Final dedup pass by normalized URL

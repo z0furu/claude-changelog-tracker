@@ -1,6 +1,19 @@
 # Claude Changelog Tracker（Claude 更新日誌繁體中文追蹤站）
 
-自動化靜態網站與同步管線：每日定時透過 Anthropic 官方 RSS（`https://claude.com/changelog/rss.xml`）與官方清單頁（`https://claude.com/changelog`）抓取最新更新，呼叫 **Anthropic Claude API**（Structured Tool Use）產出繁體中文深度摘要並寫入 `data.json`，自動部署至 **GitHub Pages**；若有新更新，主動透過 **Telegram Bot** 發送通知。
+自動化靜態網站與同步管線：每日定時透過 Anthropic 官方 RSS（`https://claude.com/changelog/rss.xml`）與官方清單頁（`https://claude.com/changelog`）抓取最新更新，產出繁體中文深度摘要並寫入 `data.json`，自動部署至 **GitHub Pages**；若有新更新，主動透過 **Telegram Bot** 發送通知。
+
+- **線上網站**：https://z0furu.github.io/claude-changelog-tracker/
+
+---
+
+## 運作模式（$0 API 費用：本機 Claude Pro 訂閱 + GitHub Pages）
+
+本專案支援兩種摘要後端（預設自動偵測）：
+
+1. **`claude-cli`（推薦、$0 API 費用）**：使用本機已登入 Claude Pro / Max 訂閱的 Claude Code CLI（`claude -p --output-format json --json-schema`）產出結構化繁體中文摘要。
+   - 搭配 macOS `launchd` 排程每天 **08:45** 自動執行 `scripts/run_local_sync.sh`（若電腦休眠錯過，喚醒後會自動補跑），更新 `data.json` 並推送至 `origin/main`。
+   - GitHub Actions 偵測到 `main` 的 `data.json` 變更後，自動建置並重新部署 GitHub Pages。
+2. **`anthropic-api`（選配、純雲端）**：若未來想改由 GitHub Actions 雲端執行，可在 GitHub Secrets 設定 `ANTHROPIC_API_KEY` 並取消 `.github/workflows/daily-sync.yml` 中的 `schedule` 註解。
 
 ---
 
@@ -10,92 +23,57 @@
 .
 ├── index.html                  # 單頁前端介面（純 HTML/CSS/JS，免打包）
 ├── data.json                   # 結構化更新紀錄與同步中繼資料
+├── .env.example                # 本機環境變數範本（複製為 .env 使用）
 ├── scripts/
-│   └── sync_changelog.py       # 抓 RSS / 官網清單 → 抓詳細頁 → Claude API 摘要 → 更新 data.json → Telegram 通知
+│   ├── sync_changelog.py       # 抓 RSS / 官網清單 → 抓詳細頁 → LLM 摘要 → 更新 data.json → Telegram 通知
+│   └── run_local_sync.sh       # 本機排程用腳本：pull → 同步 → commit & push 觸發部署
 ├── requirements.txt            # Python 套件相依清單
-├── README.md                   # 設定、本機開發與部署說明
+├── README.md                   # 設定與操作說明
 └── .github/
     └── workflows/
-        └── daily-sync.yml      # 每日 08:45 CST (00:45 UTC) 自動同步並部署 GitHub Pages
+        └── daily-sync.yml      # 推送自動部署 GitHub Pages（亦可選配雲端 API 同步）
 ```
 
 ---
 
-## 官方資料來源
+## 本機設定與手動執行
 
-- **官方更新日誌首頁**：`https://claude.com/changelog`
-- **官方 RSS Feed**：`https://claude.com/changelog/rss.xml`
-- 去重鍵值：以正規化後的官方詳細頁 `url` 作為唯一鍵（fallback 為 `guid`），連續執行具備完整冪等性，不會寫入重複項目。
+### 1. 設定 `.env`（Telegram 通知與模型偏好）
 
----
+複製 `.env.example` 為 `.env`（已被 `.gitignore` 排除，不會提交到 Git）：
 
-## 本機開發與測試
-
-### 1. 建立虛擬環境並安裝相依套件
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+```env
+SITE_URL=https://z0furu.github.io/claude-changelog-tracker/
+CLAUDE_CLI_MODEL=sonnet   # 可改為 opus（使用 Claude Pro 訂閱額度）
+TELEGRAM_BOT_TOKEN=123456789:AA...
+TELEGRAM_CHAT_ID=-1001234567890
 ```
 
-### 2. 設定環境變數
+### 2. 手動執行指令
 
 ```bash
-export ANTHROPIC_API_KEY="sk-ant-..."
-# 選填：指定模型（預設 claude-sonnet-5-5，亦可改用 claude-haiku-5-5 降低成本）
-export ANTHROPIC_MODEL="claude-sonnet-5-5"
+# 乾跑預覽（不呼叫 LLM、不寫入 data.json、不發通知）
+.venv/bin/python scripts/sync_changelog.py --dry-run
 
-# 選填：Telegram Bot 每日新更新通知
-export TELEGRAM_BOT_TOKEN="123456789:AA..."
-export TELEGRAM_CHAT_ID="-1001234567890"
-export SITE_URL="https://<your-username>.github.io/<your-repo>/"
+# 使用本機 Claude Pro 訂閱同步並推送觸發部署
+./scripts/run_local_sync.sh
+
+# 指定日期回補
+.venv/bin/python scripts/sync_changelog.py --backend claude-cli --since 2026-12-04
 ```
 
-### 3. 執行同步腳本
+### 3. macOS `launchd` 排程管理
+
+排程檔位於 `~/Library/LaunchAgents/com.z0furu.claude-changelog-sync.plist`（每日 08:45 執行，日誌寫入 `logs/sync.log`）：
 
 ```bash
-# 乾跑預覽（不呼叫 LLM、不寫入 data.json、不發送通知）
-python scripts/sync_changelog.py --since 2026-12-04 --dry-run
+# 立即手動觸發一次排程任務
+launchctl kickstart -k gui/$(id -u)/com.z0furu.claude-changelog-sync
 
-# 首次回補 2026-12-04 起至今所有官方更新
-python scripts/sync_changelog.py --since 2026-12-04
+# 查看排程狀態與執行日誌
+launchctl list | grep claude-changelog-sync
+tail -n 50 logs/sync.log
 
-# 日常增量同步（若無新項目會輸出 "No new updates found." 並僅更新 last_synced_at）
-python scripts/sync_changelog.py
+# 暫停／移除排程
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.z0furu.claude-changelog-sync.plist
 ```
-
-### 4. 本機預覽靜態網站
-
-```bash
-python3 -m http.server 8000
-```
-
-開啟瀏覽器訪問 `http://localhost:8000`。
-
----
-
-## GitHub Actions 與 GitHub Pages 設定
-
-### 1. 啟用 GitHub Pages
-
-1. 前往 GitHub Repo 的 **Settings → Pages**。
-2. **Build and deployment → Source** 選擇 **GitHub Actions**。
-
-### 2. 設定 Repository Secrets
-
-前往 **Settings → Secrets and variables → Actions → Secrets**，新增以下項目：
-
-| Secret 名稱 | 必填 | 說明 |
-| --- | :---: | --- |
-| `ANTHROPIC_API_KEY` | ✅ | Anthropic Console 取得的 API Key |
-| `TELEGRAM_BOT_TOKEN` | 選填 | 由 `@BotFather` 建立 Bot 後取得的 Token |
-| `TELEGRAM_CHAT_ID` | 選填 | 接收通知的個人或群組 Chat ID（可透過 `@userinfobot` 或 `getUpdates` API 查詢） |
-| `SITE_URL` | 選填 | 部署後的 GitHub Pages 網址（例如 `https://<user>.github.io/<repo>/`），會附帶於 Telegram 通知底部 |
-
-> **選填 Repository Variable**：如需覆寫摘要模型，可在 **Variables** 新增 `ANTHROPIC_MODEL`（預設為 `claude-sonnet-5-5`，低成本選項可設為 `claude-haiku-5-5`）。
-
-### 3. 自動排程與手動觸發
-
-- **自動排程**：每天 UTC `00:45`（台灣時間 `08:45`）自動執行同步，若有變更自動 commit `data.json` 並重新部署 GitHub Pages。
-- **手動觸發**：前往 **Actions → Daily Sync & Deploy Claude Changelog → Run workflow**；可選填 `since`（例如 `2026-12-04`）執行指定日期區間回補，留空則執行標準增量同步。

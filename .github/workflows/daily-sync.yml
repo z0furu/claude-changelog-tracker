@@ -1,15 +1,6 @@
-name: Daily Sync & Deploy Claude Changelog
+name: Sync & Deploy Claude Changelog
 
 on:
-  schedule:
-    # 每日台灣時間 08:45 (UTC 00:45)
-    - cron: "45 0 * * *"
-  workflow_dispatch:
-    inputs:
-      since:
-        description: "選填：回補起始日期（YYYY-MM-DD），留空則只增量同步最新更新"
-        required: false
-        default: ""
   push:
     branches:
       - main
@@ -17,6 +8,15 @@ on:
       - "index.html"
       - "data.json"
       - ".github/workflows/daily-sync.yml"
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "選填：回補起始日期（YYYY-MM-DD），需於 Secrets 設定 ANTHROPIC_API_KEY"
+        required: false
+        default: ""
+  # 如改用雲端 Anthropic API 計費同步，可取消以下註解並於 Secrets 設定 ANTHROPIC_API_KEY
+  # schedule:
+  #   - cron: "45 0 * * *"
 
 permissions:
   contents: write
@@ -29,7 +29,9 @@ concurrency:
 
 jobs:
   sync:
-    if: github.event_name != 'push'
+    # 僅在手動觸發／排程且已設定 ANTHROPIC_API_KEY 時於雲端同步；
+    # 本機 Claude Pro 訂閱排程模式會直接 push data.json 並觸發下方 build + deploy
+    if: github.event_name != 'push' && secrets.ANTHROPIC_API_KEY != ''
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -55,9 +57,9 @@ jobs:
           SITE_URL: ${{ secrets.SITE_URL }}
         run: |
           if [ -n "${{ github.event.inputs.since }}" ]; then
-            python scripts/sync_changelog.py --since "${{ github.event.inputs.since }}"
+            python scripts/sync_changelog.py --backend anthropic-api --since "${{ github.event.inputs.since }}"
           else
-            python scripts/sync_changelog.py
+            python scripts/sync_changelog.py --backend anthropic-api
           fi
 
       - name: Commit and push updated data.json
