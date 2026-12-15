@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Changelog 繁體中文深度追蹤</title>
+  <meta name="description" content="每日自動追蹤 Anthropic Claude 官方更新日誌，提供繁體中文深度摘要、時間軸導覽與多維篩選。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       Design Tokens — Warm Cream (Light) & Deep Charcoal (Dark)
+       ============================================================ */
+    :root {
+      --bg-page: #faf9f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3f1ea;
+      --bg-hover: #ece8de;
+      --bg-accent-soft: #f9ebe4;
+      --border: #e5e1d8;
+      --border-strong: #d4cec2;
+
+      --text-primary: #1a1917;
+      --text-secondary: #535049;
+      --text-muted: #7a766d;
+
+      --accent: #c96442;
+      --accent-hover: #b35332;
+      --accent-ink: #ffffff;
+
+      /* Status badge palette (light) */
+      --st-ga-bg: #e6f4ea;
+      --st-ga-fg: #1b6b3a;
+      --st-ga-bd: #bfe3ca;
+
+      --st-beta-bg: #e8f0fe;
+      --st-beta-fg: #1d4ed8;
+      --st-beta-bd: #bfd4fc;
+
+      --st-launch-bg: #f9ebe4;
+      --st-launch-fg: #b44b27;
+      --st-launch-bd: #f0ccb9;
+
+      --st-retire-bg: #fdecec;
+      --st-retire-fg: #b42318;
+      --st-retire-bd: #f8c6c6;
+
+      --st-revamp-bg: #f3ecfc;
+      --st-revamp-fg: #6d28d9;
+      --st-revamp-bd: #dccaf8;
+
+      --st-policy-bg: #fef5e3;
+      --st-policy-fg: #9a5b08;
+      --st-policy-bd: #f7deab;
+
+      --shadow-sm: 0 1px 2px rgba(26, 25, 23, 0.05);
+      --shadow-md: 0 6px 20px rgba(26, 25, 23, 0.07);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --sidebar-w: 272px;
+      --header-h: 64px;
+
+      --font-serif: "Newsreader", "Noto Serif TC", Georgia, serif;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #141413;
+      --bg-surface: #1d1c1a;
+      --bg-subtle: #252421;
+      --bg-hover: #2f2d29;
+      --bg-accent-soft: rgba(217, 119, 87, 0.15);
+      --border: #302e2a;
+      --border-strong: #44413b;
+
+      --text-primary: #f2efe9;
+      --text-secondary: #beb9ae;
+      --text-muted: #8c877d;
+
+      --accent: #d97757;
+      --accent-hover: #e48a6c;
+      --accent-ink: #141413;
+
+      /* Status badge palette (dark) */
+      --st-ga-bg: rgba(34, 197, 94, 0.14);
+      --st-ga-fg: #6ee7a0;
+      --st-ga-bd: rgba(34, 197, 94, 0.32);
+
+      --st-beta-bg: rgba(96, 165, 250, 0.15);
+      --st-beta-fg: #93c5fd;
+      --st-beta-bd: rgba(96, 165, 250, 0.34);
+
+      --st-launch-bg: rgba(217, 119, 87, 0.18);
+      --st-launch-fg: #f4a488;
+      --st-launch-bd: rgba(217, 119, 87, 0.38);
+
+      --st-retire-bg: rgba(248, 113, 113, 0.16);
+      --st-retire-fg: #fca5a5;
+      --st-retire-bd: rgba(248, 113, 113, 0.36);
+
+      --st-revamp-bg: rgba(167, 139, 250, 0.16);
+      --st-revamp-fg: #c4b5fd;
+      --st-revamp-bd: rgba(167, 139, 250, 0.34);
+
+      --st-policy-bg: rgba(251, 191, 36, 0.15);
+      --st-policy-fg: #fcd34d;
+      --st-policy-bd: rgba(251, 191, 36, 0.34);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ============================================================
+       Reset & Base
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input { font-family: inherit; color: inherit; }
+
+    /* ============================================================
+       Top Header Bar
+       ============================================================ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .mobile-menu-btn { display: none; }
+
+    /* ============================================================
+       App Shell Layout
+       ============================================================ */
+    .shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ============================================================
+       Left Date Timeline Sidebar
+       ============================================================ */
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+      max-height: calc(100vh - var(--header-h) - 40px);
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .sidebar-head {
+      padding: 15px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sidebar-title {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .sidebar-close-btn { display: none; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch {
+      position: relative;
+      width: 34px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: background-color 0.2s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(14px);
+    }
+
+    .timeline-scroll {
+      overflow-y: auto;
+      padding: 10px 10px 16px;
+      flex: 1;
+    }
+
+    .timeline-all-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .timeline-all-btn:hover { background: var(--bg-subtle); }
+    .timeline-all-btn.active {
+      background: var(--bg-accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+      color: var(--accent);
+    }
+
+    .month-group { margin-bottom: 14px; }
+
+    .month-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 4px 10px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .day-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 12px;
+      border-left: 1.5px solid var(--border);
+      margin-left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .day-item { position: relative; }
+
+    .day-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .day-btn::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      border: 2px solid var(--bg-surface);
+    }
+
+    .day-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .day-btn.active {
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .day-btn.active::before {
+      background: var(--accent);
+      width: 9px;
+      height: 9px;
+      left: -17px;
+    }
+
+    .day-btn.empty-day {
+      color: var(--text-muted);
+      font-style: italic;
+      opacity: 0.78;
+    }
+
+    .day-btn.empty-day::before {
+      background: transparent;
+      border: 1.5px dashed var(--border-strong);
+    }
+
+    .day-date-text {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .count-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .day-btn.active .count-pill,
+    .timeline-all-btn.active .count-pill {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .empty-pill {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-strong);
+    }
+
+    /* ============================================================
+       Main Content Column & Toolbar
+       ============================================================ */
+    .main-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .toolbar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      min-width: 200px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input-control {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input { padding-left: 36px; padding-right: 32px; }
+
+    .input-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--bg-accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      display: none;
+      font-size: 0.9rem;
+    }
+
+    .search-clear.visible { display: inline-flex; }
+
+    .date-range-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .date-input {
+      width: 142px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 0 9px;
+    }
+
+    .date-sep {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-accent-soft);
+      border-color: transparent;
+      color: var(--accent-hover);
+    }
+
+    /* Filter Chips (Status & Tags) */
+    .filter-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .filter-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-top: 5px;
+      min-width: 38px;
+      flex-shrink: 0;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .chip-count {
+      opacity: 0.72;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .tag-expand-btn {
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .tag-expand-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    /* Result Summary Bar */
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 4px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .results-meta strong { color: var(--text-primary); }
+
+    .active-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ============================================================
+       Date Section & Changelog Cards
+       ============================================================ */
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .date-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .date-section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .date-section-title {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .date-section-rule {
+      height: 1px;
+      background: var(--border);
+      flex: 1;
+    }
+
+    .date-section-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      line-height: 1.4;
+    }
+
+    .status-GA { background: var(--st-ga-bg); color: var(--st-ga-fg); border-color: var(--st-ga-bd); }
+    .status-Beta { background: var(--st-beta-bg); color: var(--st-beta-fg); border-color: var(--st-beta-bd); }
+    .status-整合上線 { background: var(--st-launch-bg); color: var(--st-launch-fg); border-color: var(--st-launch-bd); }
+    .status-退役 { background: var(--st-retire-bg); color: var(--st-retire-fg); border-color: var(--st-retire-bd); }
+    .status-改版 { background: var(--st-revamp-bg); color: var(--st-revamp-fg); border-color: var(--st-revamp-bd); }
+    .status-政策更新 { background: var(--st-policy-bg); color: var(--st-policy-fg); border-color: var(--st-policy-bd); }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tag-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .card-title-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.32;
+      color: var(--text-primary);
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-accent-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ext-link:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+    }
+
+    .card-preview {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .chevron-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .card.expanded .chevron-btn {
+      transform: rotate(180deg);
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .card-body {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-subtle) 55%, var(--bg-surface));
+      padding: 18px 20px 20px;
+    }
+
+    .card.expanded .card-body { display: block; }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .detail-block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .detail-block-title {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-block-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    /* Empty / Loading / Error States */
+    .state-box {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .state-box h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--text-primary);
+    }
+
+    .state-box p { margin: 0 auto 14px; max-width: 480px; font-size: 0.9rem; }
+
+    .site-footer {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Mobile Drawer Backdrop */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    /* ============================================================
+       Responsive Breakpoints
+       ============================================================ */
+    @media (max-width: 960px) {
+      .shell {
+        grid-template-columns: 1fr;
+        padding: 16px 14px 48px;
+        gap: 16px;
+      }
+
+      .mobile-menu-btn { display: inline-flex; }
+      .sidebar-close-btn { display: inline-flex; }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(310px, 86vw);
+        max-height: 100vh;
+        border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+        z-index: 60;
+        transform: translateX(-105%);
+        transition: transform 0.22s ease;
+      }
+
+      .sidebar.open { transform: translateX(0); }
+      .sync-badge .sync-label { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 0 12px; gap: 8px; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 1.08rem; }
+      .sync-badge { font-size: 0.72rem; padding: 4px 8px; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .date-input { width: 132px; }
+      .toolbar-actions { margin-left: 0; width: 100%; justify-content: flex-end; }
+      .card-header { padding: 14px 15px; }
+      .card-body { padding: 14px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="開啟日期時間軸" title="日期時間軸">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Claude Changelog</h1>
+          <span class="brand-sub">官方更新日誌・繁體中文深度追蹤</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="sync-badge" id="syncBadge" title="最近一次自動同步時間">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span class="sync-label">最近同步</span>
+          <span id="lastSyncedText">載入中...</span>
+        </div>
+        <button class="icon-btn" id="themeToggleBtn" aria-label="切換深淺色模式" title="切換暖白 / 深炭黑模式">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeText">深色</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="shell">
+    <!-- Left Date Timeline -->
+    <aside class="sidebar" id="sidebar" aria-label="日期時間軸">
+      <div class="sidebar-head">
+        <div class="sidebar-head-row">
+          <h2 class="sidebar-title">日期時間軸</h2>
+          <button class="icon-btn sidebar-close-btn" id="closeSidebarBtn" aria-label="關閉時間軸">✕</button>
+        </div>
+        <label class="toggle-row" for="showEmptyDaysToggle">
+          <span>顯示「無新更新」日期</span>
+          <span class="switch">
+            <input type="checkbox" id="showEmptyDaysToggle" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+      <div class="timeline-scroll" id="timelineContainer">
+        <!-- Populated by JS -->
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <main class="main-col">
+      <!-- Top Filter & Control Toolbar -->
+      <section class="toolbar-card" aria-label="搜尋與篩選工具列">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="input-control search-input"
+              placeholder="搜尋標題、功能摘要、方案、技術細節或標籤..."
+              autocomplete="off"
+            />
+            <button type="button" class="search-clear" id="searchClearBtn" aria-label="清除搜尋">✕</button>
+          </div>
+
+          <div class="date-range-group" aria-label="起訖日期區間篩選">
+            <input type="date" id="dateFromInput" class="input-control date-input" aria-label="起始日期" title="起始日期" />
+            <span class="date-sep">至</span>
+            <input type="date" id="dateToInput" class="input-control date-input" aria-label="結束日期" title="結束日期" />
+          </div>
+
+          <div class="toolbar-actions">
+            <button type="button" class="btn" id="expandAllBtn">全部展開</button>
+            <button type="button" class="btn" id="collapseAllBtn">全部收合</button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-line">
+            <span class="filter-label">狀態</span>
+            <div class="chip-wrap" id="statusChipWrap"></div>
+          </div>
+          <div class="filter-line">
+            <span class="filter-label">標籤</span>
+            <div class="chip-wrap" id="tagChipWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Filter & Count Bar -->
+      <div class="results-meta">
+        <div id="resultSummary">載入更新資料中...</div>
+        <div class="active-filter-bar" id="activeFilterBar"></div>
+      </div>
+
+      <!-- Cards Feed -->
+      <section class="feed" id="feedContainer" aria-live="polite">
+        <div class="state-box">
+          <h3>正在載入 Claude Changelog...</h3>
+          <p>正在從 <code>data.json</code> 讀取最新同步的繁體中文更新紀錄。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div>
+      資料來源：<a href="https://claude.com/changelog" target="_blank" rel="noopener noreferrer">Claude Official Changelog</a>
+      ・<a id="rssFooterLink" href="https://claude.com/changelog/rss.xml" target="_blank" rel="noopener noreferrer">官方 RSS Feed</a>
+    </div>
+    <div>每日 08:45 (UTC+8) 自動同步並以 Claude API 產出繁體中文深度摘要</div>
+  </footer>
+
+  <script>
+    (() => {
+      const STATUS_ORDER = ["GA", "Beta", "整合上線", "退役", "改版", "政策更新"];
+      const THEME_STORAGE_KEY = "claude-changelog-theme";
+      const INITIAL_TAG_LIMIT = 14;
+
+      const state = {
+        rawData: null,
+        items: [],
+        lastSyncedAt: "",
+        rssUrl: "https://claude.com/changelog/rss.xml",
+        search: "",
+        selectedDay: null, // 'YYYY-MM-DD' or null
+        dateFrom: "",
+        dateTo: "",
+        selectedStatuses: new Set(),
+        selectedTags: new Set(),
+        expandedIds: new Set(),
+        showEmptyDays: true,
+        showAllTags: false,
+      };
+
+      const el = {
+        html: document.documentElement,
+        lastSyncedText: document.getElementById("lastSyncedText"),
+        rssFooterLink: document.getElementById("rssFooterLink"),
+        themeToggleBtn: document.getElementById("themeToggleBtn"),
+        themeIcon: document.getElementById("themeIcon"),
+        themeText: document.getElementById("themeText"),
+        sidebar: document.getElementById("sidebar"),
+        openSidebarBtn: document.getElementById("openSidebarBtn"),
+        closeSidebarBtn: document.getElementById("closeSidebarBtn"),
+        drawerBackdrop: document.getElementById("drawerBackdrop"),
+        showEmptyDaysToggle: document.getElementById("showEmptyDaysToggle"),
+        timelineContainer: document.getElementById("timelineContainer"),
+        searchInput: document.getElementById("searchInput"),
+        searchClearBtn: document.getElementById("searchClearBtn"),
+        dateFromInput: document.getElementById("dateFromInput"),
+        dateToInput: document.getElementById("dateToInput"),
+        expandAllBtn: document.getElementById("expandAllBtn"),
+        collapseAllBtn: document.getElementById("collapseAllBtn"),
+        statusChipWrap: document.getElementById("statusChipWrap"),
+        tagChipWrap: document.getElementById("tagChipWrap"),
+        resultSummary: document.getElementById("resultSummary"),
+        activeFilterBar: document.getElementById("activeFilterBar"),
+        feedContainer: document.getElementById("feedContainer"),
+      };
+
+      /* ---------- Theme Management ---------- */
+      function applyTheme(theme) {
+        el.html.setAttribute("data-theme", theme);
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+        if (theme === "dark") {
+          el.themeIcon.innerHTML =
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+          el.themeText.textContent = "淺色";
+        } else {
+          el.themeIcon.innerHTML =
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+          el.themeText.textContent = "深色";
+        }
+      }
+
+      function initTheme() {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          applyTheme("dark");
+        } else {
+          applyTheme("light");
+        }
+      }
+
+      /* ---------- Mobile Drawer ---------- */
+      function toggleSidebar(open) {
+        el.sidebar.classList.toggle("open", open);
+        el.drawerBackdrop.classList.toggle("open", open);
+      }
+
+      /* ---------- Utilities ---------- */
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatSyncTimestamp(isoStr) {
+        if (!isoStr) return "尚未同步";
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return isoStr;
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function extractDatePart(isoStr) {
+        if (!isoStr) return null;
+        const m = String(isoStr).match(/^(\d{4}-\d{2}-\d{2})/);
+        return m ? m[1] : null;
+      }
+
+      function getDatesBetweenDesc(latestStr, earliestStr) {
+        const result = [];
+        if (!latestStr || !earliestStr) return result;
+        const latest = new Date(`${latestStr}T00:00:00Z`);
+        const earliest = new Date(`${earliestStr}T00:00:00Z`);
+        if (Number.isNaN(latest.getTime()) || Number.isNaN(earliest.getTime())) return result;
+        const cur = new Date(latest.getTime());
+        let guard = 0;
+        while (cur >= earliest && guard < 366) {
+          result.push(cur.toISOString().slice(0, 10));
+          cur.setUTCDate(cur.getUTCDate() - 1);
+          guard++;
+        }
+        return result;
+      }
+
+      function formatMonthLabel(ym) {
+        const [y, m] = ym.split("-");
+        return `${y} 年 ${Number(m)} 月`;
+      }
+
+      function formatWeekdayShort(dateStr) {
+        const d = new Date(`${dateStr}T00:00:00Z`);
+        if (Number.isNaN(d.getTime())) return "";
+        const names = ["日", "一", "二", "三", "四", "五", "六"];
+        return `(${names[d.getUTCDay()]})`;
+      }
+
+      /* ---------- Filtering ---------- */
+      function getFilteredItems() {
+        const q = state.search.trim().toLowerCase();
+        return state.items.filter((item) => {
+          if (state.selectedDay && item.date !== state.selectedDay) return false;
+          if (!state.selectedDay) {
+            if (state.dateFrom && item.date < state.dateFrom) return false;
+            if (state.dateTo && item.date > state.dateTo) return false;
+          }
+          if (state.selectedStatuses.size > 0 && !state.selectedStatuses.has(item.status)) {
+            return false;
+          }
+          if (state.selectedTags.size > 0) {
+            const itemTags = new Set(item.tags || []);
+            for (const tag of state.selectedTags) {
+              if (!itemTags.has(tag)) return false;
+            }
+          }
+          if (q) {
+            const haystack = [
+              item.title,
+              item.summary,
+              item.mechanism,
+              item.plans,
+              item.setup,
+              item.status,
+              item.date,
+              ...(item.tags || []),
+            ]
+              .join(" ")
+              .toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      /* ---------- Render Timeline ---------- */
+      function renderTimeline() {
+        const countsByDay = new Map();
+        for (const item of state.items) {
+          countsByDay.set(item.date, (countsByDay.get(item.date) || 0) + 1);
+        }
+
+        const itemDates = Array.from(countsByDay.keys()).sort((a, b) => b.localeCompare(a));
+        const syncDate = extractDatePart(state.lastSyncedAt);
+        let allDays = [...itemDates];
+
+        if (state.showEmptyDays && itemDates.length > 0) {
+          const newest = syncDate && syncDate > itemDates[0] ? syncDate : itemDates[0];
+          const oldest = itemDates[itemDates.length - 1];
+          allDays = getDatesBetweenDesc(newest, oldest);
+        } else if (state.showEmptyDays && syncDate) {
+          allDays = [syncDate];
+        }
+
+        const monthMap = new Map();
+        for (const d of allDays) {
+          const ym = d.slice(0, 7);
+          if (!monthMap.has(ym)) monthMap.set(ym, []);
+          monthMap.get(ym).push(d);
+        }
+
+        let html = `
+          <button type="button" class="timeline-all-btn ${state.selectedDay === null ? "active" : ""}" data-day="">
+            <span>全部更新</span>
+            <span class="count-pill">${state.items.length}</span>
+          </button>
+        `;
+
+        for (const [ym, days] of monthMap.entries()) {
+          const monthTotal = days.reduce((acc, d) => acc + (countsByDay.get(d) || 0), 0);
+          html += `
+            <div class="month-group">
+              <div class="month-label">
+                <span>${escapeHtml(formatMonthLabel(ym))}</span>
+                <span>${monthTotal} 則</span>
+              </div>
+              <ul class="day-list">
+                ${days
+                  .map((d) => {
+                    const count = countsByDay.get(d) || 0;
+                    const isActive = state.selectedDay === d;
+                    const isEmpty = count === 0;
+                    return `
+                      <li class="day-item">
+                        <button
+                          type="button"
+                          class="day-btn ${isActive ? "active" : ""} ${isEmpty ? "empty-day" : ""}"
+                          data-day="${escapeHtml(d)}"
+                        >
+                          <span class="day-date-text">${escapeHtml(d.slice(5))} ${escapeHtml(formatWeekdayShort(d))}</span>
+                          ${
+                            isEmpty
+                              ? '<span class="empty-pill">無新更新</span>'
+                              : `<span class="count-pill">${count}</span>`
+                          }
+                        </button>
+                      </li>
+                    `;
+                  })
+                  .join("")}
+              </ul>
+            </div>
+          `;
+        }
+
+        el.timelineContainer.innerHTML = html;
+      }
+
+      /* ---------- Render Filter Chips ---------- */
+      function renderFilterChips() {
+        const statusCounts = new Map();
+        const tagCounts = new Map();
+
+        for (const item of state.items) {
+          statusCounts.set(item.status, (statusCounts.get(item.status) || 0) + 1);
+          for (const tag of item.tags || []) {
+            tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+          }
+        }
+
+        const statuses = STATUS_ORDER.filter((s) => statusCounts.has(s));
+        el.statusChipWrap.innerHTML = statuses
+          .map((s) => {
+            const selected = state.selectedStatuses.has(s);
+            return `
+              <button type="button" class="chip ${selected ? "selected" : ""}" data-status="${escapeHtml(s)}">
+                <span>${escapeHtml(s)}</span>
+                <span class="chip-count">${statusCounts.get(s)}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        const sortedTags = Array.from(tagCounts.entries()).sort(
+          (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
+        );
+        const visibleTags = state.showAllTags ? sortedTags : sortedTags.slice(0, INITIAL_TAG_LIMIT);
+
+        let tagHtml = visibleTags
+          .map(([tag, cnt]) => {
+            const selected = state.selectedTags.has(tag);
+            return `
+              <button type="button" class="chip ${selected ? "selected" : ""}" data-tag="${escapeHtml(tag)}">
+                <span>${escapeHtml(tag)}</span>
+                <span class="chip-count">${cnt}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        if (sortedTags.length > INITIAL_TAG_LIMIT) {
+          const rest = sortedTags.length - INITIAL_TAG_LIMIT;
+          tagHtml += `
+            <button type="button" class="tag-expand-btn" id="toggleAllTagsBtn">
+              ${state.showAllTags ? "收合標籤" : `+${rest} 更多標籤`}
+            </button>
+          `;
+        }
+
+        el.tagChipWrap.innerHTML = tagHtml;
+      }
+
+      /* ---------- Render Active Filter Summary ---------- */
+      function renderResultsMeta(filtered) {
+        const hasFilters =
+          Boolean(state.search.trim()) ||
+          Boolean(state.selectedDay) ||
+          Boolean(state.dateFrom) ||
+          Boolean(state.dateTo) ||
+          state.selectedStatuses.size > 0 ||
+          state.selectedTags.size > 0;
+
+        if (state.selectedDay) {
+          el.resultSummary.innerHTML = `日期 <strong>${escapeHtml(state.selectedDay)}</strong>：顯示 <strong>${filtered.length}</strong> 則更新（共收錄 ${state.items.length} 則）`;
+        } else if (hasFilters) {
+          el.resultSummary.innerHTML = `篩選結果：共 <strong>${filtered.length}</strong> / ${state.items.length} 則更新`;
+        } else {
+          el.resultSummary.innerHTML = `共收錄 <strong>${state.items.length}</strong> 則官方更新（依日期由新到舊排列）`;
+        }
+
+        el.activeFilterBar.innerHTML = hasFilters
+          ? '<button type="button" class="btn btn-ghost" id="clearFiltersBtn">重設所有篩選</button>'
+          : "";
+      }
+
+      /* ---------- Render Feed Cards ---------- */
+      function renderFeed(filtered) {
+        if (filtered.length === 0) {
+          const isEmptySelectedDay =
+            state.selectedDay && !state.items.some((i) => i.date === state.selectedDay);
+          el.feedContainer.innerHTML = `
+            <div class="state-box">
+              <h3>${isEmptySelectedDay ? `${escapeHtml(state.selectedDay)} 當日無新更新` : "找不到符合條件的更新項目"}</h3>
+              <p>${
+                isEmptySelectedDay
+                  ? "系統已完成該日檢查，Anthropic 官方當日未發布新的 Changelog 項目。"
+                  : "請嘗試放寬關鍵字、清除標籤選擇，或調整起訖日期區間。"
+              }</p>
+              <button type="button" class="btn" id="emptyResetBtn">檢視全部更新</button>
+            </div>
+          `;
+          return;
+        }
+
+        const groups = new Map();
+        for (const item of filtered) {
+          if (!groups.has(item.date)) groups.set(item.date, []);
+          groups.get(item.date).push(item);
+        }
+
+        let html = "";
+        for (const [day, list] of groups.entries()) {
+          html += `
+            <section class="date-section" data-section-date="${escapeHtml(day)}">
+              <div class="date-section-header">
+                <span class="date-section-title">${escapeHtml(day)} ${escapeHtml(formatWeekdayShort(day))}</span>
+                <span class="date-section-rule"></span>
+                <span class="date-section-count">${list.length} 則更新</span>
+              </div>
+              ${list.map(renderCard).join("")}
+            </section>
+          `;
+        }
+
+        el.feedContainer.innerHTML = html;
+      }
+
+      function renderCard(item) {
+        const isExpanded = state.expandedIds.has(item.id);
+        const statusClass = `status-${item.status}`;
+        const tagsHtml = (item.tags || [])
+          .map(
+            (t) =>
+              `<button type="button" class="tag-pill" data-card-tag="${escapeHtml(t)}" title="依標籤篩選：${escapeHtml(t)}">${escapeHtml(t)}</button>`
+          )
+          .join("");
+
+        return `
+          <article class="card ${isExpanded ? "expanded" : ""}" data-card-id="${escapeHtml(item.id)}">
+            <div class="card-header" role="button" tabindex="0" aria-expanded="${isExpanded}">
+              <div class="card-top-row">
+                <div class="card-title-group">
+                  <div class="card-badges">
+                    <span class="status-badge ${escapeHtml(statusClass)}">${escapeHtml(item.status)}</span>
+                    ${tagsHtml}
+                  </div>
+                  <div class="card-title-line">
+                    <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                    <a
+                      class="ext-link"
+                      href="${escapeHtml(item.url)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="開啟官方原文頁面"
+                    >
+                      官方原文
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>
+                  </div>
+                </div>
+                <span class="chevron-btn" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </div>
+              <p class="card-preview">${escapeHtml(item.summary)}</p>
+            </div>
+
+            <div class="card-body">
+              <div class="detail-grid">
+                <div class="detail-block">
+                  <h4 class="detail-block-title">核心功能與解決的問題</h4>
+                  <p class="detail-block-text">${escapeHtml(item.summary)}</p>
+                </div>
+                <div class="detail-block">
+                  <h4 class="detail-block-title">運作機制與技術細節</h4>
+                  <p class="detail-block-text">${escapeHtml(item.mechanism)}</p>
+                </div>
+                <div class="detail-block">
+                  <h4 class="detail-block-title">適用方案／對象</h4>
+                  <p class="detail-block-text">${escapeHtml(item.plans)}</p>
+                </div>
+                <div class="detail-block">
+                  <h4 class="detail-block-title">啟用方式與注意事項</h4>
+                  <p class="detail-block-text">${escapeHtml(item.setup)}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderAll() {
+        const filtered = getFilteredItems();
+        renderTimeline();
+        renderFilterChips();
+        renderResultsMeta(filtered);
+        renderFeed(filtered);
+      }
+
+      function resetAllFilters() {
+        state.search = "";
+        state.selectedDay = null;
+        state.dateFrom = "";
+        state.dateTo = "";
+        state.selectedStatuses.clear();
+        state.selectedTags.clear();
+        el.searchInput.value = "";
+        el.searchClearBtn.classList.remove("visible");
+        el.dateFromInput.value = "";
+        el.dateToInput.value = "";
+        renderAll();
+      }
+
+      /* ---------- Event Wiring ---------- */
+      function bindEvents() {
+        el.themeToggleBtn.addEventListener("click", () => {
+          const cur = el.html.getAttribute("data-theme") === "dark" ? "dark" : "light";
+          applyTheme(cur === "dark" ? "light" : "dark");
+        });
+
+        el.openSidebarBtn.addEventListener("click", () => toggleSidebar(true));
+        el.closeSidebarBtn.addEventListener("click", () => toggleSidebar(false));
+        el.drawerBackdrop.addEventListener("click", () => toggleSidebar(false));
+
+        el.showEmptyDaysToggle.addEventListener("change", (e) => {
+          state.showEmptyDays = e.target.checked;
+          renderTimeline();
+        });
+
+        el.timelineContainer.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-day]");
+          if (!btn) return;
+          const day = btn.getAttribute("data-day");
+          state.selectedDay = day || null;
+          if (state.selectedDay) {
+            state.dateFrom = "";
+            state.dateTo = "";
+            el.dateFromInput.value = "";
+            el.dateToInput.value = "";
+          }
+          toggleSidebar(false);
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        el.searchInput.addEventListener("input", (e) => {
+          state.search = e.target.value;
+          el.searchClearBtn.classList.toggle("visible", state.search.length > 0);
+          renderAll();
+        });
+
+        el.searchClearBtn.addEventListener("click", () => {
+          state.search = "";
+          el.searchInput.value = "";
+          el.searchClearBtn.classList.remove("visible");
+          el.searchInput.focus();
+          renderAll();
+        });
+
+        el.dateFromInput.addEventListener("change", (e) => {
+          state.dateFrom = e.target.value;
+          state.selectedDay = null;
+          renderAll();
+        });
+
+        el.dateToInput.addEventListener("change", (e) => {
+          state.dateTo = e.target.value;
+          state.selectedDay = null;
+          renderAll();
+        });
+
+        el.expandAllBtn.addEventListener("click", () => {
+          for (const item of getFilteredItems()) {
+            state.expandedIds.add(item.id);
+          }
+          renderFeed(getFilteredItems());
+        });
+
+        el.collapseAllBtn.addEventListener("click", () => {
+          state.expandedIds.clear();
+          renderFeed(getFilteredItems());
+        });
+
+        el.statusChipWrap.addEventListener("click", (e) => {
+          const chip = e.target.closest("button[data-status]");
+          if (!chip) return;
+          const st = chip.getAttribute("data-status");
+          if (state.selectedStatuses.has(st)) state.selectedStatuses.delete(st);
+          else state.selectedStatuses.add(st);
+          renderAll();
+        });
+
+        el.tagChipWrap.addEventListener("click", (e) => {
+          if (e.target.closest("#toggleAllTagsBtn")) {
+            state.showAllTags = !state.showAllTags;
+            renderFilterChips();
+            return;
+          }
+          const chip = e.target.closest("button[data-tag]");
+          if (!chip) return;
+          const tag = chip.getAttribute("data-tag");
+          if (state.selectedTags.has(tag)) state.selectedTags.delete(tag);
+          else state.selectedTags.add(tag);
+          renderAll();
+        });
+
+        el.activeFilterBar.addEventListener("click", (e) => {
+          if (e.target.closest("#clearFiltersBtn")) resetAllFilters();
+        });
+
+        el.feedContainer.addEventListener("click", (e) => {
+          if (e.target.closest("#emptyResetBtn")) {
+            resetAllFilters();
+            return;
+          }
+          // Clicking external official link shouldn't toggle the card
+          if (e.target.closest("a.ext-link")) return;
+
+          // Clicking a tag pill inside a card filters by that tag
+          const cardTag = e.target.closest("button[data-card-tag]");
+          if (cardTag) {
+            e.stopPropagation();
+            const tag = cardTag.getAttribute("data-card-tag");
+            if (state.selectedTags.has(tag)) state.selectedTags.delete(tag);
+            else state.selectedTags.add(tag);
+            renderAll();
+            return;
+          }
+
+          const header = e.target.closest(".card-header");
+          if (!header) return;
+          const card = header.closest(".card");
+          const id = card.getAttribute("data-card-id");
+          if (state.expandedIds.has(id)) {
+            state.expandedIds.delete(id);
+            card.classList.remove("expanded");
+            header.setAttribute("aria-expanded", "false");
+          } else {
+            state.expandedIds.add(id);
+            card.classList.add("expanded");
+            header.setAttribute("aria-expanded", "true");
+          }
+        });
+
+        el.feedContainer.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          const header = e.target.closest(".card-header");
+          if (!header || e.target.closest("a, button")) return;
+          e.preventDefault();
+          header.click();
+        });
+      }
+
+      /* ---------- Data Bootstrap ---------- */
+      async function loadData() {
+        try {
+          const resp = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          state.rawData = data;
+          state.items = Array.isArray(data.items) ? data.items : [];
+          state.lastSyncedAt = data.last_synced_at || "";
+          state.rssUrl = data.rss_url || state.rssUrl;
+
+          el.lastSyncedText.textContent = formatSyncTimestamp(state.lastSyncedAt);
+          el.rssFooterLink.href = state.rssUrl;
+
+          // Expand first 2 items by default for immediate depth on first load
+          for (const item of state.items.slice(0, 2)) {
+            state.expandedIds.add(item.id);
+          }
+
+          renderAll();
+        } catch (err) {
+          console.error("Failed to load data.json:", err);
+          el.lastSyncedText.textContent = "讀取失敗";
+          el.feedContainer.innerHTML = `
+            <div class="state-box">
+              <h3>無法載入 <code>data.json</code></h3>
+              <p>請確認已透過本機靜態伺服器（例如 <code>python3 -m http.server</code>）開啟本頁，並先執行同步腳本產生資料。</p>
+            </div>
+          `;
+        }
+      }
+
+      initTheme();
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>

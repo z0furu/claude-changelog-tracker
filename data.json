@@ -1,0 +1,744 @@
+{
+  "last_synced_at": "2026-12-15T22:33:41+08:00",
+  "rss_url": "https://claude.com/changelog/rss.xml",
+  "tracked_since": "2026-12-04",
+  "items": [
+    {
+      "id": "2026-12-14-claude-design-built-into-claude",
+      "date": "2026-12-14",
+      "title": "Claude Design is now built into Claude",
+      "status": "整合上線",
+      "tags": [
+        "Artifacts",
+        "Design",
+        "Claude",
+        "Claude Code"
+      ],
+      "summary": "Claude Design 正式深度整合進 Claude 主介面，使用者可在同一個對話中從發想一路推進至視覺設計，無須再切換外部工具。隨著整合完成，原本獨立運作的 claude.ai/design 網站已於 2026 年 12 月 14 日正式關閉。",
+      "mechanism": "使用者可於任一 Claude 對話、Claude Code 或 Artifacts 頁面中直接啟動設計任務，新建的設計作品會以完整全畫布（Full Canvas）呈現並即時互動調整。原先造訪 claude.ai/design 的網址現已全面導向 Claude 主站；舊站上的對話紀錄與留言不會遷移且無法再讀取。",
+      "plans": "適用於 Free / Pro / Max / Ultra / Team / Enterprise 全方案使用者。",
+      "setup": "無須額外開啟設定，直接在對話、Claude Code 或 Artifacts 頁面提出設計需求即可。若您在舊版 claude.ai/design 仍有未轉移的專案，請儘速參考官方 Help Center 說明搬移或下載備份，以免遭到刪除。",
+      "url": "https://claude.com/changelog/claude-design-built-into-claude"
+    },
+    {
+      "id": "2026-12-14-home-in-organization-settings",
+      "date": "2026-12-14",
+      "title": "Home is now available in Organization settings",
+      "status": "GA",
+      "tags": [
+        "Admin controls",
+        "Claude",
+        "Team",
+        "Enterprise"
+      ],
+      "summary": "Organization settings 正式推出全新 Home 首頁，將組織管理員接下來需要處理的關鍵事項與建議動作集中於單一儀表板，減少跨分頁查找管理任務的負擔。",
+      "mechanism": "Home 頁面會整合組織目前的設定狀態與待辦優先步驟，協助管理員快速掌握組態進度與重要通知（具備 Home 頁面的 Enterprise 組織亦會透過 Home 檢視通知）。",
+      "plans": "Team / Enterprise 方案管理員（自 2026 年 12 月 14 日起陸續推送上線）。",
+      "setup": "自動開放，無須額外設定。管理員登入網頁版後前往 Organization settings 即可看到 Home 首頁。",
+      "url": "https://claude.com/changelog/home-in-organization-settings"
+    },
+    {
+      "id": "2026-12-14-plugins-api-is-generally-available",
+      "date": "2026-12-14",
+      "title": "Plugins API is now generally available",
+      "status": "GA",
+      "tags": [
+        "Plugins API",
+        "Plugins",
+        "Admin controls",
+        "Enterprise",
+        "API"
+      ],
+      "summary": "Plugins API 正式進入全面開放（GA），讓 Claude Enterprise 管理員能直接透過內部自動化工具與 CI/CD 發布管線管理組織外掛，不再仰賴人工手動操作後台。",
+      "mechanism": "支援以程式化方式列出組織內外掛、發布新外掛與版本、指定成員使用的特定版本及存取權限，亦可下載版本檔案進行安全審查，或在連線前檢視 Git marketplace 內容。發布流程若發生異常，可直接透過 API 將成員回滾至前一穩定版本。",
+      "plans": "符合資格的 Claude Enterprise 組織（IT 與系統管理員）。",
+      "setup": "由 Primary Owner 前往 Organization settings > API 建立 Enterprise Admin API key，依需求勾選 read:plugins（檢視外掛）與 write:plugins（發布、切換版本與調整權限）權限範圍後即可串接。",
+      "url": "https://claude.com/changelog/plugins-api-is-generally-available"
+    },
+    {
+      "id": "2026-12-14-move-chats-into-projects",
+      "date": "2026-12-14",
+      "title": "Move chats into projects",
+      "status": "Beta",
+      "tags": [
+        "Projects",
+        "Claude",
+        "Individual"
+      ],
+      "summary": "使用者現在可以將既有的 Claude 對話直接移入私人 Projects 中，解決臨時開啟的對話難以事後歸檔與納入專案脈絡管理的痛點。",
+      "mechanism": "透過對話選單將單一對話歸屬至指定私人專案，整合於新版 Projects 體驗中。需注意此移動動作屬於不可逆操作，一旦移入專案便無法復原移出。",
+      "plans": "使用新版 Projects 的 Pro / Max / Ultra 個人方案使用者（Beta 階段逐步推送）。",
+      "setup": "在欲整理的對話右側選項選單中點選 Move to project，並選擇目標私人專案即可完成搬移；操作前請確認目標專案無誤。",
+      "url": "https://claude.com/changelog/move-chats-into-projects"
+    },
+    {
+      "id": "2026-12-14-home-screen-widgets-from-claude",
+      "date": "2026-12-14",
+      "title": "Ask Claude for a Home Screen widget",
+      "status": "Beta",
+      "tags": [
+        "Mobile",
+        "Claude",
+        "Widgets"
+      ],
+      "summary": "行動版 Claude App 新增個人化主畫面小工具（Home Screen widget）功能，使用者可以直接在對話中請 Claude 為自己建立專屬小工具，無須開啟 App 即可掌握即時資訊。",
+      "mechanism": "經過使用者授權後，小工具即使在 Claude App 關閉狀態下，仍可透過已連結的 connector 或網站擷取資訊並呼叫 Claude 處理。由小工具觸發的 Claude 呼叫會計入方案的使用額度，超出後則依設定扣除 credits。",
+      "plans": "Pro / Max / Ultra 方案使用者，支援 iOS 26.4 以上（iPhone / iPad）與 Android 12 以上裝置（Beta）。",
+      "setup": "將 iOS 或 Android 版 Claude App 更新至最新版本，接著於任一對話中請 Claude 建立主畫面小工具並依提示授予存取權限即可。",
+      "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
+    },
+    {
+      "id": "2026-12-14-auto-model-router-beta",
+      "date": "2026-12-14",
+      "title": "Model router now available in beta",
+      "status": "Beta",
+      "tags": [
+        "Model router",
+        "Admin controls",
+        "Enterprise",
+        "Usage and billing"
+      ],
+      "summary": "符合資格的 Claude Enterprise 組織現在可於統一版 Claude 體驗中啟用 Auto 模型路由器（Beta），依據每則新對話的任務複雜度自動挑選最適合的模型與推理深度，兼顧效能與成本。",
+      "mechanism": "當模型選擇器選為 Auto 時，系統會依每則新對話的第一則訊息自動路由至 Claude Haiku 5.5、Claude Sonnet 5.5 或 Claude Opus 5.5，並動態設定 effort level；成員仍可隨時手動切換模型。啟用 Auto 後將覆寫統一體驗中對該三款模型的個別限制，並依實際選用模型的標準費率計費。",
+      "plans": "符合資格的 Claude Enterprise 組織（非所有組織皆具資格，Beta 階段）。",
+      "setup": "由企業管理員前往 Organization settings > Models 開啟 Auto 模型路由器，可套用至整個組織或指定的自訂角色（custom roles）。",
+      "url": "https://claude.com/changelog/auto-model-router-beta"
+    },
+    {
+      "id": "2026-12-13-vs-code-reads-terminal-and-tabs",
+      "date": "2026-12-13",
+      "title": "Ask about your VS Code terminal",
+      "status": "整合上線",
+      "tags": [
+        "Claude Code",
+        "VS Code",
+        "IDE"
+      ],
+      "summary": "Claude Code 的 VS Code 擴充套件現在能直接讀取整合終端機的近期指令與輸出結果，以及目前開啟的編輯器分頁，開發者直接提問「為什麼 build 失敗？」即可除錯，省去手動複製貼上錯誤訊息的步驟。",
+      "mechanism": "在 Auto（預設）、Plan 或 Bypass permissions 模式下，Claude 可能會直接查詢終端機與分頁而不事先詢問；於 Manual 或 Accept edits 模式下則會先徵求同意。透過 permission rules 可在任意模式下強制要求每次查詢前確認，或個別關閉終端機／分頁讀取權限。",
+      "plans": "Claude Code for VS Code 使用者（2.1.345 以上版本）；部分環境如第三方推論供應商（3P）或關閉 telemetry 的組態暫不支援。",
+      "setup": "更新 VS Code 的 Claude Code 擴充套件後即可直接使用；若需細部控管讀取行為，可於 Claude Code 的 permission rules 中設定核准規則或停用對應存取權。",
+      "url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs"
+    },
+    {
+      "id": "2026-12-12-also-shipped-december-7-2026",
+      "date": "2026-12-12",
+      "title": "Also shipped this week: December 7–11",
+      "status": "整合上線",
+      "tags": [
+        "Claude Code",
+        "Claude Desktop",
+        "Admin controls",
+        "Workflows"
+      ],
+      "summary": "每週精選更新彙整：開發者在 Claude Desktop 與 Claude Code 獲得誤刪對話復原與中斷 workflow 續跑能力；企業管理員則新增沙盒例外鎖定與第三方（3P）Claude Desktop 的 connector 與 live artifacts 治理開關。",
+      "mechanism": "開發者面向包含：誤清桌面版程式對話後即使重啟 App 仍可復原，以及於 /workflows 按 p 鍵接續中斷或失敗的多代理工作流。管理員面向則可禁止成員自行擴充沙盒外執行指令清單；針對 3P Claude Desktop 可停用跨 App 修改的「Always allow」、停用本機 live artifacts、更新 M365 防火牆白名單，以及配合 12 月 4 日起 managed connector 自訂標頭僅送往所屬網域的變更。",
+      "plans": "開發者（Claude Code / Claude Desktop）與企業管理員（含使用 Amazon Bedrock 等第三方供應商之 Claude Desktop 3P 組織）。",
+      "setup": "更新至最新版 Claude Code 與 Claude Desktop 即可使用新功能。若為 3P 企業環境，請重新匯出 Setup 視窗中的防火牆 allowlist 並更新閘道規則，同時檢查需要自訂標頭的 connector 登入頁網址是否與 connector 同網域或已加入 gateway 例外。",
+      "url": "https://claude.com/changelog/also-shipped-december-7-2026"
+    },
+    {
+      "id": "2026-12-11-dispatch-is-now-retired",
+      "date": "2026-12-11",
+      "title": "Dispatch in Claude Cowork is now retired",
+      "status": "退役",
+      "tags": [
+        "Cowork",
+        "Dispatch",
+        "Desktop",
+        "Claude"
+      ],
+      "summary": "Claude Cowork 中的 Dispatch 功能正式全面退役，因 Claude Cowork 現已支援雲端執行，使用者可直接從網頁、桌面與行動端派發與追蹤任務，不再需要透過本機 Dispatch 中繼。",
+      "mechanism": "所有方案皆無法再傳送 Dispatch 訊息，先前於 Dispatch 建立的排程任務亦停止在本機電腦執行。原本的 Dispatch 記憶與對話紀錄不會自動遷移，但官方保留至少 30 天的資料匯出緩衝期。",
+      "plans": "全面影響 Individual（Free / Pro / Max / Ultra）、Team 與 Enterprise 所有方案使用者。",
+      "setup": "請在原先使用 Dispatch 的電腦開啟 Settings > Desktop app，在組織允許下下載 Dispatch 記憶、對話與任務清單（Pro / Max / Ultra 使用者亦可複製至私人專案）。後續行動端協作請改用雲端版 Cowork 或 Projects（beta）。",
+      "url": "https://claude.com/changelog/dispatch-is-now-retired"
+    },
+    {
+      "id": "2026-12-11-status-page-uptime-from-requests",
+      "date": "2026-12-11",
+      "title": "Claude status page uptime now measured by successful requests",
+      "status": "改版",
+      "tags": [
+        "Status Page",
+        "Claude Platform",
+        "Claude Code",
+        "Claude"
+      ],
+      "summary": "Claude 官方狀態頁（status.claude.com）改版可用率計算方式，改以每五分鐘視窗內「實際成功請求比率」衡量服務可用率，比過去僅依公告事件統計更貼近真實開發與使用體感。",
+      "mechanism": "系統會分別針對各 Claude API 模型等級、claude.ai 與 Claude Code 獨立回報請求可用率。伺服器端錯誤（包含 529）計入失敗，用戶端錯誤（4xx，包含 429 速率限制）則排除計算。頁面仍保留既有事件制可用率與每日／每月數據下載，既有客戶 SLA 條款維持不變。",
+      "plans": "全面公開於 status.claude.com，涵蓋 Claude、Claude Platform API 與 Claude Code 所有使用者。",
+      "setup": "無須任何設定，直接前往 https://status.claude.com 即可檢視全新請求可用率指標並下載歷史報表。",
+      "url": "https://claude.com/changelog/status-page-uptime-from-requests"
+    },
+    {
+      "id": "2026-12-11-request-full-microsoft-365-files",
+      "date": "2026-12-11",
+      "title": "Request full Microsoft 365 files",
+      "status": "整合上線",
+      "tags": [
+        "Microsoft 365",
+        "Plugins",
+        "Claude"
+      ],
+      "summary": "在支援檔案儲存的 Claude 應用程式中，Claude 現在可透過 Microsoft 365 connector 請求取得完整原始檔案，而不再僅限於擷取純文字內容，大幅提升複雜試算表與文件處理準確度。",
+      "mechanism": "當對話需要分析 Microsoft 365 文件時，connector 可下載完整檔案副本並暫存於當前工作階段（session）中，讓 Claude 能針對原始格式與完整資料進行處理。",
+      "plans": "陸續推送至 Pro / Max / Ultra 個人方案，以及符合資格的 Team / Enterprise 組織。",
+      "setup": "確認已連結並啟用 Microsoft 365 connector，在支援檔案儲存的 Claude 介面中直接請 Claude 讀取目標檔案即可自動生效。",
+      "url": "https://claude.com/changelog/request-full-microsoft-365-files"
+    },
+    {
+      "id": "2026-12-11-tags-on-chats-and-sessions-beta",
+      "date": "2026-12-11",
+      "title": "Tags on chats and sessions are now in beta",
+      "status": "Beta",
+      "tags": [
+        "Cost Tags",
+        "Usage and billing",
+        "Claude Code",
+        "Enterprise",
+        "Admin controls"
+      ],
+      "summary": "Claude Enterprise 擴充成本代碼標記能力（Beta），過去僅限專案層級可貼標籤，現在使用者可直接為單一對話、Claude Code session 或 Cowork 任務標上成本代碼（如 CC-1042），讓財務與管理員精準分攤 AI 費用。",
+      "mechanism": "使用者在輸入框中選定成本標籤後，該對話或工作階段產生的用量與花費會自動歸戶至對應標籤，管理員可於 Spend by tag 頁面檢視各代碼的支出統計。",
+      "plans": "符合資格的 Claude Enterprise 組織（IT 管理員與財務團隊，Beta）。",
+      "setup": "此功能預設關閉。須先由組織 Owner 前往 Organization settings > Organization > Tags 開啟目標標籤並將 Chats and sessions 設為 Optional；啟用後成員可在訊息框點選 + > Tags 或輸入 /tags 套用標籤。",
+      "url": "https://claude.com/changelog/tags-on-chats-and-sessions-beta"
+    },
+    {
+      "id": "2026-12-10-accept-artifact-invites-existing-account",
+      "date": "2026-12-10",
+      "title": "Accept artifact invites with your existing Claude account",
+      "status": "整合上線",
+      "tags": [
+        "Artifacts",
+        "Claude",
+        "Individual"
+      ],
+      "summary": "Artifacts 協作邀請不再強制要求受邀信箱與 Claude 帳號完全一致，即使邀請寄送至其他電子郵件地址，收件人也能直接用既有的 Claude 帳號接受並檢視分享內容。",
+      "mechanism": "使用者只需先登入常用的 Claude 帳號，再點擊郵件中的 Artifact 邀請連結即可完成授權綁定，省去重複註冊新帳號的麻煩。需注意企業網域存取限制（Company domain restrictions）仍會照常套用。",
+      "plans": "適用於由 Pro / Max / Ultra 方案擁有者發出的 Artifact 邀請。",
+      "setup": "無須額外設定。收到邀請信後，於瀏覽器登入既有 Claude 帳號並點擊邀請連結即可加入。",
+      "url": "https://claude.com/changelog/accept-artifact-invites-existing-account"
+    },
+    {
+      "id": "2026-12-10-claude-duet-out-of-research-preview",
+      "date": "2026-12-10",
+      "title": "Claude Duet is out of research preview",
+      "status": "GA",
+      "tags": [
+        "Claude Duet",
+        "Claude",
+        "Agents",
+        "Team"
+      ],
+      "summary": "主動式 AI 助理 Claude Duet 正式結束研究預覽並取消候補名單，能主動巡檢已連結的電子郵件與行事曆等工具、無須等待指令便協助處理日常事務。",
+      "mechanism": "正式版強化四大面向：獨立完成更多任務、降低不必要的中斷打擾、更深度整合其他 Claude 產品，以及更透明地呈現運作過程。面對寄信或消費等關鍵操作時會先向使用者確認，但針對已排程的例行任務則會自動執行。",
+      "plans": "Pro / Max / Ultra 與 Team 方案使用者，支援 iOS、Android、Mac 與網頁版（暫不支援 EEA 歐洲經濟區、英國與瑞士）。",
+      "setup": "個人訂閱者即日起可直接使用；Team 方案預計於 2026 年 12 月 17 日預設開啟，組織 Owner 可提前手動啟用或選擇維持關閉。",
+      "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+    },
+    {
+      "id": "2026-12-10-new-menu-in-organization-settings",
+      "date": "2026-12-10",
+      "title": "Organization settings has a new menu",
+      "status": "改版",
+      "tags": [
+        "Admin controls",
+        "Claude",
+        "Team",
+        "Enterprise"
+      ],
+      "summary": "Team 與 Enterprise 方案的 Organization settings 側邊選單全面改版，新增可折疊分類區塊、頂部快速搜尋與通知鈴鐺，協助管理員在眾多企業控制項中更快定位所需設定。",
+      "mechanism": "Billing 與 Usage 整合進全新的 Spend 區塊，原 History 更名為 Billing history；Back to app 移至選單底部，個人設定則整合至個人頭像選單。所有既有設定值、權限與連結均維持不變（擁有 Home 頁面的 Enterprise 組織仍由 Home 呈現通知）。",
+      "plans": "Team / Enterprise 方案管理員（逐步推送中）。",
+      "setup": "介面自動更新，無須任何手動設定；管理員前往 Organization settings 即可體驗新導覽架構。",
+      "url": "https://claude.com/changelog/new-menu-in-organization-settings"
+    },
+    {
+      "id": "2026-12-10-desktop-sharepoint-onenote",
+      "date": "2026-12-10",
+      "title": "SharePoint lists and OneNote now in Claude Desktop on third-party (3P)",
+      "status": "整合上線",
+      "tags": [
+        "Microsoft 365",
+        "SharePoint",
+        "OneNote",
+        "Claude Desktop",
+        "3P"
+      ],
+      "summary": "採用第三方推論供應商（3P）架構的 Claude Desktop 內建 Microsoft 365 connector 擴充支援範圍，現可存取 SharePoint 清單與 HTML 頁面、OneNote 筆記、分享連結，並支援人員搜尋查詢同事聯絡資訊。",
+      "mechanism": "管理員可透過 connector 的 scope 權限組態精細決定開放項目；預設情況下，在變更或發布任何 SharePoint 清單或頁面之前，系統皆會先跳出確認提示以確保資料安全。",
+      "plans": "使用 Claude Desktop on third-party (3P)（透過企業自選雲端供應商路由推論）的企業組織。",
+      "setup": "須先確保組織內所有電腦皆已升級至 Claude Desktop 19.9903.0 以上版本，再由管理員於 Microsoft 365 connector 的 scope 設定中加入 OneNote 等新權限即可啟用。",
+      "url": "https://claude.com/changelog/desktop-sharepoint-onenote"
+    },
+    {
+      "id": "2026-12-10-desktop-two-new-inference-providers",
+      "date": "2026-12-10",
+      "title": "Claude Desktop adds new AWS and Google Cloud providers",
+      "status": "整合上線",
+      "tags": [
+        "Claude Desktop",
+        "AWS",
+        "Google Cloud",
+        "3P",
+        "Enterprise"
+      ],
+      "summary": "第三方雲端（3P）版 Claude Desktop 新增兩大推論供應商選項，企業現可直接指定 Claude Platform on AWS 或 Claude Models on Google Cloud（Anthropic managed）執行桌面端模型推論。",
+      "mechanism": "透過桌面端設定檔的 inferenceProvider 參數，企業可將 Claude Desktop 的推論流量彈性導向自家既有的 AWS 或 Google Cloud 託管環境，滿足資料駐留與雲端帳務整合需求。",
+      "plans": "使用 Claude Desktop on third-party (3P) 之企業組織（IT 管理員）。",
+      "setup": "將 Claude Desktop 升級至 19.9903.0 或更新版本，並於組態中將 inferenceProvider 設為 anthropicAws 或 anthropicGoogleCloud。",
+      "url": "https://claude.com/changelog/desktop-two-new-inference-providers"
+    },
+    {
+      "id": "2026-12-10-project-tags-admin-api-beta",
+      "date": "2026-12-10",
+      "title": "Admin API for project tags is now available",
+      "status": "Beta",
+      "tags": [
+        "Project Tags",
+        "Admin API",
+        "Admin controls",
+        "Enterprise"
+      ],
+      "summary": "推出專案標籤 Admin API（Beta），讓 Claude Enterprise 企業能從內部 ERP 或財務系統自動同步與設定 claude.ai 專案標籤，免除人工逐一貼標並讓用量與費用報表直接對應既有成本中心或客戶案件編號。",
+      "mechanism": "API 支援列出標籤鍵（tag keys）、為既有標籤鍵新增選項值，以及批次或自動化設定特定專案的標籤；套用後，Claude Enterprise 的用量與成本報表便會依這些標籤自動分組彙整。",
+      "plans": "符合資格的 Claude Enterprise 組織（Beta）。",
+      "setup": "先由組織 Owner 在 claude.ai 後台建立標籤鍵（例如 cost code），再透過 Admin API 進行值維護與專案標記串接。",
+      "url": "https://claude.com/changelog/project-tags-admin-api-beta"
+    },
+    {
+      "id": "2026-12-09-unified-claude-works-with-cmek",
+      "date": "2026-12-09",
+      "title": "Unified Claude now works with your own encryption keys",
+      "status": "整合上線",
+      "tags": [
+        "CMEK",
+        "Security and compliance",
+        "Enterprise",
+        "Claude"
+      ],
+      "summary": "統一版 Claude（Unified Claude）正式支援客戶自管加密金鑰（CMEK），讓具高度法規合規與資料主權要求的企業，能在享有完整統一產品體驗的同時保有加密金鑰控制權。",
+      "mechanism": "已配置 CMEK 的企業組織現可將自管金鑰套用於統一版 Claude 環境，相關加密涵蓋範圍及在 CMEK 模式下會關閉或調整的功能清單均詳列於官方 CMEK 覆蓋說明文件。",
+      "plans": "符合資格且已設定 CMEK 的 Claude Enterprise 組織（IT、資安與法務團隊）。",
+      "setup": "已完成 CMEK 設定的合格企業可參考官方「What CMEK covers on Claude Enterprise」文件核對功能差異並啟用統一版 Claude。",
+      "url": "https://claude.com/changelog/unified-claude-works-with-cmek"
+    },
+    {
+      "id": "2026-12-09-async-tools-keep-claude-working",
+      "date": "2026-12-09",
+      "title": "Async tools let Claude keep working while tools run",
+      "status": "GA",
+      "tags": [
+        "Async tools",
+        "Claude Platform",
+        "Claude Managed Agents",
+        "API"
+      ],
+      "summary": "推出非同步工具呼叫（Async tools），應用程式可回報工具仍在執行中並於稍後補送最終結果，讓 Claude 在等待耗時工具的同時持續進行其他推理或操作，大幅縮短複雜代理任務的整體延遲。",
+      "mechanism": "在 Messages API 中，當 Claude 呼叫自訂工具時，應用程式可先回傳標記為 \"status\": \"running\" 的 tool result，待工具完成後再於後續訊息送回結果；同時可加入 wait_20261101 工具讓 Claude 在無其他待辦時主動等待。支援 Claude Opus 4.8 及更新模型，但不適用於 Batch API 請求。",
+      "plans": "Messages API 正式全面開放（GA）；Claude Managed Agents 進入公開測試（Public Beta）；部分組織與雲端平台暫不支援。",
+      "setup": "於 Messages API 請求的 tools 陣列中加入 wait_20261101 工具，並修改應用程式的工具回傳邏輯以支援 \"status\": \"running\" 狀態與延後回傳結果。",
+      "url": "https://claude.com/changelog/async-tools-keep-claude-working"
+    },
+    {
+      "id": "2026-12-09-auto-mode-for-custom-tools",
+      "date": "2026-12-09",
+      "title": "Auto mode for custom tools in Claude Managed Agents",
+      "status": "Beta",
+      "tags": [
+        "Claude Managed Agents",
+        "Security and compliance",
+        "API",
+        "Claude Platform"
+      ],
+      "summary": "Claude Managed Agents 中的自訂工具（Custom tools）現在支援設定任意權限策略，包含全新的 auto 自動評估模式（Beta），可由伺服器自動攔截高風險工具呼叫、降低代理誤操作風險。",
+      "mechanism": "啟用 auto 模式後，伺服器會逐一評估工具呼叫：判定安全則回傳 allow、高風險則回傳 deny、無法確定則回傳 ask 交由人類審核。由於工具仍由開發者的應用程式執行，應用端必須讀取每個 agent.custom_tool_use 事件的 evaluated_permission 並依結果決定執行、詢問或跳過（自訂工具預設仍為 always_allow）。",
+      "plans": "Beta 階段適用於 Claude API、Claude Platform on AWS 與 Claude Models on Google Cloud（Anthropic managed）上的 Claude Managed Agents。",
+      "setup": "先更新至最新版 SDK（內建 tool runner 與 environment worker 會自動檢查 evaluated_permission，避免舊版誤執行被拒呼叫），再於自訂工具定義中設定 permission_policy 為 {\"type\": \"auto\"}。",
+      "url": "https://claude.com/changelog/auto-mode-for-custom-tools"
+    },
+    {
+      "id": "2026-12-09-ip-allowlist-api-beta",
+      "date": "2026-12-09",
+      "title": "IP Allowlist API is now available in beta",
+      "status": "Beta",
+      "tags": [
+        "IP Allowlist API",
+        "Admin API",
+        "Security and compliance",
+        "Enterprise",
+        "API"
+      ],
+      "summary": "推出 IP Allowlist API（Beta），讓 Claude Enterprise 與 Claude Console 企業組織能透過 Admin API 自動讀取與更新組織的 IP 白名單，輕鬆與企業 VPN、防火牆或 IaC 網路管理流程整合。",
+      "mechanism": "管理員可呼叫 GET /v1/organizations/ip_allowlist 讀取現行白名單並透過對應端點整體替換規則；呼叫時需帶入 admin-ip-allowlist-2026-10-22 beta header，規格於 Beta 期間仍可能微調。",
+      "plans": "符合資格的 Claude Enterprise 與 Claude Console（API）組織（Beta）。",
+      "setup": "使用具備權限的 Admin API key，在 HTTP 請求標頭加入 anthropic-beta: admin-ip-allowlist-2026-10-22，並先以 GET /v1/organizations/ip_allowlist 驗證現有白名單內容。",
+      "url": "https://claude.com/changelog/ip-allowlist-api-beta"
+    },
+    {
+      "id": "2026-12-09-explore-is-now-in-beta",
+      "date": "2026-12-09",
+      "title": "Explore is now in beta",
+      "status": "Beta",
+      "tags": [
+        "Artifacts",
+        "Explore",
+        "Team",
+        "Enterprise",
+        "Claude"
+      ],
+      "summary": "Artifacts 推出全新 Explore 探索頁面（Beta），讓團隊成員能於網頁版與桌面版瀏覽同事分享的儀表板、計算機等互動工具，並一鍵複製改造成自己的版本，加速組織內部 AI 應用擴散。",
+      "mechanism": "成員可直接使用他人分享的 Artifact，或點選 Make your own 建立私人副本並透過 Claude 繼續客製化（需注意副本可能包含該同事有權檢視的相關檔案與儲存資料）。另亦提供免登入瀏覽的公開 Explore 頁面（目前不開放歐盟與英國地區）。",
+      "plans": "符合資格的 Team 與 Enterprise 方案（網頁版與桌面版，Beta）。",
+      "setup": "Team 方案預設開啟；Enterprise 方案預設關閉，須由 Owner 至 Organization settings 開啟 Explore。個人若要上架作品，將 Artifact 分享給公司並保持「Show on Explore」開啟即可。",
+      "url": "https://claude.com/changelog/explore-is-now-in-beta"
+    },
+    {
+      "id": "2026-12-09-admins-can-now-audit-connectors",
+      "date": "2026-12-09",
+      "title": "Manage connector requests through the APIs",
+      "status": "Beta",
+      "tags": [
+        "Admin API",
+        "Plugins",
+        "Security and compliance",
+        "Enterprise"
+      ],
+      "summary": "Enterprise 管理員現在可透過 Admin API（Beta）以程式化方式盤點組織內的 connector、審核成員提出的連線申請及設定封鎖規則，方便串接既有 ITSM 或資安簽核系統。",
+      "mechanism": "API 支援查詢所有 connector 與申請紀錄（包含申請人），並可核准、拒絕或於拒絕同時封鎖該 connector，亦可新增與移除封鎖名單。所有透過 API 執行的異動都會完整記錄於 compliance activity feed 以供稽核。",
+      "plans": "Claude Enterprise 方案（Beta，暫不涵蓋 HIPAA 組織）。",
+      "setup": "建立具備 read:connectors / read:org_audit / read:compliance_org_data（讀取）與 write:connector_requests（審核與封鎖）權限的 Admin API key，依官方 connector_requests API 文件串接即可。",
+      "url": "https://claude.com/changelog/admins-can-now-audit-connectors"
+    },
+    {
+      "id": "2026-12-09-security-center-is-generally-available",
+      "date": "2026-12-09",
+      "title": "Security Center is now generally available",
+      "status": "GA",
+      "tags": [
+        "Security Center",
+        "Security and compliance",
+        "Admin controls",
+        "Enterprise"
+      ],
+      "summary": "Security Center 正式全面開放（GA），讓 Claude Enterprise 的組織擁有者與授權資安人員能在單一頁面通盤檢視 chat、Cowork 與 Claude Code 的各項安全組態狀態。",
+      "mechanism": "每項安全控制項都會對照顯示目前設定值與 Anthropic 最佳實務建議值；若有未達建議標準的項目，頁面會說明其安全風險影響並提供直達修改路徑。官方強調此功能屬組態最佳化指引，不代表特定法規認證或合規保證。",
+      "plans": "Claude Enterprise 方案（HIPAA-ready 組織預設關閉）。",
+      "setup": "Primary Owner、Owner 或具備 Security posture 存取權限的自訂角色成員，登入網頁版前往 Organization settings > Security posture 即可使用。",
+      "url": "https://claude.com/changelog/security-center-is-generally-available"
+    },
+    {
+      "id": "2026-12-09-compliance-api-sensitivity-labels-beta",
+      "date": "2026-12-09",
+      "title": "Compliance API now shows Microsoft Purview sensitivity labels in beta",
+      "status": "Beta",
+      "tags": [
+        "Compliance API",
+        "Microsoft Purview",
+        "Security and compliance",
+        "Enterprise"
+      ],
+      "summary": "Compliance API 新增 Microsoft Purview 敏感度標籤回傳能力（Beta），協助企業資安與稽核系統直接追蹤成員上傳至對話或專案的機密文件流向。",
+      "mechanism": "系統會直接讀取上傳之 Word、Excel、PowerPoint 與 PDF 檔案本身內嵌的 Microsoft Purview 敏感度標籤，並於 Activity Feed 的上傳事件、file metadata 與 chat messages 端點中回傳該標籤 ID（例如標示為 Confidential 的試算表）。",
+      "plans": "符合資格的 Claude Enterprise 組織（資安與 IT 管理員，Beta）。",
+      "setup": "無須在 Claude 或 Microsoft Purview 端進行額外設定，功能自動生效；開發者可直接透過既有 Compliance API 端點讀取檔案標籤欄位。",
+      "url": "https://claude.com/changelog/compliance-api-sensitivity-labels-beta"
+    },
+    {
+      "id": "2026-12-09-microsoft-365-write-tools-turning-on",
+      "date": "2026-12-09",
+      "title": "Microsoft 365 connector write tools turning on by default",
+      "status": "改版",
+      "tags": [
+        "Microsoft 365",
+        "Plugins",
+        "Admin controls",
+        "Team",
+        "Enterprise"
+      ],
+      "summary": "自 12 月 9 日起，針對 11 月 9 日前已啟用 Microsoft 365 connector 的組織，原本預設關閉且未被管理員封鎖的 M365 寫入工具將逐步改為預設開啟（並以 Always ask 模式執行）。",
+      "mechanism": "已儲存的封鎖設定（Blocked）會被完整保留不受影響；開啟後的寫入工具預設每次呼叫前都會詢問使用者確認。惟若工具被設為 Always allow，Claude 在「Automatically approve」模式或部分排程任務中可能會不經詢問直接執行寫入。",
+      "plans": "11 月 9 日前首次新增 Microsoft 365 connector 的合格 Team 與 Enterprise 組織。",
+      "setup": "管理員可前往 Connectors 設定頁檢視所有 M365 寫入工具並封鎖不欲開放的項目。請注意一旦按下儲存便立即生效，未封鎖的工具會馬上啟用，且成員過去設定的 Always allow 偏好也會隨之生效。",
+      "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on"
+    },
+    {
+      "id": "2026-12-09-mobile-restrictions-cover-browsers",
+      "date": "2026-12-09",
+      "title": "Mobile restrictions cover browsers, notifications, and calls",
+      "status": "改版",
+      "tags": [
+        "Mobile",
+        "Admin controls",
+        "Claude Duet",
+        "Team",
+        "Enterprise"
+      ],
+      "summary": "Team 與 Enterprise 方案原有的行動端存取限制開關正式擴大涵蓋範圍，不再只限制原生 App，現在一併管控手機與平板瀏覽器上的 claude.ai、行動推播通知以及 Claude Duet 語音通話。",
+      "mechanism": "既有規則自動延伸至行動瀏覽器、推播與語音通道，防堵受限成員改用行動裝置瀏覽器繞過管控的漏洞，無須額外新增第二組策略。",
+      "plans": "Team / Enterprise 方案管理員。",
+      "setup": "無須任何額外操作，原已受限於 Claude mobile apps 的成員會自動套用擴大後的限制；如需調整請至 Organization settings > Capabilities > Claude mobile apps。",
+      "url": "https://claude.com/changelog/mobile-restrictions-cover-browsers"
+    },
+    {
+      "id": "2026-12-08-claude-tag-in-slack-is-generally-available",
+      "date": "2026-12-08",
+      "title": "Claude Tag in Slack is now generally available",
+      "status": "GA",
+      "tags": [
+        "Claude Tag",
+        "Slack",
+        "Team",
+        "Enterprise"
+      ],
+      "summary": "Slack 內的 Claude Tag 正式結束公開測試並全面開放（GA），團隊成員只需在已邀請 Claude 加入的頻道討論串中標註 @Claude，即可直接將工作交辦給 Claude 協作完成。",
+      "mechanism": "於 Slack thread 標註 @Claude 提出需求後，Claude 會在同一討論串內貼出執行檢查清單（checklist）、即時更新進度，並於完成後直接回傳最終成果，讓全頻道成員同步掌握進展。",
+      "plans": "Team / Enterprise 方案。",
+      "setup": "由 Claude 組織 Owner 依官方設定指南完成 Slack 整合與存取範圍設定，接著將 Claude 加入目標 Slack 頻道即可透過 @Claude 呼叫使用。",
+      "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
+    },
+    {
+      "id": "2026-12-08-workload-authorization-grant-beta",
+      "date": "2026-12-08",
+      "title": "Workload Authorization Grant is now available in beta",
+      "status": "Beta",
+      "tags": [
+        "Workload Authorization Grant",
+        "Claude Tag",
+        "Claude Managed Agents",
+        "Security and compliance"
+      ],
+      "summary": "推出基於 OAuth 開放標準的 Workload Authorization Grant（WAG，Beta），讓每個 AI Agent 擁有獨立且短效的存取憑證，徹底取代高風險的共用長期 API key。",
+      "mechanism": "透過與企業既有 OAuth 授權伺服器聯邦整合，系統能精準追蹤單一 Agent 在內部系統的存取軌跡；一旦發現異常，可立即撤銷特定單一 Agent 的憑證而不影響其他運作中的代理或需全面輪替共用金鑰。",
+      "plans": "Claude Tag 進入公開測試（Public Beta）；Claude Managed Agents 進入私人測試（Private Beta，須另行申請）。",
+      "setup": "管理員前往 Admin settings > Claude Tag > Federated agent access 連結企業的 OAuth authorization server 即可啟用。",
+      "url": "https://claude.com/changelog/workload-authorization-grant-beta"
+    },
+    {
+      "id": "2026-12-08-centralized-management-is-generally-available",
+      "date": "2026-12-08",
+      "title": "Centralized management is now generally available",
+      "status": "GA",
+      "tags": [
+        "Centralized management",
+        "Admin controls",
+        "Enterprise",
+        "Claude Platform"
+      ],
+      "summary": "集中式組織管理（Centralized management）正式進入 GA，並同步全面開放單一公司支援多個身分識別供應商（IdP）及 HIPAA-ready 組織加入，滿足大型集團跨多組織統一治理的需求。",
+      "mechanism": "註冊後會建立上層母組織（parent organization），統一管理旗下 Claude Enterprise 與合格 Claude Platform 組織的網域、SSO、目錄同步（SCIM）與資安設定（加入後不可逆）。跨組織 Compliance API key 現僅能由母組織 Owner 建立與管控，子組織管理員無法建立跨組織金鑰或重新啟用遭停用的金鑰。",
+      "plans": "Claude Enterprise 與 Claude Console / Platform 組織（含經 Primary Owner 核准的 HIPAA-ready 組織）。",
+      "setup": "前往 admin.claude.com 啟動集中式管理設定流程；設定前請確認組織架構與多 IdP 規劃，因加入母組織架構後無法撤銷。",
+      "url": "https://claude.com/changelog/centralized-management-is-generally-available"
+    },
+    {
+      "id": "2026-12-08-intuit-quickbooks-in-claude",
+      "date": "2026-12-08",
+      "title": "Intuit QuickBooks in Claude is now available",
+      "status": "整合上線",
+      "tags": [
+        "QuickBooks",
+        "Plugins",
+        "Claude"
+      ],
+      "summary": "正式上架 Intuit QuickBooks 外掛，讓中小企業與財務人員能直接在 Claude 中分類交易明細、核對發票與帳單、與銀行對帳單調節帳目，以及即時拉取損益表與現金流報表。",
+      "mechanism": "外掛直接串接使用者的 QuickBooks 帳戶，並提供細粒度操作控制：使用者可自主決定 Claude 在寫入或異動 QuickBooks 資料前是否必須先經確認，或依偏好允許部分設定自動執行變更。",
+      "plans": "美國地區全方案（Individual / Team / Enterprise），支援網頁版與桌面版。",
+      "setup": "開啟 Claude 的 Plugins 頁面，搜尋 QuickBooks，選擇 Intuit QuickBooks 並點擊 Add 完成帳號授權即可使用。",
+      "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
+    },
+    {
+      "id": "2026-12-08-cyber-safeguards-cryptanalysis",
+      "date": "2026-12-08",
+      "title": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+      "status": "政策更新",
+      "tags": [
+        "Usage Policy",
+        "Safeguards",
+        "Security and compliance",
+        "Claude Opus",
+        "Claude Fable",
+        "Claude Mythos"
+      ],
+      "summary": "因應前沿模型數學推演能力快速躍升，Anthropic 更新 Usage Policy 並擴大資安防護（cyber safeguards），明確禁止使用 Claude 研發或改進破解主流商用加密演算法及其底層數學難題的新方法。",
+      "mechanism": "新防護已上線於 Claude Opus 5.5、Fable 5.2 與 Mythos 5.2（預估影響 Opus 不到 0.006% 的工作階段），涵蓋現行標準加密、後量子替代方案攻擊與通訊協定破解，並將歸類於「cryptanalysis」類別且適用於全體客戶（含 Cyber Verification Program）。一般軟體加入加密、非密碼學量子演算法與修補實作漏洞（如過時 cipher suites 或弱亂數種子）皆非限制對象，惟重疊的數論／計算複雜度研究偶爾可能觸發誤判。",
+      "plans": "適用於全體 Claude、Claude Platform API 與 Claude Code 客戶（含 Cyber Verification Program 成員）。",
+      "setup": "政策與模型防護已自動生效，無須使用者設定；若合法的密碼實作修補或學術研究遭遇誤攔，可於 Claude Code 使用 /feedback 回報協助調校。",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+    },
+    {
+      "id": "2026-12-08-usage-tags-desktop-third-party-clouds-beta",
+      "date": "2026-12-08",
+      "title": "Cowork usage tags are now in beta on third-party clouds",
+      "status": "Beta",
+      "tags": [
+        "Cowork",
+        "Usage and billing",
+        "Claude Desktop",
+        "3P"
+      ],
+      "summary": "在第三方雲端（3P）環境執行 Claude Desktop 的組織，現可啟用 Cowork 用量標籤（Beta），依成員在 Cowork 專案填寫的客戶或專案標籤拆分用量遙測數據，便於企業內部稽核與成本追蹤。",
+      "mechanism": "當成員建立或操作 Cowork 專案時所填寫的標籤值，會隨同用量資訊一併傳送至企業自建的 telemetry collector；管理員亦可限制下拉選項清單，並強制要求建立專案前必須填寫標籤。",
+      "plans": "透過第三方雲端執行 Claude Desktop 的企業組織（Beta）。",
+      "setup": "在 Claude Desktop 組態檔中使用 usageTags 鍵定義標籤名稱、可選值清單與是否必填，並確認 telemetry collector 已正常接收對應欄位。",
+      "url": "https://claude.com/changelog/usage-tags-desktop-third-party-clouds-beta"
+    },
+    {
+      "id": "2026-12-08-lock-effort-level",
+      "date": "2026-12-08",
+      "title": "Admins can now lock effort level in Claude Code",
+      "status": "整合上線",
+      "tags": [
+        "Claude Code",
+        "Admin controls",
+        "Enterprise"
+      ],
+      "summary": "Claude Code 新增企業端鎖定推理深度（effort level）功能，讓管理員能透過 managed settings 為全組織統一固定推理等級，確保開發品質與 Token 消耗皆在預期治理範圍內。",
+      "mechanism": "當管理員在託管組態中指定 lockedEffortLevel 後，組織內所有 Claude Code 使用者將統一採用該推理等級，無法自行調整偏離公司政策。",
+      "plans": "使用 managed settings 控管 Claude Code 的企業組織管理員。",
+      "setup": "將團隊的 Claude Code 更新至 2.1.340 或更新版本，並於組織的 managed settings 檔案中加入 lockedEffortLevel 欄位及目標等級值。",
+      "url": "https://claude.com/changelog/lock-effort-level"
+    },
+    {
+      "id": "2026-12-08-retention-covers-scheduled-task-runs",
+      "date": "2026-12-08",
+      "title": "Custom data retention now covers most Cowork scheduled task runs",
+      "status": "改版",
+      "tags": [
+        "Cowork",
+        "Security and compliance",
+        "Admin controls",
+        "Enterprise"
+      ],
+      "summary": "Enterprise 方案的自訂資料保留期限（Custom data retention）現已擴大涵蓋大多數 Claude Cowork 排程任務的執行紀錄，避免背景自動化任務累積過期資料造成合規風險。",
+      "mechanism": "排程任務執行紀錄會套用組織的「對話保留期限」，或若「所有資料保留期限」更短則以較短者為準。自每次執行的最後活動時間起算，屆滿後系統將永久刪除執行紀錄、文字記錄（transcripts）與工作區檔案。",
+      "plans": "Claude Enterprise 方案組織。",
+      "setup": "由 Owner 或 Primary Owner 前往 Organization settings > Data and Privacy 檢視或設定對話／全資料保留天數即可自動套用至涵蓋範圍內的 Cowork 排程執行。",
+      "url": "https://claude.com/changelog/retention-covers-scheduled-task-runs"
+    },
+    {
+      "id": "2026-12-07-plugins-page-on-enterprise-plans",
+      "date": "2026-12-07",
+      "title": "The Plugins page is now available on Enterprise plans",
+      "status": "改版",
+      "tags": [
+        "Plugins",
+        "Admin controls",
+        "Enterprise",
+        "Claude"
+      ],
+      "summary": "Enterprise 方案正式導入統一的 Plugins 頁面取代側邊欄原有的 Customize 入口，將 skills 與 connectors 整合於同一頁面管理，並將企業自建外掛優先置頂顯示。",
+      "mechanism": "網頁版與桌面版同步更新且預設啟用。另需注意自 11 月 30 日起，若 Enterprise 組織關閉了「Plugins and skills」（原名 Skills）開關，已同步的外掛除了原本在對話中被停用外，現在於 Cowork 與 Claude Desktop 的 Code 分頁也會一併遭到封鎖。",
+      "plans": "Claude Enterprise 方案（網頁版與桌面版）。",
+      "setup": "新版 Plugins 頁面自動上線。若組織需在 Claude Desktop 恢復使用外掛，請由 Owner 同時開啟「Plugins and skills」與「Cloud code execution and file creation」兩項開關。",
+      "url": "https://claude.com/changelog/plugins-page-on-enterprise-plans"
+    },
+    {
+      "id": "2026-12-07-claude-tag-read-only-github-access",
+      "date": "2026-12-07",
+      "title": "Claude Tag now supports read-only GitHub access",
+      "status": "整合上線",
+      "tags": [
+        "Claude Tag",
+        "GitHub",
+        "Slack",
+        "Admin controls",
+        "Team",
+        "Enterprise"
+      ],
+      "summary": "Claude Tag 新增 GitHub 儲存庫唯讀（Read-only）存取權限，讓客服、業務等非工程頻道成員能在 Slack 向 Claude 詢問程式碼運作邏輯，同時確保 Claude 無法推送變更或建立 Pull Request。",
+      "mechanism": "管理員可針對個別 GitHub repository 獨立授權唯讀權限；在沒有其他寫入授權的情況下，Claude 僅能讀取與解釋程式碼內容，徹底隔離修改程式碼庫的風險。",
+      "plans": "Team / Enterprise 方案管理員與 Slack 使用者。",
+      "setup": "管理員前往 Organization settings > Claude Tag > Claude's access，針對目標 GitHub repository 選擇 Read-only 即可完成設定。",
+      "url": "https://claude.com/changelog/claude-tag-read-only-github-access"
+    },
+    {
+      "id": "2026-12-07-bringing-quickbooks-financial-platform-into-claude",
+      "date": "2026-12-07",
+      "title": "Bringing QuickBooks Financial Platform into Claude",
+      "status": "整合上線",
+      "tags": [
+        "QuickBooks",
+        "Plugins",
+        "Claude"
+      ],
+      "summary": "官方宣布推出全新 Intuit QuickBooks 外掛以承接即將退役的舊版 QuickBooks connector，協助使用者在 Claude 內進行交易分類、對帳、帳單與薪資現金流評估，並公布明確的舊版下線遷移時程。",
+      "mechanism": "新外掛支援交易分類、發票／帳單配對、銀行對帳單調節、應收帳款查詢、薪資支付能力檢核與損益／現金流報表；會計師亦可額外安裝美國 Beta 版的 Intuit Accountant Suite 外掛。舊版 connector 將於 2026 年 12 月 22 日自 Claude Marketplace 下架，並於 2027 年 1 月停止運作。",
+      "plans": "美國地區所有 Claude 方案（網頁版與桌面版）；Intuit Accountant Suite 為美國地區 Beta。",
+      "setup": "前往 Plugins 新增全新 Intuit QuickBooks 外掛並重新連結 Intuit 帳號，接著將既有自動化流程與 skills 遷移至新外掛後，即可中斷舊版 connector 連線。",
+      "url": "https://claude.com/changelog/bringing-quickbooks-financial-platform-into-claude"
+    },
+    {
+      "id": "2026-12-07-vs-code-new-look",
+      "date": "2026-12-07",
+      "title": "New Look is now available in Claude Code for VS Code",
+      "status": "改版",
+      "tags": [
+        "Claude Code",
+        "VS Code",
+        "IDE"
+      ],
+      "summary": "Claude Code 的 VS Code 擴充套件推出全新視覺介面「New Look」，重新設計對話面板與工作階段清單，並新增在工作階段及歷史提示詞之間快速跳轉的指令，提升長時開發體驗。",
+      "mechanism": "支援擴充套件 2.1.333 以上版本；若於桌面版 VS Code 全新安裝 2.1.339 以上版本則預設直接啟用 New Look，並可隨時透過設定切回舊版介面。",
+      "plans": "適用於 Individual / Team / Enterprise / API 所有使用 Claude Code for VS Code 的開發者。",
+      "setup": "更新擴充套件至 2.1.333 以上（建議 2.1.339+），在 VS Code 設定的 User 分頁勾選 New Look（claudeCode.newLook）並重新載入視窗即可切換啟用或停用。",
+      "url": "https://claude.com/changelog/vs-code-new-look"
+    },
+    {
+      "id": "2026-12-04-inference-hooks-check-uploaded-files",
+      "date": "2026-12-04",
+      "title": "Inference hooks can now check uploaded files",
+      "status": "Beta",
+      "tags": [
+        "Inference hooks",
+        "Security and compliance",
+        "Enterprise",
+        "Claude"
+      ],
+      "summary": "Inference hooks 推出上傳檔案檢查功能（File checks，Beta），允許企業自建的資安檢查端點在 Claude 儲存使用者上傳的檔案前先行攔截與審核，防範機密外洩。",
+      "mechanism": "當成員於 claude.ai 的一般對話或經典專案（classic projects）上傳檔案時，Inference hooks 會將檔案屬性、Microsoft 敏感度標籤或檔案內容傳送給企業指定端點判斷放行（allow）或拒絕（deny）；遭拒絕的檔案將不會被 Claude 儲存。",
+      "plans": "Claude Enterprise 方案（Beta，預設關閉）。",
+      "setup": "先備妥企業檢查端點，再由組織 Owner 前往 Organization settings > Data and privacy > Inference hooks 開啟 Check files 選項。",
+      "url": "https://claude.com/changelog/inference-hooks-check-uploaded-files"
+    },
+    {
+      "id": "2026-12-04-computer-use-in-claude-code-team-enterprise",
+      "date": "2026-12-04",
+      "title": "Computer use in Claude Code is now in beta on Team and Enterprise",
+      "status": "Beta",
+      "tags": [
+        "Computer use",
+        "Claude Code",
+        "Desktop",
+        "CLI",
+        "Team",
+        "Enterprise"
+      ],
+      "summary": "Claude Code 的 Computer use 功能正式於 Team 與 Enterprise 方案展開 Beta 推送，讓開發者能指揮 Claude 在經核准的桌面應用程式中直接點擊與輸入，串連跨 GUI 與命令列的端對端工作流程。",
+      "mechanism": "可從 Mac 與 Windows 版 Claude Desktop 的 Code 分頁，或從 Mac 終端機啟動 Computer use，僅在獲得使用者核准的桌面應用程式內執行滑鼠點擊與鍵盤輸入操作。",
+      "plans": "符合資格的 Team 與 Enterprise 組織（Beta 階段逐步推送，預設關閉）。",
+      "setup": "由組織的 Owner 或 Primary Owner 前往 Organization settings > Capabilities 開啟 Computer use（若組織原本已為其他產品開啟 Computer use，則 Claude Code 會自動繼承無須重複設定）。",
+      "url": "https://claude.com/changelog/computer-use-in-claude-code-team-enterprise"
+    },
+    {
+      "id": "2026-12-04-delete-claude-tag-sessions",
+      "date": "2026-12-04",
+      "title": "Enterprise organizations can now delete Claude Tag sessions",
+      "status": "整合上線",
+      "tags": [
+        "Claude Tag",
+        "Compliance API",
+        "Security and compliance",
+        "Admin controls",
+        "Enterprise"
+      ],
+      "summary": "Enterprise 組織現在可以針對 Claude Tag 工作階段設定閒置自動刪除期限，或透過 Beta 版 Compliance API 端點精準刪除單一 Slack 啟動的工作階段，落實企業資料最小化與生命週期治理。",
+      "mechanism": "除了依閒置天數批次自動清理外，管理員可帶入工作階段 ID 向 Compliance API 發送 DELETE 請求即時移除單筆紀錄與文字記錄（transcripts）。刪除操作不可逆，會立即中止該工作階段仍在進行中的作業並遺失尚未儲存的輸出。",
+      "plans": "Claude Enterprise 方案（IT 與資安管理員；單筆刪除 API 端點目前為 Beta）。",
+      "setup": "自動清理請前往 Organization settings > Data and privacy 設定「Retention period for Claude Tag sessions」；單筆即時刪除則依官方資料生命週期文件呼叫 Compliance API DELETE 端點。",
+      "url": "https://claude.com/changelog/delete-claude-tag-sessions"
+    }
+  ]
+}
