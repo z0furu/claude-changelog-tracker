@@ -7,6 +7,7 @@ on:
     paths:
       - "index.html"
       - "data.json"
+      - "assets/**"
       - ".github/workflows/daily-sync.yml"
   workflow_dispatch:
     inputs:
@@ -94,6 +95,9 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html data.json _site/
+          if [ -d assets ]; then
+            cp -R assets _site/assets
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
