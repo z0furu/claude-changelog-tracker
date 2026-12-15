@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""Sync Claude Changelog updates into data.json with Traditional Chinese summaries.
+"""Sync Claude updates into data.json with Traditional Chinese summaries.
 
 Sources:
-1. Official RSS feed: https://claude.com/changelog/rss.xml
-2. Official changelog index (supplemental discovery for backfill & RSS cache lag):
-   https://claude.com/changelog
+1. Main site changelog (`claude-changelog`):
+   - Official RSS feed: https://claude.com/changelog/rss.xml
+   - Official changelog index: https://claude.com/changelog
+2. Claude Code release notes (`claude-code-changelog`):
+   - Official changelog Markdown discovered via https://code.claude.com/docs/llms.txt
+     (default: https://code.claude.com/docs/en/changelog.md)
+3. Claude Code Docs Diff (`claude-code-docs`):
+   - Official documentation index: https://code.claude.com/docs/llms.txt
+   - Diffed against state/known_docs_urls.json to track newly added documentation pages
 
 Summarization:
-- Anthropic Claude API using forced Tool Use (structured JSON schema output)
+- Local Claude Code CLI (Claude Pro/Max subscription, $0 API cost) via JSON Schema
+- Optional Anthropic Claude API via forced Tool Use
 
 Notification:
-- Telegram Bot API (only triggered when >= 1 new item is added and not --dry-run)
+- Telegram Bot API with source labels (only when >= 1 new item is added and not --dry-run)
 """
 
 from __future__ import annotations
@@ -37,10 +44,25 @@ from bs4 import BeautifulSoup
 
 DEFAULT_RSS_URL = "https://claude.com/changelog/rss.xml"
 CHANGELOG_INDEX_URL = "https://claude.com/changelog"
+CLAUDE_CODE_LLMS_TXT_URL = "https://code.claude.com/docs/llms.txt"
+DEFAULT_CLAUDE_CODE_CHANGELOG_MD_URL = "https://code.claude.com/docs/en/changelog.md"
+CLAUDE_CODE_CHANGELOG_WEB_URL = "https://code.claude.com/docs/en/changelog"
+INITIAL_SEED_DOC_URL = "https://code.claude.com/docs/en/eval-builder"
+DEFAULT_CLAUDE_CODE_LIMIT = 5
 DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5"
 DEFAULT_CLAUDE_CLI_MODEL = "sonnet"
 VALID_STATUSES = ["GA", "Beta", "整合上線", "退役", "改版", "政策更新"]
 TAIPEI_TZ = timezone(timedelta(hours=8))
+
+SOURCE_CLAUDE_CHANGELOG = "claude-changelog"
+SOURCE_CLAUDE_CODE_CHANGELOG = "claude-code-changelog"
+SOURCE_CLAUDE_CODE_DOCS = "claude-code-docs"
+
+SOURCE_NOTIFY_LABELS = {
+    SOURCE_CLAUDE_CHANGELOG: "主站日誌",
+    SOURCE_CLAUDE_CODE_CHANGELOG: "Claude Code",
+    SOURCE_CLAUDE_CODE_DOCS: "Claude Code Docs",
+}
 
 REQUEST_HEADERS = {
     "User-Agent": (
@@ -298,6 +320,218 @@ def merge_candidates(
     return [merged[k] for k in ordered_keys]
 
 
+def normalize_doc_url(url: str) -> str:
+    """Normalize a Claude Code docs URL to its canonical browser URL (without .md suffix)."""
+    norm = normalize_url(url)
+    if norm.endswith(".md"):
+        norm = norm[:-3]
+    return norm
+
+
+def item_dedup_key(item: dict[str, Any]) -> str:
+    """Return the unique deduplication key for a data.json item across all sources."""
+    source = item.get("source") or SOURCE_CLAUDE_CHANGELOG
+    if source == SOURCE_CLAUDE_CODE_CHANGELOG and item.get("id"):
+        return str(item["id"])
+    url_key = normalize_doc_url(item.get("url", "")) if source == SOURCE_CLAUDE_CODE_DOCS else normalize_url(item.get("url", ""))
+    return url_key or str(item.get("id", ""))
+
+
+def strip_markdown_frontmatter(md_text: str) -> str:
+    """Strip YAML frontmatter and boilerplate Documentation Index callout from docs Markdown."""
+    text = md_text.lstrip()
+    if text.startswith("---"):
+        parts = text.split("---", 2)
+        if len(parts) == 3:
+            text = parts[2].lstrip()
+    text = re.sub(
+        r"^>\s*##\s*Documentation Index\s*\n(?:>.*\n)*\s*",
+        "",
+        text,
+        flags=re.M,
+    )
+    return text.strip()
+
+
+def fetch_llms_txt_entries(
+    session: requests.Session,
+    llms_txt_url: str = CLAUDE_CODE_LLMS_TXT_URL,
+) -> tuple[list[dict[str, str]], str]:
+    """Parse https://code.claude.com/docs/llms.txt and return (doc_entries, changelog_md_url)."""
+    resp = session.get(llms_txt_url, timeout=30)
+    resp.raise_for_status()
+
+    entries: list[dict[str, str]] = []
+    seen: set[str] = set()
+    changelog_md_url = DEFAULT_CLAUDE_CODE_CHANGELOG_MD_URL
+
+    # Matches: - [Title](https://code.claude.com/docs/en/foo.md): Optional description
+    pattern = re.compile(
+        r"^\s*-\s+\[([^\]]+)\]\((https?://[^)\s]+)\)(?::\s*(.*))?$",
+        re.M,
+    )
+    for m in pattern.finditer(resp.text):
+        title = m.group(1).strip()
+        raw_url = m.group(2).strip()
+        desc = (m.group(3) or "").strip()
+        canonical = normalize_doc_url(raw_url)
+        if not canonical or canonical in seen:
+            continue
+        seen.add(canonical)
+        if canonical.endswith("/changelog"):
+            changelog_md_url = raw_url if raw_url.endswith(".md") else f"{canonical}.md"
+        entries.append(
+            {
+                "title": title,
+                "url": canonical,
+                "md_url": raw_url if raw_url.endswith(".md") else f"{canonical}.md",
+                "description": desc,
+            }
+        )
+
+    return entries, changelog_md_url
+
+
+def fetch_claude_code_changelog_details(
+    session: requests.Session,
+    changelog_md_url: str,
+    existing_ids: set[str],
+    initial_limit: int = DEFAULT_CLAUDE_CODE_LIMIT,
+) -> list[dict[str, Any]]:
+    """Parse Claude Code changelog Markdown by version blocks and return new version details."""
+    resp = session.get(changelog_md_url, timeout=30)
+    resp.raise_for_status()
+    text = strip_markdown_frontmatter(resp.text)
+
+    matches = list(re.finditer(r"^\*\*(\d+\.\d+\.\d+)\*\*\s*$", text, re.M))
+    if not matches:
+        # Fallback for heading-style changelogs (## 2.1.347 or ## v2.1.347)
+        matches = list(re.finditer(r"^##\s+v?(\d+\.\d+\.\d+)\b.*$", text, re.M))
+
+    has_existing_cc = any(eid.startswith("claude-code-v") for eid in existing_ids)
+    max_scan = len(matches) if has_existing_cc else min(initial_limit, len(matches))
+
+    new_details: list[dict[str, Any]] = []
+    today_str = datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
+
+    for idx in range(max_scan):
+        m = matches[idx]
+        version = m.group(1).strip()
+        item_id = f"claude-code-v{version}"
+
+        if item_id in existing_ids:
+            # Stop immediately on first already-known version during incremental runs
+            # so older historical versions are never backfilled unexpectedly.
+            if has_existing_cc:
+                break
+            continue
+
+        start = m.end()
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
+        block = text[start:end].strip()
+        block_lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
+
+        parsed_date = None
+        if block_lines:
+            parsed_date = parse_human_date(block_lines[0])
+        final_date = parsed_date or today_str
+
+        # Keep body concise enough for fast high-signal summarization while preserving Added/Changed
+        body_excerpt = block[:28000]
+        if len(block) > 28000:
+            body_excerpt += "\n\n...（其餘細節修復項目略，請見完整版本日誌）"
+
+        anchor = version.replace(".", "-")
+        new_details.append(
+            {
+                "id": item_id,
+                "source": SOURCE_CLAUDE_CODE_CHANGELOG,
+                "url": f"{CLAUDE_CODE_CHANGELOG_WEB_URL}#{anchor}",
+                "guid": item_id,
+                "date": final_date,
+                "title": f"Claude Code v{version}",
+                "lead": f"Claude Code v{version} 版本更新日誌（{final_date}）",
+                "meta": {
+                    "Product": ["Claude Code"],
+                    "Surface": ["CLI", "IDE", "Desktop", "Web"],
+                    "Version": [f"v{version}"],
+                },
+                "body": body_excerpt,
+                "required_tags": ["Claude Code", "CLI"],
+            }
+        )
+
+    return new_details
+
+
+def load_known_docs_state(state_path: Path) -> set[str] | None:
+    """Return known canonical doc URLs, or None if state file has not been initialized yet."""
+    if not state_path.exists():
+        return None
+    with state_path.open("r", encoding="utf-8") as f:
+        raw = json.load(f)
+    urls = raw.get("urls", []) if isinstance(raw, dict) else []
+    return {normalize_doc_url(u) for u in urls if u}
+
+
+def save_known_docs_state(state_path: Path, urls: set[str], llms_txt_url: str, now_iso: str) -> None:
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "updated_at": now_iso,
+        "llms_txt_url": llms_txt_url,
+        "urls": sorted(urls),
+    }
+    tmp_path = state_path.with_suffix(".json.tmp")
+    with tmp_path.open("w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    tmp_path.replace(state_path)
+
+
+def fetch_doc_page_detail(
+    session: requests.Session,
+    entry: dict[str, str],
+    today_str: str,
+) -> dict[str, Any]:
+    """Fetch full Markdown (fallback HTML) for a newly discovered Claude Code documentation page."""
+    body_text = ""
+    title = entry["title"]
+
+    md_resp = session.get(entry["md_url"], timeout=30)
+    if md_resp.status_code == 200 and md_resp.text.strip():
+        cleaned = strip_markdown_frontmatter(md_resp.text)
+        h1_match = re.search(r"^#\s+(.+)$", cleaned, re.M)
+        if h1_match:
+            title = h1_match.group(1).strip()
+        body_text = cleaned[:28000]
+    else:
+        html_resp = session.get(entry["url"], timeout=30)
+        html_resp.raise_for_status()
+        soup = BeautifulSoup(html_resp.text, "html.parser")
+        main = soup.find("main") or soup.find("article") or soup
+        h1 = main.find("h1")
+        if h1 and h1.get_text(" ", strip=True):
+            title = h1.get_text(" ", strip=True)
+        body_text = main.get_text("\n", strip=True)[:28000]
+
+    slug = extract_slug(entry["url"])
+    return {
+        "id": f"{today_str}-docs-{slug}",
+        "source": SOURCE_CLAUDE_CODE_DOCS,
+        "url": entry["url"],
+        "guid": entry["url"],
+        "date": today_str,
+        "title": title,
+        "lead": entry.get("description", ""),
+        "meta": {
+            "Product": ["Claude Code"],
+            "Source": ["Claude Code Docs (llms.txt)"],
+        },
+        "body": body_text or entry.get("description", "") or title,
+        "required_tags": ["Claude Code Docs", "Claude Code"],
+    }
+
+
 def fetch_detail_page(session: requests.Session, candidate: CandidateEntry) -> dict[str, Any]:
     """Fetch and parse a single changelog detail page."""
     resp = session.get(candidate.url, timeout=30)
@@ -362,6 +596,7 @@ def fetch_detail_page(session: requests.Session, candidate: CandidateEntry) -> d
         body_text = lead
 
     return {
+        "source": SOURCE_CLAUDE_CHANGELOG,
         "url": candidate.url,
         "guid": candidate.guid,
         "date": final_date,
@@ -407,15 +642,23 @@ def build_summary_record(detail: dict[str, Any], result: dict[str, Any]) -> dict
     status = result.get("status", "整合上線")
     if status not in VALID_STATUSES:
         status = "整合上線"
-    tags = [str(t).strip() for t in result.get("tags", []) if str(t).strip()]
+    raw_tags = [str(t).strip() for t in result.get("tags", []) if str(t).strip()]
+    tags: list[str] = []
+    seen_lower: set[str] = set()
+    for t in list(detail.get("required_tags", [])) + raw_tags:
+        low = t.lower()
+        if t and low not in seen_lower:
+            seen_lower.add(low)
+            tags.append(t)
     if not tags:
         tags = ["Claude"]
     return {
-        "id": f"{detail['date']}-{extract_slug(detail['url'])}",
+        "id": detail.get("id") or f"{detail['date']}-{extract_slug(detail['url'])}",
+        "source": detail.get("source") or SOURCE_CLAUDE_CHANGELOG,
         "date": detail["date"],
         "title": detail["title"],
         "status": status,
-        "tags": tags,
+        "tags": tags[:6],
         "summary": str(result.get("summary", "")).strip(),
         "mechanism": str(result.get("mechanism", "")).strip(),
         "plans": str(result.get("plans", "")).strip(),
@@ -578,8 +821,8 @@ def sort_items(items: list[dict[str, Any]], source_order: dict[str, int]) -> lis
             date_ord = date.fromisoformat(d).toordinal()
         except ValueError:
             date_ord = 0
-        url_key = normalize_url(item.get("url", ""))
-        order = source_order.get(url_key, 10_000 + orig_idx)
+        dedup_key = item_dedup_key(item)
+        order = source_order.get(dedup_key, 10_000 + orig_idx)
         return (-date_ord, order, orig_idx)
 
     indexed.sort(key=sort_key)
@@ -608,7 +851,11 @@ def send_telegram_notification(new_items: list[dict[str, Any]]) -> None:
         title = html.escape(item.get("title", ""))
         status = html.escape(item.get("status", ""))
         url = html.escape(item.get("url", ""), quote=True)
-        lines.append(f'• <code>[{d}]</code> [{status}] <a href="{url}">{title}</a>')
+        src_key = item.get("source") or SOURCE_CLAUDE_CHANGELOG
+        src_label = html.escape(SOURCE_NOTIFY_LABELS.get(src_key, "主站日誌"))
+        lines.append(
+            f'• <code>[{d}]</code> <b>[{src_label}]</b> [{status}] <a href="{url}">{title}</a>'
+        )
 
     # Respect Telegram's 4096-character limit per message
     max_len = 3900
@@ -666,6 +913,23 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=Path,
         default=Path(__file__).resolve().parent.parent / "data.json",
         help="Path to data.json (default: project root data.json).",
+    )
+    parser.add_argument(
+        "--docs-state",
+        type=Path,
+        default=Path(__file__).resolve().parent.parent / "state" / "known_docs_urls.json",
+        help="Path to known Claude Code docs state file (default: state/known_docs_urls.json).",
+    )
+    parser.add_argument(
+        "--claude-code-limit",
+        type=int,
+        default=DEFAULT_CLAUDE_CODE_LIMIT,
+        help=f"Number of latest Claude Code versions to seed on initial sync (default: {DEFAULT_CLAUDE_CODE_LIMIT}).",
+    )
+    parser.add_argument(
+        "--no-notify",
+        action="store_true",
+        help="Skip sending Telegram notifications even when new updates are found.",
     )
     parser.add_argument(
         "--rss-url",
@@ -756,16 +1020,21 @@ def main(argv: list[str] | None = None) -> int:
             if valid_dates:
                 effective_floor = min(valid_dates)
     existing_keys: set[str] = set()
+    existing_ids: set[str] = set()
     for item in existing_items:
+        existing_keys.add(item_dedup_key(item))
+        if item.get("id"):
+            existing_ids.add(str(item["id"]))
         url_key = normalize_url(item.get("url", ""))
         if url_key:
             existing_keys.add(url_key)
-        elif item.get("id"):
-            existing_keys.add(str(item["id"]))
 
     session = requests.Session()
     session.headers.update(REQUEST_HEADERS)
 
+    # ------------------------------------------------------------------
+    # Source 1: Main Claude Changelog (RSS + official index)
+    # ------------------------------------------------------------------
     print(f"Fetching official RSS feed: {args.rss_url}")
     rss_candidates = fetch_rss_candidates(session, args.rss_url)
     print(f"  -> {len(rss_candidates)} entries from RSS")
@@ -779,9 +1048,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  -> {len(index_candidates)} entries from changelog index")
 
     all_candidates = merge_candidates(index_candidates, rss_candidates)
-    source_order = {c.url: idx for idx, c in enumerate(all_candidates)}
+    source_order: dict[str, int] = {c.url: idx for idx, c in enumerate(all_candidates)}
 
-    # Pre-filter already stored items and clearly out-of-range items (keep 1-day buffer for timezone drift)
     pending_candidates: list[CandidateEntry] = []
     for c in all_candidates:
         if c.url in existing_keys or c.guid in existing_keys:
@@ -795,7 +1063,6 @@ def main(argv: list[str] | None = None) -> int:
                 pass
         pending_candidates.append(c)
 
-    # Fetch detail pages to verify exact display date & extract full content
     new_details: list[dict[str, Any]] = []
     for idx, cand in enumerate(pending_candidates):
         if idx > 0 and args.delay > 0:
@@ -815,6 +1082,81 @@ def main(argv: list[str] | None = None) -> int:
 
         new_details.append(detail)
 
+    # ------------------------------------------------------------------
+    # Source 2 & 3: Claude Code Docs index (llms.txt) + Claude Code Changelog
+    # ------------------------------------------------------------------
+    today_str = datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
+    llms_entries: list[dict[str, str]] = []
+    changelog_md_url = DEFAULT_CLAUDE_CODE_CHANGELOG_MD_URL
+    known_docs_to_save: set[str] | None = None
+
+    print(f"Fetching Claude Code docs index: {CLAUDE_CODE_LLMS_TXT_URL}")
+    try:
+        llms_entries, changelog_md_url = fetch_llms_txt_entries(session, CLAUDE_CODE_LLMS_TXT_URL)
+        print(f"  -> {len(llms_entries)} doc pages in llms.txt (changelog: {changelog_md_url})")
+    except Exception as exc:
+        print(f"  [WARN] Failed to fetch llms.txt: {exc}", file=sys.stderr)
+
+    # Source 2: Claude Code Changelog (latest 5 on initial run, incremental thereafter)
+    print(f"Fetching Claude Code changelog: {changelog_md_url}")
+    try:
+        cc_details = fetch_claude_code_changelog_details(
+            session,
+            changelog_md_url=changelog_md_url,
+            existing_ids=existing_ids,
+            initial_limit=args.claude_code_limit,
+        )
+        print(f"  -> {len(cc_details)} new Claude Code version(s)")
+        for offset, d in enumerate(cc_details):
+            source_order[d["id"]] = 2000 + offset
+            new_details.append(d)
+    except Exception as exc:
+        print(f"  [WARN] Failed to fetch Claude Code changelog: {exc}", file=sys.stderr)
+
+    # Source 3: Claude Code Docs Diff (llms.txt vs state/known_docs_urls.json)
+    if llms_entries:
+        known_docs = load_known_docs_state(args.docs_state)
+        all_current_doc_urls = {e["url"] for e in llms_entries}
+        entries_by_url = {e["url"]: e for e in llms_entries}
+        seed_doc_url = normalize_doc_url(INITIAL_SEED_DOC_URL)
+
+        if known_docs is None:
+            # First initialization: baseline all current llms.txt URLs without flooding data.json,
+            # and specially ingest /eval-builder once to validate the pipeline.
+            print(
+                f"Initializing {args.docs_state} baseline with {len(all_current_doc_urls)} URLs "
+                f"(seeding {seed_doc_url})..."
+            )
+            docs_to_ingest = (
+                [entries_by_url[seed_doc_url]]
+                if seed_doc_url in entries_by_url and seed_doc_url not in existing_keys
+                else []
+            )
+            known_docs_to_save = set(all_current_doc_urls)
+        else:
+            new_doc_urls = sorted(
+                u
+                for u in all_current_doc_urls - known_docs
+                if not u.endswith("/changelog") and u not in existing_keys
+            )
+            print(f"  -> {len(new_doc_urls)} newly added doc page(s) in llms.txt")
+            docs_to_ingest = [entries_by_url[u] for u in new_doc_urls]
+            if new_doc_urls or (all_current_doc_urls - known_docs):
+                known_docs_to_save = known_docs | all_current_doc_urls
+
+        for offset, doc_entry in enumerate(docs_to_ingest):
+            if offset > 0 and args.delay > 0:
+                time.sleep(args.delay)
+            try:
+                doc_detail = fetch_doc_page_detail(session, doc_entry, today_str)
+                source_order[doc_detail["url"]] = 4000 + offset
+                new_details.append(doc_detail)
+            except Exception as exc:
+                print(
+                    f"  [WARN] Failed to fetch doc page {doc_entry['url']}: {exc}",
+                    file=sys.stderr,
+                )
+
     now_iso = datetime.now(TAIPEI_TZ).isoformat(timespec="seconds")
 
     if not new_details:
@@ -825,12 +1167,15 @@ def main(argv: list[str] | None = None) -> int:
             if explicit_since and since_date:
                 data["tracked_since"] = since_date.isoformat()
             save_data(args.data, data)
+            if known_docs_to_save is not None:
+                save_known_docs_state(args.docs_state, known_docs_to_save, CLAUDE_CODE_LLMS_TXT_URL, now_iso)
         return 0
 
     if args.dry_run:
         print(f"[DRY RUN] Found {len(new_details)} new update(s):")
         for d in new_details:
-            print(f"  - [{d['date']}] {d['title']} ({d['url']})")
+            src_label = SOURCE_NOTIFY_LABELS.get(d.get("source", SOURCE_CLAUDE_CHANGELOG), "主站日誌")
+            print(f"  - [{d['date']}] [{src_label}] {d['title']} ({d['url']})")
         return 0
 
     backend = args.backend
@@ -886,11 +1231,11 @@ def main(argv: list[str] | None = None) -> int:
             existing_keys.add(normalize_url(summarized["url"]))
 
     combined_items = existing_items + new_items
-    # Final dedup pass by normalized URL
+    # Final dedup pass by source-aware unique key
     deduped: list[dict[str, Any]] = []
     seen_final: set[str] = set()
     for item in combined_items:
-        key = normalize_url(item.get("url", "")) or str(item.get("id", ""))
+        key = item_dedup_key(item)
         if key in seen_final:
             continue
         seen_final.add(key)
@@ -904,12 +1249,15 @@ def main(argv: list[str] | None = None) -> int:
             data["tracked_since"] = since_date.isoformat()
     data["items"] = sort_items(deduped, source_order)
     save_data(args.data, data)
+    if known_docs_to_save is not None:
+        save_known_docs_state(args.docs_state, known_docs_to_save, CLAUDE_CODE_LLMS_TXT_URL, now_iso)
     print(f"Saved {len(new_items)} new update(s) to {args.data} (total: {len(data['items'])}).")
 
-    try:
-        send_telegram_notification(new_items)
-    except Exception as exc:
-        print(f"[WARN] Failed to send Telegram notification: {exc}", file=sys.stderr)
+    if not args.no_notify:
+        try:
+            send_telegram_notification(new_items)
+        except Exception as exc:
+            print(f"[WARN] Failed to send Telegram notification: {exc}", file=sys.stderr)
 
     return 0
 

@@ -54,6 +54,19 @@
       --st-policy-fg: #9a5b08;
       --st-policy-bd: #f7deab;
 
+      /* Source badge palette (light) */
+      --src-main-bg: #f6efe9;
+      --src-main-fg: #8c4529;
+      --src-main-bd: #e5cfc1;
+
+      --src-cc-bg: #eef2ff;
+      --src-cc-fg: #3730a3;
+      --src-cc-bd: #c7d2fe;
+
+      --src-docs-bg: #e7f6f2;
+      --src-docs-fg: #0f6b58;
+      --src-docs-bd: #b5e4d8;
+
       --shadow-sm: 0 1px 2px rgba(26, 25, 23, 0.05);
       --shadow-md: 0 6px 20px rgba(26, 25, 23, 0.07);
 
@@ -109,6 +122,19 @@
       --st-policy-bg: rgba(251, 191, 36, 0.15);
       --st-policy-fg: #fcd34d;
       --st-policy-bd: rgba(251, 191, 36, 0.34);
+
+      /* Source badge palette (dark) */
+      --src-main-bg: rgba(217, 119, 87, 0.14);
+      --src-main-fg: #f0b199;
+      --src-main-bd: rgba(217, 119, 87, 0.32);
+
+      --src-cc-bg: rgba(129, 140, 248, 0.16);
+      --src-cc-fg: #a5b4fc;
+      --src-cc-bd: rgba(129, 140, 248, 0.34);
+
+      --src-docs-bg: rgba(45, 212, 191, 0.14);
+      --src-docs-fg: #5eead4;
+      --src-docs-bd: rgba(45, 212, 191, 0.32);
 
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32);
       --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
@@ -645,6 +671,89 @@
       color: var(--accent-hover);
     }
 
+    /* Source Switcher Bar */
+    .source-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .source-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .source-tab:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .source-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .source-tab .tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .source-tab.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: var(--accent-ink);
+    }
+
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .source-claude-changelog {
+      background: var(--src-main-bg);
+      color: var(--src-main-fg);
+      border-color: var(--src-main-bd);
+    }
+
+    .source-claude-code-changelog {
+      background: var(--src-cc-bg);
+      color: var(--src-cc-fg);
+      border-color: var(--src-cc-bd);
+    }
+
+    .source-claude-code-docs {
+      background: var(--src-docs-bg);
+      color: var(--src-docs-fg);
+      border-color: var(--src-docs-bd);
+    }
+
     /* Filter Chips (Status & Tags) */
     .filter-section {
       display: flex;
@@ -1123,6 +1232,8 @@
     <main class="main-col">
       <!-- Top Filter & Control Toolbar -->
       <section class="toolbar-card" aria-label="搜尋與篩選工具列">
+        <div class="source-bar" id="sourceBar" role="tablist" aria-label="資料來源篩選"></div>
+
         <div class="toolbar-row">
           <div class="search-wrap">
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1179,14 +1290,27 @@
   <footer class="site-footer">
     <div>
       資料來源：<a href="https://claude.com/changelog" target="_blank" rel="noopener noreferrer">Claude Official Changelog</a>
-      ・<a id="rssFooterLink" href="https://claude.com/changelog/rss.xml" target="_blank" rel="noopener noreferrer">官方 RSS Feed</a>
+      ・<a id="rssFooterLink" href="https://claude.com/changelog/rss.xml" target="_blank" rel="noopener noreferrer">官方 RSS</a>
+      ・<a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener noreferrer">Claude Code Changelog</a>
+      ・<a href="https://code.claude.com/docs/llms.txt" target="_blank" rel="noopener noreferrer">Claude Code Docs</a>
     </div>
-    <div>每日 08:45 (UTC+8) 自動同步並以 Claude API 產出繁體中文深度摘要</div>
+    <div>每日 08:45 (UTC+8) 自動同步並產出繁體中文深度摘要</div>
   </footer>
 
   <script>
     (() => {
       const STATUS_ORDER = ["GA", "Beta", "整合上線", "退役", "改版", "政策更新"];
+      const SOURCE_DEFS = [
+        { key: "all", label: "全部" },
+        { key: "claude-changelog", label: "主站日誌" },
+        { key: "claude-code-changelog", label: "Claude Code 版本" },
+        { key: "claude-code-docs", label: "Claude Code 新文件" },
+      ];
+      const SOURCE_LABEL_MAP = {
+        "claude-changelog": "主站日誌",
+        "claude-code-changelog": "Claude Code 版本",
+        "claude-code-docs": "Claude Code 新文件",
+      };
       const THEME_STORAGE_KEY = "claude-changelog-theme";
       const INITIAL_TAG_LIMIT = 14;
 
@@ -1195,6 +1319,7 @@
         items: [],
         lastSyncedAt: "",
         rssUrl: "https://claude.com/changelog/rss.xml",
+        selectedSource: "all",
         search: "",
         selectedDay: null, // 'YYYY-MM-DD' or null
         dateFrom: "",
@@ -1205,6 +1330,10 @@
         showEmptyDays: true,
         showAllTags: false,
       };
+
+      function getItemSource(item) {
+        return item && item.source ? item.source : "claude-changelog";
+      }
 
       const el = {
         html: document.documentElement,
@@ -1219,6 +1348,7 @@
         drawerBackdrop: document.getElementById("drawerBackdrop"),
         showEmptyDaysToggle: document.getElementById("showEmptyDaysToggle"),
         timelineContainer: document.getElementById("timelineContainer"),
+        sourceBar: document.getElementById("sourceBar"),
         searchInput: document.getElementById("searchInput"),
         searchClearBtn: document.getElementById("searchClearBtn"),
         dateFromInput: document.getElementById("dateFromInput"),
@@ -1320,6 +1450,9 @@
       function getFilteredItems() {
         const q = state.search.trim().toLowerCase();
         return state.items.filter((item) => {
+          if (state.selectedSource !== "all" && getItemSource(item) !== state.selectedSource) {
+            return false;
+          }
           if (state.selectedDay && item.date !== state.selectedDay) return false;
           if (!state.selectedDay) {
             if (state.dateFrom && item.date < state.dateFrom) return false;
@@ -1355,8 +1488,13 @@
 
       /* ---------- Render Timeline ---------- */
       function renderTimeline() {
+        const sourceItems =
+          state.selectedSource === "all"
+            ? state.items
+            : state.items.filter((i) => getItemSource(i) === state.selectedSource);
+
         const countsByDay = new Map();
-        for (const item of state.items) {
+        for (const item of sourceItems) {
           countsByDay.set(item.date, (countsByDay.get(item.date) || 0) + 1);
         }
 
@@ -1382,7 +1520,7 @@
         let html = `
           <button type="button" class="timeline-all-btn ${state.selectedDay === null ? "active" : ""}" data-day="">
             <span>全部更新</span>
-            <span class="count-pill">${state.items.length}</span>
+            <span class="count-pill">${sourceItems.length}</span>
           </button>
         `;
 
@@ -1424,6 +1562,36 @@
         }
 
         el.timelineContainer.innerHTML = html;
+      }
+
+      /* ---------- Render Source Switcher ---------- */
+      function renderSourceBar() {
+        const counts = {
+          all: state.items.length,
+          "claude-changelog": 0,
+          "claude-code-changelog": 0,
+          "claude-code-docs": 0,
+        };
+        for (const item of state.items) {
+          const src = getItemSource(item);
+          if (src in counts) counts[src]++;
+        }
+
+        el.sourceBar.innerHTML = SOURCE_DEFS.map((s) => {
+          const active = state.selectedSource === s.key;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${active}"
+              class="source-tab ${active ? "active" : ""}"
+              data-source="${escapeHtml(s.key)}"
+            >
+              <span>${escapeHtml(s.label)}</span>
+              <span class="tab-count">${counts[s.key] || 0}</span>
+            </button>
+          `;
+        }).join("");
       }
 
       /* ---------- Render Filter Chips ---------- */
@@ -1483,6 +1651,7 @@
       /* ---------- Render Active Filter Summary ---------- */
       function renderResultsMeta(filtered) {
         const hasFilters =
+          state.selectedSource !== "all" ||
           Boolean(state.search.trim()) ||
           Boolean(state.selectedDay) ||
           Boolean(state.dateFrom) ||
@@ -1548,6 +1717,8 @@
       function renderCard(item) {
         const isExpanded = state.expandedIds.has(item.id);
         const statusClass = `status-${item.status}`;
+        const srcKey = getItemSource(item);
+        const srcLabel = SOURCE_LABEL_MAP[srcKey] || "主站日誌";
         const tagsHtml = (item.tags || [])
           .map(
             (t) =>
@@ -1556,11 +1727,12 @@
           .join("");
 
         return `
-          <article class="card ${isExpanded ? "expanded" : ""}" data-card-id="${escapeHtml(item.id)}">
+          <article class="card ${isExpanded ? "expanded" : ""}" data-card-id="${escapeHtml(item.id)}" data-card-source="${escapeHtml(srcKey)}">
             <div class="card-header" role="button" tabindex="0" aria-expanded="${isExpanded}">
               <div class="card-top-row">
                 <div class="card-title-group">
                   <div class="card-badges">
+                    <span class="source-badge source-${escapeHtml(srcKey)}">${escapeHtml(srcLabel)}</span>
                     <span class="status-badge ${escapeHtml(statusClass)}">${escapeHtml(item.status)}</span>
                     ${tagsHtml}
                   </div>
@@ -1611,6 +1783,7 @@
 
       function renderAll() {
         const filtered = getFilteredItems();
+        renderSourceBar();
         renderTimeline();
         renderFilterChips();
         renderResultsMeta(filtered);
@@ -1618,6 +1791,7 @@
       }
 
       function resetAllFilters() {
+        state.selectedSource = "all";
         state.search = "";
         state.selectedDay = null;
         state.dateFrom = "";
@@ -1661,6 +1835,13 @@
           toggleSidebar(false);
           renderAll();
           window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        el.sourceBar.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-source]");
+          if (!btn) return;
+          state.selectedSource = btn.getAttribute("data-source") || "all";
+          renderAll();
         });
 
         el.searchInput.addEventListener("input", (e) => {

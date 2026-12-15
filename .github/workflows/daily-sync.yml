@@ -65,13 +65,16 @@ jobs:
             python scripts/sync_changelog.py --backend anthropic-api
           fi
 
-      - name: Commit and push updated data.json
+      - name: Commit and push updated data.json and docs state
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
+          if [ -f state/known_docs_urls.json ]; then
+            git add state/known_docs_urls.json
+          fi
           if git diff --cached --quiet; then
-            echo "No changes to data.json."
+            echo "No changes to data.json or state/known_docs_urls.json."
           else
             git commit -m "chore(data): sync Claude changelog ($(TZ=Asia/Taipei date +%Y-%m-%d))"
             git push

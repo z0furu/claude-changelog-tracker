@@ -18,14 +18,17 @@ git pull --rebase --autostash origin main
 # Run changelog sync using local Claude Pro/Max subscription CLI ($0 API cost)
 "$REPO_DIR/.venv/bin/python" "$REPO_DIR/scripts/sync_changelog.py" --backend claude-cli "$@"
 
-# Commit and push data.json if modified (triggers GitHub Pages auto-deploy)
-if [[ -n "$(git status --porcelain data.json)" ]]; then
+# Commit and push data.json and state/known_docs_urls.json if modified (triggers GitHub Pages auto-deploy)
+if [[ -n "$(git status --porcelain data.json state/known_docs_urls.json)" ]]; then
   git add data.json
+  if [[ -f state/known_docs_urls.json ]]; then
+    git add state/known_docs_urls.json
+  fi
   git commit -m "chore(data): sync Claude changelog ($(TZ=Asia/Taipei date +%Y-%m-%d))"
   git push origin main
-  echo "[$(date '+%Y-%m-%d %H:%M:%S %z')] Pushed updated data.json to origin/main."
+  echo "[$(date '+%Y-%m-%d %H:%M:%S %z')] Pushed updated data/state to origin/main."
 else
-  echo "[$(date '+%Y-%m-%d %H:%M:%S %z')] No data.json changes to push."
+  echo "[$(date '+%Y-%m-%d %H:%M:%S %z')] No data.json or state changes to push."
 fi
 
 echo "[$(date '+%Y-%m-%d %H:%M:%S %z')] Finished."
