@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="32" y="22" width="5" height="46" rx="2.5" fill="#C96442"/>
+  <text x="48" y="42" font-size="23" font-weight="700" fill="#1B1917">像 Agent 一樣思考：Claude Code 工具設計心法</text>
+  <text x="48" y="66" font-size="13" fill="#545049">站在模型的角度，判斷工具何時該新增、汰換或移除</text>
+  <rect x="732" y="28" width="196" height="34" rx="17" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="830" y="50" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">約 20 個工具，新增門檻高</text>
+
+  <!-- 欄位標題 -->
+  <text x="116" y="101" font-size="13" font-weight="700" fill="#545049" text-anchor="middle">設計課題</text>
+  <text x="346" y="101" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">早期做法與問題</text>
+  <text x="644" y="101" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="middle">現在的做法</text>
+  <text x="854" y="101" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">設計心得</text>
+
+  <!-- 第 1 列：提問機制 -->
+  <g transform="translate(0 112)">
+    <rect x="32" y="0" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <circle cx="62" cy="40" r="14" fill="#C96442"/>
+    <text x="62" y="45" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="88" y="37" font-size="16" font-weight="700" fill="#1B1917">提問機制</text>
+    <text x="88" y="57" font-size="12" fill="#545049">歷經三次嘗試</text>
+
+    <rect x="212" y="0" width="268" height="80" rx="10" fill="#FAEAE2" stroke="#C96442" stroke-opacity="0.45"/>
+    <text x="230" y="25" font-size="15" font-weight="700" fill="#C96442">塞參數、約定輸出格式</text>
+    <text x="230" y="47" font-size="13" fill="#1B1917">① 計畫與提問並存，易混淆</text>
+    <text x="230" y="67" font-size="13" fill="#1B1917">② Markdown 格式不可靠</text>
+
+    <path d="M487 40H507" stroke="#545049" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M504 34L513 40L504 46Z" fill="#545049"/>
+
+    <rect x="520" y="0" width="248" height="80" rx="10" fill="#E6F6F1" stroke="#0F6B58" stroke-opacity="0.45"/>
+    <text x="538" y="25" font-size="15" font-weight="700" fill="#0F6B58">AskUserQuestion 工具</text>
+    <text x="538" y="47" font-size="13" fill="#1B1917">結構化提問，附多個選項</text>
+    <text x="538" y="67" font-size="13" fill="#1B1917">暫停 loop，等使用者回答</text>
+
+    <rect x="780" y="0" width="148" height="80" rx="10" fill="#EEF2FF" stroke="#3730A3" stroke-opacity="0.35"/>
+    <text x="854" y="35" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">獨立工具</text>
+    <text x="854" y="57" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">勝過格式約定</text>
+  </g>
+
+  <!-- 第 2 列：任務追蹤 -->
+  <g transform="translate(0 200)">
+    <rect x="32" y="0" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <circle cx="62" cy="40" r="14" fill="#C96442"/>
+    <text x="62" y="45" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="88" y="37" font-size="16" font-weight="700" fill="#1B1917">任務追蹤</text>
+    <text x="88" y="57" font-size="12" fill="#545049">Todos 到 Tasks</text>
+
+    <rect x="212" y="0" width="268" height="80" rx="10" fill="#FAEAE2" stroke="#C96442" stroke-opacity="0.45"/>
+    <text x="230" y="25" font-size="15" font-weight="700" fill="#C96442">TodoWrite + 定期提醒</text>
+    <text x="230" y="47" font-size="13" fill="#1B1917">每 5 回合提醒一次目標</text>
+    <text x="230" y="67" font-size="13" fill="#1B1917">模型變強後，反被清單綁住</text>
+
+    <path d="M487 40H507" stroke="#545049" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M504 34L513 40L504 46Z" fill="#545049"/>
+
+    <rect x="520" y="0" width="248" height="80" rx="10" fill="#E6F6F1" stroke="#0F6B58" stroke-opacity="0.45"/>
+    <text x="538" y="25" font-size="15" font-weight="700" fill="#0F6B58">Task tool</text>
+    <text x="538" y="47" font-size="13" fill="#1B1917">相依關係、跨代理共享更新</text>
+    <text x="538" y="67" font-size="13" fill="#1B1917">模型可自行修改或刪除任務</text>
+
+    <rect x="780" y="0" width="148" height="80" rx="10" fill="#EEF2FF" stroke="#3730A3" stroke-opacity="0.35"/>
+    <text x="854" y="35" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">模型升級後</text>
+    <text x="854" y="57" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">重新檢視工具</text>
+  </g>
+
+  <!-- 第 3 列：搜尋介面 -->
+  <g transform="translate(0 288)">
+    <rect x="32" y="0" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <circle cx="62" cy="40" r="14" fill="#C96442"/>
+    <text x="62" y="45" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="88" y="37" font-size="16" font-weight="700" fill="#1B1917">搜尋介面</text>
+    <text x="88" y="57" font-size="12" fill="#545049">RAG 到 Grep</text>
+
+    <rect x="212" y="0" width="268" height="80" rx="10" fill="#FAEAE2" stroke="#C96442" stroke-opacity="0.45"/>
+    <text x="230" y="25" font-size="15" font-weight="700" fill="#C96442">RAG 向量資料庫</text>
+    <text x="230" y="47" font-size="13" fill="#1B1917">需索引設定，環境間不穩定</text>
+    <text x="230" y="67" font-size="13" fill="#1B1917">context 是「被給予」的</text>
+
+    <path d="M487 40H507" stroke="#545049" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M504 34L513 40L504 46Z" fill="#545049"/>
+
+    <rect x="520" y="0" width="248" height="80" rx="10" fill="#E6F6F1" stroke="#0F6B58" stroke-opacity="0.45"/>
+    <text x="538" y="25" font-size="15" font-weight="700" fill="#0F6B58">Grep + Agent Skills</text>
+    <text x="538" y="47" font-size="13" fill="#1B1917">Claude 自行搜尋檔案</text>
+    <text x="538" y="67" font-size="13" fill="#1B1917">逐層讀取，漸進式揭露</text>
+
+    <rect x="780" y="0" width="148" height="80" rx="10" fill="#EEF2FF" stroke="#3730A3" stroke-opacity="0.35"/>
+    <text x="854" y="35" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">讓模型自己</text>
+    <text x="854" y="57" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">建立 context</text>
+  </g>
+
+  <!-- 第 4 列：使用說明 -->
+  <g transform="translate(0 376)">
+    <rect x="32" y="0" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <circle cx="62" cy="40" r="14" fill="#C96442"/>
+    <text x="62" y="45" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="88" y="37" font-size="16" font-weight="700" fill="#1B1917">使用說明</text>
+    <text x="88" y="57" font-size="12" fill="#545049">回答自身用法</text>
+
+    <rect x="212" y="0" width="268" height="80" rx="10" fill="#FAEAE2" stroke="#C96442" stroke-opacity="0.45"/>
+    <text x="230" y="25" font-size="15" font-weight="700" fill="#C96442">塞進提示詞或只給連結</text>
+    <text x="230" y="47" font-size="13" fill="#1B1917">全部放入：context rot</text>
+    <text x="230" y="67" font-size="13" fill="#1B1917">只給連結：載入過多內容</text>
+
+    <path d="M487 40H507" stroke="#545049" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M504 34L513 40L504 46Z" fill="#545049"/>
+
+    <rect x="520" y="0" width="248" height="80" rx="10" fill="#E6F6F1" stroke="#0F6B58" stroke-opacity="0.45"/>
+    <text x="538" y="25" font-size="15" font-weight="700" fill="#0F6B58">Claude Code Guide</text>
+    <text x="538" y="47" font-size="13" fill="#1B1917">專屬 subagent 搜尋文件</text>
+    <text x="538" y="67" font-size="13" fill="#1B1917">只回傳答案，主線保持乾淨</text>
+
+    <rect x="780" y="0" width="148" height="80" rx="10" fill="#EEF2FF" stroke="#3730A3" stroke-opacity="0.35"/>
+    <text x="854" y="35" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">不增加工具</text>
+    <text x="854" y="57" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">也能擴充能力</text>
+  </g>
+
+  <!-- 底部總結 -->
+  <rect x="32" y="472" width="896" height="48" rx="12" fill="#C96442"/>
+  <rect x="48" y="483" width="92" height="26" rx="13" fill="#FFFFFF"/>
+  <text x="94" y="501" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">一句話核心</text>
+  <text x="534" y="502" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">工具要貼合模型能力：細讀輸出、頻繁實驗，並隨模型進步持續汰換</text>
+</svg>

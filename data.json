@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-16T09:09:51+08:00",
+  "last_synced_at": "2026-12-16T14:20:57+08:00",
   "rss_url": "https://claude.com/changelog/rss.xml",
   "tracked_since": "2026-12-04",
   "items": [
@@ -62,6 +62,26 @@
       "plans": "原文未標示方案限制。依內容推斷，適用於在 Claude Desktop 中使用 Claude Code SSH session 的使用者，以及負責遠端機器或組織政策的管理員。\n• 看到 `Blocked by policy` 或組織設定相關訊息時，應將訊息與「SSH for administrators」文件連結交給組織管理員。\n• 組織若透過 Amazon Bedrock 等第三方供應商執行 Desktop，部分原因與步驟不同，需另外參考 third-party SSH guide。",
       "setup": "本文為疑難排解文件，無需啟用。建議依下列順序處理：\n1. 查看錯誤：點選錯誤卡片的 **View details**，或 **Test connection** 按鈕下方的 **Technical details**，再以訊息標題搜尋官方頁面。\n2. 終端機驗證：以連線設定中的值執行 `ssh -v -i <key> -p <port> <host>`。Windows 請用 PowerShell，因為 Desktop 不使用 Git Bash 或 WSL 的 `ssh`。\n3. 調整逾時：在本機 `~/.ssh/config` 的對應 `Host` 項目設定 `ConnectTimeout`（範例為 120），並置於設有同一參數的 `Host *` 之前，接著重新啟動 Desktop。\n4. 修正 jump host：改用 `ProxyJump <jump host>`，或將 `ProxyCommand` 寫成 `ssh -W %h:%p <jump host>`。\n5. Windows：若從 Microsoft Store 安裝 Desktop，請改用 Desktop 頁面的下載版本；以 `ssh -V` 確認為 `OpenSSH_for_Windows_` 9.4 以上，再重新啟動 Desktop。\n6. Proxy／CA：在 Linux 遠端機器的 `~/.claude/settings.json` 的 `env` 加入 `HTTPS_PROXY`、`NODE_EXTRA_CA_CERTS`，並保留既有設定。若仍失敗，執行 `ssh <host> env` 檢查是否有其他檔案設定了相同變數。\n7. MCP server：輸入 `/mcp` 查看狀態。需要瀏覽器登入時，可在遠端執行 `npx mcp-remote <URL>` 取得授權連結，完成後選 **Reconnect**。\n8. 外掛 hooks：依訊息指示處理，或在遠端機器安裝該外掛；組織提供的外掛或用於阻擋操作的 hook，應請管理員直接在遠端機器定義。\n\n若仍無法解決，請取得 Desktop 的記錄檔，連同完整錯誤訊息交給遠端機器管理員。註：所提供的原文在外掛 hooks 段落中途截斷，後續步驟請以官方頁面為準。",
       "url": "https://code.claude.com/docs/en/desktop-ssh-troubleshooting"
+    },
+    {
+      "id": "2026-12-15-design-and-slides-desktop-3p-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-15",
+      "title": "Design and Slides are now generally available in Claude Desktop on 3P",
+      "status": "GA",
+      "tags": [
+        "Design",
+        "Slides",
+        "Claude Desktop on 3P",
+        "Artifacts",
+        "Design systems",
+        "Admin controls"
+      ],
+      "summary": "Design 與 Slides 已在 Claude Desktop on third-party (3P) 正式全面開放（GA），使用者可直接請 Claude 產出簡報或 wireframe 等設計稿，並在 artifact 中編輯成果。組織也能為 Claude 提供 design system，讓設計稿與簡報遵循品牌規範。",
+      "mechanism": "• 互動流程：使用者向 Claude 提出簡報或設計需求，Claude 產出成果後，可直接在 artifact 內編輯。\n• 功能相依：管理員需先開啟 Artifacts，再開啟 Design、Slides 或兩者，因此可依需求只開放其中一項。\n• Design system：本質是一個資料夾，內含品牌的色彩、字體、標誌與規則，供 Claude 產出設計稿與簡報時遵循。\n• 共享方式：管理員可將 design system 以 plugin 形式分享給整個組織，使用者也可自行新增。\n• 影響範圍：本次公告針對 Claude Desktop 的 3P 環境；原文未說明用量限制、支援的匯出格式或支援的模型。",
+      "plans": "適用於使用 Claude Desktop on third-party (3P) 的組織，官方分類的對象部門為 IT and admins。原文未列出特定方案名稱；由於設定位於 Enterprise Admin Console，推斷主要對象為由管理員集中管理 3P 部署的企業組織，實際資格請以官方文件為準。",
+      "setup": "需由管理員手動開啟：\n1. 在 Enterprise Admin Console 前往 Organization settings > Desktop 3P > Capabilities。\n2. 先開啟 Artifacts。\n3. 再依需求開啟 Design、Slides 或兩者。\n\nDesign system 設定（選用）：管理員可將其以 plugin 形式分享給組織；使用者可在 Settings > Design systems 自行新增。\n\n官方文件：https://claude.com/docs/third-party/claude-desktop/design-and-slides",
+      "url": "https://claude.com/changelog/design-and-slides-desktop-3p-generally-available"
     },
     {
       "id": "2026-12-15-voice-conversations-in-claude-code",
@@ -479,23 +499,6 @@
       "url": "https://claude.com/changelog/accept-artifact-invites-existing-account"
     },
     {
-      "id": "2026-12-10-claude-duet-out-of-research-preview",
-      "date": "2026-12-10",
-      "title": "Claude Duet is out of research preview",
-      "status": "GA",
-      "tags": [
-        "Claude Duet",
-        "Claude",
-        "Agents",
-        "Team"
-      ],
-      "summary": "主動式 AI 助理 Claude Duet 正式結束研究預覽並取消候補名單，能主動巡檢已連結的電子郵件與行事曆等工具、無須等待指令便協助處理日常事務。",
-      "mechanism": "正式版強化四大面向：獨立完成更多任務、降低不必要的中斷打擾、更深度整合其他 Claude 產品，以及更透明地呈現運作過程。面對寄信或消費等關鍵操作時會先向使用者確認，但針對已排程的例行任務則會自動執行。",
-      "plans": "Pro / Max / Ultra 與 Team 方案使用者，支援 iOS、Android、Mac 與網頁版（暫不支援 EEA 歐洲經濟區、英國與瑞士）。",
-      "setup": "個人訂閱者即日起可直接使用；Team 方案預計於 2026 年 12 月 17 日預設開啟，組織 Owner 可提前手動啟用或選擇維持關閉。",
-      "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
-    },
-    {
       "id": "2026-12-10-desktop-sharepoint-onenote",
       "date": "2026-12-10",
       "title": "SharePoint lists and OneNote now in Claude Desktop on third-party (3P)",
@@ -547,6 +550,23 @@
       "plans": "符合資格的 Claude Enterprise 組織（Beta）。",
       "setup": "先由組織 Owner 在 claude.ai 後台建立標籤鍵（例如 cost code），再透過 Admin API 進行值維護與專案標記串接。",
       "url": "https://claude.com/changelog/project-tags-admin-api-beta"
+    },
+    {
+      "id": "2026-12-10-claude-duet-out-of-research-preview",
+      "date": "2026-12-10",
+      "title": "Claude Duet is out of research preview",
+      "status": "GA",
+      "tags": [
+        "Claude Duet",
+        "Claude",
+        "Agents",
+        "Team"
+      ],
+      "summary": "主動式 AI 助理 Claude Duet 正式結束研究預覽並取消候補名單，能主動巡檢已連結的電子郵件與行事曆等工具、無須等待指令便協助處理日常事務。",
+      "mechanism": "正式版強化四大面向：獨立完成更多任務、降低不必要的中斷打擾、更深度整合其他 Claude 產品，以及更透明地呈現運作過程。面對寄信或消費等關鍵操作時會先向使用者確認，但針對已排程的例行任務則會自動執行。",
+      "plans": "Pro / Max / Ultra 與 Team 方案使用者，支援 iOS、Android、Mac 與網頁版（暫不支援 EEA 歐洲經濟區、英國與瑞士）。",
+      "setup": "個人訂閱者即日起可直接使用；Team 方案預計於 2026 年 12 月 17 日預設開啟，組織 Owner 可提前手動啟用或選擇維持關閉。",
+      "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
     },
     {
       "id": "2026-12-10-new-menu-in-organization-settings",
@@ -1560,6 +1580,54 @@
       "category": "Playbooks",
       "diagram": "./assets/diagrams/using-claude-code-the-unreasonable-effectiveness-of-html.svg",
       "translation_path": "./guides/using-claude-code-the-unreasonable-effectiveness-of-html.md"
+    },
+    {
+      "id": "claude-dev-lessons-from-building-claude-code-prompt-caching-is-everything",
+      "source": "claude-dev-blog",
+      "date": "2026-04-30",
+      "title": "Lessons from building Claude Code: Prompt caching is everything",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Engineering",
+        "Claude Code",
+        "Prompt caching",
+        "Compaction",
+        "Tool search"
+      ],
+      "summary": "Claude Code 團隊的 Thariq Shihipar 分享大規模最佳化 prompt caching 的實戰經驗：整個 harness 都圍繞快取設計，以降低長時間運行 agent 的延遲與成本，並支撐訂閱方案更寬裕的 rate limits。文章說明如何安排 prompt 順序、以訊息傳遞更新、避免中途更換模型或工具，以及在 Compaction 時沿用既有快取。團隊也對快取命中率設定告警，過低時會宣告 SEV。",
+      "mechanism": "【前綴比對】API 會快取從請求開頭到每個 `cache_control` 斷點的內容，前綴中任何變動都會使其後的快取失效，因此應「靜態在前、動態在後」。Claude Code 的順序為：\n1. 靜態 system prompt 與工具（全域快取）\n2. CLAUDE.md（專案內快取）\n3. Session context（session 內快取）\n4. 對話訊息\n\n曾破壞快取的原因包括：在靜態 system prompt 放入詳細時間戳記、工具定義順序不固定，以及更新工具參數（例如 Agent tool 可呼叫的 agent 清單）。\n\n【以訊息更新】時間或檔案內容變動時，不修改 system prompt，而是在下一則使用者訊息或工具結果中加入 `<system-reminder>`。\n\n【不中途換模型】快取依模型各自獨立。與 Opus 對話達 100k tokens 後，為簡單問題改用 Haiku 反而更貴，因為必須重建快取。需要換模型時，應透過 subagent 並由 Opus 準備交接訊息，例如使用 Haiku 的 Explore agents。\n\n【不中途增減工具】工具屬於快取前綴，增減會讓整段對話的快取失效。\n- Plan Mode：始終保留所有工具，以 EnterPlanMode 與 ExitPlanMode 工具表達狀態轉換，模型也能自主進入 Plan Mode。\n- Tool search：以 `defer_loading: true` 傳送僅含工具名稱的輕量 stub，模型選用時才載入完整 schema。\n\n【Cache-safe forking】若 Compaction 採用不同的 system prompt 且不附工具，前綴從第一個 token 就不同，整段對話須以未快取的輸入費率計價。Claude Code 改為沿用父對話完全相同的 system prompt、context、工具定義與訊息，僅在最後附加壓縮指令；圖說指出快取命中的價格為十分之一，摘要約 20k tokens。代價是須預留「compaction buffer」，容納壓縮指令與摘要輸出。",
+      "plans": "原文未限定適用方案。依內容推斷，主要對象是使用 Claude API 自行打造 agent 的開發者與架構師；Claude Code 使用者則可藉此了解其快取設計。文中提到，高快取命中率有助於為訂閱方案提供更寬裕的 rate limits，但未列出個別方案名稱。",
+      "setup": "本文為工程實務指南，並非需要啟用的新功能；文中所述做法已用於 Claude Code。自行開發 agent 時，可依下列方向檢視：\n1. 將靜態 system prompt 與工具放在最前面、對話訊息放在最後，並設定 `cache_control` 斷點。\n2. 固定工具定義的順序與參數，避免在靜態前綴放入時間戳記等動態內容。\n3. 以訊息傳遞狀態更新，不修改 system prompt。\n4. 對話中途不更換模型或工具集；需要其他模型時使用 subagent，工具過多時採用 `defer_loading` 或 API 的 tool search tool。\n5. 執行壓縮、摘要或 skill 等分支運算時，沿用父對話的相同前綴；也可直接使用 API 內建的 compaction。\n6. 比照 uptime 監控快取命中率並設定告警，將快取失效視為事故處理。\n\n參考文件：\n- Tool search tool：https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool\n- Compaction：https://platform.claude.com/docs/en/build-with-claude/compaction",
+      "url": "https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/",
+      "author": "Thariq Shihipar",
+      "category": "Engineering",
+      "diagram": "./assets/diagrams/lessons-from-building-claude-code-prompt-caching-is-everything.svg",
+      "translation_path": "./guides/lessons-from-building-claude-code-prompt-caching-is-everything.md"
+    },
+    {
+      "id": "claude-dev-seeing-like-an-agent",
+      "source": "claude-dev-blog",
+      "date": "2026-04-10",
+      "title": "Seeing like an agent: how we design tools in Claude Code",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Agents",
+        "Claude Code",
+        "Tool design",
+        "AskUserQuestion",
+        "Progressive disclosure"
+      ],
+      "summary": "Claude Code 團隊成員 Thariq Shihipar 分享打造 agent harness 時的工具設計心法：站在模型的角度思考，提供符合其能力的工具，並判斷何時該新增、汰換或移除。文章以 AskUserQuestion、從 TodoWrite 到 Task tool 的演進、從 RAG 到 Grep 的搜尋介面，以及 Claude Code Guide subagent 為例，說明如何降低提問摩擦、避免舊工具限制新模型，並在不增加工具的前提下擴充能力。",
+      "mechanism": "1. **提問機制（elicitation）歷經三次嘗試**\n- 在 ExitPlanTool 加入問題陣列參數：同時要求計畫與針對計畫的問題，讓 Claude 混淆，也無法處理使用者回答與計畫衝突的情況。\n- 改用特製 markdown 輸出格式再解析成 UI：Claude 通常能產生，但不夠可靠，會多加句子、漏掉選項或放棄結構。\n- 獨立的 AskUserQuestion 工具：Claude 可隨時呼叫，並特別提示它在 plan mode 使用；觸發後以 modal 顯示問題，並暫停 agent loop 直到使用者回答。結構化輸出有助於確保提供多個選項，也能在 Agent SDK 或 skills 中組合運用。\n\n2. **從 Todos 到 Tasks**\n- 早期以 TodoWrite 搭配每 5 回合一次的 system reminder，避免 Claude 忘記目標。\n- 模型進步後，提醒反而讓 Claude 拘泥於清單而不願調整方向；Opus 4.5 更擅長使用 subagents，也帶來共用清單的協調問題。\n- 因此改用 Task tool，支援相依關係、跨 subagent 共享更新，且模型可修改或刪除任務。\n\n3. **搜尋介面**\n- 內部初版採用 RAG 向量資料庫，快速且強大，但需要索引與設定，在不同環境中可能不穩定，而且 context 是「被給予」而非由 Claude 自行尋找。\n- 改為提供 Grep 工具，讓 Claude 自行搜尋檔案並建立 context；Agent Skills 再將 progressive disclosure 正式化，可遞迴讀取 skill 檔案所參照的其他檔案。\n\n4. **Claude Code Guide subagent**\n- Claude Code 目前約有 20 個工具，新增門檻很高，因為每個工具都會讓模型多一個需要思考的選項。\n- 若把使用說明全放進 system prompt，會造成 context rot；只提供文件連結，則會載入大量文件內容。\n- 最終由專屬 subagent 在自己的 context 中搜尋文件，只回傳答案，讓主 agent 的 context 保持乾淨。\n\n**限制**：作者坦言此做法並不完美，Claude 被問到如何設定自身時仍可能混淆；工具設計也高度取決於模型、agent 目標與執行環境，沒有固定公式。",
+      "plans": "原文未標示適用方案或帳號類型。依內容推斷，主要對象為使用 Claude API、Agent SDK 或 Skills 建構 agent 的開發者與架構師，以及想了解 Claude Code 工具設計脈絡的使用者。",
+      "setup": "本文為工程實務文章，無須啟用或遷移，原文也未提供設定路徑或指令。可套用於自家 agent 的做法：\n- **依模型能力設計工具**：仔細閱讀模型輸出並頻繁實驗，確認模型理解如何呼叫工具。\n- **需要結構化提問時**：優先考慮獨立工具，而非依賴輸出格式約定；使用 Agent SDK 或 skills 時可運用 AskUserQuestion。\n- **定期重新檢視既有工具與提醒**：模型升級後，確認舊有設計是否已成為限制，並盡量只支援少數能力相近的模型。\n- **新增工具前先評估替代方案**：考慮以 skills、可搜尋的文件或 subagent 實現 progressive disclosure。\n- **讓 agent 自行建立 context**：提供 Grep 等搜尋工具，而非只預先塞入檢索結果。",
+      "url": "https://claude.dev/blog/seeing-like-an-agent/",
+      "author": "Thariq Shihipar",
+      "category": "Agents",
+      "diagram": "./assets/diagrams/seeing-like-an-agent.svg",
+      "translation_path": "./guides/seeing-like-an-agent.md"
     }
   ]
 }
