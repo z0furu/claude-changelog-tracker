@@ -1137,11 +1137,17 @@
       box-shadow: var(--shadow-xs);
       transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
       overflow: hidden;
+      scroll-margin-top: 84px;
     }
 
     .card:hover {
       border-color: var(--border-strong);
       box-shadow: var(--shadow-md);
+    }
+
+    .card.deep-linked {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), var(--shadow-md);
     }
 
     .card-header {
@@ -1150,7 +1156,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      user-select: none;
     }
 
     .card-meta-row {
@@ -1158,6 +1163,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      user-select: none;
     }
 
     .card-badges {
@@ -1327,6 +1333,8 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     .reader-head-sub {
@@ -1430,7 +1438,8 @@
       flex-shrink: 0;
     }
 
-    .ext-icon-link {
+    .ext-icon-link,
+    .share-icon-btn {
       width: 28px;
       height: 28px;
       border-radius: 8px;
@@ -1439,14 +1448,23 @@
       color: var(--text-muted);
       display: grid;
       place-items: center;
+      cursor: pointer;
+      padding: 0;
       transition: all 0.15s ease;
     }
 
-    .ext-icon-link:hover {
+    .ext-icon-link:hover,
+    .share-icon-btn:hover {
       background: var(--bg-accent-soft);
       border-color: color-mix(in srgb, var(--accent) 40%, transparent);
       color: var(--accent);
       text-decoration: none;
+    }
+
+    .share-icon-btn.copied {
+      background: var(--st-ga-bg);
+      border-color: var(--st-ga-bd);
+      color: var(--st-ga-fg);
     }
 
     .chevron-btn {
@@ -1475,6 +1493,9 @@
       font-weight: 600;
       line-height: 1.34;
       color: var(--text-primary);
+      user-select: text;
+      -webkit-user-select: text;
+      cursor: text;
     }
 
     .card-preview {
@@ -1486,6 +1507,9 @@
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      user-select: text;
+      -webkit-user-select: text;
+      cursor: text;
     }
 
     .card.expanded .card-preview {
@@ -1580,6 +1604,41 @@
       color: var(--accent);
     }
 
+    .card-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .share-card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .share-card-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--bg-accent-soft);
+    }
+
+    .share-card-btn.copied {
+      border-color: var(--st-ga-bd);
+      background: var(--st-ga-bg);
+      color: var(--st-ga-fg);
+    }
+
     .read-original-btn {
       display: inline-flex;
       align-items: center;
@@ -1597,6 +1656,73 @@
       background: var(--accent);
       color: var(--accent-ink);
       text-decoration: none;
+    }
+
+    /* Share Toast */
+    .shared-focus-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: var(--bg-accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+    }
+
+    .shared-focus-banner-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .shared-focus-exit-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      background: var(--bg-surface);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .shared-focus-exit-btn:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 120;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #1f1e1c;
+      color: #faf8f4;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     /* Empty / Loading / Error States */
@@ -1720,6 +1846,9 @@
       .detail-grid { grid-template-columns: 1fr; gap: 10px; }
       .modal-overlay { padding: 0; align-items: flex-end; }
       .reader-modal { width: 100%; max-height: 92vh; border-radius: 20px 20px 0 0; }
+      .reader-head { padding: 12px 14px; gap: 8px; }
+      #readerShareBtn { padding: 6px 8px; }
+      #readerShareBtn span { display: none; }
       .reader-body { padding: 18px 16px 32px; font-size: 0.93rem; }
       .lightbox-box { border-radius: 16px 16px 0 0; max-height: 88vh; }
     }
@@ -1879,6 +2008,10 @@
           <div class="reader-head-sub" id="readerMeta"></div>
         </div>
         <div class="reader-head-actions">
+          <button type="button" class="share-card-btn" id="readerShareBtn" title="複製全文翻譯分享連結">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>分享全文</span>
+          </button>
           <a class="read-original-btn" id="readerOrigLink" href="#" target="_blank" rel="noopener noreferrer">原文 ↗</a>
           <button type="button" class="icon-btn" id="closeReaderBtn" aria-label="關閉閱讀器" style="width:34px;height:34px;padding:0;">✕</button>
         </div>
@@ -1894,6 +2027,9 @@
       <img id="lightboxImg" src="" alt="一張圖看懂" />
     </div>
   </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
   <footer class="site-footer">
     <div>
@@ -1942,6 +2078,8 @@
         showEmptyDays: true,
         showAllTags: false,
         filterPanelOpen: false,
+        activeReaderItemId: null,
+        sharedItemId: null,
       };
 
       const el = {
@@ -1979,12 +2117,14 @@
         readerOverlay: document.getElementById("readerOverlay"),
         readerTitle: document.getElementById("readerTitle"),
         readerMeta: document.getElementById("readerMeta"),
+        readerShareBtn: document.getElementById("readerShareBtn"),
         readerOrigLink: document.getElementById("readerOrigLink"),
         readerBody: document.getElementById("readerBody"),
         closeReaderBtn: document.getElementById("closeReaderBtn"),
         lightboxOverlay: document.getElementById("lightboxOverlay"),
         lightboxImg: document.getElementById("lightboxImg"),
         closeLightboxBtn: document.getElementById("closeLightboxBtn"),
+        toastBanner: document.getElementById("toastBanner"),
       };
 
       function getItemSource(item) {
@@ -2169,13 +2309,165 @@
         return out.join("\n");
       }
 
-      async function openTranslationReader(item) {
+      /* ---------- Shareable Deep Links & Toast ---------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!el.toastBanner) return;
+        el.toastBanner.textContent = msg;
+        el.toastBanner.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toastBanner.classList.remove("show");
+        }, 2200);
+      }
+
+      function buildShareUrl(itemId, view) {
+        const url = new URL(window.location.href);
+        url.hash = "";
+        url.search = "";
+        if (itemId) {
+          url.searchParams.set("item", itemId);
+          if (view === "reader") {
+            url.searchParams.set("view", "reader");
+          }
+        }
+        return url.toString();
+      }
+
+      function syncUrlState(itemId, view, options = {}) {
+        try {
+          const url = new URL(window.location.href);
+          url.hash = "";
+          if (itemId) {
+            url.searchParams.set("item", itemId);
+            if (view === "reader") url.searchParams.set("view", "reader");
+            else url.searchParams.delete("view");
+          } else {
+            url.searchParams.delete("item");
+            url.searchParams.delete("view");
+          }
+          const next = url.pathname + url.search;
+          const cur = window.location.pathname + window.location.search;
+          if (next === cur) return;
+          if (options.push) window.history.pushState({ itemId, view: view || null }, "", next);
+          else window.history.replaceState({ itemId, view: view || null }, "", next);
+        } catch (_) {
+          // Ignore on file:// origins where history API may be restricted
+        }
+      }
+
+      async function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {
+            // Fall through to legacy textarea copy
+          }
+        }
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function copyShareLink(itemId, view, triggerBtn) {
+        const shareUrl = buildShareUrl(itemId, view);
+        syncUrlState(itemId, view);
+        const ok = await copyTextToClipboard(shareUrl);
+        if (triggerBtn) {
+          triggerBtn.classList.add("copied");
+          setTimeout(() => triggerBtn.classList.remove("copied"), 1600);
+        }
+        if (ok) {
+          showToast(view === "reader" ? "已複製全文翻譯分享連結 ✓" : "已複製文章分享連結 ✓");
+        } else {
+          showToast("已更新網址列，可直接複製分享連結");
+        }
+      }
+
+      function parseDeepLink() {
+        const params = new URLSearchParams(window.location.search);
+        let itemId = params.get("item") || "";
+        let view = params.get("view") || "";
+        if (!itemId && window.location.hash) {
+          const hm = window.location.hash.match(/^#?item=([^&]+)/);
+          if (hm) itemId = decodeURIComponent(hm[1]);
+        }
+        return { itemId: itemId.trim(), view: view.trim() };
+      }
+
+      function exitSharedFocusMode(options = {}) {
+        if (!state.sharedItemId) return;
+        state.sharedItemId = null;
+        if (options.syncUrl !== false) {
+          syncUrlState(null, null);
+        }
+      }
+
+      function applyDeepLink(options = {}) {
+        const { itemId, view } = parseDeepLink();
+        if (!itemId) {
+          if (options.fromPopstate) {
+            if (el.readerOverlay.classList.contains("open")) {
+              closeTranslationReader({ syncUrl: false });
+            }
+            if (state.sharedItemId) {
+              state.sharedItemId = null;
+              renderAll();
+            }
+          }
+          return false;
+        }
+        const target = state.items.find((i) => i.id === itemId);
+        if (!target) return false;
+
+        // Focus directly on the shared article at the top of the feed (no searching or scrolling needed)
+        state.sharedItemId = target.id;
+        state.selectedSource = getItemSource(target);
+        state.search = "";
+        state.selectedDay = null;
+        state.dateFrom = "";
+        state.dateTo = "";
+        state.selectedStatuses.clear();
+        state.selectedTags.clear();
+        el.searchInput.value = "";
+        el.searchClearBtn.classList.remove("visible");
+        el.dateFromInput.value = "";
+        el.dateToInput.value = "";
+        state.expandedIds.clear();
+        state.expandedIds.add(target.id);
+        renderAll();
+
+        if (view === "reader" && target.translation_path) {
+          openTranslationReader(target, { syncUrl: false });
+        } else if (options.fromPopstate && el.readerOverlay.classList.contains("open")) {
+          closeTranslationReader({ syncUrl: false });
+        }
+        return true;
+      }
+
+      async function openTranslationReader(item, options = {}) {
+        state.activeReaderItemId = item.id;
         el.readerTitle.textContent = item.title;
         el.readerMeta.textContent = [item.date, item.author, item.category].filter(Boolean).join(" ・ ");
         el.readerOrigLink.href = item.url;
         el.readerBody.innerHTML = "<p>正在載入完整繁體中文翻譯...</p>";
         el.readerOverlay.classList.add("open");
         document.body.style.overflow = "hidden";
+        if (options.syncUrl !== false) {
+          syncUrlState(item.id, "reader", { push: true });
+        }
 
         try {
           let md = guideCache.get(item.translation_path);
@@ -2195,10 +2487,15 @@
         }
       }
 
-      function closeTranslationReader() {
+      function closeTranslationReader(options = {}) {
+        const closedId = state.activeReaderItemId;
+        state.activeReaderItemId = null;
         el.readerOverlay.classList.remove("open");
         if (!el.lightboxOverlay.classList.contains("open")) {
           document.body.style.overflow = "";
+        }
+        if (options.syncUrl !== false && closedId) {
+          syncUrlState(state.expandedIds.has(closedId) ? closedId : null, null);
         }
       }
 
@@ -2266,6 +2563,10 @@
       }
 
       function getFilteredItems() {
+        if (state.sharedItemId) {
+          const hit = state.items.find((i) => i.id === state.sharedItemId);
+          if (hit) return [hit];
+        }
         const q = state.search.trim().toLowerCase();
         return getSourceScopedItems().filter((item) => {
           if (state.selectedDay && item.date !== state.selectedDay) return false;
@@ -2539,6 +2840,17 @@
         }
 
         let html = "";
+        if (state.sharedItemId) {
+          html += `
+            <div class="shared-focus-banner">
+              <span class="shared-focus-banner-text">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span>正在檢視分享文章</span>
+              </span>
+              <button type="button" class="shared-focus-exit-btn" id="exitSharedViewBtn">查看全部 ${state.items.length} 則更新</button>
+            </div>
+          `;
+        }
         for (const [day, list] of groups.entries()) {
           html += `
             <section class="date-section" data-section-date="${escapeHtml(day)}">
@@ -2603,6 +2915,15 @@
                   ${authorHtml}
                 </div>
                 <div class="card-actions-right">
+                  <button
+                    type="button"
+                    class="share-icon-btn"
+                    data-share-item="${escapeHtml(item.id)}"
+                    title="複製這篇文章的分享連結"
+                    aria-label="複製這篇文章的分享連結"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  </button>
                   <a
                     class="ext-icon-link"
                     href="${escapeHtml(item.url)}"
@@ -2645,10 +2966,16 @@
               </div>
               <div class="card-footer-row">
                 <div class="card-tags-footer">${tagsHtml}</div>
-                <a class="read-original-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
-                  閱讀官方原文
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
+                <div class="card-footer-actions">
+                  <button type="button" class="share-card-btn" data-share-item="${escapeHtml(item.id)}">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <span>複製分享連結</span>
+                  </button>
+                  <a class="read-original-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                    閱讀官方原文
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
               </div>
             </div>
           </article>
@@ -2715,6 +3042,7 @@
         el.timelineContainer.addEventListener("click", (e) => {
           const btn = e.target.closest("button[data-day]");
           if (!btn) return;
+          exitSharedFocusMode();
           const day = btn.getAttribute("data-day");
           state.selectedDay = day || null;
           if (state.selectedDay) {
@@ -2731,6 +3059,7 @@
         el.sourceBar.addEventListener("click", (e) => {
           const btn = e.target.closest("button[data-source]");
           if (!btn) return;
+          exitSharedFocusMode();
           const nextSource = btn.getAttribute("data-source") || "all";
           state.selectedSource = nextSource;
           renderAll();
@@ -2741,6 +3070,7 @@
         });
 
         el.searchInput.addEventListener("input", (e) => {
+          exitSharedFocusMode();
           state.search = e.target.value;
           el.searchClearBtn.classList.toggle("visible", state.search.length > 0);
           renderAll();
@@ -2824,10 +3154,25 @@
 
         el.feedContainer.addEventListener("click", (e) => {
           if (e.target.closest("#emptyResetBtn")) {
+            exitSharedFocusMode();
             resetAllFilters();
             return;
           }
+          if (e.target.closest("#exitSharedViewBtn")) {
+            exitSharedFocusMode();
+            state.selectedSource = "all";
+            renderAll();
+            return;
+          }
           if (e.target.closest("a.ext-icon-link, a.read-original-btn")) return;
+
+          const shareBtn = e.target.closest("button[data-share-item]");
+          if (shareBtn) {
+            e.stopPropagation();
+            const id = shareBtn.getAttribute("data-share-item");
+            if (id) copyShareLink(id, null, shareBtn);
+            return;
+          }
 
           const readerBtn = e.target.closest("button[data-open-reader]");
           if (readerBtn) {
@@ -2860,16 +3205,23 @@
 
           const header = e.target.closest(".card-header");
           if (!header) return;
+          // Do not toggle expand/collapse when the user is selecting text to copy
+          const selectedText = window.getSelection ? window.getSelection().toString().trim() : "";
+          if (selectedText) return;
           const card = header.closest(".card");
           const id = card.getAttribute("data-card-id");
           if (state.expandedIds.has(id)) {
             state.expandedIds.delete(id);
             card.classList.remove("expanded");
             header.setAttribute("aria-expanded", "false");
+            if (parseDeepLink().itemId === id) {
+              syncUrlState(null, null);
+            }
           } else {
             state.expandedIds.add(id);
             card.classList.add("expanded");
             header.setAttribute("aria-expanded", "true");
+            syncUrlState(id, null);
           }
           renderResultsMeta(getFilteredItems());
         });
@@ -2882,7 +3234,12 @@
           header.click();
         });
 
-        el.closeReaderBtn.addEventListener("click", closeTranslationReader);
+        el.readerShareBtn.addEventListener("click", () => {
+          if (state.activeReaderItemId) {
+            copyShareLink(state.activeReaderItemId, "reader", el.readerShareBtn);
+          }
+        });
+        el.closeReaderBtn.addEventListener("click", () => closeTranslationReader());
         el.readerOverlay.addEventListener("click", (e) => {
           if (e.target === el.readerOverlay) closeTranslationReader();
           const zoomBtn = e.target.closest("button[data-zoom-diagram]");
@@ -2898,6 +3255,10 @@
         el.closeLightboxBtn.addEventListener("click", closeDiagramLightbox);
         el.lightboxOverlay.addEventListener("click", (e) => {
           if (e.target === el.lightboxOverlay) closeDiagramLightbox();
+        });
+
+        window.addEventListener("popstate", () => {
+          applyDeepLink({ fromPopstate: true, instant: true });
         });
 
         document.addEventListener("keydown", (e) => {
@@ -2925,12 +3286,13 @@
           el.heroTotalCount.textContent = String(state.items.length);
           el.rssFooterLink.href = state.rssUrl;
 
-          // Keep cards collapsed on mobile for ultra-clean first fold, expand 1st on desktop
-          if (window.innerWidth > 680 && state.items.length > 0) {
-            state.expandedIds.add(state.items[0].id);
+          if (!applyDeepLink({ instant: true })) {
+            // Keep cards collapsed on mobile for ultra-clean first fold, expand 1st on desktop
+            if (window.innerWidth > 680 && state.items.length > 0) {
+              state.expandedIds.add(state.items[0].id);
+            }
+            renderAll();
           }
-
-          renderAll();
         } catch (err) {
           console.error("Failed to load data.json:", err);
           el.lastSyncedText.textContent = "讀取失敗";
