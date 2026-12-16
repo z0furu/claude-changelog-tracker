@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#C96442"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="32" y="22" width="6" height="48" rx="3" fill="#C96442"/>
+  <text x="50" y="44" font-size="24" font-weight="700" fill="#1B1917">Claude Code 的 effort 該怎麼選？</text>
+  <text x="50" y="67" font-size="14" fill="#545049">effort 主要調節：驗證多少、測多少邊界案例、自主判斷到什麼程度</text>
+
+  <!-- Low -->
+  <rect x="32" y="86" width="212" height="156" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="48" y="102" width="68" height="28" rx="14" fill="#E6F6F1"/>
+  <text x="82" y="121" font-size="15" font-weight="700" fill="#0F6B58" text-anchor="middle">Low</text>
+  <rect x="178" y="120" width="9" height="10" rx="2" fill="#0F6B58"/>
+  <rect x="191" y="114" width="9" height="16" rx="2" fill="#E6DFD3"/>
+  <rect x="204" y="108" width="9" height="22" rx="2" fill="#E6DFD3"/>
+  <rect x="217" y="102" width="9" height="28" rx="2" fill="#E6DFD3"/>
+  <text x="48" y="160" font-size="16" font-weight="700" fill="#1B1917">快速回應、人在旁</text>
+  <text x="48" y="188" font-size="13" fill="#545049">腦力激盪、畫草圖</text>
+  <text x="48" y="210" font-size="13" fill="#545049">簡單修改</text>
+
+  <!-- Medium -->
+  <rect x="260" y="86" width="212" height="156" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="276" y="102" width="84" height="28" rx="14" fill="#EEF2FF"/>
+  <text x="318" y="121" font-size="15" font-weight="700" fill="#3730A3" text-anchor="middle">Medium</text>
+  <rect x="406" y="120" width="9" height="10" rx="2" fill="#3730A3"/>
+  <rect x="419" y="114" width="9" height="16" rx="2" fill="#3730A3"/>
+  <rect x="432" y="108" width="9" height="22" rx="2" fill="#E6DFD3"/>
+  <rect x="445" y="102" width="9" height="28" rx="2" fill="#E6DFD3"/>
+  <text x="276" y="160" font-size="16" font-weight="700" fill="#1B1917">多數日常工程</text>
+  <text x="276" y="188" font-size="13" fill="#545049">一般軟體開發</text>
+  <text x="276" y="210" font-size="13" fill="#545049">新功能實作</text>
+
+  <!-- High -->
+  <rect x="488" y="86" width="212" height="156" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="504" y="102" width="68" height="28" rx="14" fill="#FAEAE2"/>
+  <text x="538" y="121" font-size="15" font-weight="700" fill="#C96442" text-anchor="middle">High</text>
+  <rect x="634" y="120" width="9" height="10" rx="2" fill="#C96442"/>
+  <rect x="647" y="114" width="9" height="16" rx="2" fill="#C96442"/>
+  <rect x="660" y="108" width="9" height="22" rx="2" fill="#C96442"/>
+  <rect x="673" y="102" width="9" height="28" rx="2" fill="#E6DFD3"/>
+  <text x="504" y="160" font-size="16" font-weight="700" fill="#1B1917">重視驗證與邊界</text>
+  <text x="504" y="188" font-size="13" fill="#545049">既有程式碼庫修錯</text>
+  <text x="504" y="210" font-size="13" fill="#545049">邊界案例多的任務</text>
+
+  <!-- Max -->
+  <rect x="716" y="86" width="212" height="156" rx="12" fill="#FFFFFF" stroke="#C96442" stroke-width="1.5"/>
+  <rect x="732" y="102" width="68" height="28" rx="14" fill="#C96442"/>
+  <text x="766" y="121" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Max</text>
+  <rect x="862" y="120" width="9" height="10" rx="2" fill="#C96442"/>
+  <rect x="875" y="114" width="9" height="16" rx="2" fill="#C96442"/>
+  <rect x="888" y="108" width="9" height="22" rx="2" fill="#C96442"/>
+  <rect x="901" y="102" width="9" height="28" rx="2" fill="#C96442"/>
+  <text x="732" y="160" font-size="16" font-weight="700" fill="#1B1917">完全自主解難題</text>
+  <text x="732" y="188" font-size="13" fill="#545049">App 端到端建置驗證</text>
+  <text x="732" y="210" font-size="13" fill="#545049">找關鍵軟體的漏洞</text>
+
+  <!-- 光譜軸 -->
+  <text x="32" y="267" font-size="13" font-weight="700" fill="#0F6B58">人員持續參與</text>
+  <line x1="124" y1="262" x2="806" y2="262" stroke="#C96442" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="352" y="251" width="256" height="22" fill="#FAF6F0"/>
+  <text x="480" y="267" font-size="13" fill="#545049" text-anchor="middle">輸入 /effort，對話中也能切換</text>
+  <text x="928" y="267" font-size="13" font-weight="700" fill="#C96442" text-anchor="end">Claude 自主判斷</text>
+
+  <!-- 開發流程 -->
+  <rect x="32" y="284" width="536" height="172" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="48" y="311" font-size="16" font-weight="700" fill="#1B1917">作者建議的功能開發流程</text>
+
+  <rect x="48" y="326" width="111" height="114" rx="10" fill="#EEF2FF"/>
+  <text x="64" y="352" font-size="16" font-weight="700" fill="#3730A3">1 訪談</text>
+  <text x="64" y="380" font-size="13" fill="#1B1917">提供規格</text>
+  <text x="64" y="402" font-size="13" fill="#1B1917">請 Claude</text>
+  <text x="64" y="424" font-size="13" fill="#1B1917">補問細節</text>
+  <line x1="161" y1="383" x2="176" y2="383" stroke="#C96442" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="179" y="326" width="111" height="114" rx="10" fill="#E6F6F1"/>
+  <text x="195" y="352" font-size="16" font-weight="700" fill="#0F6B58">2 實作</text>
+  <text x="195" y="380" font-size="13" font-weight="700" fill="#0F6B58">low effort</text>
+  <text x="195" y="402" font-size="13" fill="#1B1917">快速做出</text>
+  <text x="195" y="424" font-size="13" fill="#1B1917">第一版</text>
+  <line x1="292" y1="383" x2="307" y2="383" stroke="#C96442" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="310" y="326" width="111" height="114" rx="10" fill="#E6F6F1"/>
+  <text x="326" y="352" font-size="16" font-weight="700" fill="#0F6B58">3 審閱</text>
+  <text x="326" y="380" font-size="13" font-weight="700" fill="#0F6B58">low effort</text>
+  <text x="326" y="402" font-size="13" fill="#1B1917">確認方向</text>
+  <text x="326" y="424" font-size="13" fill="#1B1917">視需要迭代</text>
+  <line x1="423" y1="383" x2="438" y2="383" stroke="#C96442" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="441" y="326" width="111" height="114" rx="10" fill="#FAEAE2"/>
+  <text x="457" y="352" font-size="16" font-weight="700" fill="#C96442">4 驗證</text>
+  <text x="457" y="380" font-size="13" font-weight="700" fill="#C96442">high effort</text>
+  <text x="457" y="402" font-size="13" fill="#1B1917">完整測試</text>
+  <text x="457" y="424" font-size="13" fill="#1B1917">邊界案例</text>
+
+  <!-- 數據 -->
+  <rect x="584" y="284" width="344" height="172" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="600" y="311" font-size="16" font-weight="700" fill="#1B1917">難題上，提高 effort 有差</text>
+
+  <rect x="600" y="322" width="312" height="26" rx="6" fill="#FAEAE2"/>
+  <text x="608" y="340" font-size="12" font-weight="700" fill="#1B1917">70 題整體通過率</text>
+  <text x="788" y="340" font-size="12" fill="#545049" text-anchor="end">36.6%</text>
+  <text x="804" y="340" font-size="12" fill="#C96442" text-anchor="middle">→</text>
+  <text x="820" y="340" font-size="12" font-weight="700" fill="#C96442">65.7%（max）</text>
+
+  <text x="608" y="366" font-size="12" fill="#1B1917">mvcc-lsm-compaction</text>
+  <text x="788" y="366" font-size="12" fill="#545049" text-anchor="end">0/5</text>
+  <text x="804" y="366" font-size="12" fill="#C96442" text-anchor="middle">→</text>
+  <text x="820" y="366" font-size="12" font-weight="700" fill="#C96442">4/5（xhigh）</text>
+
+  <text x="608" y="389" font-size="12" fill="#1B1917">cli-2ph-simplex</text>
+  <text x="788" y="389" font-size="12" fill="#545049" text-anchor="end">0/5</text>
+  <text x="804" y="389" font-size="12" fill="#C96442" text-anchor="middle">→</text>
+  <text x="820" y="389" font-size="12" font-weight="700" fill="#C96442">5/5（high）</text>
+
+  <text x="608" y="412" font-size="12" fill="#1B1917">gsea-proteomics</text>
+  <text x="788" y="412" font-size="12" fill="#545049" text-anchor="end">0/5</text>
+  <text x="804" y="412" font-size="12" fill="#C96442" text-anchor="middle">→</text>
+  <text x="820" y="412" font-size="12" font-weight="700" fill="#C96442">4/5（high）</text>
+
+  <text x="600" y="439" font-size="11" fill="#545049">Opus 5.5 從 low 起算；Terminal-Bench 3.0 內部執行</text>
+
+  <!-- 總結 -->
+  <rect x="32" y="470" width="896" height="52" rx="12" fill="#C96442"/>
+  <text x="480" y="492" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">先用 low effort 確認方向，再用 high effort 把關驗證</text>
+  <text x="480" y="512" font-size="13" fill="#FFFFFF" text-anchor="middle">提高 effort 能抓出更多邊界案例，但救不了方向錯誤的解法</text>
+</svg>

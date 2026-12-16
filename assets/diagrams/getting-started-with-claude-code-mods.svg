@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#C96442"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0F6B58"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="24" y="22" width="6" height="46" rx="3" fill="#C96442"/>
+  <text x="42" y="43" font-size="24" font-weight="700" fill="#1B1917">Claude Code Mods 入門：一張圖看懂</text>
+  <text x="42" y="66" font-size="13" fill="#545049">隨 plugin 發佈、在 session 內執行的 JavaScript／TypeScript hook</text>
+  <rect x="728" y="28" width="208" height="34" rx="17" fill="#E6F6F1" stroke="#0F6B58"/>
+  <text x="832" y="50" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="middle">2.1.287 以上・預設開啟</text>
+
+  <!-- 事件鏈 -->
+  <rect x="24" y="84" width="580" height="234" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="40" y="110" font-size="15" font-weight="700" fill="#1B1917">事件鏈：像 middleware 一樣串接</text>
+
+  <rect x="40" y="124" width="104" height="48" rx="8" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="92" y="145" font-size="13" font-weight="700" fill="#1B1917" text-anchor="middle">事件 e</text>
+  <text x="92" y="162" font-size="11" fill="#545049" text-anchor="middle">工具、提示、UI</text>
+
+  <rect x="188" y="124" width="104" height="48" rx="8" fill="#C96442"/>
+  <text x="240" y="145" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">你的 Hook</text>
+  <text x="240" y="162" font-size="11" fill="#FFFFFF" text-anchor="middle">on(event, …)</text>
+
+  <rect x="336" y="124" width="104" height="48" rx="8" fill="#EEF2FF" stroke="#3730A3"/>
+  <text x="388" y="145" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">其他 plugin</text>
+  <text x="388" y="162" font-size="11" fill="#545049" text-anchor="middle">依序接手</text>
+
+  <rect x="484" y="124" width="104" height="48" rx="8" fill="#E6F6F1" stroke="#0F6B58"/>
+  <text x="536" y="145" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="middle">Claude Code</text>
+  <text x="536" y="162" font-size="11" fill="#545049" text-anchor="middle">執行預設行為</text>
+
+  <g stroke="#C96442" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="148" y1="148" x2="184" y2="148"/>
+    <line x1="296" y1="148" x2="332" y2="148"/>
+    <line x1="444" y1="148" x2="480" y2="148"/>
+  </g>
+  <text x="314" y="139" font-size="10" fill="#545049" text-anchor="middle">next(e)</text>
+  <text x="462" y="139" font-size="10" fill="#545049" text-anchor="middle">next(e)</text>
+
+  <path d="M536 172 V191 H240 V175" fill="none" stroke="#0F6B58" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowGreen)"/>
+  <rect x="334" y="181" width="108" height="20" fill="#FFFFFF"/>
+  <text x="388" y="195" font-size="12" fill="#0F6B58" text-anchor="middle">結果沿原路回傳</text>
+
+  <!-- 三種做法 -->
+  <rect x="40" y="210" width="172" height="94" rx="8" fill="#E6F6F1"/>
+  <text x="56" y="232" font-size="14" font-weight="700" fill="#0F6B58">觀察 Observe</text>
+  <text x="56" y="253" font-size="11" font-family="Menlo, Consolas, monospace" fill="#1B1917">await next(e)</text>
+  <text x="56" y="274" font-size="12" fill="#545049">先放行，再讀取結果</text>
+  <text x="56" y="292" font-size="12" fill="#545049">例：記錄每次編輯</text>
+
+  <rect x="228" y="210" width="172" height="94" rx="8" fill="#EEF2FF"/>
+  <text x="244" y="232" font-size="14" font-weight="700" fill="#3730A3">改寫 Rewrite</text>
+  <text x="244" y="253" font-size="11" font-family="Menlo, Consolas, monospace" fill="#1B1917">next({ ...e, 修改 })</text>
+  <text x="244" y="274" font-size="12" fill="#545049">傳出修改後的事件</text>
+  <text x="244" y="292" font-size="12" fill="#545049">例：換成安全指令</text>
+
+  <rect x="416" y="210" width="172" height="94" rx="8" fill="#FAEAE2"/>
+  <text x="432" y="232" font-size="14" font-weight="700" fill="#C96442">回答 Answer</text>
+  <text x="432" y="253" font-size="11" font-family="Menlo, Consolas, monospace" fill="#1B1917">return { deny: "…" }</text>
+  <text x="432" y="274" font-size="12" fill="#545049">不呼叫 next</text>
+  <text x="432" y="292" font-size="12" fill="#545049">例：拒絕工具呼叫</text>
+
+  <!-- 對比 -->
+  <rect x="620" y="84" width="316" height="234" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="636" y="110" font-size="15" font-weight="700" fill="#1B1917">和 settings hook 差在哪？</text>
+
+  <rect x="636" y="124" width="134" height="180" rx="8" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="652" y="148" font-size="14" font-weight="700" fill="#545049">Settings hook</text>
+  <line x1="652" y1="158" x2="754" y2="158" stroke="#E6DFD3"/>
+  <text x="652" y="180" font-size="12" fill="#1B1917">每次事件都執行</text>
+  <text x="652" y="198" font-size="12" fill="#1B1917">shell 指令</text>
+  <text x="652" y="226" font-size="12" fill="#1B1917">stdin／stdout</text>
+  <text x="652" y="244" font-size="12" fill="#1B1917">傳遞 JSON</text>
+  <text x="652" y="272" font-size="12" fill="#1B1917">適合單次檢查</text>
+  <text x="652" y="290" font-size="12" fill="#1B1917">與簡單自動化</text>
+
+  <rect x="786" y="124" width="134" height="180" rx="8" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="802" y="148" font-size="14" font-weight="700" fill="#C96442">Mod</text>
+  <line x1="802" y1="158" x2="904" y2="158" stroke="#C96442" stroke-opacity="0.4"/>
+  <text x="802" y="180" font-size="12" fill="#1B1917">只載入一次</text>
+  <text x="802" y="198" font-size="12" fill="#1B1917">常駐 session</text>
+  <text x="802" y="226" font-size="12" fill="#1B1917">可保存狀態</text>
+  <text x="802" y="244" font-size="12" fill="#1B1917">即時更新 UI</text>
+  <text x="802" y="272" font-size="12" fill="#1B1917">可註冊指令、</text>
+  <text x="802" y="290" font-size="12" fill="#1B1917">供模型用的工具</text>
+
+  <!-- 開發流程 -->
+  <rect x="24" y="332" width="580" height="136" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="40" y="357" font-size="15" font-weight="700" fill="#1B1917">手動開發四步驟</text>
+  <text x="588" y="357" font-size="12" fill="#545049" text-anchor="end">最快做法：直接請 Claude 幫你寫</text>
+
+  <g fill="#FAF6F0" stroke="#E6DFD3">
+    <rect x="40" y="370" width="125" height="84" rx="8"/>
+    <rect x="181" y="370" width="125" height="84" rx="8"/>
+    <rect x="322" y="370" width="125" height="84" rx="8"/>
+    <rect x="463" y="370" width="125" height="84" rx="8"/>
+  </g>
+  <g fill="#C96442">
+    <path d="M169 406 L178 412 L169 418 Z"/>
+    <path d="M310 406 L319 412 L310 418 Z"/>
+    <path d="M451 406 L460 412 L451 418 Z"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#C96442">
+    <text x="56" y="393">1 建立檔案</text>
+    <text x="197" y="393">2 載入 mod</text>
+    <text x="338" y="393">3 保存狀態</text>
+    <text x="479" y="393">4 驗證測試</text>
+  </g>
+  <g font-size="11" fill="#1B1917">
+    <text x="56" y="416">plugin.json</text>
+    <text x="56" y="436">hooks.json＋模組</text>
+    <text x="197" y="416">--plugin-dir</text>
+    <text x="197" y="436">存檔就地重載</text>
+    <text x="338" y="416">資料放 $.state</text>
+    <text x="338" y="436">set 觸發重繪</text>
+    <text x="479" y="416">plugin validate</text>
+    <text x="479" y="436">plugin test</text>
+  </g>
+
+  <!-- 範例 -->
+  <rect x="620" y="332" width="316" height="136" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="636" y="357" font-size="15" font-weight="700" fill="#1B1917">三個範例 mod</text>
+  <g font-size="12" font-weight="700">
+    <text x="636" y="380" fill="#0F6B58">Token Weather</text>
+    <text x="636" y="401" fill="#C96442">Blast Radius</text>
+    <text x="636" y="422" fill="#3730A3">Replay Theater</text>
+  </g>
+  <g font-size="12" fill="#545049">
+    <text x="744" y="380">即時顯示 context 用量</text>
+    <text x="744" y="401">攔下高風險指令並預覽</text>
+    <text x="744" y="422">逐步回放上一輪編輯</text>
+  </g>
+  <rect x="636" y="432" width="284" height="26" rx="6" fill="#FAEAE2"/>
+  <text x="778" y="449" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">權限等同 Claude Code，只裝可信來源</text>
+
+  <!-- 總結 -->
+  <rect x="24" y="482" width="912" height="42" rx="10" fill="#C96442"/>
+  <text x="480" y="509" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話核心：Mod 常駐 session，能觀察、改寫、取代行為，還能畫出自訂 UI</text>
+</svg>

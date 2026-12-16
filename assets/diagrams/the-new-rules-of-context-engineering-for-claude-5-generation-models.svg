@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <rect x="32" y="22" width="6" height="46" rx="3" fill="#C96442"/>
+  <text x="50" y="42" font-size="23" font-weight="700" fill="#1B1917">Claude 5 世代的 context engineering 新規則</text>
+  <text x="50" y="65" font-size="13" fill="#545049">少一點約束，多一點判斷空間：六項「過去 → 現在」的轉變</text>
+
+  <!-- 左欄 1：成果 -->
+  <rect x="32" y="84" width="220" height="118" rx="12" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="48" y="132" font-size="40" font-weight="700" fill="#C96442">80%+</text>
+  <text x="48" y="159" font-size="13" font-weight="700" fill="#1B1917">system prompt 移除比例</text>
+  <text x="48" y="182" font-size="13" fill="#545049">內部評測無可量測退步</text>
+
+  <!-- 左欄 2：問題 -->
+  <rect x="32" y="212" width="220" height="114" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="48" y="238" font-size="15" font-weight="700" fill="#1B1917">問題：指示互相衝突</text>
+  <text x="48" y="263" font-size="13" fill="#545049">「適度留下文件」</text>
+  <text x="48" y="285" font-size="13" fill="#545049">「不要加註解」</text>
+  <text x="48" y="309" font-size="13" font-weight="700" fill="#C96442">模型得多花思考化解</text>
+
+  <!-- 左欄 3：實戰 -->
+  <rect x="32" y="336" width="220" height="122" rx="12" fill="#EEF2FF" stroke="#3730A3"/>
+  <text x="48" y="361" font-size="15" font-weight="700" fill="#3730A3">現在就能做</text>
+  <g fill="#3730A3">
+    <circle cx="52" cy="379" r="3"/>
+    <circle cx="52" cy="400" r="3"/>
+    <circle cx="52" cy="421" r="3"/>
+    <circle cx="52" cy="442" r="3"/>
+  </g>
+  <g font-size="13" fill="#1B1917">
+    <text x="62" y="384">執行 /doctor 檢查</text>
+    <text x="62" y="405">CLAUDE.md 著重陷阱</text>
+    <text x="62" y="426">Skills 拆檔按需載入</text>
+    <text x="62" y="447">參考資料優先用程式碼</text>
+  </g>
+
+  <!-- 右欄標題 -->
+  <rect x="308" y="84" width="210" height="26" rx="13" fill="#E6DFD3"/>
+  <text x="413" y="102" font-size="13" font-weight="700" fill="#545049" text-anchor="middle">過去的做法</text>
+  <rect x="552" y="84" width="376" height="26" rx="13" fill="#0F6B58"/>
+  <text x="740" y="102" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">現在的做法</text>
+
+  <!-- 過去 -->
+  <g fill="#FFFFFF" stroke="#E6DFD3">
+    <rect x="308" y="116" width="210" height="52" rx="10"/>
+    <rect x="308" y="174" width="210" height="52" rx="10"/>
+    <rect x="308" y="232" width="210" height="52" rx="10"/>
+    <rect x="308" y="290" width="210" height="52" rx="10"/>
+    <rect x="308" y="348" width="210" height="52" rx="10"/>
+    <rect x="308" y="406" width="210" height="52" rx="10"/>
+  </g>
+  <g font-size="15" fill="#545049">
+    <text x="324" y="147">給一堆硬性規則</text>
+    <text x="324" y="205">給大量使用範例</text>
+    <text x="324" y="263">所有資訊全部前置</text>
+    <text x="324" y="321">同一指示重複多次</text>
+    <text x="324" y="379">記憶寫進 CLAUDE.md</text>
+    <text x="324" y="437">只給簡單規格</text>
+  </g>
+
+  <!-- 現在 -->
+  <g fill="#E6F6F1" stroke="#0F6B58">
+    <rect x="552" y="116" width="376" height="52" rx="10"/>
+    <rect x="552" y="174" width="376" height="52" rx="10"/>
+    <rect x="552" y="232" width="376" height="52" rx="10"/>
+    <rect x="552" y="290" width="376" height="52" rx="10"/>
+    <rect x="552" y="348" width="376" height="52" rx="10"/>
+    <rect x="552" y="406" width="376" height="52" rx="10"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#0F6B58">
+    <text x="568" y="138">交給模型判斷</text>
+    <text x="568" y="196">設計好介面</text>
+    <text x="568" y="254">progressive disclosure</text>
+    <text x="568" y="312">簡潔的工具說明</text>
+    <text x="568" y="370">Auto-memory</text>
+    <text x="568" y="428">豐富的參考資料</text>
+  </g>
+  <g font-size="13" fill="#1B1917">
+    <text x="568" y="158">配合周圍程式碼的風格</text>
+    <text x="568" y="216">用狀態列舉等參數表達用法</text>
+    <text x="568" y="274">Skills 與工具定義按需載入</text>
+    <text x="568" y="332">用法只寫在 tool description</text>
+    <text x="568" y="390">自動儲存工作相關記憶</text>
+    <text x="568" y="448">HTML mockup、測試、rubrics</text>
+  </g>
+
+  <!-- 編號 -->
+  <g fill="#C96442">
+    <circle cx="284" cy="142" r="13"/>
+    <circle cx="284" cy="200" r="13"/>
+    <circle cx="284" cy="258" r="13"/>
+    <circle cx="284" cy="316" r="13"/>
+    <circle cx="284" cy="374" r="13"/>
+    <circle cx="284" cy="432" r="13"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="284" y="147">1</text>
+    <text x="284" y="205">2</text>
+    <text x="284" y="263">3</text>
+    <text x="284" y="321">4</text>
+    <text x="284" y="379">5</text>
+    <text x="284" y="437">6</text>
+  </g>
+
+  <!-- 箭頭 -->
+  <g stroke="#C96442" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M525 142H545M539 136L545 142L539 148"/>
+    <path d="M525 200H545M539 194L545 200L539 206"/>
+    <path d="M525 258H545M539 252L545 258L539 264"/>
+    <path d="M525 316H545M539 310L545 316L539 322"/>
+    <path d="M525 374H545M539 368L545 374L539 380"/>
+    <path d="M525 432H545M539 426L545 432L539 438"/>
+  </g>
+
+  <!-- 底部總結 -->
+  <rect x="32" y="474" width="896" height="46" rx="12" fill="#C96442"/>
+  <text x="480" y="503" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話總結：刪掉過度約束，在對的時機給對的 context，其餘交給模型判斷</text>
+</svg>

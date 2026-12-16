@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#C96442"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="24" y="20" width="6" height="48" rx="3" fill="#C96442"/>
+  <text x="42" y="42" font-size="24" font-weight="700" fill="#1B1917">Claude Code 團隊如何使用 Skills</text>
+  <text x="42" y="65" font-size="13" fill="#545049">Skill 不只是 markdown 檔，而是可包含指令、腳本、資源與 hooks 的資料夾</text>
+
+  <!-- 區塊一：九大類別 -->
+  <rect x="24" y="84" width="448" height="236" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="40" y="109" font-size="15" font-weight="700" fill="#C96442">① 該做哪些：九大類別</text>
+  <text x="456" y="109" font-size="12" fill="#545049" text-anchor="end">最好的 skill 只屬於一類</text>
+
+  <g fill="#FAF6F0" stroke="#E6DFD3">
+    <rect x="40" y="122" width="132" height="56" rx="8"/>
+    <rect x="324" y="122" width="132" height="56" rx="8"/>
+    <rect x="40" y="186" width="132" height="56" rx="8"/>
+    <rect x="182" y="186" width="132" height="56" rx="8"/>
+    <rect x="324" y="186" width="132" height="56" rx="8"/>
+    <rect x="40" y="250" width="132" height="56" rx="8"/>
+    <rect x="182" y="250" width="132" height="56" rx="8"/>
+    <rect x="324" y="250" width="132" height="56" rx="8"/>
+  </g>
+  <rect x="182" y="122" width="132" height="56" rx="8" fill="#C96442"/>
+
+  <g font-size="14" font-weight="700" fill="#1B1917" text-anchor="middle">
+    <text x="106" y="146">函式庫與 API</text>
+    <text x="248" y="146" fill="#FFFFFF">★ 產品驗證</text>
+    <text x="390" y="146">資料擷取分析</text>
+    <text x="106" y="210">業務自動化</text>
+    <text x="248" y="210">程式鷹架範本</text>
+    <text x="390" y="210">品質與審查</text>
+    <text x="106" y="274">CI/CD 部署</text>
+    <text x="248" y="274">Runbooks</text>
+    <text x="390" y="274">基礎設施維運</text>
+  </g>
+  <g font-size="11" fill="#545049" text-anchor="middle">
+    <text x="106" y="165">正確用法與地雷</text>
+    <text x="248" y="165" fill="#FFFFFF">品質影響最可量測</text>
+    <text x="390" y="165">連接數據與監控</text>
+    <text x="106" y="229">重複流程變一指令</text>
+    <text x="248" y="229">產生框架樣板</text>
+    <text x="390" y="229">落實程式碼標準</text>
+    <text x="106" y="293">建置、發布流程</text>
+    <text x="248" y="293">依症狀逐步排查</text>
+    <text x="390" y="293">例行維護作業</text>
+  </g>
+
+  <!-- 區塊二：如何撰寫 -->
+  <rect x="488" y="84" width="448" height="236" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="504" y="109" font-size="15" font-weight="700" fill="#3730A3">② 如何撰寫：善用資料夾結構</text>
+
+  <rect x="504" y="122" width="164" height="184" rx="8" fill="#EEF2FF"/>
+  <text x="520" y="148" font-size="14" font-weight="700" fill="#3730A3">my-skill/</text>
+  <path d="M524 158 V286 M524 174 H532 M524 202 H532 M524 230 H532 M524 258 H532 M524 286 H532" fill="none" stroke="#3730A3" stroke-width="1.2" opacity="0.5"/>
+  <g font-size="12" font-weight="700" fill="#1B1917">
+    <text x="537" y="178">SKILL.md</text>
+    <text x="537" y="206">references/</text>
+    <text x="537" y="234">scripts/</text>
+    <text x="537" y="262">assets/</text>
+    <text x="537" y="290">config.json</text>
+  </g>
+  <g font-size="11" fill="#545049" text-anchor="end">
+    <text x="654" y="178">入口</text>
+    <text x="654" y="206">細節</text>
+    <text x="654" y="234">腳本</text>
+    <text x="654" y="262">範本</text>
+    <text x="654" y="290">設定</text>
+  </g>
+
+  <g fill="#3730A3">
+    <circle cx="688" cy="130" r="4"/>
+    <circle cx="688" cy="167" r="4"/>
+    <circle cx="688" cy="204" r="4"/>
+    <circle cx="688" cy="241" r="4"/>
+    <circle cx="688" cy="278" r="4"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#1B1917">
+    <text x="702" y="135">Gotchas 訊號價值最高</text>
+    <text x="702" y="172">description 寫給模型看</text>
+    <text x="702" y="209">漸進揭露，需要才讀</text>
+    <text x="702" y="246">說明目標與限制</text>
+    <text x="702" y="283">On-demand hooks</text>
+  </g>
+  <g font-size="12" fill="#545049">
+    <text x="702" y="151">依實際失敗點持續累積</text>
+    <text x="702" y="188">寫明觸發時機與觸發詞</text>
+    <text x="702" y="225">由 SKILL.md 指向細節檔案</text>
+    <text x="702" y="262">不寫顯而易見，不過度規定</text>
+    <text x="702" y="299">呼叫後才啟用，如 /careful</text>
+  </g>
+
+  <!-- 區塊三：何時分享 -->
+  <rect x="24" y="332" width="912" height="132" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="40" y="357" font-size="15" font-weight="700" fill="#0F6B58">③ 何時分享：從小處著手，獲採用再上架</text>
+  <text x="920" y="357" font-size="12" fill="#545049" text-anchor="end">以 PreToolUse hook 記錄使用情形，衡量成效</text>
+
+  <g fill="#E6F6F1">
+    <rect x="40" y="370" width="156" height="80" rx="8"/>
+    <rect x="221" y="370" width="156" height="80" rx="8"/>
+    <rect x="402" y="370" width="156" height="80" rx="8"/>
+    <rect x="583" y="370" width="156" height="80" rx="8"/>
+  </g>
+  <rect x="764" y="370" width="156" height="80" rx="8" fill="#FAEAE2"/>
+
+  <g stroke="#C96442" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="200" y1="410" x2="217" y2="410"/>
+    <line x1="381" y1="410" x2="398" y2="410"/>
+    <line x1="562" y1="410" x2="579" y2="410"/>
+    <line x1="743" y1="410" x2="760" y2="410"/>
+  </g>
+
+  <g font-size="14" font-weight="700" fill="#0F6B58" text-anchor="middle">
+    <text x="118" y="394">從小開始</text>
+    <text x="299" y="394">持續打磨</text>
+    <text x="480" y="394">小團隊共用</text>
+    <text x="661" y="394">規模化試用</text>
+    <text x="842" y="394" fill="#C96442">正式上架</text>
+  </g>
+  <g font-size="12" fill="#1B1917" text-anchor="middle">
+    <text x="118" y="416">先寫幾行指令</text>
+    <text x="118" y="435">加一個 gotcha</text>
+    <text x="299" y="416">隨邊界案例擴充</text>
+    <text x="299" y="435">優先投資驗證類</text>
+    <text x="480" y="416">簽入 repo 的</text>
+    <text x="480" y="435">.claude/skills</text>
+    <text x="661" y="416">放 GitHub sandbox</text>
+    <text x="661" y="435">在 Slack 推廣</text>
+    <text x="842" y="416">提 PR 移入</text>
+    <text x="842" y="435">marketplace</text>
+  </g>
+
+  <!-- 底部總結 -->
+  <rect x="24" y="476" width="912" height="44" rx="10" fill="#C96442"/>
+  <text x="480" y="504" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話核心：每個 skill 專注一類、持續累積 gotchas，並優先做好驗證類</text>
+</svg>

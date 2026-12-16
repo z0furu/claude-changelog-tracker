@@ -1709,6 +1709,25 @@ def main(argv: list[str] | None = None) -> int:
         new_items.append(summarized)
         existing_keys.add(item_dedup_key(summarized))
 
+        # Incremental checkpoint save after each item so long backfills can resume seamlessly
+        checkpoint_combined = existing_items + new_items
+        checkpoint_deduped: list[dict[str, Any]] = []
+        checkpoint_seen: set[str] = set()
+        for item in checkpoint_combined:
+            key = item_dedup_key(item)
+            if key in checkpoint_seen:
+                continue
+            checkpoint_seen.add(key)
+            checkpoint_deduped.append(item)
+        data["last_synced_at"] = datetime.now(TAIPEI_TZ).isoformat(timespec="seconds")
+        data["rss_url"] = args.rss_url
+        if explicit_since and since_date:
+            existing_tracked = data.get("tracked_since")
+            if not existing_tracked or since_date.isoformat() < str(existing_tracked):
+                data["tracked_since"] = since_date.isoformat()
+        data["items"] = sort_items(checkpoint_deduped, source_order)
+        save_data(args.data, data)
+
     combined_items = existing_items + new_items
     # Final dedup pass by source-aware unique key
     deduped: list[dict[str, Any]] = []

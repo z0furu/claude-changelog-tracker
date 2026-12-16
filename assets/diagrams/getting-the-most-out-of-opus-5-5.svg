@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="32" y="22" width="6" height="46" rx="3" fill="#C96442"/>
+  <text x="50" y="43" font-size="24" font-weight="700" fill="#1B1917">Opus 5.5 實戰指南：交付、引導、驗收</text>
+  <text x="50" y="66" font-size="13" fill="#545049">在 Claude apps 與 Claude Code 中，讓它自主工作更久、成果更好查核</text>
+
+  <!-- 步驟 1 -->
+  <rect x="32" y="84" width="280" height="222" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="40" y="92" width="264" height="36" rx="8" fill="#FAEAE2"/>
+  <circle cx="60" cy="110" r="11" fill="#C96442"/>
+  <text x="60" y="114.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="80" y="115.5" font-size="16" font-weight="700" fill="#C96442">下提示：一次交付</text>
+  <circle cx="54" cy="149" r="4" fill="#C96442"/>
+  <text x="68" y="154" font-size="14" font-weight="700" fill="#1B1917">一則訊息講完整任務</text>
+  <text x="68" y="174" font-size="13" fill="#545049">寫明終點線與停止條件</text>
+  <circle cx="54" cy="203" r="4" fill="#C96442"/>
+  <text x="68" y="208" font-size="14" font-weight="700" fill="#1B1917">刪除「think carefully」</text>
+  <text x="68" y="228" font-size="13" fill="#545049">它會自行決定思考量</text>
+  <circle cx="54" cy="257" r="4" fill="#C96442"/>
+  <text x="68" y="262" font-size="14" font-weight="700" fill="#1B1917">設計需求列出禁用樣式</text>
+  <text x="68" y="282" font-size="13" fill="#545049">如米白背景、膠囊形按鈕</text>
+
+  <!-- 箭頭 1 -->
+  <path d="M317 195 H331" stroke="#C96442" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M328 189 L336 195 L328 201 Z" fill="#C96442"/>
+
+  <!-- 步驟 2 -->
+  <rect x="340" y="84" width="280" height="222" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="348" y="92" width="264" height="36" rx="8" fill="#EEF2FF"/>
+  <circle cx="368" cy="110" r="11" fill="#3730A3"/>
+  <text x="368" y="114.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="388" y="115.5" font-size="16" font-weight="700" fill="#3730A3">長時間執行：引導</text>
+  <circle cx="362" cy="149" r="4" fill="#3730A3"/>
+  <text x="376" y="154" font-size="14" font-weight="700" fill="#1B1917">執行途中直接補充</text>
+  <text x="376" y="174" font-size="13" fill="#545049">輸入訊息即可，不必重來</text>
+  <circle cx="362" cy="203" r="4" fill="#3730A3"/>
+  <text x="376" y="208" font-size="14" font-weight="700" fill="#1B1917">大工程拆給 subagents</text>
+  <text x="376" y="228" font-size="13" fill="#545049">先檢查證據，再採納結果</text>
+  <circle cx="362" cy="257" r="4" fill="#3730A3"/>
+  <text x="376" y="262" font-size="14" font-weight="700" fill="#1B1917">清單存進 TASKS.md</text>
+  <text x="376" y="282" font-size="13" fill="#545049">不受對話摘要影響</text>
+
+  <!-- 箭頭 2 -->
+  <path d="M625 195 H639" stroke="#3730A3" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M636 189 L644 195 L636 201 Z" fill="#3730A3"/>
+
+  <!-- 步驟 3 -->
+  <rect x="648" y="84" width="280" height="222" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="656" y="92" width="264" height="36" rx="8" fill="#E6F6F1"/>
+  <circle cx="676" cy="110" r="11" fill="#0F6B58"/>
+  <text x="676" y="114.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="696" y="115.5" font-size="16" font-weight="700" fill="#0F6B58">驗收成果：查核</text>
+  <circle cx="670" cy="149" r="4" fill="#0F6B58"/>
+  <text x="684" y="154" font-size="14" font-weight="700" fill="#1B1917">先看需要你決定的事</text>
+  <text x="684" y="174" font-size="13" fill="#545049">核准事項優先，再讀摘要</text>
+  <circle cx="670" cy="203" r="4" fill="#0F6B58"/>
+  <text x="684" y="208" font-size="14" font-weight="700" fill="#1B1917">人工審查前先請它審</text>
+  <text x="684" y="228" font-size="13" fill="#545049">檢查 diff 或 pull request</text>
+  <circle cx="670" cy="257" r="4" fill="#0F6B58"/>
+  <text x="684" y="262" font-size="14" font-weight="700" fill="#1B1917">研究要標示不確定處</text>
+  <text x="684" y="282" font-size="13" fill="#545049">並列出查找過的位置</text>
+
+  <!-- CLAUDE.md 規則 -->
+  <rect x="32" y="320" width="434" height="144" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="48" y="345" font-size="15" font-weight="700" fill="#1B1917">在 CLAUDE.md 寫明停止規則</text>
+  <rect x="48" y="357" width="193" height="93" rx="8" fill="#E6F6F1"/>
+  <text x="64" y="379" font-size="14" font-weight="700" fill="#0F6B58">繼續做</text>
+  <text x="64" y="401" font-size="13" fill="#1B1917">步驟不需要你輸入</text>
+  <text x="64" y="420" font-size="13" fill="#1B1917">進度說明與下個動作</text>
+  <text x="64" y="439" font-size="13" fill="#1B1917">放在同一則訊息</text>
+  <rect x="257" y="357" width="193" height="93" rx="8" fill="#FAEAE2"/>
+  <text x="273" y="379" font-size="14" font-weight="700" fill="#C96442">停下來問</text>
+  <text x="273" y="401" font-size="13" fill="#1B1917">沒有你就無法繼續</text>
+  <text x="273" y="420" font-size="13" fill="#1B1917">刪資料、force-push</text>
+  <text x="273" y="439" font-size="13" fill="#1B1917">變更 repo 以外內容</text>
+
+  <!-- 訊息被標記 -->
+  <rect x="494" y="320" width="434" height="144" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="510" y="345" font-size="15" font-weight="700" fill="#1B1917">訊息被標記、轉到舊模型時</text>
+  <rect x="510" y="357" width="193" height="93" rx="8" fill="#EEF2FF"/>
+  <text x="526" y="379" font-size="14" font-weight="700" fill="#3730A3">Claude apps</text>
+  <text x="526" y="401" font-size="13" fill="#1B1917">用模型選擇器切回</text>
+  <text x="526" y="420" font-size="13" fill="#1B1917">舊內容可能再被標記</text>
+  <text x="526" y="439" font-size="13" fill="#1B1917">開新對話即可避免</text>
+  <rect x="719" y="357" width="193" height="93" rx="8" fill="#EEF2FF"/>
+  <text x="735" y="379" font-size="14" font-weight="700" fill="#3730A3">Claude Code</text>
+  <text x="735" y="401" font-size="13" fill="#1B1917">執行 /model 切回</text>
+  <text x="735" y="420" font-size="13" fill="#1B1917">或按兩次 Esc 編輯重試</text>
+  <text x="735" y="439" font-size="13" fill="#1B1917">誤判用 /feedback 回報</text>
+
+  <!-- 底部總結 -->
+  <rect x="32" y="478" width="896" height="44" rx="10" fill="#C96442"/>
+  <text x="480" y="506" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話總結：交付完整任務、講清楚終點與停點，放手執行後再查核成果</text>
+</svg>

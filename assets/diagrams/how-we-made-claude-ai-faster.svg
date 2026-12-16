@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#C96442"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="24" y="20" width="6" height="46" rx="3" fill="#C96442"/>
+  <text x="42" y="40" font-size="24" font-weight="700" fill="#1B1917">claude.ai 如何在兩週內加速 3 倍</text>
+  <text x="42" y="64" font-size="13" fill="#545049">2026 年 8 月衝刺：合併逾 3,000 項變更，零客戶事故、零回滾</text>
+  <rect x="712" y="18" width="224" height="50" rx="12" fill="#C96442"/>
+  <text x="728" y="51" font-size="23" font-weight="700" fill="#FFFFFF">3.1 倍</text>
+  <text x="812" y="39" font-size="12" fill="#FFFFFF">13 項 p75 指標</text>
+  <text x="812" y="56" font-size="12" fill="#FFFFFF">幾何平均加速</text>
+
+  <!-- 成果 -->
+  <rect x="24" y="84" width="300" height="246" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="40" y="110" font-size="15" font-weight="700" fill="#1B1917">成果：p75 等待時間</text>
+  <rect x="40" y="121" width="10" height="10" rx="2" fill="#E6DFD3"/>
+  <text x="55" y="130" font-size="11" fill="#545049">8/13 之前</text>
+  <rect x="120" y="121" width="10" height="10" rx="2" fill="#C96442"/>
+  <text x="135" y="130" font-size="11" fill="#545049">8/27 之後</text>
+  <text x="308" y="130" font-size="11" fill="#545049" text-anchor="end">各列自成比例</text>
+
+  <text x="40" y="156" font-size="12" fill="#1B1917">claude.ai 全新載入</text>
+  <text x="308" y="156" font-size="12" font-weight="700" fill="#C96442" text-anchor="end">3,085 → 550 ms</text>
+  <rect x="40" y="163" width="268" height="7" rx="3.5" fill="#E6DFD3"/>
+  <rect x="40" y="163" width="48" height="7" rx="3.5" fill="#C96442"/>
+
+  <text x="40" y="192" font-size="12" fill="#1B1917">桌面版冷啟動</text>
+  <text x="308" y="192" font-size="12" font-weight="700" fill="#C96442" text-anchor="end">6,310 → 3,328 ms</text>
+  <rect x="40" y="199" width="268" height="7" rx="3.5" fill="#E6DFD3"/>
+  <rect x="40" y="199" width="141" height="7" rx="3.5" fill="#C96442"/>
+
+  <text x="40" y="228" font-size="12" fill="#1B1917">新 Claude Code session</text>
+  <text x="308" y="228" font-size="12" font-weight="700" fill="#C96442" text-anchor="end">0.8 → 0.3 秒</text>
+  <rect x="40" y="235" width="268" height="7" rx="3.5" fill="#E6DFD3"/>
+  <rect x="40" y="235" width="101" height="7" rx="3.5" fill="#C96442"/>
+
+  <text x="40" y="264" font-size="12" fill="#1B1917">載入 Cowork 雲端</text>
+  <text x="308" y="264" font-size="12" font-weight="700" fill="#C96442" text-anchor="end">2,566 → 728 ms</text>
+  <rect x="40" y="271" width="268" height="7" rx="3.5" fill="#E6DFD3"/>
+  <rect x="40" y="271" width="76" height="7" rx="3.5" fill="#C96442"/>
+
+  <text x="40" y="300" font-size="12" fill="#1B1917">Cowork 傳送訊息</text>
+  <text x="308" y="300" font-size="12" font-weight="700" fill="#C96442" text-anchor="end">928 → 48 ms</text>
+  <rect x="40" y="307" width="268" height="7" rx="3.5" fill="#E6DFD3"/>
+  <rect x="40" y="307" width="14" height="7" rx="3.5" fill="#C96442"/>
+
+  <!-- 運作迴圈 -->
+  <rect x="340" y="84" width="596" height="246" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="356" y="110" font-size="15" font-weight="700" fill="#1B1917">運作迴圈：在單一 Slack 頻道協作</text>
+  <text x="920" y="110" font-size="12" fill="#545049" text-anchor="end">Claude 執行，人員掌舵</text>
+
+  <rect x="356" y="124" width="168" height="82" rx="10" fill="#FAEAE2"/>
+  <circle cx="378" cy="146" r="10" fill="#C96442"/>
+  <text x="378" y="150" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="395" y="151" font-size="14" font-weight="700" fill="#1B1917">回報緩慢環節</text>
+  <text x="372" y="174" font-size="12" fill="#545049">有人開 thread</text>
+  <text x="372" y="192" font-size="12" fill="#545049">常附截圖或錄影</text>
+
+  <rect x="554" y="124" width="168" height="82" rx="10" fill="#EEF2FF"/>
+  <circle cx="576" cy="146" r="10" fill="#3730A3"/>
+  <text x="576" y="150" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="593" y="151" font-size="14" font-weight="700" fill="#1B1917">重現問題</text>
+  <text x="570" y="174" font-size="12" fill="#545049">Claude 尋找或建立</text>
+  <text x="570" y="192" font-size="12" fill="#545049">benchmark</text>
+
+  <rect x="752" y="124" width="168" height="82" rx="10" fill="#EEF2FF"/>
+  <circle cx="774" cy="146" r="10" fill="#3730A3"/>
+  <text x="774" y="150" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="791" y="151" font-size="14" font-weight="700" fill="#1B1917">拆分 PR</text>
+  <text x="768" y="174" font-size="12" fill="#545049">依風險與難度拆分</text>
+  <text x="768" y="192" font-size="12" fill="#545049">有感變更加上 flag</text>
+
+  <rect x="752" y="234" width="168" height="82" rx="10" fill="#EEF2FF"/>
+  <circle cx="774" cy="256" r="10" fill="#3730A3"/>
+  <text x="774" y="260" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="791" y="261" font-size="14" font-weight="700" fill="#1B1917">監看部署</text>
+  <text x="768" y="284" font-size="12" fill="#545049">Claude 讀取</text>
+  <text x="768" y="302" font-size="12" fill="#545049">實際使用數據</text>
+
+  <rect x="554" y="234" width="168" height="82" rx="10" fill="#E6F6F1"/>
+  <circle cx="576" cy="256" r="10" fill="#0F6B58"/>
+  <text x="576" y="260" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="593" y="261" font-size="14" font-weight="700" fill="#1B1917">鎖定或迭代</text>
+  <text x="570" y="284" font-size="12" fill="#545049">有改善：調降上限</text>
+  <text x="570" y="302" font-size="12" fill="#545049">沒改善：關閉 flag</text>
+
+  <rect x="356" y="234" width="168" height="82" rx="10" fill="#FAEAE2"/>
+  <circle cx="378" cy="256" r="10" fill="#C96442"/>
+  <text x="378" y="260" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="395" y="261" font-size="14" font-weight="700" fill="#1B1917">找下一個瓶頸</text>
+  <text x="372" y="284" font-size="12" fill="#545049">同一旅程持續深挖</text>
+  <text x="372" y="302" font-size="12" fill="#545049">並行逾 150 thread</text>
+
+  <g stroke="#C96442" stroke-width="2" fill="none">
+    <path d="M528 165 H549" marker-end="url(#arrow)"/>
+    <path d="M726 165 H747" marker-end="url(#arrow)"/>
+    <path d="M836 209 V230" marker-end="url(#arrow)"/>
+    <path d="M748 275 H727" marker-end="url(#arrow)"/>
+    <path d="M550 275 H529" marker-end="url(#arrow)"/>
+    <path d="M440 231 V210" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- 量測方法 -->
+  <rect x="24" y="342" width="292" height="126" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="40" y="354" width="84" height="24" rx="12" fill="#EEF2FF"/>
+  <text x="82" y="371" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">量測方法</text>
+  <g fill="#3730A3">
+    <circle cx="44" cy="392" r="3"/>
+    <circle cx="44" cy="412" r="3"/>
+    <circle cx="44" cy="432" r="3"/>
+    <circle cx="44" cy="452" r="3"/>
+  </g>
+  <g font-size="13" fill="#1B1917">
+    <text x="56" y="397">以指令數取代實際耗時</text>
+    <text x="56" y="417">須證明與實際耗時相關</text>
+    <text x="56" y="437">CI 上限只能調降</text>
+    <text x="56" y="457">120 Hz 逐幀測試</text>
+  </g>
+
+  <!-- 代表性最佳化 -->
+  <rect x="334" y="342" width="292" height="126" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="350" y="354" width="110" height="24" rx="12" fill="#FAEAE2"/>
+  <text x="405" y="371" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">代表性最佳化</text>
+  <g fill="#C96442">
+    <circle cx="354" cy="392" r="3"/>
+    <circle cx="354" cy="412" r="3"/>
+    <circle cx="354" cy="432" r="3"/>
+    <circle cx="354" cy="452" r="3"/>
+  </g>
+  <g font-size="13" fill="#1B1917">
+    <text x="366" y="397">靜態 composer 寫入 HTML</text>
+    <text x="366" y="417">滑鼠停留即預取 session</text>
+    <text x="366" y="437">側邊欄重新渲染減少 90%</text>
+    <text x="366" y="457">移除每天 50 萬次重載</text>
+  </g>
+
+  <!-- 防護機制 -->
+  <rect x="644" y="342" width="292" height="126" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="660" y="354" width="84" height="24" rx="12" fill="#E6F6F1"/>
+  <text x="702" y="371" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="middle">防護機制</text>
+  <g fill="#0F6B58">
+    <circle cx="664" cy="392" r="3"/>
+    <circle cx="664" cy="412" r="3"/>
+    <circle cx="664" cy="432" r="3"/>
+    <circle cx="664" cy="452" r="3"/>
+  </g>
+  <g font-size="13" fill="#1B1917">
+    <text x="676" y="397">自動審查加人員核准</text>
+    <text x="676" y="417">最佳化前先補單元測試</text>
+    <text x="676" y="437">短期 flag 定期清除</text>
+    <text x="676" y="457">員工 → 1% → 全體使用者</text>
+  </g>
+
+  <!-- 總結 -->
+  <rect x="24" y="480" width="912" height="44" rx="12" fill="#1B1917"/>
+  <text x="480" y="508" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">能量測，Claude 就能持續最佳化；人負責找指標、訂目標、核准變更</text>
+</svg>

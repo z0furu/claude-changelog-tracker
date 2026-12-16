@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="24" y="20" width="6" height="42" rx="3" fill="#C96442"/>
+  <text x="42" y="40" font-size="23" font-weight="700" fill="#1B1917">用 Claude 自動化 eval 設計與 hillclimbing</text>
+  <text x="42" y="61" font-size="13" fill="#545049">先確認分數可信，再逐步改進，避免自我欺騙</text>
+
+  <!-- 第一欄：四項要素 -->
+  <rect x="24" y="78" width="280" height="314" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <path d="M24 114 V90 A12 12 0 0 1 36 78 H292 A12 12 0 0 1 304 90 V114 Z" fill="#C96442"/>
+  <text x="40" y="101" font-size="15" font-weight="700" fill="#FFFFFF">好 eval 的四項要素</text>
+
+  <circle cx="54" cy="146" r="14" fill="#FAEAE2"/>
+  <text x="54" y="151" font-size="14" font-weight="700" fill="#C96442" text-anchor="middle">1</text>
+  <text x="80" y="142" font-size="14" font-weight="700" fill="#1B1917">貼近正式環境</text>
+  <text x="80" y="161" font-size="12" fill="#545049">任務分布反映真實使用情境</text>
+
+  <circle cx="54" cy="200" r="14" fill="#FAEAE2"/>
+  <text x="54" y="205" font-size="14" font-weight="700" fill="#C96442" text-anchor="middle">2</text>
+  <text x="80" y="196" font-size="14" font-weight="700" fill="#1B1917">模型越強，分數越高</text>
+  <text x="80" y="215" font-size="12" fill="#545049">否則常是任務或 grader 有誤</text>
+
+  <circle cx="54" cy="254" r="14" fill="#FAEAE2"/>
+  <text x="54" y="259" font-size="14" font-weight="700" fill="#C96442" text-anchor="middle">3</text>
+  <text x="80" y="250" font-size="14" font-weight="700" fill="#1B1917">保留進步空間</text>
+  <text x="80" y="269" font-size="12" fill="#545049">最強模型仍明顯低於 100%</text>
+
+  <circle cx="54" cy="308" r="14" fill="#FAEAE2"/>
+  <text x="54" y="313" font-size="14" font-weight="700" fill="#C96442" text-anchor="middle">4</text>
+  <text x="80" y="304" font-size="14" font-weight="700" fill="#1B1917">執行變異低</text>
+  <text x="80" y="323" font-size="12" fill="#545049">清除殘留狀態，避免洩漏答案</text>
+
+  <rect x="40" y="338" width="248" height="42" rx="8" fill="#FAEAE2"/>
+  <text x="164" y="355" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">別只挑現行模型會失敗的題</text>
+  <text x="164" y="372" font-size="12" fill="#545049" text-anchor="middle">要選說得出難在哪裡的案例</text>
+
+  <!-- 欄間箭頭 -->
+  <path d="M310 235 H326" stroke="#C96442" stroke-width="3" fill="none"/>
+  <polygon points="325,228 335,235 325,242" fill="#C96442"/>
+  <path d="M626 235 H642" stroke="#3730A3" stroke-width="3" fill="none"/>
+  <polygon points="641,228 651,235 641,242" fill="#3730A3"/>
+
+  <!-- 第二欄：build-eval -->
+  <rect x="340" y="78" width="280" height="314" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <path d="M340 114 V90 A12 12 0 0 1 352 78 H608 A12 12 0 0 1 620 90 V114 Z" fill="#3730A3"/>
+  <text x="356" y="101" font-size="15" font-weight="700" fill="#FFFFFF">建立評估</text>
+  <text x="604" y="101" font-size="12" fill="#FFFFFF" text-anchor="end">/claude-api build-eval</text>
+
+  <rect x="356" y="124" width="248" height="54" rx="8" fill="#EEF2FF"/>
+  <text x="372" y="146" font-size="14" font-weight="700" fill="#3730A3">取樣案例</text>
+  <text x="372" y="166" font-size="12" fill="#545049">真實紀錄優先，輸入由你確認</text>
+  <polygon points="474,181 486,181 480,188" fill="#3730A3"/>
+
+  <rect x="356" y="190" width="248" height="54" rx="8" fill="#EEF2FF"/>
+  <text x="372" y="212" font-size="14" font-weight="700" fill="#3730A3">選定 grader</text>
+  <text x="372" y="232" font-size="12" fill="#545049">受限用程式，開放用 LLM</text>
+  <polygon points="474,247 486,247 480,254" fill="#3730A3"/>
+
+  <rect x="356" y="256" width="248" height="54" rx="8" fill="#EEF2FF"/>
+  <text x="372" y="278" font-size="14" font-weight="700" fill="#3730A3">診斷檢查</text>
+  <text x="372" y="298" font-size="12" fill="#545049">評分兩次，排查逾時與截斷</text>
+  <polygon points="474,313 486,313 480,320" fill="#3730A3"/>
+
+  <rect x="356" y="322" width="248" height="54" rx="8" fill="#EEF2FF"/>
+  <text x="372" y="344" font-size="14" font-weight="700" fill="#3730A3">產出基準</text>
+  <text x="372" y="364" font-size="12" fill="#545049">逐案分數，附信賴區間</text>
+
+  <!-- 第三欄：hillclimb -->
+  <rect x="656" y="78" width="280" height="314" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <path d="M656 114 V90 A12 12 0 0 1 668 78 H924 A12 12 0 0 1 936 90 V114 Z" fill="#0F6B58"/>
+  <text x="672" y="101" font-size="15" font-weight="700" fill="#FFFFFF">逐步改進</text>
+  <text x="920" y="101" font-size="12" fill="#FFFFFF" text-anchor="end">/claude-api hillclimb</text>
+
+  <rect x="676" y="124" width="244" height="36" rx="8" fill="#E6F6F1"/>
+  <text x="798" y="147" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="middle">隨機分成 train 與 test</text>
+  <polygon points="792,164 804,164 798,171" fill="#0F6B58"/>
+
+  <rect x="676" y="175" width="244" height="50" rx="8" fill="#E6F6F1"/>
+  <text x="798" y="196" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="middle">每輪只提出一個 patch</text>
+  <text x="798" y="215" font-size="12" fill="#545049" text-anchor="middle">只讀 train transcripts</text>
+  <polygon points="792,229 804,229 798,236" fill="#0F6B58"/>
+
+  <rect x="676" y="240" width="244" height="26" rx="6" fill="#E6F6F1" stroke="#0F6B58"/>
+  <text x="692" y="257" font-size="12" fill="#1B1917">train 與 test 都上升</text>
+  <text x="904" y="257" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="end">保留</text>
+
+  <rect x="676" y="270" width="244" height="26" rx="6" fill="#FAEAE2"/>
+  <text x="692" y="287" font-size="12" fill="#1B1917">僅 train 上升（疑似過擬合）</text>
+  <text x="904" y="287" font-size="13" font-weight="700" fill="#C96442" text-anchor="end">還原</text>
+
+  <rect x="676" y="300" width="244" height="26" rx="6" fill="#FAEAE2"/>
+  <text x="692" y="317" font-size="12" fill="#1B1917">分數退步</text>
+  <text x="904" y="317" font-size="13" font-weight="700" fill="#C96442" text-anchor="end">還原</text>
+
+  <!-- 迴圈箭頭 -->
+  <path d="M676 283 H670 Q665 283 665 278 V205 Q665 200 669 200" stroke="#0F6B58" stroke-width="2" fill="none"/>
+  <polygon points="668,195 676,200 668,205" fill="#0F6B58"/>
+
+  <rect x="676" y="336" width="244" height="44" rx="8" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="798" y="354" font-size="12" fill="#545049" text-anchor="middle">停滯 2～3 輪：分類失敗成因</text>
+  <text x="798" y="371" font-size="12" font-weight="700" fill="#1B1917" text-anchor="middle">結束：保留 test 最佳版本</text>
+
+  <!-- 官方案例 -->
+  <rect x="24" y="404" width="596" height="68" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="40" y="433" font-size="14" font-weight="700" fill="#1B1917">官方案例</text>
+  <text x="40" y="454" font-size="12" fill="#545049">客服工單降成本</text>
+  <path d="M160 418 V458" stroke="#E6DFD3" stroke-width="1"/>
+  <text x="184" y="427" font-size="12" fill="#545049">保留案例得分</text>
+  <text x="184" y="455" font-size="20" font-weight="700" fill="#0F6B58">78.6% → 90.5%</text>
+  <path d="M390 418 V458" stroke="#E6DFD3" stroke-width="1"/>
+  <text x="414" y="427" font-size="12" fill="#545049">成本</text>
+  <text x="414" y="455" font-size="20" font-weight="700" fill="#C96442">降至約 1/5</text>
+
+  <rect x="656" y="404" width="280" height="68" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="672" y="427" font-size="12" fill="#545049">claude-api skill 自身通過率</text>
+  <text x="672" y="455" font-size="20" font-weight="700" fill="#3730A3">66% → 約 88%</text>
+
+  <!-- 核心 takeaways -->
+  <rect x="24" y="484" width="912" height="40" rx="10" fill="#C96442"/>
+  <text x="480" y="510" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">先讓 eval 可信，再一次只改一處；train 與 test 都進步才保留</text>
+</svg>

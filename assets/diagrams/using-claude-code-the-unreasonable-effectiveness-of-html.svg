@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="32" y="20" width="6" height="44" rx="3" fill="#C96442"/>
+  <text x="50" y="41" font-size="23" font-weight="700" fill="#1B1917">用 HTML 取代 Markdown，讓產出真的被讀完</text>
+  <text x="50" y="62" font-size="13" fill="#545049">Claude Code 團隊成員 Thariq Shihipar 的個人觀點與實戰做法</text>
+
+  <!-- Markdown 卡片 -->
+  <rect x="32" y="80" width="252" height="168" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="50" y="107" font-size="16" font-weight="700" fill="#545049">Markdown：越來越受限</text>
+  <g stroke="#C96442" stroke-width="2" stroke-linecap="round">
+    <path d="M52 127 l8 8 M60 127 l-8 8"/>
+    <path d="M52 153 l8 8 M60 153 l-8 8"/>
+    <path d="M52 179 l8 8 M60 179 l-8 8"/>
+  </g>
+  <g font-size="13" fill="#1B1917">
+    <text x="72" y="136">超過百行就很難讀完</text>
+    <text x="72" y="162">圖表只能靠 ASCII 拼湊</text>
+    <text x="72" y="188">瀏覽器難以原生呈現</text>
+  </g>
+  <rect x="48" y="204" width="220" height="30" rx="8" fill="#E6F6F1"/>
+  <text x="158" y="224" font-size="12" fill="#0F6B58" text-anchor="middle">優點：通常使用較少 token</text>
+
+  <!-- 轉換箭頭 -->
+  <path d="M292 164 H316" stroke="#C96442" stroke-width="4" stroke-linecap="round"/>
+  <path d="M312 155 L325 164 L312 173 Z" fill="#C96442"/>
+
+  <!-- HTML 卡片 -->
+  <rect x="332" y="80" width="596" height="168" rx="12" fill="#FFFFFF" stroke="#C96442" stroke-width="2"/>
+  <text x="348" y="107" font-size="16" font-weight="700" fill="#C96442">HTML：選用它的五個理由</text>
+
+  <g fill="#FAEAE2">
+    <rect x="348" y="120" width="104" height="114" rx="10"/>
+    <rect x="463" y="120" width="104" height="114" rx="10"/>
+    <rect x="578" y="120" width="104" height="114" rx="10"/>
+    <rect x="693" y="120" width="104" height="114" rx="10"/>
+    <rect x="808" y="120" width="104" height="114" rx="10"/>
+  </g>
+
+  <!-- 圖示 -->
+  <g fill="none" stroke="#C96442" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="386" y="131" width="28" height="26" rx="3"/>
+    <path d="M386 140 H414 M396 140 V157 M396 148 H414"/>
+    <rect x="501" y="135" width="28" height="22" rx="3"/>
+    <path d="M501 135 V131 H511 V135 M507 143 H523 M507 150 H518"/>
+    <path d="M624 144 L637 136 M624 148 L637 154"/>
+    <circle cx="620" cy="146" r="4"/>
+    <circle cx="641" cy="134" r="4"/>
+    <circle cx="641" cy="156" r="4"/>
+    <path d="M731 138 H759 M731 151 H759"/>
+    <circle cx="740" cy="138" r="4" fill="#FFFFFF"/>
+    <circle cx="751" cy="151" r="4" fill="#FFFFFF"/>
+    <ellipse cx="860" cy="135" rx="13" ry="4"/>
+    <path d="M847 135 V153 C847 159 873 159 873 153 V135 M847 144 C847 150 873 150 873 144"/>
+  </g>
+
+  <g font-size="14" font-weight="700" fill="#1B1917" text-anchor="middle">
+    <text x="400" y="181">資訊密度</text>
+    <text x="515" y="181">易讀性</text>
+    <text x="630" y="181">易於分享</text>
+    <text x="745" y="181">雙向互動</text>
+    <text x="860" y="181">資料擷取</text>
+  </g>
+  <g font-size="12" fill="#545049" text-anchor="middle">
+    <text x="400" y="202">表格、插圖</text>
+    <text x="400" y="220">互動全包</text>
+    <text x="515" y="202">分頁與連結</text>
+    <text x="515" y="220">支援手機</text>
+    <text x="630" y="202">上傳後即可</text>
+    <text x="630" y="220">用連結開啟</text>
+    <text x="745" y="202">滑桿調參數</text>
+    <text x="745" y="220">再複製貼回</text>
+    <text x="860" y="202">檔案、git</text>
+    <text x="860" y="220">MCP、瀏覽器</text>
+  </g>
+
+  <!-- 五大應用情境 -->
+  <text x="32" y="271" font-size="14" font-weight="700" fill="#3730A3">五大應用情境</text>
+  <g fill="#EEF2FF">
+    <rect x="32" y="280" width="168" height="82" rx="10"/>
+    <rect x="214" y="280" width="168" height="82" rx="10"/>
+    <rect x="396" y="280" width="168" height="82" rx="10"/>
+    <rect x="578" y="280" width="168" height="82" rx="10"/>
+    <rect x="760" y="280" width="168" height="82" rx="10"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#3730A3">
+    <text x="48" y="304">規格、規劃與探索</text>
+    <text x="230" y="304">審查與程式理解</text>
+    <text x="412" y="304">設計與原型</text>
+    <text x="594" y="304">報告、研究與學習</text>
+    <text x="776" y="304">客製編輯介面</text>
+  </g>
+  <g font-size="12" fill="#1B1917">
+    <text x="48" y="326">並排比較多種方案</text>
+    <text x="48" y="345">延伸成實作計畫</text>
+    <text x="230" y="326">實際 diff 加註解</text>
+    <text x="230" y="345">依嚴重程度上色</text>
+    <text x="412" y="326">先用 HTML 打草稿</text>
+    <text x="412" y="345">再轉 React、Swift</text>
+    <text x="594" y="326">彙整多個資料來源</text>
+    <text x="594" y="345">產生週報或簡報</text>
+    <text x="776" y="326">用完即丟的編輯器</text>
+    <text x="776" y="345">務必附上匯出按鈕</text>
+  </g>
+
+  <!-- 實戰五步驟 -->
+  <text x="32" y="385" font-size="14" font-weight="700" fill="#0F6B58">實戰五步驟：無須安裝，直接下 prompt</text>
+  <g fill="#FFFFFF" stroke="#E6DFD3">
+    <rect x="32" y="394" width="160" height="76" rx="10"/>
+    <rect x="216" y="394" width="160" height="76" rx="10"/>
+    <rect x="400" y="394" width="160" height="76" rx="10"/>
+    <rect x="584" y="394" width="160" height="76" rx="10"/>
+    <rect x="768" y="394" width="160" height="76" rx="10"/>
+  </g>
+  <g fill="#0F6B58">
+    <path d="M199 425 L209 432 L199 439 Z"/>
+    <path d="M383 425 L393 432 L383 439 Z"/>
+    <path d="M567 425 L577 432 L567 439 Z"/>
+    <path d="M751 425 L761 432 L751 439 Z"/>
+    <circle cx="58" cy="415" r="10"/>
+    <circle cx="242" cy="415" r="10"/>
+    <circle cx="426" cy="415" r="10"/>
+    <circle cx="610" cy="415" r="10"/>
+    <circle cx="794" cy="415" r="10"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="58" y="419">1</text>
+    <text x="242" y="419">2</text>
+    <text x="426" y="419">3</text>
+    <text x="610" y="419">4</text>
+    <text x="794" y="419">5</text>
+  </g>
+  <g font-size="14" font-weight="700" fill="#1B1917">
+    <text x="75" y="420">開始使用</text>
+    <text x="259" y="420">套用情境</text>
+    <text x="443" y="420">加入匯出</text>
+    <text x="627" y="420">保留檔案</text>
+    <text x="811" y="420">固化流程</text>
+  </g>
+  <g font-size="12" fill="#545049">
+    <text x="48" y="442">make an HTML file</text>
+    <text x="48" y="459">並說明文件用途</text>
+    <text x="232" y="442">例：6 種方案並排</text>
+    <text x="232" y="459">標示各自取捨</text>
+    <text x="416" y="442">加上複製按鈕</text>
+    <text x="416" y="459">結果貼回 Claude</text>
+    <text x="600" y="442">分成多個 HTML 檔</text>
+    <text x="600" y="459">供實作與驗證參考</text>
+    <text x="784" y="442">模式重複出現後</text>
+    <text x="784" y="459">再建立 skill</text>
+  </g>
+
+  <!-- 總結橫幅 -->
+  <rect x="32" y="484" width="896" height="40" rx="10" fill="#C96442"/>
+  <text x="480" y="510" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">HTML 讓文件更有機會被讀完，人也能持續掌握並參與 Claude 的決策</text>
+</svg>
