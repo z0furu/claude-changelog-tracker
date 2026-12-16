@@ -34,7 +34,7 @@
 
 E2E 測試之所以如此有效，是因為它們很難被矇騙：整個功能要嘛能運作，要嘛不能。它們也有明確的完成標準，並能具體告訴你哪裡壞了。
 
-![單元測試失敗與端對端測試失敗的比較。左側：checkout.test.ts 只顯示「FAIL checkout.test.ts / Error: Timeout after 30s」，說明文字為「盲目摸索。沒有步驟，沒有追蹤紀錄。」右側：checkout.spec.ts 顯示步驟追蹤紀錄（註冊、將商品加入購物車、結帳失敗、未能到達查看確認頁面的步驟）、一張 shop.example/checkout 的螢幕截圖，畫面上有「Payment form failed to load」訊息和已停用的「Place order」按鈕，以及「失敗的步驟：結帳：由於付款表單始終未載入，『Place order』一直處於停用狀態」，說明文字為「螢幕截圖、追蹤紀錄，以及失敗步驟的描述。」](https://claude.dev/media/3c9c60f4b0696a20f33ef62b6ddcb99c322fd19c440c28de234a6c804f7912a4.png)
+![單元測試失敗與端對端測試失敗的比較。左側：checkout.test.ts 只顯示「FAIL checkout.test.ts / Error: Timeout after 30s」，說明文字為「盲目摸索。沒有步驟，沒有追蹤紀錄。」右側：checkout.spec.ts 顯示步驟追蹤紀錄（註冊、將商品加入購物車、結帳失敗、未能到達查看確認頁面的步驟）、一張 shop.example/checkout 的螢幕截圖，畫面上有「Payment form failed to load」訊息和已停用的「Place order」按鈕，以及「失敗的步驟：結帳：由於付款表單始終未載入，『Place order』一直處於停用狀態」，說明文字為「螢幕截圖、追蹤紀錄，以及失敗步驟的描述。」](./assets/media/3c9c60f4b0696a20f33ef62b6ddcb99c322fd19c440c28de234a6c804f7912a4.png)
 
 *單元測試可能只會顯示「Error: Timeout after 30 seconds」，但端對端測試可以提供螢幕截圖，並說明哪裡壞了。*
 

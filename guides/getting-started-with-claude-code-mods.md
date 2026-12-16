@@ -461,7 +461,7 @@ on("tool.call", { tool: "Bash" }, async ($, e, next) => {
 - **帶快速鍵的按鈕。** `Button({ label: "Proceed", hotkey: "1", onPress })` 可以用滑鼠點擊、用 Tab 加 Enter，或直接按數字鍵操作。
 - **退而使用橫帶。** 終端機夠寬時，會把窗格停駐在對話紀錄旁。當 `$.ui.open` 回應 `isPlaced: false` 時，同一份報告會改為繪製在提示輸入區上方：
 
-![沒有側邊窗格的終端機：提示輸入區上方的黃色邊框方塊顯示指令、將被捨棄且含有未提交變更的兩個檔案，以及編號的 Proceed 與 Cancel 選項。](https://claude.dev/media/ac53d89fc2dbe36603c30639b12fdc7edcfba5072b9b417e656a65a2d196cc37.png)
+![沒有側邊窗格的終端機：提示輸入區上方的黃色邊框方塊顯示指令、將被捨棄且含有未提交變更的兩個檔案，以及編號的 Proceed 與 Cancel 選項。](./assets/media/ac53d89fc2dbe36603c30639b12fdc7edcfba5072b9b417e656a65a2d196cc37.png)
 
 *在 120 欄寬時，Blast Radius 把 git reset --hard 的報告繪製在提示輸入區上方的橫帶中*
 
@@ -506,7 +506,7 @@ on("command.run", { command: "replay" }, async ($, e) => ({ text: (await openRep
 - **讀取檔案。** 對於 Write，`$.fs.read` 會在寫入生效的前一刻取得舊內容，因此 diff 是真實的。
 - **擺放位置由介面決定。** 全螢幕時，窗格會停駐在右側。在 80 欄寬時，它會以行內方式在提示輸入區上方開啟。無論哪種情況，mod 繪製的都是同一棵元素樹。
 
-![高而窄的終端機視窗，提示輸入區上方有一個洋紅色邊框的方塊：編號步驟列、檔案 greet.js、一行 diff，以及 Prev、Next 和 Close 按鈕。](https://claude.dev/media/bb2b908077c752f4e43672b5d5e7b0d262756bf27303d0884634cd142487f996.png)
+![高而窄的終端機視窗，提示輸入區上方有一個洋紅色邊框的方塊：編號步驟列、檔案 greet.js、一行 diff，以及 Prev、Next 和 Close 按鈕。](./assets/media/bb2b908077c752f4e43672b5d5e7b0d262756bf27303d0884634cd142487f996.png)
 
 *80 欄寬時的 Replay Theater，以行內方式繪製在提示輸入區上方*
 

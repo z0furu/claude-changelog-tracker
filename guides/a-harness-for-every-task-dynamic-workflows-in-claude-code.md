@@ -40,7 +40,7 @@ Claude Code 現在可以即時撰寫並調度自己的多代理 harness。本文
 
 動態工作流程會執行一個 JavaScript 檔案，其中包含幾個特殊函式，用來協助產生與協調 [subagent](https://code.claude.com/docs/en/sub-agents)：
 
-![agent(prompt, opts) 函式及其選項註解：prompt 是唯一必填的輸入，schema 會回傳經過驗證的 JSON，model 可選擇 opus、sonnet 或 haiku，isolation 為 worktree 或 remote，agentType 用來選擇 subagent。下方的 parallel() 會扇出並等待全部完成；pipeline() 則讓每個項目串流通過每個階段。](https://claude.dev/media/405c8b387ec2cc574e6d48edba5431e02e23e4fca7c31d51184fc9738eaef70b.png)
+![agent(prompt, opts) 函式及其選項註解：prompt 是唯一必填的輸入，schema 會回傳經過驗證的 JSON，model 可選擇 opus、sonnet 或 haiku，isolation 為 worktree 或 remote，agentType 用來選擇 subagent。下方的 parallel() 會扇出並等待全部完成；pipeline() 則讓每個項目串流通過每個階段。](./assets/media/405c8b387ec2cc574e6d48edba5431e02e23e4fca7c31d51184fc9738eaef70b.png)
 
 *工作流程指令碼的三個基本構件：agent() 產生一個 subagent；parallel() 與 pipeline() 則將多個 subagent 組合起來。*
 
@@ -68,7 +68,7 @@ Claude Code 現在可以即時撰寫並調度自己的多代理 harness。本文
 
 但由於靜態工作流程必須能應付所有邊緣案例，因此通常比較通用。有了 [Claude Opus 4.8](https://www.anthropic.com/news/claude-opus-4-8) 與動態工作流程，Claude 現在已經夠聰明，能夠針對你的使用情境撰寫量身打造的客製化 harness。
 
-![以兩種方式處理「我們是否應該把結帳服務遷移到新的供應商？」這個問題。靜態 harness 會執行五次網路搜尋、擷取結果、驗證並摘要成一份通用的研究報告。動態工作流程則會閱讀計費程式碼、對照新供應商的文件檢查每項功能、依實際交易量計算價格、安排一位魔鬼代言人提出質疑，最後給出具體的建議。](https://claude.dev/media/fb7abff3846443de3b59b23208f0019bad6eb2555e5dd945594438ce4ee143c1.png)
+![以兩種方式處理「我們是否應該把結帳服務遷移到新的供應商？」這個問題。靜態 harness 會執行五次網路搜尋、擷取結果、驗證並摘要成一份通用的研究報告。動態工作流程則會閱讀計費程式碼、對照新供應商的文件檢查每項功能、依實際交易量計算價格、安排一位魔鬼代言人提出質疑，最後給出具體的建議。](./assets/media/fb7abff3846443de3b59b23208f0019bad6eb2555e5dd945594438ce4ee143c1.png)
 
 *靜態 harness 對每個問題都執行相同的步驟；動態工作流程則會依眼前的問題量身塑造。*
 
@@ -80,7 +80,7 @@ Claude Code 現在可以即時撰寫並調度自己的多代理 harness。本文
 
 Claude 在建立工作流程時，可能會使用以下幾種常見模式，並將它們組合在一起：
 
-![以小型圖表呈現的六種工作流程模式：分類後行動、扇出後綜整、對抗式驗證、生成後篩選、錦標賽，以及循環直到完成。](https://claude.dev/media/0a60d2d8c1dbddc23694ead5848908e1f2c9ef9e57ed0fbdbf53a0dc11e9ed16.png)
+![以小型圖表呈現的六種工作流程模式：分類後行動、扇出後綜整、對抗式驗證、生成後篩選、錦標賽，以及循環直到完成。](./assets/media/0a60d2d8c1dbddc23694ead5848908e1f2c9ef9e57ed0fbdbf53a0dc11e9ed16.png)
 
 *Claude 用來組合的六種工作流程模式。*
 
@@ -126,7 +126,7 @@ Claude 在建立工作流程時，可能會使用以下幾種常見模式，並�
 
 ### 深度驗證
 
-![一份報告流入主張擷取器，再扇出到第 1 至第 N 個主張查核器，每個查核器後方可選擇性地接上一個來源稽核器，最後匯聚成一份經過驗證的報告。](https://claude.dev/media/14981a07d95b7a4f10f6e995e34ea589c6a87836a753f3ffd70047363adb34dd.png)
+![一份報告流入主張擷取器，再扇出到第 1 至第 N 個主張查核器，每個查核器後方可選擇性地接上一個來源稽核器，最後匯聚成一份經過驗證的報告。](./assets/media/14981a07d95b7a4f10f6e995e34ea589c6a87836a753f3ffd70047363adb34dd.png)
 
 *深度驗證：每項事實主張由一個查核代理負責，每個查核代理後方可選擇性地配置一個來源稽核器。*
 
@@ -134,7 +134,7 @@ Claude 在建立工作流程時，可能會使用以下幾種常見模式，並�
 
 ### 排序
 
-![1,000 個項目進入對戰表：第一輪將項目兩兩配對，每次比較都使用全新的代理；優勝者在第二輪相遇，最後一次比較決定決賽結果，輸出則是一份排序完成的清單。](https://claude.dev/media/be7b8dc2e6f8a2791efb3c4589fa182f0c90b380bb56d8b41a1f18fc7cb04394.png)
+![1,000 個項目進入對戰表：第一輪將項目兩兩配對，每次比較都使用全新的代理；優勝者在第二輪相遇，最後一次比較決定決賽結果，輸出則是一份排序完成的清單。](./assets/media/be7b8dc2e6f8a2791efb3c4589fa182f0c90b380bb56d8b41a1f18fc7cb04394.png)
 
 *錦標賽排序：每次比較都使用全新的代理，因此不需要由單一 context 容納全部 1,000 個項目。*
 
@@ -142,7 +142,7 @@ Claude 在建立工作流程時，可能會使用以下幾種常見模式，並�
 
 ### 記憶與規則遵循
 
-![一份新增 142 行、刪除 87 行的 diff 依照五條規則進行檢查，每條規則由一個驗證代理負責。其中兩條規則標記了第 42 行和第 90 行；其餘結果皆無問題。一個懷疑者代理會重新閱讀每個標記，將真正的違規與誤判區分開來，最後只留下經確認的違規。](https://claude.dev/media/fd6d2a8544c5541442fb2df1c24374ff8e2984274cc2bf796fe5e632bfcc400a.png)
+![一份新增 142 行、刪除 87 行的 diff 依照五條規則進行檢查，每條規則由一個驗證代理負責。其中兩條規則標記了第 42 行和第 90 行；其餘結果皆無問題。一個懷疑者代理會重新閱讀每個標記，將真正的違規與誤判區分開來，最後只留下經確認的違規。](./assets/media/fd6d2a8544c5541442fb2df1c24374ff8e2984274cc2bf796fe5e632bfcc400a.png)
 
 *逐條規則審查：每條規則由一個驗證代理在乾淨的 context 中負責，再由懷疑者篩選標記。*
 
@@ -160,7 +160,7 @@ Claude 在建立工作流程時，可能會使用以下幾種常見模式，並�
 
 ### 大規模分類處理
 
-![由支援 ticket、bug 回報與使用者意見回饋組成的不受信任待辦清單，進入只有唯讀工具的隔離區，由讀取代理對每個項目進行分類、與已追蹤的項目比對去重，並且只輸出結構化摘要。擁有高權限工具的受信任區內有一個行動代理，會根據摘要採取行動：若可修正則嘗試修正並開 PR，否則上報給人類處理。/loop 會讓它持續執行。](https://claude.dev/media/ebf352766b6bb484729e8a8c08f9a72f918b19f78d02e998fe3384fcf3fd88e3.png)
+![由支援 ticket、bug 回報與使用者意見回饋組成的不受信任待辦清單，進入只有唯讀工具的隔離區，由讀取代理對每個項目進行分類、與已追蹤的項目比對去重，並且只輸出結構化摘要。擁有高權限工具的受信任區內有一個行動代理，會根據摘要採取行動：若可修正則嘗試修正並開 PR，否則上報給人類處理。/loop 會讓它持續執行。](./assets/media/ebf352766b6bb484729e8a8c08f9a72f918b19f78d02e998fe3384fcf3fd88e3.png)
 
 *先隔離，再行動：讀取代理在沒有任何權限的情況下接觸不受信任的內容；行動代理永遠只會看到它們的摘要。*
 
@@ -216,13 +216,13 @@ Claude 在建立工作流程時，可能會使用以下幾種常見模式，並�
 
 你可以在工作流程選單中按下「s」來儲存工作流程。你可以將它們存入 `~/.claude/workflows`，或是透過 skill 散布。
 
-![Claude Code 中的 Dynamic workflows 面板，列出三次執行紀錄及其代理數量、token 總數與持續時間：review-changes（14 個代理、482k 個 token、6 分 12 秒）、find-flaky-tests（6 個代理，仍在執行中）以及 deep-research（22 個代理、1.1M 個 token、11 分 3 秒）。底部按鍵說明：選擇、enter 檢視、s 儲存、esc 關閉。](https://claude.dev/media/c8b4b65c4c43f1d01be880efd0851cdfc50e8bd9c8517a57d16a761ce7d0331a.png)
+![Claude Code 中的 Dynamic workflows 面板，列出三次執行紀錄及其代理數量、token 總數與持續時間：review-changes（14 個代理、482k 個 token、6 分 12 秒）、find-flaky-tests（6 個代理，仍在執行中）以及 deep-research（22 個代理、1.1M 個 token、11 分 3 秒）。底部按鍵說明：選擇、enter 檢視、s 儲存、esc 關閉。](./assets/media/c8b4b65c4c43f1d01be880efd0851cdfc50e8bd9c8517a57d16a761ce7d0331a.png)
 
 *動態工作流程面板：按下 s 即可將某次執行儲存為可重複使用的工作流程。*
 
 若要透過 skill 分享工作流程，請將你的 JavaScript 工作流程檔案放進 skill 資料夾，並在 `SKILL.md` 中引用它們。為了保有更多彈性，你可以在提示詞中要求 Claude 將 skill 中的工作流程視為範本，而不是必須一字不差照著執行的指令碼。
 
-![位於 \~/.claude/skills/deep-verify/ 的 skill 資料夾，內含 SKILL.md、verify-claims.workflow.js 與 rubric.md，旁邊則是 SKILL.md 的內容，其中引用 ./verify-claims.workflow.js，以各自獨立的 subagent 查核每項主張。](https://claude.dev/media/d3d1c7dcf59433f5178c509e7510aad3d26c33ab53bddd712a244c00b37e1047.png)
+![位於 \~/.claude/skills/deep-verify/ 的 skill 資料夾，內含 SKILL.md、verify-claims.workflow.js 與 rubric.md，旁邊則是 SKILL.md 的內容，其中引用 ./verify-claims.workflow.js，以各自獨立的 subagent 查核每項主張。](./assets/media/d3d1c7dcf59433f5178c509e7510aad3d26c33ab53bddd712a244c00b37e1047.png)
 
 ## 探索的新起點
 

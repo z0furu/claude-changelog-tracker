@@ -904,6 +904,44 @@ def run_llm_text(
     raise RuntimeError(f"LLM text generation failed after 3 attempts: {last_err}")
 
 
+def localize_guide_media(
+    session: requests.Session,
+    md_text: str,
+    media_dir: Path,
+) -> str:
+    """Download embedded claude.dev/media/* images locally to bypass CORP same-origin blocking."""
+    img_pattern = re.compile(r"(!\[[^\]]*\]\()(https://claude\.dev/media/([^)\s]+\.(?:png|jpe?g|webp|gif|svg)))(\))", re.I)
+    matches = list(img_pattern.finditer(md_text))
+    if not matches:
+        return md_text
+
+    media_dir.mkdir(parents=True, exist_ok=True)
+    downloaded_map: dict[str, str] = {}
+    for m in matches:
+        full_url = m.group(2)
+        filename = re.sub(r"[^a-zA-Z0-9._-]+", "_", m.group(3))
+        if full_url in downloaded_map:
+            continue
+        target = media_dir / filename
+        if not target.exists() or target.stat().st_size == 0:
+            try:
+                resp = session.get(full_url, timeout=30)
+                resp.raise_for_status()
+                target.write_bytes(resp.content)
+            except Exception as exc:
+                print(f"    [WARN] Failed to mirror guide image {full_url}: {exc}", file=sys.stderr)
+                continue
+        downloaded_map[full_url] = f"./assets/media/{filename}"
+
+    def _replace(match: re.Match[str]) -> str:
+        local_rel = downloaded_map.get(match.group(2))
+        if not local_rel:
+            return match.group(0)
+        return f"{match.group(1)}{local_rel}{match.group(4)}"
+
+    return img_pattern.sub(_replace, md_text)
+
+
 def translate_guide_markdown(
     backend: str,
     cli_path: str | None,
@@ -1640,6 +1678,7 @@ def main(argv: list[str] | None = None) -> int:
     repo_root = args.data.resolve().parent
     guides_dir = repo_root / "guides"
     diagrams_dir = repo_root / "assets" / "diagrams"
+    media_dir = repo_root / "assets" / "media"
 
     new_items: list[dict[str, Any]] = []
     api_client: Any = None
@@ -1702,6 +1741,7 @@ def main(argv: list[str] | None = None) -> int:
                 model=model,
                 detail=detail,
             )
+            translated_md = localize_guide_media(session, translated_md, media_dir)
             guide_path = guides_dir / f"{slug}.md"
             guide_path.write_text(translated_md, encoding="utf-8")
             summarized["translation_path"] = f"./guides/{slug}.md"

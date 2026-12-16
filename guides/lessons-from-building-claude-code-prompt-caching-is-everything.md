@@ -18,7 +18,7 @@
 
 ## 為快取安排提示詞的結構
 
-![系統提示詞的配置，由上至下依序為：基礎系統指令與工具（全域快取）、CLAUDE.md 與記憶（依專案快取）、環境變數、MCP 與輸出風格等 session 狀態（依 session 快取），以及每一輪都會增長的訊息。](https://claude.dev/media/8234c2ef7c2f5624440f380ddbd14ca13d87d3c3827148968c1a83a7d86b73f6.png)
+![系統提示詞的配置，由上至下依序為：基礎系統指令與工具（全域快取）、CLAUDE.md 與記憶（依專案快取）、環境變數、MCP 與輸出風格等 session 狀態（依 session 快取），以及每一輪都會增長的訊息。](./assets/media/8234c2ef7c2f5624440f380ddbd14ca13d87d3c3827148968c1a83a7d86b73f6.png)
 
 *Claude Code 的系統提示詞經過特別編排，讓穩定的部分持續留在快取中，只有對話本身會隨著每一輪增長。*
 
@@ -73,7 +73,7 @@ Prompt Caching 的運作原理是前綴比對（prefix matching）：API 會快�
 
 ## 在不破壞快取的前提下進行壓縮
 
-![壓縮如何與 Prompt Caching 搭配運作。壓縮前：系統提示詞與工具，加上許多輪對話，context window 幾乎已滿。分叉出的壓縮呼叫重複使用相同的前綴，以十分之一的價格命中快取，並在後方附加「Summarize this conversation」（摘要這段對話），然後回傳約 20k 個 token 的摘要。壓縮後：系統提示詞與工具、一個 compact\_boundary、對話摘要、重新附加的檔案與情境資訊，以及留給新對話的空間。](https://claude.dev/media/75fb66a792d269a2b47976ee5eda71cdd4e8e17aa3fb7ff4049b836113000dfc.png)
+![壓縮如何與 Prompt Caching 搭配運作。壓縮前：系統提示詞與工具，加上許多輪對話，context window 幾乎已滿。分叉出的壓縮呼叫重複使用相同的前綴，以十分之一的價格命中快取，並在後方附加「Summarize this conversation」（摘要這段對話），然後回傳約 20k 個 token 的摘要。壓縮後：系統提示詞與工具、一個 compact\_boundary、對話摘要、重新附加的檔案與情境資訊，以及留給新對話的空間。](./assets/media/75fb66a792d269a2b47976ee5eda71cdd4e8e17aa3fb7ff4049b836113000dfc.png)
 
 *當 context window 填滿時，Claude Code 會分叉出一個使用快取的呼叫來摘要對話，接著以該摘要取代原始訊息，繼續執行。*
 

@@ -49,13 +49,13 @@ daily-brief/
 - 記憶（Memory）：你的偏好，以及 agent 自己的記憶
 - 防護機制（Guardrails）：凡是 agent 只需讀取的地方一律給予唯讀存取權，並設定每次執行的花費上限
 
-![Agent 的架構：排程喚醒 agent，agent 從各來源讀取內容，並將簡報發布到單一目的地供讀者閱讀。記憶存放 agent 的狀態與讀者的偏好，防護機制則環繞在 agent 周圍。](https://claude.dev/media/fdbe45db5e3ce9afbb00bf62f87e64078a683800bc492d4ac6cf716a2d313a00.png)
+![Agent 的架構：排程喚醒 agent，agent 從各來源讀取內容，並將簡報發布到單一目的地供讀者閱讀。記憶存放 agent 的狀態與讀者的偏好，防護機制則環繞在 agent 周圍。](./assets/media/fdbe45db5e3ce9afbb00bf62f87e64078a683800bc492d4ac6cf716a2d313a00.png)
 
 ## 來源
 
 這個 agent 預設讀取兩個來源：Slack 頻道與 GitHub pull request。頻道與 repo 列在你的 `preferences` 檔案中。你可以擴充這個範本來使用其他來源。
 
-![架構圖，醒目標示「來源」。來源為唯讀，透過 MCP 或 HTTPS 並使用 vault 中的憑證存取，將內容提供給 agent。](https://claude.dev/media/d8508de61bb90f3bfccf6184dd3d7cbe9c65e2e76bd00477efd1620e3910dae7.png)
+![架構圖，醒目標示「來源」。來源為唯讀，透過 MCP 或 HTTPS 並使用 vault 中的憑證存取，將內容提供給 agent。](./assets/media/d8508de61bb90f3bfccf6184dd3d7cbe9c65e2e76bd00477efd1620e3910dae7.png)
 
 ### 給 agent 專屬且限定範圍的憑證
 
@@ -106,7 +106,7 @@ await client.beta.vaults.credentials.create(vaultId, {
 
 我們的範本會發布到一個 Slack 頻道，每次執行都會發一則標有日期的貼文。
 
-![架構圖，醒目標示「目的地」。在確認今天的簡報尚未發布後，agent 會發布到單一目的地，由該處將簡報送達讀者。](https://claude.dev/media/15481dc4dff01b4a613e8ff36039bc14036ab97781eddeaf749746533b97bd16.png)
+![架構圖，醒目標示「目的地」。在確認今天的簡報尚未發布後，agent 會發布到單一目的地，由該處將簡報送達讀者。](./assets/media/15481dc4dff01b4a613e8ff36039bc14036ab97781eddeaf749746533b97bd16.png)
 
 Agent 使用沙箱中的 bash 工具發布到 Slack，所用的 bot token 與讀取時相同。
 
@@ -131,7 +131,7 @@ Agent 會在它的 memory store 中保存一份執行紀錄（`runs/<date>.md`�
 
 在 Claude Managed Agents 中，[agent](https://platform.claude.com/docs/en/managed-agents/agent-setup) 是一份有版本控管的設定：一個模型、一份 system prompt，以及工具。每次執行都會依照其執行步驟進行，然後停止。
 
-![架構圖，醒目標示「Agent」：一個模型，加上一份包含執行迴圈與判斷規則的 prompt。](https://claude.dev/media/8b00d803c6eee8a1c6419c15961f688cba2f6fbff5031e1bd0539725cba1780b.png)
+![架構圖，醒目標示「Agent」：一個模型，加上一份包含執行迴圈與判斷規則的 prompt。](./assets/media/8b00d803c6eee8a1c6419c15961f688cba2f6fbff5031e1bd0539725cba1780b.png)
 
 在我們的參考實作中，agent 設定就是 `agent.md`：
 
@@ -182,7 +182,7 @@ Frontmatter 提供 agent 的名稱、模型、工具與 MCP server，本文則�
 
 在 [Claude Managed Agents](https://claude.com/platform/claude-managed-agents) 中，agent 只是一個設定檔，負責執行它的是 [deployment](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments)。Deployment 會指定 agent、環境，以及每次執行的第一則訊息，同時也包含排程、vault、memory store 與預算。每當排程觸發時，平台就會啟動一個全新的 agent [session](https://platform.claude.com/docs/en/managed-agents/sessions)。
 
-![架構圖，醒目標示「排程」：一個按排程執行的 deployment，在每次執行時喚醒 agent。](https://claude.dev/media/a206f78f34b18dcf7a51bc9bca1acaaf3b68df80ee4034ff521cfbf353af7bc5.png)
+![架構圖，醒目標示「排程」：一個按排程執行的 deployment，在每次執行時喚醒 agent。](./assets/media/a206f78f34b18dcf7a51bc9bca1acaaf3b68df80ee4034ff521cfbf353af7bc5.png)
 
 在我們的範本中，deployment 定義於 `deployment.md`，並以第一則訊息作為本文：
 
@@ -228,7 +228,7 @@ ant apply deployment.md
 
 每次執行都從全新的沙箱開始，對上一次執行沒有任何記憶。沒有記憶，回饋就無法留存。然而，過時的記憶也可能讓 agent 混淆：項目明明已經解決，它卻回報仍在等待；或是項目仍未結案，它卻因為「已經回報過」而將其略去。
 
-![架構圖，醒目標示「記憶」。「狀態」由 agent 讀寫，「偏好」則由讀者撰寫，agent 只能讀取。](https://claude.dev/media/30e51eab0381bb583fe355fe412162b4e8868643b8d58b2c76c4aa2d0eafea57.png)
+![架構圖，醒目標示「記憶」。「狀態」由 agent 讀寫，「偏好」則由讀者撰寫，agent 只能讀取。](./assets/media/30e51eab0381bb583fe355fe412162b4e8868643b8d58b2c76c4aa2d0eafea57.png)
 
 我們的範本有兩個 [memory store](https://platform.claude.com/docs/en/managed-agents/memory)，也就是掛載在 /mnt/memory/ 底下的資料夾（參見「來源」一節）：
 
@@ -256,7 +256,7 @@ Agent 會維護一份帳本 `ledger.md`，記錄它回報過的每個項目，�
 
 由於我們的自動化是按排程在「背景」執行，我們會限制 agent 能做的事與能花的錢。
 
-![架構圖，醒目標示「防護機制」：環繞 agent 的邊界，對回合數、時間與花費設有上限，並有一個由人監看的心跳訊號。](https://claude.dev/media/746533f20f4e2bf093d08a04f368a8c5eca739de6579c384e9742b86d5385f50.png)
+![架構圖，醒目標示「防護機制」：環繞 agent 的邊界，對回合數、時間與花費設有上限，並有一個由人監看的心跳訊號。](./assets/media/746533f20f4e2bf093d08a04f368a8c5eca739de6579c384e9742b86d5385f50.png)
 
 ### 限制它能做的事
 

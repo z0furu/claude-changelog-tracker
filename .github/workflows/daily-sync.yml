@@ -72,7 +72,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-          for p in state guides assets/diagrams; do
+          for p in state guides assets/diagrams assets/media; do
             if [ -e "$p" ]; then
               git add "$p"
             fi

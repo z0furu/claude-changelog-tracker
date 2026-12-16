@@ -24,7 +24,7 @@ Claude 完全透過[工具呼叫（tool calling）](https://platform.claude.com/
 
 ## 用 AskUserQuestion 工具改善需求釐清
 
-![標題為「找到最佳平衡點」的示意圖：一道從「沒有結構」到「過於僵化」的光譜。修改過的 markdown 輸出靠近「沒有結構」（自由但雜亂，難以格式化）。ExitPlanTool 參數靠近「過於僵化」（計畫已經成形，問題來得太晚）。AskUserQuestion 工具在中間醒目標示（有結構、可組合，並具備清楚的 UI 介面）。](https://claude.dev/media/047bf332e6ff4962c8faee154feb4060e1f5a2b0cc73cf5235f9ce8c1d9e3890.png)
+![標題為「找到最佳平衡點」的示意圖：一道從「沒有結構」到「過於僵化」的光譜。修改過的 markdown 輸出靠近「沒有結構」（自由但雜亂，難以格式化）。ExitPlanTool 參數靠近「過於僵化」（計畫已經成形，問題來得太晚）。AskUserQuestion 工具在中間醒目標示（有結構、可組合，並具備清楚的 UI 介面）。](./assets/media/047bf332e6ff4962c8faee154feb4060e1f5a2b0cc73cf5235f9ce8c1d9e3890.png)
 
 在打造 AskUserQuestion 工具時，我們的目標是提升 Claude 提問的能力（通常稱為 elicitation，即需求釐清）。
 
@@ -42,7 +42,7 @@ Claude 通常能產生這種格式，但並不穩定。它會附加多餘的句�
 
 ### 嘗試三：AskUserQuestion 工具
 
-![Claude Code 終端機中的 AskUserQuestion 工具：上方有 Paradigm、Theme、Snacks、Indentation 和 Submit 分頁，問題為「Which programming paradigm do you prefer for this project?」（這個專案你偏好哪種程式設計典範？），以及編號選項：Functional、Object-Oriented、Procedural、Mixed、Type something 和 Chat about this。](https://claude.dev/media/155e8e285e14309b55a9f5342ffd62d3bfb45be1a66d48c2496818836cb4062a.png)
+![Claude Code 終端機中的 AskUserQuestion 工具：上方有 Paradigm、Theme、Snacks、Indentation 和 Submit 分頁，問題為「Which programming paradigm do you prefer for this project?」（這個專案你偏好哪種程式設計典範？），以及編號選項：Functional、Object-Oriented、Procedural、Mixed、Type something 和 Chat about this。](./assets/media/155e8e285e14309b55a9f5342ffd62d3bfb45be1a66d48c2496818836cb4062a.png)
 
 最後，我們決定建立一個 Claude 隨時都能呼叫的工具，不過我們會特別提示它在 plan mode 期間使用。當這個工具被觸發時，我們會顯示一個對話框來呈現問題，並暫停 agent 的迴圈，直到使用者回答為止。
 
@@ -54,7 +54,7 @@ Claude 通常能產生這種格式，但並不穩定。它會附加多餘的句�
 
 ### 隨著能力更新：tasks 與 todos
 
-![標題為「從 todos 到 tasks」的示意圖：左側是單一 agent 與一份檢查清單（設定專案、撰寫測試、實作功能、部署）。一個標示「模型進步」的箭頭指向右側，Agent A 與 Agent B 在此共用具有相依關係的 tasks：Task 1 和 Task 2 已完成，並銜接到進行中的 Task 3，接著是 Task 4。](https://claude.dev/media/6ec2a2426b22bc0a627a34ed01cf7db43d6b9ea3b67f824363f8b3511e4e52e8.png)
+![標題為「從 todos 到 tasks」的示意圖：左側是單一 agent 與一份檢查清單（設定專案、撰寫測試、實作功能、部署）。一個標示「模型進步」的箭頭指向右側，Agent A 與 Agent B 在此共用具有相依關係的 tasks：Task 1 和 Task 2 已完成，並銜接到進行中的 Task 3，接著是 Task 4。](./assets/media/6ec2a2426b22bc0a627a34ed01cf7db43d6b9ea3b67f824363f8b3511e4e52e8.png)
 
 剛推出 Claude Code 時，我們意識到模型需要一份[待辦清單（todo list）](https://platform.claude.com/docs/en/agent-sdk/todo-tracking)才能維持在正軌上。待辦事項可以在一開始就寫好，並隨著模型完成工作逐一勾選。為此，我們給了 Claude TodoWrite 工具，用來寫入或更新待辦事項，並顯示給使用者看。
 

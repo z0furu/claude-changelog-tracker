@@ -28,7 +28,7 @@ Skills 是由指令、腳本與資源組成的資料夾，agent 可以探索並�
 
 在盤點 Anthropic 內部所有的 skills 之後，我們注意到它們可以歸納為九個類別。最好的 skills 能明確歸入其中一類；而那些想做太多事的 skills 則會橫跨好幾類，讓 agent 感到混淆。這並不是一份絕對的清單，但它是個實用的框架，能幫你找出自己的 skills 庫還缺少什麼。
 
-![一個三乘三的 skill 類別方格圖，附有範例 skill 名稱：函式庫與 API 參考、產品驗證、資料與分析、業務自動化、鷹架與範本、程式碼品質與審查、CI/CD 與部署、事故 Runbook、基礎架構維運。](https://claude.dev/media/8c0b43b7a1f0aefab9af8990f3d69eb961d4c5eef12c1e72584828787e57cb5f.png)
+![一個三乘三的 skill 類別方格圖，附有範例 skill 名稱：函式庫與 API 參考、產品驗證、資料與分析、業務自動化、鷹架與範本、程式碼品質與審查、CI/CD 與部署、事故 Runbook、基礎架構維運。](./assets/media/8c0b43b7a1f0aefab9af8990f3d69eb961d4c5eef12c1e72584828787e57cb5f.png)
 
 *Claude Code 團隊將我們的內部 skills 分類後，發現它們可以歸入九個不同的類別。*
 
@@ -137,7 +137,7 @@ Claude 已經知道如何寫程式，也能閱讀你的程式碼庫。如果一�
 
 ### 建立 Gotchas 區段
 
-![同一個 Billing Lib skill 檔案在第 1 天、第 2 週與第 3 個月的樣貌。Gotchas 區段出現後，從一行（按比例計費會無條件捨去）增加到四行。](https://claude.dev/media/16acf64a5f80810ad01275e7a7de64b689ff947b145ee1b188f328e614cdfe98.png)
+![同一個 Billing Lib skill 檔案在第 1 天、第 2 週與第 3 個月的樣貌。Gotchas 區段出現後，從一行（按比例計費會無條件捨去）增加到四行。](./assets/media/16acf64a5f80810ad01275e7a7de64b689ff947b145ee1b188f328e614cdfe98.png)
 
 任何 skill 中訊號價值最高的內容，就是 Gotchas（陷阱）區段。這些區段應該根據 Claude 使用你的 skill 時常遇到的失敗點逐步累積而成。理想情況下，你會隨著時間持續更新 skill，把這些陷阱記錄下來。
 
@@ -149,7 +149,7 @@ Claude 已經知道如何寫程式，也能閱讀你的程式碼庫。如果一�
 
 ### 善用檔案系統與漸進式揭露
 
-![一個佇列除錯 skill 資料夾，其中 SKILL.md 是中心樞紐，stuck-jobs.md、dead-letters.md、retry-storms.md 與 consumer-lag.md 則是輪輻。SKILL.md 內有一張症狀對應檔案的表格，告訴 Claude 該讀取哪個檔案。](https://claude.dev/media/d70d147c4c600c297d350ebd7a76f110c879ca670f9e40adb83b05882f71dd8c.png)
+![一個佇列除錯 skill 資料夾，其中 SKILL.md 是中心樞紐，stuck-jobs.md、dead-letters.md、retry-storms.md 與 consumer-lag.md 則是輪輻。SKILL.md 內有一張症狀對應檔案的表格，告訴 Claude 該讀取哪個檔案。](./assets/media/d70d147c4c600c297d350ebd7a76f110c879ca670f9e40adb83b05882f71dd8c.png)
 
 *SKILL.md 檔案指向其他幾個檔案，供 Claude 在特定情況下參考。例如，如果某個工作處於等待中（pending），就應該參考 stuck-jobs.md。*
 
@@ -167,13 +167,13 @@ Claude 通常會盡力遵循你的指令，而由於 skills 的重複使用性�
 
 例如：
 
-![兩個版本的 cherry-pick 指令。過度規範的版本：六個編號步驟，逐一寫出每個 git 指令。較好的版本：「將該 commit cherry-pick 到乾淨的分支上。解決衝突時保留原意。如果無法乾淨地合入，請說明原因。」](https://claude.dev/media/f634d39724ba5a2785fa6a8aa5614a1e4654c1d278a2d73b0e3b7ce0a74d84c4.png)
+![兩個版本的 cherry-pick 指令。過度規範的版本：六個編號步驟，逐一寫出每個 git 指令。較好的版本：「將該 commit cherry-pick 到乾淨的分支上。解決衝突時保留原意。如果無法乾淨地合入，請說明原因。」](./assets/media/f634d39724ba5a2785fa6a8aa5614a1e4654c1d278a2d73b0e3b7ce0a74d84c4.png)
 
 *說明目標與限制，而不是每一個步驟。*
 
 ### 仔細規劃初始設定
 
-![一個 standup-post 的 SKILL.md，其中「Your config」區段會執行一個 shell 指令來讀取 config.json，若檔案不存在則輸出 NOT\_CONFIGURED；指令告訴 Claude 在尚未設定時詢問 Slack 頻道與一份站立會議報告範例，然後儲存答案。](https://claude.dev/media/c24d1f6d68756396e649a2a1ee89dcde197dad5675e9b75cf17099064345486e.png)
+![一個 standup-post 的 SKILL.md，其中「Your config」區段會執行一個 shell 指令來讀取 config.json，若檔案不存在則輸出 NOT\_CONFIGURED；指令告訴 Claude 在尚未設定時詢問 Slack 頻道與一份站立會議報告範例，然後儲存答案。](./assets/media/c24d1f6d68756396e649a2a1ee89dcde197dad5675e9b75cf17099064345486e.png)
 
 *上面這個 skill 的寫法是：如果設定中沒有包含 Slack 頻道，就會提示使用者提供。*
 
@@ -187,13 +187,13 @@ Claude 通常會盡力遵循你的指令，而由於 skills 的重複使用性�
 
 當 Claude Code 啟動一個 session 時，它會建立一份清單，列出每個可用的 skill 及其描述。Claude 就是掃描這份清單來判斷「有沒有適合這個請求的 skill？」這代表 description 欄位並不是摘要，而是[關於何時該觸發這個 skill 的描述](https://claude.com/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills)。
 
-![babysit-pr 的兩種 SKILL.md 描述。左：「一個用於在整個開發生命週期中監控 pull request 狀態的全方位工具。」右：「監控 PR 直到合併為止。在出現『babysit』、『watch CI』、『make sure this lands』時觸發。」](https://claude.dev/media/1debbf1fd04f39bcfeb62bcb458574268414bd0f519c4390d708bbac8f1b724e.png)
+![babysit-pr 的兩種 SKILL.md 描述。左：「一個用於在整個開發生命週期中監控 pull request 狀態的全方位工具。」右：「監控 PR 直到合併為止。在出現『babysit』、『watch CI』、『make sure this lands』時觸發。」](./assets/media/1debbf1fd04f39bcfeb62bcb458574268414bd0f519c4390d708bbac8f1b724e.png)
 
 *在描述中加入 skill 的觸發詞（例如「babysit」）會很有幫助。*
 
 ### 幫助 Claude 記住事情
 
-![一個 \~/.claude/standups.log 檔案，內含連續三天標有日期的項目；其中新手引導重新設計的討論脈絡在各天的項目中都被標示出來。](https://claude.dev/media/829d6345a17c88a8eb51d616918194402492d1afaba783b00e8b5fdf06b89edf.png)
+![一個 \~/.claude/standups.log 檔案，內含連續三天標有日期的項目；其中新手引導重新設計的討論脈絡在各天的項目中都被標示出來。](./assets/media/829d6345a17c88a8eb51d616918194402492d1afaba783b00e8b5fdf06b89edf.png)
 
 *這個文字記錄檔幫助 Claude 記住過去的事件，例如審查 Sarah 的 auth PR。*
 
@@ -209,13 +209,13 @@ Claude 通常會盡力遵循你的指令，而由於 skills 的重複使用性�
 
 例如，在你的 `data-science` skill 中，你可能有一個從事件來源擷取資料的函式庫。為了讓 Claude 進行複雜的分析，你可以提供它一組像這樣的輔助函式：
 
-![lib/signups.py，內有三個輔助函式 fetch、by\_referrer 與 by\_landing\_page，其 docstring 記錄了資料上的陷阱，例如 user\_id 在註冊完成之前都是 null。](https://claude.dev/media/9306b89148d50e676d639a58b675a7461b8df96079f41db272558651be023f5f.png)
+![lib/signups.py，內有三個輔助函式 fetch、by\_referrer 與 by\_landing\_page，其 docstring 記錄了資料上的陷阱，例如 user\_id 在註冊完成之前都是 null。](./assets/media/9306b89148d50e676d639a58b675a7461b8df96079f41db272558651be023f5f.png)
 
 *提供 Claude 一個小型的輔助函式庫，並將陷阱寫進 docstring 中。*
 
 接著，Claude 就可以即時產生腳本來組合這些功能，針對像「星期二發生了什麼事？」這樣的提示進行更進階的分析。
 
-![由 Claude 產生的 investigate.py，匯入這些輔助函式，依推薦來源與到達頁面比較星期一與星期二的註冊數，並得出首頁在星期二出了問題的結論。](https://claude.dev/media/58c7ef840b2a94594f712995ad204a05360a28f0a02c74931a5c238c11426fa5.png)
+![由 Claude 產生的 investigate.py，匯入這些輔助函式，依推薦來源與到達頁面比較星期一與星期二的註冊數，並得出首頁在星期二出了問題的結論。](./assets/media/58c7ef840b2a94594f712995ad204a05360a28f0a02c74931a5c238c11426fa5.png)
 
 *Claude 將這些輔助函式組合成一次性腳本，來回答眼前的問題。*
 

@@ -68,7 +68,7 @@ Opus 5.5 的每 token 成本低於 Opus 5。
 
 另外，Pro、Max、Team 與依席次計費的 Enterprise 方案，五小時用量上限也提高了，符合資格的訂閱者還會獲得一次可自行選擇時機使用的上限重設。你可以在網頁版或 Claude Desktop 的 Settings > Usage 中找到它，終端機中的 Claude Code 則沒有這個選項。重設會套用到你的整個帳號，包括 Claude Code。
 
-![長條圖：Opus 5 與 Opus 5.5 每百萬 token 的 API 牌價比較。輸入為 $5.00 與 $4.00，輸出為 $25.00 與 $20.00，快取讀取為 $0.50 與 $0.20，分別降低 20%、20% 與 60%。](https://claude.dev/media/b05e27f1d72e92adffee8d13608665be2af86db6133408b498199bc0f13e62d2.png)
+![長條圖：Opus 5 與 Opus 5.5 每百萬 token 的 API 牌價比較。輸入為 $5.00 與 $4.00，輸出為 $25.00 與 $20.00，快取讀取為 $0.50 與 $0.20，分別降低 20%、20% 與 60%。](./assets/media/b05e27f1d72e92adffee8d13608665be2af86db6133408b498199bc0f13e62d2.png)
 
 *每百萬 token 的 API 牌價。*
 
@@ -140,7 +140,7 @@ Opus 5.5 的預設值是 medium，比 Opus 5 的預設值 high 低一級。同�
 
 [模型選擇](https://claude.dev/blog/which-claude-model-should-you-build-with/)決定了 session 中每個 token 的價格，因此對帳單的影響比 effort 更大，影響範圍也更廣。每個繼承主模型的 Subagent，也會繼承主模型的價格。大多數日子需要三種模型：用於查詢的小型模型、用於你密切監督的工作的 Opus 5.5，以及用於最困難任務的更大模型。
 
-![依成本順序排列的三種模型，長條僅表示成本高低順序：Haiku 或 Sonnet 用於查詢與 Subagent，Opus 5.5 作為日常主力，Fable 5.1 用於最困難的工作，並分別列出各自適合的工作類型。](https://claude.dev/media/f08757b9a91bce794fda0b6e3cd0deacede7783ce9db0097a67a47606e6900a4.png)
+![依成本順序排列的三種模型，長條僅表示成本高低順序：Haiku 或 Sonnet 用於查詢與 Subagent，Opus 5.5 作為日常主力，Fable 5.1 用於最困難的工作，並分別列出各自適合的工作類型。](./assets/media/f08757b9a91bce794fda0b6e3cd0deacede7783ce9db0097a67a47606e6900a4.png)
 
 #### 以 Opus 5.5 作為日常主力
 

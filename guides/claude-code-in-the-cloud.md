@@ -44,15 +44,15 @@ claude --cloud "Make src/logger.js emit one JSON object per line, keep LOG_LEVEL
 - **文件。** Claude 啟動伺服器，對每個端點執行 curl，找出舊文件的五處錯誤：列出了 API 從未回傳的欄位、記載了程式碼會忽略的 `days` 參數、高度單位實際上是公尺卻寫成英尺、漏掉了 `/next-high` 端點，也沒有寫出錯誤回應。它還發現格式錯誤的 `from=` 值會回傳空清單和 200 狀態碼，並將這一點記載為注意事項，而沒有去修改未被要求更動的伺服器程式碼。
 - **Logger。** Claude 撰寫了 JSON logger，將請求日誌改為結構化欄位，並新增五個測試。它提交 commit 時有一個測試失敗，因此 Claude 重新執行快取測試八次，看到其中五次失敗，並追查出失敗原因正是第一個 session 正在修正的同一個競態條件。它提出了相同的修正方式，但因為快取不在任務範圍內而沒有更動，並在摘要中說明測試套件並未全數通過。
 
-![claude.ai/code 顯示 Structured logging session：展開的 src/server.js diff，將以字串組成的請求日誌替換為 logger.info('request', { method, path, status, duration\_ms })，以及 claude/structured-logging 的分支列與 Create PR 按鈕。](https://claude.dev/media/6dfaea2721b24b4bcaeb1ecd1888d0b592776c363e69f8563a1db7ea97413659.png)
+![claude.ai/code 顯示 Structured logging session：展開的 src/server.js diff，將以字串組成的請求日誌替換為 logger.info('request', { method, path, status, duration\_ms })，以及 claude/structured-logging 的分支列與 Create PR 按鈕。](./assets/media/6dfaea2721b24b4bcaeb1ecd1888d0b592776c363e69f8563a1db7ea97413659.png)
 
 *claude.ai/code 介面中的三個 session，在本機執行並重播它們的真實對話紀錄。設定步驟已修剪，路徑顯示在 /home/user 底下，側邊欄最下方的三個標題是填充內容，模式標籤顯示的是預設值。*
 
-![Fix the flaky test session：修補 cache.js 並執行測試套件 40 次的指令、其輸出 runs=40 fails=0，以及 Claude 對 TtlCache.get 競態條件的說明。](https://claude.dev/media/caa714fdd2f78736773e380b98b2491123ef497120b00760b9bef931c21a29c0.png)
+![Fix the flaky test session：修補 cache.js 並執行測試套件 40 次的指令、其輸出 runs=40 fails=0，以及 Claude 對 TtlCache.get 競態條件的說明。](./assets/media/caa714fdd2f78736773e380b98b2491123ef497120b00760b9bef931c21a29c0.png)
 
 *Fix the flaky test session*
 
-![Update the tidepool API docs session：Claude 對舊版 docs/API.md 五處錯誤的摘要。](https://claude.dev/media/a195ee38cd704981526163e2824c10fc9ba813b2dce9045ce2d6ab8651159a70.png)
+![Update the tidepool API docs session：Claude 對舊版 docs/API.md 五處錯誤的摘要。](./assets/media/a195ee38cd704981526163e2824c10fc9ba813b2dce9045ce2d6ab8651159a70.png)
 
 *Update the tidepool API docs session*
 
@@ -66,7 +66,7 @@ logger 的結果說明了為什麼雲端 session 適合平行工作。每個 ses
 
 雲端 session 是在 Anthropic 代管的基礎架構上執行的 Claude Code session，也可以透過[自行託管環境](https://code.claude.com/docs/en/self-hosted-environments)在你組織自己的機器上執行。下圖展示了各個組成部分，圖後的四項重點則是真正會改變你工作方式的部分。
 
-![你可以從瀏覽器、手機、Desktop、終端機、Slack 或 routine 啟動 session。它在全新的 VM 中執行，其中包含位於 claude 分支上的 repository clone、處於 auto 模式的 Claude Code，以及你的環境設定。GitHub 流量會經過一個將你的 token 保存在 VM 外的代理；其他流量則經過套用網路允許清單的安全代理。最終產出是一個分支和一個 pull request。](https://claude.dev/media/7c0f2a65796202281cbc6ededff3f0dbfe216aca98e3831640eec064e2b85165.png)
+![你可以從瀏覽器、手機、Desktop、終端機、Slack 或 routine 啟動 session。它在全新的 VM 中執行，其中包含位於 claude 分支上的 repository clone、處於 auto 模式的 Claude Code，以及你的環境設定。GitHub 流量會經過一個將你的 token 保存在 VM 外的代理；其他流量則經過套用網路允許清單的安全代理。最終產出是一個分支和一個 pull request。](./assets/media/7c0f2a65796202281cbc6ededff3f0dbfe216aca98e3831640eec064e2b85165.png)
 
 *雲端 session 的結構。agent 能接觸到的一切都在 VM 內，你的 GitHub token 和網路政策則在 VM 外。*
 
@@ -122,7 +122,7 @@ claude --cloud "Refactor the logger to use structured output"
 
 不穩定的測試是最能說明「需要反覆證明」的工作：你必須一次又一次執行測試套件，又不希望這個迴圈占用你正在工作的機器。在雲端，Claude 修補了快取，並用一個指令將整個測試套件執行了 40 次。
 
-![不穩定測試 session 的 Bash 步驟：修補 src/cache.js 以快取進行中的 promise，接著以迴圈執行測試套件 40 次，輸出為 runs=40 fails=0。](https://claude.dev/media/6ce551ccd1a1cd64a0f9c0fb8b8116e1ca1e260a9f5de861de798e0fe578afe6.png)
+![不穩定測試 session 的 Bash 步驟：修補 src/cache.js 以快取進行中的 promise，接著以迴圈執行測試套件 40 次，輸出為 runs=40 fails=0。](./assets/media/6ce551ccd1a1cd64a0f9c0fb8b8116e1ca1e260a9f5de861de798e0fe578afe6.png)
 
 *四十次執行，零次失敗：不穩定測試 session 的真實指令與輸出，在本機執行的 claude.ai/code 介面中重播。Claude 在一個步驟中修補了 src/cache.js，並以迴圈將完整測試套件執行 40 次。路徑顯示在 /home/user 底下。*
 
@@ -155,11 +155,11 @@ Claude 應用程式中的 Code 分頁會連接到相同的 session。你可以�
 
 手機很適合用來提出那些等你回到鍵盤前就會忘記的問題。我給了第四個 session 一個你會在手機上輸入的那種問題：tidepool 如何預測潮汐，以及在時間區間的邊緣可能會出什麼錯？它執行程式碼來檢查自己的答案，並找到一個真正的 bug。迴圈從未檢查第一個或最後一個取樣點，因此如果滿潮剛好落在區間的起點，API 就會漏掉它。
 
-![手機寬度的 claude.ai/code 顯示 Claude 答案的開頭：predictTides 有兩個邊緣問題，已透過實際執行確認，並附有 How it works 段落。](https://claude.dev/media/b07f3e2a23b519b872849b868c7ff83d07521d5e36a4fd7e9d4c0b0fb4f0701f.png)
+![手機寬度的 claude.ai/code 顯示 Claude 答案的開頭：predictTides 有兩個邊緣問題，已透過實際執行確認，並附有 How it works 段落。](./assets/media/b07f3e2a23b519b872849b868c7ff83d07521d5e36a4fd7e9d4c0b0fb4f0701f.png)
 
 *從手機提出的問題：瀏覽器中以手機寬度顯示的 claude.ai/code（並非原生應用程式），在本機執行並重播第四個 session 的真實答案*
 
-![答案的結尾：一張表格，列出各測站回報的滿潮與乾潮有多常出現等高的相鄰取樣點，以及建議的修正方式。](https://claude.dev/media/350260c5c66006b458f3f1512cf039933643e404080ac8aaa8c0451b23374d51.png)
+![答案的結尾：一張表格，列出各測站回報的滿潮與乾潮有多常出現等高的相鄰取樣點，以及建議的修正方式。](./assets/media/350260c5c66006b458f3f1512cf039933643e404080ac8aaa8c0451b23374d51.png)
 
 *Claude 針對範例資料執行程式碼來檢查每項論點，且沒有更動任何檔案*
 
@@ -207,17 +207,17 @@ claude -p "The integration tier is green now; rebase on main and push" --cloud <
 
 在 [claude.ai/connect-github](https://claude.ai/connect-github) 連接你的 GitHub 帳號，接著在擁有你 repository 的帳號或組織上安裝 Claude GitHub App。如果是組織，通常需要由擁有者核准安裝。[快速入門](https://code.claude.com/docs/en/web-quickstart)會逐步說明每個步驟。
 
-![Code with Claude anywhere 畫面，附有 Connect to GitHub 按鈕。](https://claude.dev/media/ff85ccc8f6a5ae3f2212014490ad5850c9bdb622908e85b8e33a8177cfc18942.png)
+![Code with Claude anywhere 畫面，附有 Connect to GitHub 按鈕。](./assets/media/ff85ccc8f6a5ae3f2212014490ad5850c9bdb622908e85b8e33a8177cfc18942.png)
 
 *步驟 1，使用 GitHub 登入。claude.ai/code 的新手引導畫面，在本機以範例資料執行；插圖中的 repository 名稱和 Research preview 標籤是產品本身圖像的一部分。*
 
-![Connect your repositories 畫面，要求你在自己的 repository 上安裝 Claude GitHub App，附有 Skip 和 Connect repositories 按鈕。](https://claude.dev/media/84004dce66bdcb7f9b4529e584e715f5d6e3d3930409689ca48df28aac45e685.png)
+![Connect your repositories 畫面，要求你在自己的 repository 上安裝 Claude GitHub App，附有 Skip 和 Connect repositories 按鈕。](./assets/media/84004dce66bdcb7f9b4529e584e715f5d6e3d3930409689ca48df28aac45e685.png)
 
 *步驟 2，安裝 Claude GitHub App*
 
 如果 GitHub 沒有將你導回 claude.ai/code，[claude.ai/connect-github](https://claude.ai/connect-github) 的連接頁面可以顯示一份簡短的檢查清單，列出常見原因。其中之一是單一登入（single sign-on）步驟，如果你略過它，組織的 repository 就會被隱藏。
 
-![Didn't finish connecting 畫面，附有五項提示：登入正確的 GitHub 帳號、在單一登入步驟授權每個組織、如果看到 GitHub connection not completed 就重新開始、先連接自己的帳號，之後再讓擁有者核准組織存取權，或從終端機執行 /web-setup。](https://claude.dev/media/0855b55ac62191f9b92cd9f5f1d5ab2d8181b03eb155678dd859cc7c8f8722ed.png)
+![Didn't finish connecting 畫面，附有五項提示：登入正確的 GitHub 帳號、在單一登入步驟授權每個組織、如果看到 GitHub connection not completed 就重新開始、先連接自己的帳號，之後再讓擁有者核准組織存取權，或從終端機執行 /web-setup。](./assets/media/0855b55ac62191f9b92cd9f5f1d5ab2d8181b03eb155678dd859cc7c8f8722ed.png)
 
 *如果 GitHub 沒有將你導回：產品本身針對 GitHub 連接中斷所提供的檢查清單，來自在本機執行的 claude.ai/code 介面中的快速設定新手引導流程*
 
@@ -250,7 +250,7 @@ Auto-fix、由 GitHub 觸發的 routine 和 project 也都依賴這個 App，因
 
 能夠執行測試的 session，會在交回工作之前先自行檢查。少了這一點，你審查的就是沒有人執行過的變更。本指南示範的價值，大多來自 Claude 實際執行各種東西：將測試套件執行 40 次、啟動伺服器並執行 curl、在區間邊緣計算潮汐。只要花十分鐘設定環境，就能讓 Claude 有辦法執行這些檢查。
 
-![Add cloud environment 對話框，名稱為 tidepool、網路存取為 Trusted、LOG\_LEVEL=debug，以及一個使用 apt-get 安裝 shellcheck 的設定指令碼。](https://claude.dev/media/aba93ba97b08d40ee9705338d22e861ed592cc8a7e32b8ddd715b6545b3c4fcd.png)
+![Add cloud environment 對話框，名稱為 tidepool、網路存取為 Trusted、LOG\_LEVEL=debug，以及一個使用 apt-get 安裝 shellcheck 的設定指令碼。](./assets/media/aba93ba97b08d40ee9705338d22e861ed592cc8a7e32b8ddd715b6545b3c4fcd.png)
 
 *在 claude.ai/code 介面中新增雲端環境，於本機以範例值執行：名稱、網路存取層級、.env 格式的變數，以及設定指令碼*
 

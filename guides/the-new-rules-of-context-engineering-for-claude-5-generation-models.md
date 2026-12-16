@@ -24,7 +24,7 @@
 
 舉例來說，當我們閱讀內部使用 Claude Code 的對話紀錄時，會在單一請求中看到好幾則互相矛盾的訊息，例如「視情況留下文件說明」或「**不要**加註解」，因為我們的系統提示詞、skills 與使用者請求彼此衝突。
 
-![一份組合而成的 context，其中包含一行系統提示詞「視情況留下文件說明」、一行 skill 內容「不要加註解」，以及一則使用者請求「讓它跟舊的一樣運作就好」。](https://claude.dev/media/a0c1f3923f1e92004785e35257d3feed5081264767d0a99fa5eb397e2fb6f2e2.png)
+![一份組合而成的 context，其中包含一行系統提示詞「視情況留下文件說明」、一行 skill 內容「不要加註解」，以及一則使用者請求「讓它跟舊的一樣運作就好」。](./assets/media/a0c1f3923f1e92004785e35257d3feed5081264767d0a99fa5eb397e2fb6f2e2.png)
 
 一般來說，Claude 能夠解讀使用者的意圖並得出正確答案，但在決定該怎麼做之前，Claude 必須更仔細地思考這些重疊且互相衝突的訊息。
 
@@ -36,7 +36,7 @@
 
 有不少過去的 context engineering 最佳實務，如今已成為迷思，包括：
 
-![六條被劃掉的舊規則，各自指向取代它的新做法：給 Claude 規則 → 給 Claude 判斷空間；給 Claude 範例 → 設計介面；把所有內容放在最前面 → 使用漸進式揭露；重複叮嚀 → 簡潔的工具描述；把記憶放在 CLAUDE.md 檔案 → 自動記憶；簡單的規格 → 豐富的參考資料。](https://claude.dev/media/aaa82d5934e084f1e509ac1679c26d0d2338d6c995c1c2f349fc12b8a0fd1a9c.png)
+![六條被劃掉的舊規則，各自指向取代它的新做法：給 Claude 規則 → 給 Claude 判斷空間；給 Claude 範例 → 設計介面；把所有內容放在最前面 → 使用漸進式揭露；重複叮嚀 → 簡潔的工具描述；把記憶放在 CLAUDE.md 檔案 → 自動記憶；簡單的規格 → 豐富的參考資料。](./assets/media/aaa82d5934e084f1e509ac1679c26d0d2338d6c995c1c2f349fc12b8a0fd1a9c.png)
 
 ### 過去：給 Claude 規則
 
@@ -58,7 +58,7 @@
 
 過去，工具使用的首要規則就是提供範例，告訴 Claude 如何使用這些工具。但對於我們最新的模型，我們發現提供範例反而會把它們限制在特定的探索空間裡。
 
-![之前：TodoWrite 工具描述約有 9,100 個字元，內容包含使用時機清單與完整示範範例。之後：一段簡短描述「建立並更新目前 session 的任務清單」，搭配由 pending、in\_progress 與 completed 組成的 status 列舉，以及一條規則：同一時間只能有一項任務處於 in\_progress。](https://claude.dev/media/8bb6f9365532bb8b19443ad00f230444087a452f776232d05045f1c6c63c3de8.png)
+![之前：TodoWrite 工具描述約有 9,100 個字元，內容包含使用時機清單與完整示範範例。之後：一段簡短描述「建立並更新目前 session 的任務清單」，搭配由 pending、in\_progress 與 completed 組成的 status 列舉，以及一條規則：同一時間只能有一項任務處於 in\_progress。](./assets/media/8bb6f9365532bb8b19443ad00f230444087a452f776232d05045f1c6c63c3de8.png)
 
 與其使用範例，不如多思考工具、腳本與檔案的設計：Claude 有哪些參數可用？如何讓這些參數更具表達力？
 
@@ -106,7 +106,7 @@
 
 綜合以上所述，當你組合自己的 context 時，實際上會是什麼樣子？
 
-![以堆疊方式呈現的 context window：最上方是你的提示詞，接著是參考資料，例如以 @ 提及的檔案、規格、mockup、程式碼庫與 artifacts，再來是系統提示詞、CLAUDE.md 檔案、skills 與記憶。](https://claude.dev/media/6c6b396594b664244e31fe5ba0c37619accc4777be823e699906c7a641dfcc60.png)
+![以堆疊方式呈現的 context window：最上方是你的提示詞，接著是參考資料，例如以 @ 提及的檔案、規格、mockup、程式碼庫與 artifacts，再來是系統提示詞、CLAUDE.md 檔案、skills 與記憶。](./assets/media/6c6b396594b664244e31fe5ba0c37619accc4777be823e699906c7a641dfcc60.png)
 
 ### 系統提示詞
 

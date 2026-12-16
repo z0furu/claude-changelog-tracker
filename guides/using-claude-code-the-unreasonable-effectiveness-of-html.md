@@ -22,7 +22,7 @@ Markdown 已經成為 agent 與人類溝通時最主要的檔案格式。它簡�
 
 ### 資訊密度
 
-![單一 HTML 檔案可以承載的八種資訊：表格、設計、插圖、程式碼、互動、工作流程、空間版面與圖片。](https://claude.dev/media/2adbcc628e8e032bd17f932e46641d462fb8409cc534d8383eff51b578b75c88.png)
+![單一 HTML 檔案可以承載的八種資訊：表格、設計、插圖、程式碼、互動、工作流程、空間版面與圖片。](./assets/media/2adbcc628e8e032bd17f932e46641d462fb8409cc534d8383eff51b578b75c88.png)
 
 與 Markdown 相比，HTML 能傳達的資訊豐富得多。它當然可以處理標題與格式等簡單的文件結構，但也能呈現其他各式各樣的資訊，例如：
 
@@ -39,13 +39,13 @@ Markdown 已經成為 agent 與人類溝通時最主要的檔案格式。它簡�
 
 我發現，如果沒辦法這麼做，模型可能會在 Markdown 裡採取比較沒效率的做法，例如畫 ASCII 圖表，或是我最愛的例子：用 unicode 字元來估計顏色。
 
-![在 Markdown 程式碼區塊中以 ASCII 呈現的調色盤：十六進位色碼旁邊放著一塊塊用來代替色票的網底字元。](https://claude.dev/media/518a129fc56fba5dedb9a99265322c521997219a152349f2bdb2fd6a8a307425.png)
+![在 Markdown 程式碼區塊中以 ASCII 呈現的調色盤：十六進位色碼旁邊放著一塊塊用來代替色票的網底字元。](./assets/media/518a129fc56fba5dedb9a99265322c521997219a152349f2bdb2fd6a8a307425.png)
 
 *當 Markdown 是唯一選擇時，調色盤看起來就是這樣。*
 
 ### 視覺清晰度與易讀性
 
-![同一份支付服務規格的兩種呈現。Markdown 版：一份 240 行、滿是標題與段落、需要一路捲動的檔案。HTML 版：一個頁面，包含 Overview、API 與 Rollout 分頁、延遲目標的重點提示框、各區域流量圖表，以及待解問題清單。](https://claude.dev/media/ba99cabcc8425efafb8240517951542dd40c825d1b902bc4ccdae9cef3981a22.png)
+![同一份支付服務規格的兩種呈現。Markdown 版：一份 240 行、滿是標題與段落、需要一路捲動的檔案。HTML 版：一個頁面，包含 Overview、API 與 Rollout 分頁、延遲目標的重點提示框、各區域流量圖表，以及待解問題清單。](./assets/media/ba99cabcc8425efafb8240517951542dd40c825d1b902bc4ccdae9cef3981a22.png)
 
 隨著 Claude 能夠處理更複雜的工作，它寫出的規格與計畫也越來越龐大。我發現自己通常不會真的讀完超過 100 行的 Markdown 檔案，更不可能讓組織裡的其他人去讀。
 
@@ -61,7 +61,7 @@ Markdown 檔案相當難分享，因為大多數瀏覽器無法原生地妥善�
 
 ### 雙向互動
 
-![一個 checkout-button.html 頁面，內有 hover 動畫時間長度、縮放與陰影模糊的滑桿、彈簧緩動開關，以及「Copy as prompt」按鈕；複製出的數值貼到 Claude Code 後，由它更新 CheckoutButton.tsx。](https://claude.dev/media/6bd2866c31e53bad12b2d70bf74e4ad0de4067f464ecc6b33bc00d5d7ae4a8e6.png)
+![一個 checkout-button.html 頁面，內有 hover 動畫時間長度、縮放與陰影模糊的滑桿、彈簧緩動開關，以及「Copy as prompt」按鈕；複製出的數值貼到 Claude Code 後，由它更新 CheckoutButton.tsx。](./assets/media/6bd2866c31e53bad12b2d70bf74e4ad0de4067f464ecc6b33bc00d5d7ae4a8e6.png)
 
 HTML 還可以讓你[與文件互動](https://x.com/trq212/status/2017024445244924382)；舉例來說，你可能會想請它加入滑桿或旋鈕來調整設計，或是讓你微調演算法中的不同選項，看看會發生什麼事。你也可以請它提供功能，讓你把這些變更複製成提示，再貼回 Claude Code。
 
@@ -87,7 +87,7 @@ HTML 是一塊豐富的畫布，讓 Claude 能深入鑽研問題。當我開始�
 
 進行驗證時，我也會請負責驗證的 agent 讀取這些檔案，這樣它對於需求就會有更全面的 context。
 
-![一個標題為「Pick an approach」的 HTML 頁面，將三種 debounced search 的做法以卡片 A、B、C 並排呈現，每張卡片都有程式碼與優缺點；目前選取的是 B。](https://claude.dev/media/d4f2739204ee8c10555643038abdbf5783144dc4da089051100d49efd93da15f.png)
+![一個標題為「Pick an approach」的 HTML 頁面，將三種 debounced search 的做法以卡片 A、B、C 並排呈現，每張卡片都有程式碼與優缺點；目前選取的是 B。](./assets/media/d4f2739204ee8c10555643038abdbf5783144dc4da089051100d49efd93da15f.png)
 
 *探索：在同一個頁面中並排呈現多種做法與各自的取捨。*
 
@@ -105,7 +105,7 @@ HTML 是一塊豐富的畫布，讓 Claude 能深入鑽研問題。當我開始�
 
 程式碼在 Markdown 檔案中可能很難閱讀，但有了 HTML，我們就能呈現 diff、註解、流程圖與模組。你可以用 HTML 來理解 agent 寫的程式碼、審查程式碼，或是向審查你程式碼的人說明 PR。
 
-![PR #482 的 HTML 程式碼審查頁面，顯示 lib/session.ts 的 diff，並在特定行旁附上頁邊註解，標記為 blocking、nit 與 nice。](https://claude.dev/media/73ee6f9cc3027b599d59b0c54dce81a62bc02fc9d1c22474d6909f22c68752fe.png)
+![PR #482 的 HTML 程式碼審查頁面，顯示 lib/session.ts 的 diff，並在特定行旁附上頁邊註解，標記為 blocking、nit 與 nice。](./assets/media/73ee6f9cc3027b599d59b0c54dce81a62bc02fc9d1c22474d6909f22c68752fe.png)
 
 *程式碼審查：呈現 diff，並附上標示嚴重程度的頁邊註解。*
 
@@ -125,7 +125,7 @@ Claude Design 以 HTML 為基礎，因為 HTML 在設計上的表現力極強，
 
 你也可以為互動製作原型，例如動畫、動作等。不妨請 Claude 製作滑桿、旋鈕等控制項，精準調出你想要的效果。
 
-![一個網頁應用程式的設計 token 頁面：附有名稱與十六進位色碼的色票、字級比例、間距比例，以及 primary、secondary 與 ghost 按鈕。](https://claude.dev/media/e63f469938d9231d5081a2a5b0a654d1dfe1e714cca971b71e81781255a99904.png)
+![一個網頁應用程式的設計 token 頁面：附有名稱與十六進位色碼的色票、字級比例、間距比例，以及 primary、secondary 與 ghost 按鈕。](./assets/media/e63f469938d9231d5081a2a5b0a654d1dfe1e714cca971b71e81781255a99904.png)
 
 *設計：token 與元件以實際的樣貌呈現。*
 
@@ -146,7 +146,7 @@ Claude Code 非常擅長綜合多個資料來源的資訊，並轉換成易讀�
 
 你可以把它整理成一份長篇 HTML 文件、互動式解說頁，甚至是一份投影片／簡報。請 Claude 使用 SVG 繪製圖表，協助將內容視覺化。
 
-![一個標題為「How rate limiting works」的解說頁面，包含目錄、TL;DR、四個可摺疊且連結到原始碼行的請求路徑步驟、已讀取檔案清單，以及分頁式設定片段。](https://claude.dev/media/8190e029a7a24a3b92f02ec719cd7a76c6d21323abe0a878e34b1bf883dad609.png)
+![一個標題為「How rate limiting works」的解說頁面，包含目錄、TL;DR、四個可摺疊且連結到原始碼行的請求路徑步驟、已讀取檔案清單，以及分頁式設定片段。](./assets/media/8190e029a7a24a3b92f02ec719cd7a76c6d21323abe0a878e34b1bf883dad609.png)
 
 *報告：具備導覽、可摺疊步驟與分頁式程式碼片段的解說頁。*
 
@@ -168,7 +168,7 @@ Claude Code 非常擅長綜合多個資料來源的資訊，並轉換成易讀�
 
 訣竅是最後一定要有匯出功能：一個「copy as JSON」或「copy as prompt」按鈕，把我在 UI 中做的一切轉換成可以貼進 Claude Code 或 commit 到檔案裡的內容。你仍然參與在迴圈之中，但這個迴圈會變得緊密許多。
 
-![以表單形式呈現的 flags.yaml 編輯器，開關依 streaming 與 billing 分組，其中一個 flag 顯示相依性警告，並有一個「Copy diff」按鈕；剪貼簿中只有兩個變更過的 key，以及一段可貼到 Claude 的提示。](https://claude.dev/media/b8592b3b6ec79401ee1f46ac6aa9da9b96fb4b6ecd630c03eacf255211da9067.png)
+![以表單形式呈現的 flags.yaml 編輯器，開關依 streaming 與 billing 分組，其中一個 flag 顯示相依性警告，並有一個「Copy diff」按鈕；剪貼簿中只有兩個變更過的 key，以及一段可貼到 Claude 的提示。](./assets/media/b8592b3b6ec79401ee1f46ac6aa9da9b96fb4b6ecd630c03eacf255211da9067.png)
 
 **提示範例：**
 
