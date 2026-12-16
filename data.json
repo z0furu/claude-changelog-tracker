@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-16T08:17:17+08:00",
+  "last_synced_at": "2026-12-16T08:27:52+08:00",
   "rss_url": "https://claude.com/changelog/rss.xml",
   "tracked_since": "2026-12-04",
   "items": [
@@ -179,6 +179,26 @@
       "plans": "Pro、Max、Ultra 方案（opt-in Beta）。官方中繼資料的 Account type 為 Individual，適用部門為 Engineering；原文未提及 Free、Team、Enterprise 或 API 是否支援。",
       "setup": "預設不啟用，需手動開啟：\n1. 確認 Claude Code 為 v2.1.345 或更新版本。\n2. 在本機終端機以環境變數啟動，例如：`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude`。\n3. 搭配有提供事件的 MCP 伺服器使用。\n\n若遇到問題或有改善建議，可至 GitHub 開 issue 回報。原文未提及管理員設定。",
       "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code"
+    },
+    {
+      "id": "claude-code-v2.1.348",
+      "source": "claude-code-changelog",
+      "date": "2026-12-15",
+      "title": "Claude Code v2.1.348",
+      "status": "改版",
+      "tags": [
+        "Claude Code",
+        "CLI",
+        "Hooks",
+        "Auto mode",
+        "VS Code",
+        "Self-hosted runner"
+      ],
+      "summary": "Claude Code v2.1.348 是以穩定性為主的大型維護版本，包含 72 項錯誤修正與 7 項改進，並修復 2.1.346、2.1.347 引入的多項迴歸問題，例如 HTTP MCP 伺服器短暫斷線後遺失工具、閘道拒絕新 beta header 導致每則訊息失敗。新功能包括 `UserPromptSubmit` hooks 可取得 `attachments`、全螢幕模式的鍵盤選字與開啟連結，以及 `claude -p` 自動還原損毀的設定檔。此版也調整了 `/code-review`、auto memory、帳號切換與 OpenTelemetry 的預設行為，Self-hosted runner 另有四項 breaking changes，升級前應先檢視。",
+      "mechanism": "【新增】\n• `UserPromptSubmit` hooks 的輸入新增 `attachments`，包含隨提示送出的圖片與文件，每張圖片附檔案路徑。\n• 全螢幕模式：在空白提示按 `Shift+Left` 會顯示可選字的游標，`Ctrl+]` 開啟游標下的連結。\n• managed hook 無法執行、逾時或回傳無效 JSON，而 `claude -p` 仍繼續時，會在 stderr 顯示警告（Windows 僅限終端機的文字輸出）。\n• Windows 會拒絕直接在 Git Bash 指令中輸入、以家目錄為對象的 `rm`，但不涵蓋腳本、`bash -c` 或 PowerShell。\n• VS Code 的 Review Session Changes 納入 Claude 在 auto 或 bypass permissions 模式下以 Bash 變更的檔案（僅限 Git 儲存庫）。\n\n【行為變更】\n• `/code-review`：在終端機與雲端使用 Opus 5.5 與 Fable 且低於 max effort 時，會尋找遺漏的錯誤並隱藏次要發現。\n• auto memory：`MEMORY.md` 不再以必須嚴格遵守的指示呈現給 Claude。\n• 帳號切換：Claude 方案的對話若將改以 Console API key 繼續，VS Code 與 `claude -p` 會先停止。\n• OpenTelemetry：登入 Claude 時，成本、token 與 API 請求資料會列出第三方外掛及其 skills 名稱。\n• 登出：在掛載 `.credentials.json` 的容器內登出，會一併登出主機並清除其已儲存的外掛機密。\n• `claude -p` 與管線執行：skills 與 commands 中的 `!` shell 行若使用管線傳入的引數，且超出單一純文字詞，會留給 Claude 執行。\n• Artifact 工具的發布上限提高至 23 MiB（原為頁面與文字檔 16 MiB、其他檔案 15 MiB）。\n• 沙箱、雲端與 Remote Control 工作階段的 diff，不再顯示受儲存庫自有 git filters 變更的檔案內容，例如使用 `nbstripout` 的 notebook。\n\n【Self-hosted runner breaking changes】\n• `--nested-model-access` 恢復 2.1.346 的行為：在 server-managed settings 或 Anthropic-managed git 下不提供巢狀模型存取。\n• 未取得 workspace trust 的 git 讀取會略過 clone 的大部分 filters（一般 Git LFS 除外），diff 可能失敗或顯示不實的變更；partial clone 可能需要完整 fetch。\n• 這類讀取遇到 symlink 形式的 `.git/index` 或 `.git/objects` 項目會失敗；執行 `git ls-remote`、加上 `timeout` 等前綴，或在 Windows 上時，會先詢問。\n• 自訂 `git` wrapper 須符合新的相容要求（見設定欄位）。\n\n【重點修正】\n• 工作階段：已停止的背景指令、agent、monitor 或 MCP 呼叫，不再於重啟或重新開啟後被 Claude 再次啟動；壓縮後立即恢復的工作階段，不再覆寫較早的檔案備份而使程式碼回溯到錯誤內容。\n• auto mode：不再阻擋剛核准的計畫步驟，也不再將部分未刪除任何內容的 Bash 指令誤判為危險刪除。\n• 資料保護：外掛 marketplace 更新不再刪除使用者未推送的變更，改為暫存於 `~/.claude/plugins/.trash`；Claude 也不再於使用者中止讀取後，覆寫尚未看過的 notebook。\n• 認證：修正中斷 `gh` 更新 token 的過程，導致 GitHub CLI（`gh` 2.103+）被登出的問題。\n• VS Code：修正權限提示被數字鍵或 Enter 意外回覆，以及多種編輯內容遺失的情況。\n\n【改進】\nauto mode 阻擋含管線或 `&&` 的指令後，現在可選擇在整個工作階段允許；含大量外掛 skills 的工作階段啟動更快，並提升灰色文字與淺色主題彩色文字的對比。",
+      "plans": "原文未列出整體適用方案。依中繼資料，適用對象為 Claude Code 的 CLI、IDE、Desktop 與 Web 使用者；實際可用範圍依各方案的 Claude Code 權限而定。\n\n• Claude 方案與 Console API key 並用者：受帳號切換保護影響。\n• Self-hosted runner 管理員：受 breaking changes 影響，應優先評估。\n• Amazon Bedrock、Microsoft Foundry 與閘道使用者：有對應的相容性修正。\n• Claude Code on the web：Copy conversation 按鈕與 `/memory` 僅出現在部分工作階段。\n• Claude Tag（Slack）使用者：修正代為發文時的通知，以及 pull request 描述常未列出標記者的問題。",
+      "setup": "原文未說明升級步驟；更新至 v2.1.348 後，多數修正與改進無須另行設定。以下項目可視需求調整：\n\n【選用設定】\n• 設定 `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`：`~/.claude.json` 損毀時，`claude -p` 會從最新的良好備份還原，而非直接結束。\n• 設定 `OTEL_LOG_TOOL_DETAILS=0`：避免第三方外掛與 skills 名稱出現在 OpenTelemetry 資料中。\n• `/code-review` 加上 `--include-nits` 或 `--include-pre-existing`：顯示被隱藏的發現。\n• 設定 `CLAUDE_CODE_ACCESSIBILITY=1`：讓螢幕放大工具跟隨 `/diff` 與其他外掛窗格的選取列。\n\n【遷移與檢查】\n• 將必須嚴格遵守的規則從 `MEMORY.md` 移至 `CLAUDE.md`。\n• 若要以 Console API key 接續 Claude 方案的對話，VS Code 使用 `/fork`；`claude -p` 使用 `--fork-session` 或 `--allow-account-switch`。\n• 檢查以管線傳入引數給 skills 或 commands 的自動化流程，將信任的引數改放在提示中。\n• 若容器掛載了 `.credentials.json`，登出前須留意主機也會一併登出。\n• 在 Linux 使用 `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` 時，另需將 `gh` 更新至 2.104+。\n• 在 Git Bash 啟動超過 10 秒的部分 Windows 電腦上，`ssh` 使用有密碼片語的金鑰時需要 SSH agent。\n• VS Code 登出會關閉開啟中對話的 Remote Control，重新登入後以 `/remote-control` 再次開啟。\n\n【Self-hosted runner】\n升級前確認自訂 `git` wrapper 允許 `--exec-path`、`rev-parse` 與 `config`，並傳遞 `PATH` 與 `GIT_*` 變數；同時檢查 partial clone、git filters 與 `--nested-model-access` 的使用情況。",
+      "url": "https://code.claude.com/docs/en/changelog#2-1-348"
     },
     {
       "id": "2026-12-15-docs-eval-builder",

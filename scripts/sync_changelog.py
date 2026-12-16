@@ -398,24 +398,38 @@ def fetch_llms_txt_entries(
     return entries, changelog_md_url
 
 
+def parse_version_tuple(version_str: str) -> tuple[int, ...]:
+    nums = [int(p) for p in re.findall(r"\d+", version_str)]
+    return tuple(nums) if nums else (0,)
+
+
 def fetch_claude_code_changelog_details(
     session: requests.Session,
     changelog_md_url: str,
     existing_ids: set[str],
     initial_limit: int = DEFAULT_CLAUDE_CODE_LIMIT,
 ) -> list[dict[str, Any]]:
-    """Parse Claude Code changelog Markdown by version blocks and return new version details."""
+    """Parse Claude Code changelog Markdown by version blocks and return new version details.
+
+    Order-independent: after initial seeding, compares semantic versions against the
+    minimum tracked version rather than breaking on the first known entry, so out-of-order
+    or patch releases inserted below a newer version are never missed.
+    """
     resp = session.get(changelog_md_url, timeout=30)
     resp.raise_for_status()
     text = strip_markdown_frontmatter(resp.text)
 
     matches = list(re.finditer(r"^\*\*(\d+\.\d+\.\d+)\*\*\s*$", text, re.M))
     if not matches:
-        # Fallback for heading-style changelogs (## 2.1.347 or ## v2.1.347)
         matches = list(re.finditer(r"^##\s+v?(\d+\.\d+\.\d+)\b.*$", text, re.M))
 
-    has_existing_cc = any(eid.startswith("claude-code-v") for eid in existing_ids)
-    max_scan = len(matches) if has_existing_cc else min(initial_limit, len(matches))
+    tracked_versions = [
+        parse_version_tuple(eid.removeprefix("claude-code-v"))
+        for eid in existing_ids
+        if eid.startswith("claude-code-v")
+    ]
+    min_tracked_version = min(tracked_versions) if tracked_versions else None
+    max_scan = min(len(matches), 30 if min_tracked_version else initial_limit)
 
     new_details: list[dict[str, Any]] = []
     today_str = datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
@@ -426,10 +440,8 @@ def fetch_claude_code_changelog_details(
         item_id = f"claude-code-v{version}"
 
         if item_id in existing_ids:
-            # Stop immediately on first already-known version during incremental runs
-            # so older historical versions are never backfilled unexpectedly.
-            if has_existing_cc:
-                break
+            continue
+        if min_tracked_version is not None and parse_version_tuple(version) < min_tracked_version:
             continue
 
         start = m.end()
@@ -470,8 +482,8 @@ def fetch_claude_code_changelog_details(
     return new_details
 
 
-def load_known_docs_state(state_path: Path) -> set[str] | None:
-    """Return known canonical doc URLs, or None if state file has not been initialized yet."""
+def load_url_state(state_path: Path) -> set[str] | None:
+    """Return known canonical URLs from a JSON state file, or None if not initialized yet."""
     if not state_path.exists():
         return None
     with state_path.open("r", encoding="utf-8") as f:
@@ -480,11 +492,11 @@ def load_known_docs_state(state_path: Path) -> set[str] | None:
     return {normalize_doc_url(u) for u in urls if u}
 
 
-def save_known_docs_state(state_path: Path, urls: set[str], llms_txt_url: str, now_iso: str) -> None:
+def save_url_state(state_path: Path, urls: set[str], source_url: str, now_iso: str) -> None:
     state_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "updated_at": now_iso,
-        "llms_txt_url": llms_txt_url,
+        "source_url": source_url,
         "urls": sorted(urls),
     }
     tmp_path = state_path.with_suffix(".json.tmp")
@@ -492,6 +504,14 @@ def save_known_docs_state(state_path: Path, urls: set[str], llms_txt_url: str, n
         json.dump(payload, f, ensure_ascii=False, indent=2)
         f.write("\n")
     tmp_path.replace(state_path)
+
+
+def load_known_docs_state(state_path: Path) -> set[str] | None:
+    return load_url_state(state_path)
+
+
+def save_known_docs_state(state_path: Path, urls: set[str], llms_txt_url: str, now_iso: str) -> None:
+    save_url_state(state_path, urls, llms_txt_url, now_iso)
 
 
 def fetch_doc_page_detail(
@@ -542,37 +562,75 @@ def fetch_claude_dev_details(
     session: requests.Session,
     existing_keys: set[str],
     existing_ids: set[str],
+    known_dev_urls: set[str] | None,
     initial_limit: int = DEFAULT_CLAUDE_DEV_LIMIT,
     backfill: bool = False,
     rss_url: str = CLAUDE_DEV_RSS_URL,
-) -> list[dict[str, Any]]:
-    """Fetch articles from https://claude.dev/rss.xml and download their official Markdown source."""
+) -> tuple[list[dict[str, Any]], set[str]]:
+    """Fetch articles from https://claude.dev/rss.xml using order-independent full-set URL diffing.
+
+    Never assumes RSS or homepage entries are strictly sorted chronologically:
+    - On first run (known_dev_urls is None), baselines ALL current RSS URLs in
+      state/known_claude_dev_urls.json and ingests up to `initial_limit` newest uncollected items.
+    - On subsequent runs, diffs the ENTIRE RSS URL set against known_dev_urls, so any newly
+      published or inserted article at ANY position/date in the feed is reliably captured.
+    - With --backfill-claude-dev, ignores known_dev_urls and ingests up to `initial_limit`
+      uncollected articles from the full feed.
+    """
     resp = session.get(rss_url, timeout=30)
     resp.raise_for_status()
     feed = feedparser.parse(resp.content)
 
-    has_existing = any(eid.startswith("claude-dev-") for eid in existing_ids)
-    max_scan = len(feed.entries) if (has_existing or backfill) else min(initial_limit, len(feed.entries))
+    parsed_entries: list[tuple[str, str, Any]] = []
+    all_current_urls: set[str] = set()
+    seen_feed: set[str] = set()
+    for entry in feed.entries:
+        raw_link = entry.get("link") or entry.get("id") or ""
+        canonical = normalize_url(raw_link)
+        if not canonical or canonical in seen_feed:
+            continue
+        seen_feed.add(canonical)
+        all_current_urls.add(canonical)
+        slug = extract_slug(canonical)
+        parsed_entries.append((canonical, slug, entry))
+
+    candidates_to_fetch: list[tuple[str, str, Any]] = []
     if backfill:
-        max_scan = min(initial_limit, len(feed.entries))
+        for canonical, slug, entry in parsed_entries:
+            item_id = f"claude-dev-{slug}"
+            if canonical in existing_keys or item_id in existing_ids:
+                continue
+            candidates_to_fetch.append((canonical, slug, entry))
+            if len(candidates_to_fetch) >= initial_limit:
+                break
+        updated_known = (known_dev_urls or set()) | all_current_urls
+    elif known_dev_urls is None:
+        # First baseline: record all current URLs, ingest up to initial_limit not already in data.json
+        already_collected_count = sum(1 for eid in existing_ids if eid.startswith("claude-dev-"))
+        remaining_seed = max(0, initial_limit - already_collected_count)
+        for canonical, slug, entry in parsed_entries:
+            if len(candidates_to_fetch) >= remaining_seed:
+                break
+            item_id = f"claude-dev-{slug}"
+            if canonical in existing_keys or item_id in existing_ids:
+                continue
+            candidates_to_fetch.append((canonical, slug, entry))
+        updated_known = set(all_current_urls)
+    else:
+        # Order-independent full-set diff: check EVERY entry in the entire feed (no break!)
+        for canonical, slug, entry in parsed_entries:
+            item_id = f"claude-dev-{slug}"
+            if canonical in known_dev_urls or canonical in existing_keys or item_id in existing_ids:
+                continue
+            candidates_to_fetch.append((canonical, slug, entry))
+        updated_known = known_dev_urls | all_current_urls
 
     new_details: list[dict[str, Any]] = []
     today_str = datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
 
-    for idx in range(max_scan):
-        entry = feed.entries[idx]
-        raw_link = entry.get("link") or entry.get("id") or ""
-        canonical = normalize_url(raw_link)
-        if not canonical:
-            continue
-        slug = extract_slug(canonical)
+    for canonical, slug, entry in candidates_to_fetch:
+        raw_link = entry.get("link") or entry.get("id") or canonical
         item_id = f"claude-dev-{slug}"
-
-        if canonical in existing_keys or item_id in existing_ids:
-            if has_existing and not backfill:
-                break
-            continue
-
         title = (entry.get("title") or slug).strip()
         pub_date = parse_rss_date(entry) or today_str
         lead = (entry.get("summary") or entry.get("description") or "").strip()
@@ -584,7 +642,6 @@ def fetch_claude_dev_details(
         ]
         category = categories[0] if categories else "Playbooks"
 
-        # Fetch clean official Markdown endpoint ({canonical}.md), fallback to HTML .prose
         md_url = f"{canonical}.md"
         raw_markdown = ""
         try:
@@ -631,7 +688,7 @@ def fetch_claude_dev_details(
             }
         )
 
-    return new_details
+    return new_details, updated_known
 
 
 def fetch_detail_page(session: requests.Session, candidate: CandidateEntry) -> dict[str, Any]:
@@ -1263,6 +1320,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Path to known Claude Code docs state file (default: state/known_docs_urls.json).",
     )
     parser.add_argument(
+        "--claude-dev-state",
+        type=Path,
+        default=Path(__file__).resolve().parent.parent / "state" / "known_claude_dev_urls.json",
+        help="Path to known claude.dev URLs state file (default: state/known_claude_dev_urls.json).",
+    )
+    parser.add_argument(
         "--claude-code-limit",
         type=int,
         default=DEFAULT_CLAUDE_CODE_LIMIT,
@@ -1513,17 +1576,22 @@ def main(argv: list[str] | None = None) -> int:
     # ------------------------------------------------------------------
     # Source 4: claude.dev Blog (guides + full zh-TW translation + SVG diagram)
     # ------------------------------------------------------------------
+    known_dev_to_save: set[str] | None = None
     print(f"Fetching claude.dev blog RSS: {CLAUDE_DEV_RSS_URL}")
     try:
-        dev_details = fetch_claude_dev_details(
+        known_dev_urls = load_url_state(args.claude_dev_state)
+        dev_details, updated_dev_urls = fetch_claude_dev_details(
             session,
             existing_keys=existing_keys,
             existing_ids=existing_ids,
+            known_dev_urls=known_dev_urls,
             initial_limit=args.claude_dev_limit,
             backfill=args.backfill_claude_dev,
             rss_url=CLAUDE_DEV_RSS_URL,
         )
-        print(f"  -> {len(dev_details)} new claude.dev guide(s)")
+        if known_dev_urls is None or updated_dev_urls != known_dev_urls:
+            known_dev_to_save = updated_dev_urls
+        print(f"  -> {len(dev_details)} new claude.dev guide(s) (total in RSS: {len(updated_dev_urls)})")
         for offset, d in enumerate(dev_details):
             source_order[normalize_url(d["url"])] = 6000 + offset
             new_details.append(d)
@@ -1542,6 +1610,8 @@ def main(argv: list[str] | None = None) -> int:
             save_data(args.data, data)
             if known_docs_to_save is not None:
                 save_known_docs_state(args.docs_state, known_docs_to_save, CLAUDE_CODE_LLMS_TXT_URL, now_iso)
+            if known_dev_to_save is not None:
+                save_url_state(args.claude_dev_state, known_dev_to_save, CLAUDE_DEV_RSS_URL, now_iso)
         return 0
 
     if args.dry_run:
@@ -1660,6 +1730,8 @@ def main(argv: list[str] | None = None) -> int:
     save_data(args.data, data)
     if known_docs_to_save is not None:
         save_known_docs_state(args.docs_state, known_docs_to_save, CLAUDE_CODE_LLMS_TXT_URL, now_iso)
+    if known_dev_to_save is not None:
+        save_url_state(args.claude_dev_state, known_dev_to_save, CLAUDE_DEV_RSS_URL, now_iso)
     print(f"Saved {len(new_items)} new update(s) to {args.data} (total: {len(data['items'])}).")
 
     if not args.no_notify:
