@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#C96442"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#3730A3"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="24" y="20" width="6" height="48" rx="3" fill="#C96442"/>
+  <text x="42" y="42" font-size="24" font-weight="700" fill="#1B1917">Claude Code 上雲實戰指南</text>
+  <text x="42" y="65" font-size="13" fill="#545049">每個任務一台獨立 VM，不再綁住你的筆電</text>
+  <rect x="720" y="26" width="216" height="36" rx="18" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="828" y="49" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">3 任務平行，87 秒內完成</text>
+
+  <!-- 本機 session -->
+  <rect x="24" y="84" width="216" height="198" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="44" y="112" font-size="16" font-weight="700" fill="#1B1917">本機 session 的限制</text>
+  <g stroke="#C96442" stroke-width="2" stroke-linecap="round">
+    <path d="M45 135 l8 8 M53 135 l-8 8"/>
+    <path d="M45 181 l8 8 M53 181 l-8 8"/>
+    <path d="M45 227 l8 8 M53 227 l-8 8"/>
+  </g>
+  <text x="64" y="144" font-size="14" font-weight="600" fill="#1B1917">共用 working tree</text>
+  <text x="64" y="163" font-size="12" fill="#545049">檔案與 port 互相衝突</text>
+  <text x="64" y="190" font-size="14" font-weight="600" fill="#1B1917">使用個人憑證</text>
+  <text x="64" y="209" font-size="12" fill="#545049">以你的權限執行</text>
+  <text x="64" y="236" font-size="14" font-weight="600" fill="#1B1917">依賴筆電與網路</text>
+  <text x="64" y="255" font-size="12" fill="#545049">休眠或斷線即中斷</text>
+
+  <path d="M243 183 H261" stroke="#C96442" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 雲端 session -->
+  <rect x="264" y="84" width="432" height="198" rx="12" fill="#EEF2FF" stroke="#3730A3"/>
+  <text x="284" y="112" font-size="16" font-weight="700" fill="#3730A3">雲端 session：一個任務一台 VM</text>
+
+  <rect x="284" y="126" width="120" height="74" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="344" y="146" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">VM 1</text>
+  <text x="344" y="167" font-size="12" font-weight="600" fill="#1B1917" text-anchor="middle">修 flaky test</text>
+  <text x="344" y="187" font-size="12" fill="#0F6B58" text-anchor="middle">40 次 0 失敗</text>
+
+  <rect x="420" y="126" width="120" height="74" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="480" y="146" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">VM 2</text>
+  <text x="480" y="167" font-size="12" font-weight="600" fill="#1B1917" text-anchor="middle">重寫 API 文件</text>
+  <text x="480" y="187" font-size="12" fill="#0F6B58" text-anchor="middle">修正 5 處錯誤</text>
+
+  <rect x="556" y="126" width="120" height="74" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="616" y="146" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">VM 3</text>
+  <text x="616" y="167" font-size="12" font-weight="600" fill="#1B1917" text-anchor="middle">結構化 logging</text>
+  <text x="616" y="187" font-size="12" fill="#0F6B58" text-anchor="middle">新增 5 項測試</text>
+
+  <g stroke="#3730A3" stroke-width="2">
+    <path d="M344 202 V216" marker-end="url(#arrowBlue)"/>
+    <path d="M480 202 V216" marker-end="url(#arrowBlue)"/>
+    <path d="M616 202 V216" marker-end="url(#arrowBlue)"/>
+  </g>
+
+  <rect x="284" y="218" width="392" height="50" rx="8" fill="#3730A3"/>
+  <text x="480" y="239" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Proxy 保管 GitHub token、管控流量</text>
+  <text x="480" y="258" font-size="12" fill="#EEF2FF" text-anchor="middle">只能 push 到自己的工作 branch</text>
+
+  <!-- 留在本機 -->
+  <rect x="720" y="84" width="216" height="198" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="740" y="112" font-size="16" font-weight="700" fill="#0F6B58">這些仍適合本機</text>
+  <g fill="#0F6B58">
+    <circle cx="745" cy="134" r="3.5"/>
+    <circle cx="745" cy="156" r="3.5"/>
+    <circle cx="745" cy="178" r="3.5"/>
+    <circle cx="745" cy="200" r="3.5"/>
+  </g>
+  <g font-size="13" fill="#1B1917">
+    <text x="758" y="139">本機資料庫、VPN 服務</text>
+    <text x="758" y="161">GPU、手機模擬器</text>
+    <text x="758" y="183">桌邊硬體</text>
+    <text x="758" y="205">即時視覺調整</text>
+  </g>
+  <rect x="736" y="218" width="184" height="50" rx="8" fill="#FAEAE2"/>
+  <text x="828" y="239" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">上雲提醒：閒置 VM 會回收</text>
+  <text x="828" y="258" font-size="12" fill="#1B1917" text-anchor="middle">重要成果先 commit</text>
+
+  <!-- 七種工作流程 -->
+  <text x="24" y="306" font-size="16" font-weight="700" fill="#1B1917">七種適合上雲的工作流程</text>
+
+  <g fill="#FFFFFF" stroke="#E6DFD3">
+    <rect x="24" y="318" width="219" height="62" rx="10"/>
+    <rect x="255" y="318" width="219" height="62" rx="10"/>
+    <rect x="486" y="318" width="219" height="62" rx="10"/>
+    <rect x="717" y="318" width="219" height="62" rx="10"/>
+    <rect x="24" y="390" width="219" height="62" rx="10"/>
+    <rect x="255" y="390" width="219" height="62" rx="10"/>
+    <rect x="486" y="390" width="219" height="62" rx="10"/>
+  </g>
+  <g fill="#FAEAE2">
+    <circle cx="53" cy="349" r="13"/>
+    <circle cx="284" cy="349" r="13"/>
+    <circle cx="515" cy="349" r="13"/>
+    <circle cx="746" cy="349" r="13"/>
+    <circle cx="53" cy="421" r="13"/>
+    <circle cx="284" cy="421" r="13"/>
+    <circle cx="515" cy="421" r="13"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#C96442" text-anchor="middle">
+    <text x="53" y="354">1</text>
+    <text x="284" y="354">2</text>
+    <text x="515" y="354">3</text>
+    <text x="746" y="354">4</text>
+    <text x="53" y="426">5</text>
+    <text x="284" y="426">6</text>
+    <text x="515" y="426">7</text>
+  </g>
+  <g font-size="14" font-weight="700" fill="#1B1917">
+    <text x="76" y="344">平行清理 backlog</text>
+    <text x="307" y="344">反覆驗證修正</text>
+    <text x="538" y="344">本機規劃、雲端實作</text>
+    <text x="769" y="344">手機啟動與追蹤</text>
+    <text x="76" y="416">Auto-fix 照顧 PR</text>
+    <text x="307" y="416">Routines 自動觸發</text>
+    <text x="538" y="416">隔離執行程式碼</text>
+  </g>
+  <g font-size="12" fill="#545049">
+    <text x="76" y="365">一個任務一張 ticket</text>
+    <text x="307" y="365">連跑測試證明修好</text>
+    <text x="538" y="365">用 --teleport 拉回</text>
+    <text x="769" y="365">隨時引導 session</text>
+    <text x="76" y="437">處理 CI 與 review</text>
+    <text x="307" y="437">排程、HTTP、GitHub</text>
+    <text x="538" y="437">不信任的交給拋棄式 VM</text>
+  </g>
+
+  <!-- 啟動指令 -->
+  <rect x="717" y="390" width="219" height="62" rx="10" fill="#1B1917"/>
+  <text x="735" y="416" font-size="14" font-weight="700" fill="#FFFFFF">先 push，再啟動</text>
+  <text x="735" y="437" font-size="12" fill="#FAEAE2" font-family="Menlo, Consolas, 'Noto Sans TC', 'PingFang TC', monospace">claude --cloud "任務"</text>
+
+  <!-- 總結 -->
+  <rect x="24" y="468" width="912" height="52" rx="12" fill="#C96442"/>
+  <text x="480" y="500" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話核心：把獨立任務交給獨立 VM 平行執行，寫清楚完成條件與驗證方式</text>
+</svg>

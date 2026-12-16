@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#C96442"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0F6B58"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="32" y="20" width="5" height="44" rx="2.5" fill="#C96442"/>
+  <text x="50" y="41" font-size="23" font-weight="700" fill="#1B1917">打造有效的 agent 自動化</text>
+  <text x="50" y="62" font-size="13" fill="#545049">參考實作 Daily brief：六大元件與失敗對策</text>
+  <rect x="688" y="27" width="240" height="30" rx="15" fill="#FAEAE2"/>
+  <text x="808" y="47" font-size="13" font-weight="600" fill="#C96442" text-anchor="middle">Claude Managed Agents（Beta）</text>
+
+  <!-- 主流程 -->
+  <g>
+    <rect x="32" y="80" width="200" height="156" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="60" cy="106" r="12" fill="#3730A3"/>
+    <text x="60" y="111" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="80" y="111" font-size="15" font-weight="700" fill="#3730A3">排程 Schedule</text>
+    <line x1="48" y1="126" x2="216" y2="126" stroke="#E6DFD3"/>
+    <text font-size="13" fill="#1B1917">
+      <tspan x="48" y="149">cron 定時觸發</tspan>
+      <tspan x="48" dy="22">每次都是全新 session</tspan>
+      <tspan x="48" dy="22">雲端執行，免開本機</tspan>
+      <tspan x="48" dy="22">記得指明時區</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="264" y="80" width="200" height="156" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="292" cy="106" r="12" fill="#3730A3"/>
+    <text x="292" y="111" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="312" y="111" font-size="15" font-weight="700" fill="#3730A3">來源 Sources</text>
+    <line x1="280" y1="126" x2="448" y2="126" stroke="#E6DFD3"/>
+    <text font-size="13" fill="#1B1917">
+      <tspan x="280" y="149">Slack 頻道</tspan>
+      <tspan x="280" dy="22">GitHub PR</tspan>
+      <tspan x="280" dy="22">各來源有自己的書籤</tspan>
+      <tspan x="280" dy="22">憑證留在 vault</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="496" y="80" width="200" height="156" rx="12" fill="#FAEAE2" stroke="#C96442" stroke-width="2"/>
+    <circle cx="524" cy="106" r="12" fill="#C96442"/>
+    <text x="524" y="111" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="544" y="111" font-size="15" font-weight="700" fill="#C96442">判斷 Agent</text>
+    <line x1="512" y1="126" x2="680" y2="126" stroke="#C96442" stroke-opacity="0.35"/>
+    <text font-size="13" fill="#1B1917">
+      <tspan x="512" y="149">只留今天要行動</tspan>
+      <tspan x="512" dy="22">或影響決策的項目</tspan>
+      <tspan x="512" dy="22">發文前逐項重新查核</tspan>
+      <tspan x="512" dy="22">無法確認就捨棄</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="728" y="80" width="200" height="156" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="756" cy="106" r="12" fill="#3730A3"/>
+    <text x="756" y="111" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="776" y="111" font-size="15" font-weight="700" fill="#3730A3">目的地</text>
+    <text x="828" y="111" font-size="13" font-weight="600" fill="#3730A3">Destination</text>
+    <line x1="744" y1="126" x2="912" y2="126" stroke="#E6DFD3"/>
+    <text font-size="13" fill="#1B1917">
+      <tspan x="744" y="149">簡報發佈到 Slack</tspan>
+      <tspan x="744" dy="22">先查當日是否已發</tspan>
+      <tspan x="744" dy="22">收到 ok 與 ts 才算成功</tspan>
+      <tspan x="744" dy="22">成功後才更新書籤</tspan>
+    </text>
+  </g>
+
+  <g stroke="#C96442" stroke-width="2.5" fill="none">
+    <line x1="236" y1="158" x2="259" y2="158" marker-end="url(#arrow)"/>
+    <line x1="468" y1="158" x2="491" y2="158" marker-end="url(#arrow)"/>
+    <line x1="700" y1="158" x2="723" y2="158" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- 護欄 -->
+  <rect x="32" y="258" width="432" height="90" rx="12" fill="#EEF2FF" stroke="#3730A3" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="48" y="282" font-size="15" font-weight="700" fill="#3730A3">護欄 Guardrails</text>
+  <text font-size="13" fill="#1B1917">
+    <tspan x="48" y="308">GitHub token 唯讀</tspan>
+    <tspan x="48" dy="22">網路僅連 allowlist</tspan>
+  </text>
+  <line x1="244" y1="296" x2="244" y2="334" stroke="#3730A3" stroke-opacity="0.25"/>
+  <text font-size="13" fill="#1B1917">
+    <tspan x="260" y="308">budget 限制單次花費</tspan>
+    <tspan x="260" dy="22">先設正常成本 3–5 倍</tspan>
+  </text>
+
+  <!-- 記憶 -->
+  <line x1="596" y1="239" x2="596" y2="255" stroke="#0F6B58" stroke-width="2" marker-start="url(#arrowG)" marker-end="url(#arrowG)"/>
+  <rect x="496" y="258" width="432" height="90" rx="12" fill="#E6F6F1" stroke="#0F6B58" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="512" y="282" font-size="15" font-weight="700" fill="#0F6B58">記憶 Memory</text>
+  <text x="512" y="308" font-size="13" font-weight="700" fill="#1B1917">preferences 唯讀</text>
+  <text x="512" y="330" font-size="13" fill="#1B1917">每次重讀，讀不到就停</text>
+  <line x1="708" y1="296" x2="708" y2="334" stroke="#0F6B58" stroke-opacity="0.25"/>
+  <text x="724" y="308" font-size="13" font-weight="700" fill="#1B1917">state 可讀寫</text>
+  <text x="724" y="330" font-size="13" fill="#1B1917">書籤、ledger、執行紀錄</text>
+
+  <!-- 失敗模式與對策 -->
+  <text x="32" y="375" font-size="14" font-weight="700" fill="#1B1917">常見失敗模式與對策</text>
+
+  <g>
+    <rect x="32" y="386" width="288" height="86" rx="10" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <text x="48" y="409" font-size="13" font-weight="700" fill="#C96442">✕ 來源失效卻沒人發現</text>
+    <text font-size="13" fill="#0F6B58">
+      <tspan x="48" y="434">✓ 結尾註明讀不到的來源</tspan>
+      <tspan x="48" dy="22">✓ 保留原書籤，下次接續</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="336" y="386" width="288" height="86" rx="10" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <text x="352" y="409" font-size="13" font-weight="700" fill="#C96442">✕ 固定時間窗重複或漏報</text>
+    <text font-size="13" fill="#0F6B58">
+      <tspan x="352" y="434">✓ 從上次書籤位置接著讀</tspan>
+      <tspan x="352" dy="22">✓ 結果不明記 maybe posted</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="640" y="386" width="288" height="86" rx="10" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <text x="656" y="409" font-size="13" font-weight="700" fill="#C96442">✕ 沿用過時的偏好</text>
+    <text font-size="13" fill="#0F6B58">
+      <tspan x="656" y="434">✓ 每次執行都重新讀取</tspan>
+      <tspan x="656" dy="22">✓ 讀不到就說明，不套預設</tspan>
+    </text>
+  </g>
+
+  <!-- 總結橫幅 -->
+  <rect x="32" y="486" width="896" height="38" rx="10" fill="#C96442"/>
+  <text x="480" y="510" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話核心：從書籤接續讀、查核後才發文、出錯就明說，自動化才可靠</text>
+</svg>

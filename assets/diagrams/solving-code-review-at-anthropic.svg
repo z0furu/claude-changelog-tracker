@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#C96442"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0F6B58"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="32" y="22" width="6" height="50" rx="3" fill="#C96442"/>
+  <text x="50" y="44" font-size="25" font-weight="700" fill="#1B1917">Claude Code 團隊如何做 Code Review</text>
+  <text x="50" y="69" font-size="14" fill="#545049">Claude 撰寫約 90% 程式碼：閱讀交給機器，人專注於風險</text>
+
+  <!-- 圖例 -->
+  <circle cx="696" cy="62" r="6" fill="#C96442"/>
+  <text x="708" y="67" font-size="13" fill="#545049">多層防護</text>
+  <circle cx="782" cy="62" r="6" fill="#3730A3"/>
+  <text x="794" y="67" font-size="13" fill="#545049">真人把關</text>
+  <circle cx="868" cy="62" r="6" fill="#0F6B58"/>
+  <text x="880" y="67" font-size="13" fill="#545049">改進</text>
+
+  <!-- 第一列 -->
+  <g>
+    <rect x="32" y="92" width="209" height="100" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="60" cy="118" r="12" fill="#C96442"/>
+    <text x="60" y="123" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="80" y="123" font-size="15" font-weight="700" fill="#1B1917">PR 前驗證</text>
+    <text x="48" y="152" font-size="13" fill="#545049">跑測試、出示實際輸出</text>
+    <text x="48" y="174" font-size="13" fill="#545049">另開 subagent 審 diff</text>
+  </g>
+  <g>
+    <rect x="261" y="92" width="209" height="100" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="289" cy="118" r="12" fill="#C96442"/>
+    <text x="289" y="123" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="309" y="123" font-size="15" font-weight="700" fill="#1B1917">AI 審查</text>
+    <text x="277" y="152" font-size="13" fill="#545049">多 agent 找問題再投票</text>
+    <text x="277" y="174" font-size="13" fill="#545049">發現須修正或附理由</text>
+  </g>
+  <g>
+    <rect x="490" y="92" width="209" height="100" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="518" cy="118" r="12" fill="#C96442"/>
+    <text x="518" y="123" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="538" y="123" font-size="15" font-weight="700" fill="#1B1917">安全審查</text>
+    <text x="506" y="152" font-size="13" fill="#545049">有未結項目不得合併</text>
+    <text x="506" y="174" font-size="13" fill="#545049">修正後自動清除</text>
+  </g>
+  <g>
+    <rect x="719" y="92" width="209" height="100" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="747" cy="118" r="12" fill="#C96442"/>
+    <text x="747" y="123" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="767" y="123" font-size="15" font-weight="700" fill="#1B1917">必要 CI</text>
+    <text x="735" y="152" font-size="13" fill="#545049">lint、型別檢查</text>
+    <text x="735" y="174" font-size="13" fill="#545049">各平台測試與建置</text>
+  </g>
+
+  <!-- 第二列 -->
+  <g>
+    <rect x="32" y="216" width="209" height="100" rx="12" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.5"/>
+    <circle cx="60" cy="242" r="12" fill="#3730A3"/>
+    <text x="60" y="247" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="80" y="247" font-size="15" font-weight="700" fill="#3730A3">依風險核准</text>
+    <text x="48" y="276" font-size="13" fill="#545049">風險看內容，不看作者</text>
+    <text x="48" y="298" font-size="13" fill="#545049">agent 不能取代真人</text>
+  </g>
+  <g>
+    <rect x="261" y="216" width="209" height="100" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="289" cy="242" r="12" fill="#C96442"/>
+    <text x="289" y="247" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+    <text x="309" y="247" font-size="15" font-weight="700" fill="#1B1917">合併佇列與漸進發佈</text>
+    <text x="277" y="276" font-size="13" fill="#545049">對 main 重跑所有檢查</text>
+    <text x="277" y="298" font-size="13" fill="#545049">先以 flag 供內部使用</text>
+  </g>
+  <g>
+    <rect x="490" y="216" width="209" height="100" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="518" cy="242" r="12" fill="#C96442"/>
+    <text x="518" y="247" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+    <text x="538" y="247" font-size="15" font-weight="700" fill="#1B1917">快速偵測與回復</text>
+    <text x="506" y="276" font-size="13" fill="#545049">關閉 flag 不需部署</text>
+    <text x="506" y="298" font-size="13" fill="#545049">每週 on-call 輪值</text>
+  </g>
+  <g>
+    <rect x="719" y="216" width="209" height="100" rx="12" fill="#E6F6F1" stroke="#0F6B58" stroke-width="1.5"/>
+    <circle cx="747" cy="242" r="12" fill="#0F6B58"/>
+    <path d="M741 242 H752 M748 238 L752 242 L748 246" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="767" y="247" font-size="15" font-weight="700" fill="#0F6B58">審查者改進迴圈</text>
+    <text x="735" y="276" font-size="13" fill="#545049">事故 PR 納入每日 eval</text>
+    <text x="735" y="298" font-size="13" fill="#545049">3 輪後重新思考做法</text>
+  </g>
+
+  <!-- 流程箭頭 -->
+  <g fill="none" stroke="#C96442" stroke-width="2">
+    <path d="M243 142 H259" marker-end="url(#arrow)"/>
+    <path d="M472 142 H488" marker-end="url(#arrow)"/>
+    <path d="M701 142 H717" marker-end="url(#arrow)"/>
+    <path d="M823 193 V203 H136 V215" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M243 266 H259" marker-end="url(#arrow)"/>
+    <path d="M472 266 H488" marker-end="url(#arrow)"/>
+  </g>
+  <path d="M701 266 H717" fill="none" stroke="#0F6B58" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowGreen)"/>
+
+  <!-- 風險分級 -->
+  <rect x="32" y="334" width="438" height="124" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="48" y="359" font-size="15" font-weight="700" fill="#3730A3">第 5 層：需要幾位真人核准？</text>
+  <rect x="48" y="370" width="126" height="54" rx="8" fill="#E6F6F1"/>
+  <text x="111" y="392" font-size="14" font-weight="700" fill="#0F6B58" text-anchor="middle">低風險</text>
+  <text x="111" y="413" font-size="13" fill="#1B1917" text-anchor="middle">檢查通過即可</text>
+  <rect x="188" y="370" width="126" height="54" rx="8" fill="#EEF2FF"/>
+  <text x="251" y="392" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">中風險</text>
+  <text x="251" y="413" font-size="13" fill="#1B1917" text-anchor="middle">1 人核准</text>
+  <rect x="328" y="370" width="126" height="54" rx="8" fill="#FAEAE2"/>
+  <text x="391" y="392" font-size="14" font-weight="700" fill="#C96442" text-anchor="middle">高風險</text>
+  <text x="391" y="413" font-size="13" fill="#1B1917" text-anchor="middle">2 人核准</text>
+  <text x="48" y="445" font-size="12" fill="#545049">較寬鬆的路徑，僅限信任名單內的作者</text>
+
+  <!-- 成效 -->
+  <rect x="490" y="334" width="438" height="124" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="506" y="359" font-size="15" font-weight="700" fill="#0F6B58">成效：來回審查變少了</text>
+  <rect x="506" y="370" width="126" height="54" rx="8" fill="#E6F6F1"/>
+  <text x="569" y="392" font-size="16" font-weight="700" fill="#0F6B58" text-anchor="middle">65% → 78%</text>
+  <text x="569" y="413" font-size="13" fill="#1B1917" text-anchor="middle">一輪修正後通過</text>
+  <rect x="646" y="370" width="126" height="54" rx="8" fill="#E6F6F1"/>
+  <text x="709" y="392" font-size="16" font-weight="700" fill="#0F6B58" text-anchor="middle">8.9% → 1.5%</text>
+  <text x="709" y="413" font-size="13" fill="#1B1917" text-anchor="middle">需 5 輪以上</text>
+  <rect x="786" y="370" width="126" height="54" rx="8" fill="#E6F6F1"/>
+  <text x="849" y="392" font-size="16" font-weight="700" fill="#0F6B58" text-anchor="middle">2.08 → 1.32</text>
+  <text x="849" y="413" font-size="13" fill="#1B1917" text-anchor="middle">平均審查次數</text>
+  <text x="506" y="445" font-size="12" fill="#545049">6 至 9 月：合併 PR 增逾一倍，revert 比例降逾 40%</text>
+
+  <!-- 總結橫幅 -->
+  <rect x="32" y="474" width="896" height="46" rx="12" fill="#C96442"/>
+  <text x="480" y="503" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">把閱讀交給機器，把真人留給高風險，並讓錯誤能快速回復</text>
+</svg>
