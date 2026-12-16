@@ -76,6 +76,10 @@
       --st-policy-fg: #9a5b08;
       --st-policy-bd: #f7deab;
 
+      --st-guide-bg: #fef3c7;
+      --st-guide-fg: #92400e;
+      --st-guide-bd: #fcd34d;
+
       /* Source badge palette (light) */
       --src-main-bg: #f6ede6;
       --src-main-fg: #8c4529;
@@ -88,6 +92,10 @@
       --src-docs-bg: #e6f6f1;
       --src-docs-fg: #0f6b58;
       --src-docs-bd: #b5e4d8;
+
+      --src-dev-bg: #fef3c7;
+      --src-dev-fg: #92400e;
+      --src-dev-bd: #f6d58e;
 
       --shadow-xs: 0 1px 2px rgba(27, 25, 23, 0.04);
       --shadow-sm: 0 2px 8px rgba(27, 25, 23, 0.05);
@@ -167,6 +175,10 @@
       --st-policy-fg: #fcd34d;
       --st-policy-bd: rgba(251, 191, 36, 0.34);
 
+      --st-guide-bg: rgba(245, 158, 11, 0.16);
+      --st-guide-fg: #fbbf24;
+      --st-guide-bd: rgba(245, 158, 11, 0.36);
+
       --src-main-bg: rgba(217, 119, 87, 0.15);
       --src-main-fg: #f0b199;
       --src-main-bd: rgba(217, 119, 87, 0.34);
@@ -178,6 +190,10 @@
       --src-docs-bg: rgba(45, 212, 191, 0.14);
       --src-docs-fg: #5eead4;
       --src-docs-bd: rgba(45, 212, 191, 0.32);
+
+      --src-dev-bg: rgba(245, 158, 11, 0.16);
+      --src-dev-fg: #fbbf24;
+      --src-dev-bd: rgba(245, 158, 11, 0.36);
 
       --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
       --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.32);
@@ -1165,6 +1181,7 @@
     .source-claude-changelog { background: var(--src-main-bg); color: var(--src-main-fg); border-color: var(--src-main-bd); }
     .source-claude-code-changelog { background: var(--src-cc-bg); color: var(--src-cc-fg); border-color: var(--src-cc-bd); }
     .source-claude-code-docs { background: var(--src-docs-bg); color: var(--src-docs-fg); border-color: var(--src-docs-bd); }
+    .source-claude-dev-blog { background: var(--src-dev-bg); color: var(--src-dev-fg); border-color: var(--src-dev-bd); }
 
     .status-badge {
       display: inline-flex;
@@ -1184,6 +1201,227 @@
     .status-退役 { background: var(--st-retire-bg); color: var(--st-retire-fg); border-color: var(--st-retire-bd); }
     .status-改版 { background: var(--st-revamp-bg); color: var(--st-revamp-fg); border-color: var(--st-revamp-bd); }
     .status-政策更新 { background: var(--st-policy-bg); color: var(--st-policy-fg); border-color: var(--st-policy-bd); }
+    .status-教學指南 { background: var(--st-guide-bg); color: var(--st-guide-fg); border-color: var(--st-guide-bd); }
+
+    .author-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Visual Concept Diagram & Full Translation Reader */
+    .diagram-card {
+      margin-bottom: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .diagram-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .diagram-zoom-hint {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .diagram-img-btn {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      border: none;
+      background: #faf6f0;
+      cursor: zoom-in;
+    }
+
+    .diagram-img-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .guide-cta-bar {
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .open-reader-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(201, 100, 66, 0.25);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .open-reader-btn:hover { background: var(--accent-hover); }
+
+    /* Full Translation Reader Modal & Diagram Lightbox */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 14, 12, 0.62);
+      backdrop-filter: blur(4px);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .reader-modal {
+      width: min(860px, 100%);
+      max-height: 90vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .reader-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+    }
+
+    .reader-head-info { min-width: 0; }
+    .reader-head-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reader-head-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .reader-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .reader-body {
+      overflow-y: auto;
+      padding: 24px 28px 36px;
+      font-size: 0.96rem;
+      line-height: 1.82;
+      color: var(--text-primary);
+    }
+
+    .reader-body h1 { font-family: var(--font-serif); font-size: 1.55rem; margin: 0 0 14px; line-height: 1.28; }
+    .reader-body h2 { font-family: var(--font-serif); font-size: 1.28rem; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .reader-body h3 { font-size: 1.06rem; margin: 22px 0 8px; color: var(--accent); }
+    .reader-body p { margin: 0 0 14px; }
+    .reader-body ul, .reader-body ol { margin: 0 0 16px; padding-left: 22px; }
+    .reader-body li { margin-bottom: 6px; }
+    .reader-body blockquote {
+      margin: 16px 0;
+      padding: 10px 16px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg-subtle);
+      border-radius: 0 10px 10px 0;
+      color: var(--text-secondary);
+    }
+    .reader-body pre {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #1d1c1a;
+      color: #f3efe8;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+    .reader-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 14px 0;
+      display: block;
+    }
+    .reader-body hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+    .reader-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 0.86rem;
+      display: block;
+      overflow-x: auto;
+    }
+    .reader-body th, .reader-body td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .reader-body th { background: var(--bg-subtle); font-weight: 700; }
+
+    .lightbox-box {
+      position: relative;
+      width: min(1060px, 100%);
+      max-height: 92vh;
+      background: #faf6f0;
+      border-radius: 18px;
+      padding: 14px;
+      overflow: auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lightbox-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .lightbox-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 2;
+    }
 
     .card-actions-right {
       display: flex;
@@ -1480,6 +1718,10 @@
       .card-body { padding: 14px 15px; }
       .card-title { font-size: 1.08rem; }
       .detail-grid { grid-template-columns: 1fr; gap: 10px; }
+      .modal-overlay { padding: 0; align-items: flex-end; }
+      .reader-modal { width: 100%; max-height: 92vh; border-radius: 20px 20px 0 0; }
+      .reader-body { padding: 18px 16px 32px; font-size: 0.93rem; }
+      .lightbox-box { border-radius: 16px 16px 0 0; max-height: 88vh; }
     }
   </style>
 </head>
@@ -1543,10 +1785,10 @@
         <div class="hero-content">
           <span class="hero-eyebrow">✦ 每日自動同步・繁體中文深度整理</span>
           <h2 class="hero-title">Claude 更新脈動</h2>
-          <p class="hero-desc">一次掌握官方主站日誌、Claude Code 版本更新與最新官方文件異動。</p>
+          <p class="hero-desc">一次掌握官方主站日誌、Claude Code 版本、最新官方文件與 claude.dev 實戰教學全譯。</p>
           <div class="hero-stats" id="heroStats">
-            <span class="hero-stat-pill">收錄 <strong id="heroTotalCount">--</strong> 則更新</span>
-            <span class="hero-stat-pill">涵蓋 <strong>3</strong> 大官方來源</span>
+            <span class="hero-stat-pill">收錄 <strong id="heroTotalCount">--</strong> 則內容</span>
+            <span class="hero-stat-pill">涵蓋 <strong>4</strong> 大官方來源</span>
           </div>
         </div>
       </section>
@@ -1628,30 +1870,59 @@
     </main>
   </div>
 
+  <!-- Full Translation Reader Modal -->
+  <div class="modal-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-modal">
+      <div class="reader-head">
+        <div class="reader-head-info">
+          <h3 class="reader-head-title" id="readerTitle">完整繁體中文翻譯</h3>
+          <div class="reader-head-sub" id="readerMeta"></div>
+        </div>
+        <div class="reader-head-actions">
+          <a class="read-original-btn" id="readerOrigLink" href="#" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+          <button type="button" class="icon-btn" id="closeReaderBtn" aria-label="關閉閱讀器" style="width:34px;height:34px;padding:0;">✕</button>
+        </div>
+      </div>
+      <div class="reader-body" id="readerBody">載入中...</div>
+    </div>
+  </div>
+
+  <!-- Diagram Lightbox Modal -->
+  <div class="modal-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="放大檢視圖解">
+    <div class="lightbox-box">
+      <button type="button" class="icon-btn lightbox-close" id="closeLightboxBtn" aria-label="關閉圖解" style="width:34px;height:34px;padding:0;">✕</button>
+      <img id="lightboxImg" src="" alt="一張圖看懂" />
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div>
       資料來源：<a href="https://claude.com/changelog" target="_blank" rel="noopener noreferrer">Claude Official Changelog</a>
       ・<a id="rssFooterLink" href="https://claude.com/changelog/rss.xml" target="_blank" rel="noopener noreferrer">官方 RSS</a>
       ・<a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener noreferrer">Claude Code Changelog</a>
       ・<a href="https://code.claude.com/docs/llms.txt" target="_blank" rel="noopener noreferrer">Claude Code Docs</a>
+      ・<a href="https://claude.dev/" target="_blank" rel="noopener noreferrer">claude.dev 實戰教學</a>
     </div>
-    <div>每日 08:45 (UTC+8) 自動同步並產出繁體中文深度摘要</div>
+    <div>每日 08:45 (UTC+8) 自動同步並產出繁體中文深度摘要與教學全譯</div>
   </footer>
 
   <script>
     (() => {
-      const STATUS_ORDER = ["GA", "Beta", "整合上線", "退役", "改版", "政策更新"];
+      const STATUS_ORDER = ["GA", "Beta", "整合上線", "退役", "改版", "政策更新", "教學指南"];
       const SOURCE_DEFS = [
         { key: "all", label: "全部" },
         { key: "claude-changelog", label: "主站日誌" },
         { key: "claude-code-changelog", label: "Claude Code 版本" },
         { key: "claude-code-docs", label: "Claude Code 新文件" },
+        { key: "claude-dev-blog", label: "實戰教學" },
       ];
       const SOURCE_LABEL_MAP = {
         "claude-changelog": "主站日誌",
         "claude-code-changelog": "Claude Code 版本",
         "claude-code-docs": "Claude Code 新文件",
+        "claude-dev-blog": "實戰教學",
       };
+      const guideCache = new Map();
       const THEME_STORAGE_KEY = "claude-changelog-theme";
       const INITIAL_TAG_LIMIT = 12;
 
@@ -1705,6 +1976,15 @@
         resultSummary: document.getElementById("resultSummary"),
         toggleExpandAllBtn: document.getElementById("toggleExpandAllBtn"),
         feedContainer: document.getElementById("feedContainer"),
+        readerOverlay: document.getElementById("readerOverlay"),
+        readerTitle: document.getElementById("readerTitle"),
+        readerMeta: document.getElementById("readerMeta"),
+        readerOrigLink: document.getElementById("readerOrigLink"),
+        readerBody: document.getElementById("readerBody"),
+        closeReaderBtn: document.getElementById("closeReaderBtn"),
+        lightboxOverlay: document.getElementById("lightboxOverlay"),
+        lightboxImg: document.getElementById("lightboxImg"),
+        closeLightboxBtn: document.getElementById("closeLightboxBtn"),
       };
 
       function getItemSource(item) {
@@ -1760,6 +2040,177 @@
 
       function formatRichText(str) {
         return escapeHtml(str).replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+      }
+
+      /* ---------- Lightweight Safe Markdown Renderer for Full Translations ---------- */
+      function renderInlineMd(raw) {
+        let s = escapeHtml(raw);
+        // Inline code
+        s = s.replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+        // Images ![alt](url)
+        s = s.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy" />');
+        // Links [text](url)
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        // Bold & italic
+        s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        return s;
+      }
+
+      function renderMarkdownToHtml(md) {
+        const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+        const out = [];
+        let inCode = false;
+        let codeBuf = [];
+        let inUl = false;
+        let inOl = false;
+        let inQuote = false;
+        let tableBuf = [];
+
+        const closeLists = () => {
+          if (inUl) { out.push("</ul>"); inUl = false; }
+          if (inOl) { out.push("</ol>"); inOl = false; }
+        };
+        const closeQuote = () => {
+          if (inQuote) { out.push("</blockquote>"); inQuote = false; }
+        };
+        const flushTable = () => {
+          if (tableBuf.length === 0) return;
+          const rows = tableBuf.map((r) => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim()));
+          const bodyStart = rows.length > 1 && rows[1].every((c) => /^:?-{2,}:?$/.test(c)) ? 2 : 1;
+          let html = "<table><thead><tr>" + rows[0].map((c) => `<th>${renderInlineMd(c)}</th>`).join("") + "</tr></thead><tbody>";
+          for (let i = bodyStart; i < rows.length; i++) {
+            html += "<tr>" + rows[i].map((c) => `<td>${renderInlineMd(c)}</td>`).join("") + "</tr>";
+          }
+          html += "</tbody></table>";
+          out.push(html);
+          tableBuf = [];
+        };
+
+        for (const rawLine of lines) {
+          const trimmed = rawLine.trim();
+          if (trimmed.startsWith("```")) {
+            closeLists(); closeQuote(); flushTable();
+            if (!inCode) {
+              inCode = true;
+              codeBuf = [];
+            } else {
+              out.push(`<pre><code>${escapeHtml(codeBuf.join("\n"))}</code></pre>`);
+              inCode = false;
+            }
+            continue;
+          }
+          if (inCode) {
+            codeBuf.push(rawLine);
+            continue;
+          }
+
+          if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
+            closeLists(); closeQuote();
+            tableBuf.push(trimmed);
+            continue;
+          } else {
+            flushTable();
+          }
+
+          if (!trimmed) {
+            closeLists(); closeQuote();
+            continue;
+          }
+
+          if (/^---+$/.test(trimmed)) {
+            closeLists(); closeQuote();
+            out.push("<hr />");
+            continue;
+          }
+
+          const hm = trimmed.match(/^(#{1,3})\s+(.+)$/);
+          if (hm) {
+            closeLists(); closeQuote();
+            const lvl = hm[1].length;
+            out.push(`<h${lvl}>${renderInlineMd(hm[2])}</h${lvl}>`);
+            continue;
+          }
+
+          if (trimmed.startsWith(">")) {
+            closeLists();
+            if (!inQuote) { out.push("<blockquote>"); inQuote = true; }
+            out.push(`<p>${renderInlineMd(trimmed.replace(/^>\s?/, ""))}</p>`);
+            continue;
+          } else {
+            closeQuote();
+          }
+
+          const ulm = trimmed.match(/^[-*]\s+(.+)$/);
+          if (ulm) {
+            if (inOl) { out.push("</ol>"); inOl = false; }
+            if (!inUl) { out.push("<ul>"); inUl = true; }
+            out.push(`<li>${renderInlineMd(ulm[1])}</li>`);
+            continue;
+          }
+
+          const olm = trimmed.match(/^\d+\.\s+(.+)$/);
+          if (olm) {
+            if (inUl) { out.push("</ul>"); inUl = false; }
+            if (!inOl) { out.push("<ol>"); inOl = true; }
+            out.push(`<li>${renderInlineMd(olm[1])}</li>`);
+            continue;
+          }
+
+          closeLists();
+          out.push(`<p>${renderInlineMd(trimmed)}</p>`);
+        }
+
+        if (inCode) out.push(`<pre><code>${escapeHtml(codeBuf.join("\n"))}</code></pre>`);
+        closeLists(); closeQuote(); flushTable();
+        return out.join("\n");
+      }
+
+      async function openTranslationReader(item) {
+        el.readerTitle.textContent = item.title;
+        el.readerMeta.textContent = [item.date, item.author, item.category].filter(Boolean).join(" ・ ");
+        el.readerOrigLink.href = item.url;
+        el.readerBody.innerHTML = "<p>正在載入完整繁體中文翻譯...</p>";
+        el.readerOverlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+
+        try {
+          let md = guideCache.get(item.translation_path);
+          if (!md) {
+            const resp = await fetch(`${item.translation_path}?t=${Date.now()}`, { cache: "no-store" });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            md = await resp.text();
+            guideCache.set(item.translation_path, md);
+          }
+          const diagramBlock = item.diagram
+            ? `<div class="diagram-card"><div class="diagram-card-head"><span>一張圖看懂</span><span class="diagram-zoom-hint">點擊放大</span></div><button type="button" class="diagram-img-btn" data-zoom-diagram="${escapeHtml(item.diagram)}"><img src="${escapeHtml(item.diagram)}" alt="一張圖看懂：${escapeHtml(item.title)}" /></button></div>`
+            : "";
+          el.readerBody.innerHTML = diagramBlock + renderMarkdownToHtml(md);
+          el.readerBody.scrollTop = 0;
+        } catch (err) {
+          el.readerBody.innerHTML = `<p>無法載入全文翻譯（${escapeHtml(err.message)}），請改為閱讀<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">官方原文</a>。</p>`;
+        }
+      }
+
+      function closeTranslationReader() {
+        el.readerOverlay.classList.remove("open");
+        if (!el.lightboxOverlay.classList.contains("open")) {
+          document.body.style.overflow = "";
+        }
+      }
+
+      function openDiagramLightbox(src, altText) {
+        el.lightboxImg.src = src;
+        el.lightboxImg.alt = altText || "一張圖看懂";
+        el.lightboxOverlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDiagramLightbox() {
+        el.lightboxOverlay.classList.remove("open");
+        if (!el.readerOverlay.classList.contains("open")) {
+          document.body.style.overflow = "";
+        }
       }
 
       function formatSyncTimestamp(isoStr) {
@@ -1861,6 +2312,7 @@
           "claude-changelog": 0,
           "claude-code-changelog": 0,
           "claude-code-docs": 0,
+          "claude-dev-blog": 0,
         };
         for (const item of state.items) {
           const src = getItemSource(item);
@@ -2112,6 +2564,32 @@
           )
           .join("");
 
+        const authorHtml = item.author
+          ? `<span class="author-meta">・${escapeHtml(item.author)}</span>`
+          : "";
+        const diagramHtml = item.diagram
+          ? `
+            <div class="diagram-card">
+              <div class="diagram-card-head">
+                <span>✦ 一張圖看懂</span>
+                <span class="diagram-zoom-hint">點擊放大檢視</span>
+              </div>
+              <button type="button" class="diagram-img-btn" data-zoom-diagram="${escapeHtml(item.diagram)}" data-zoom-alt="${escapeHtml(item.title)}">
+                <img src="${escapeHtml(item.diagram)}" alt="一張圖看懂：${escapeHtml(item.title)}" loading="lazy" />
+              </button>
+            </div>
+          `
+          : "";
+        const readerCtaHtml = item.translation_path
+          ? `
+            <div class="guide-cta-bar">
+              <button type="button" class="open-reader-btn" data-open-reader="${escapeHtml(item.id)}">
+                <span>📖 閱讀完整繁體中文翻譯</span>
+              </button>
+            </div>
+          `
+          : "";
+
         return `
           <article class="card ${isExpanded ? "expanded" : ""}" data-card-id="${escapeHtml(item.id)}" data-card-source="${escapeHtml(srcKey)}">
             <div class="card-header" role="button" tabindex="0" aria-expanded="${isExpanded}">
@@ -2119,6 +2597,7 @@
                 <div class="card-badges">
                   <span class="source-badge source-${escapeHtml(srcKey)}">${escapeHtml(srcLabel)}</span>
                   <span class="status-badge ${escapeHtml(statusClass)}">${escapeHtml(item.status)}</span>
+                  ${authorHtml}
                 </div>
                 <div class="card-actions-right">
                   <a
@@ -2141,6 +2620,8 @@
             </div>
 
             <div class="card-body">
+              ${diagramHtml}
+              ${readerCtaHtml}
               <div class="detail-grid">
                 <div class="detail-block">
                   <h4 class="detail-block-title">核心功能與解決的問題</h4>
@@ -2345,6 +2826,25 @@
           }
           if (e.target.closest("a.ext-icon-link, a.read-original-btn")) return;
 
+          const readerBtn = e.target.closest("button[data-open-reader]");
+          if (readerBtn) {
+            e.stopPropagation();
+            const id = readerBtn.getAttribute("data-open-reader");
+            const item = state.items.find((i) => i.id === id);
+            if (item) openTranslationReader(item);
+            return;
+          }
+
+          const zoomBtn = e.target.closest("button[data-zoom-diagram]");
+          if (zoomBtn) {
+            e.stopPropagation();
+            openDiagramLightbox(
+              zoomBtn.getAttribute("data-zoom-diagram"),
+              zoomBtn.getAttribute("data-zoom-alt")
+            );
+            return;
+          }
+
           const cardTag = e.target.closest("button[data-card-tag]");
           if (cardTag) {
             e.stopPropagation();
@@ -2379,8 +2879,23 @@
           header.click();
         });
 
+        el.closeReaderBtn.addEventListener("click", closeTranslationReader);
+        el.readerOverlay.addEventListener("click", (e) => {
+          if (e.target === el.readerOverlay) closeTranslationReader();
+          const zoomBtn = e.target.closest("button[data-zoom-diagram]");
+          if (zoomBtn) {
+            openDiagramLightbox(zoomBtn.getAttribute("data-zoom-diagram"), el.readerTitle.textContent);
+          }
+        });
+        el.closeLightboxBtn.addEventListener("click", closeDiagramLightbox);
+        el.lightboxOverlay.addEventListener("click", (e) => {
+          if (e.target === el.lightboxOverlay) closeDiagramLightbox();
+        });
+
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
+            closeDiagramLightbox();
+            closeTranslationReader();
             setFilterPanelOpen(false);
             toggleSidebar(false);
           }

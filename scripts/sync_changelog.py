@@ -31,6 +31,7 @@ import shutil
 import subprocess
 import sys
 import time
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -47,21 +48,25 @@ CHANGELOG_INDEX_URL = "https://claude.com/changelog"
 CLAUDE_CODE_LLMS_TXT_URL = "https://code.claude.com/docs/llms.txt"
 DEFAULT_CLAUDE_CODE_CHANGELOG_MD_URL = "https://code.claude.com/docs/en/changelog.md"
 CLAUDE_CODE_CHANGELOG_WEB_URL = "https://code.claude.com/docs/en/changelog"
+CLAUDE_DEV_RSS_URL = "https://claude.dev/rss.xml"
 INITIAL_SEED_DOC_URL = "https://code.claude.com/docs/en/eval-builder"
 DEFAULT_CLAUDE_CODE_LIMIT = 5
+DEFAULT_CLAUDE_DEV_LIMIT = 5
 DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5"
 DEFAULT_CLAUDE_CLI_MODEL = "sonnet"
-VALID_STATUSES = ["GA", "Beta", "整合上線", "退役", "改版", "政策更新"]
+VALID_STATUSES = ["GA", "Beta", "整合上線", "退役", "改版", "政策更新", "教學指南"]
 TAIPEI_TZ = timezone(timedelta(hours=8))
 
 SOURCE_CLAUDE_CHANGELOG = "claude-changelog"
 SOURCE_CLAUDE_CODE_CHANGELOG = "claude-code-changelog"
 SOURCE_CLAUDE_CODE_DOCS = "claude-code-docs"
+SOURCE_CLAUDE_DEV_BLOG = "claude-dev-blog"
 
 SOURCE_NOTIFY_LABELS = {
     SOURCE_CLAUDE_CHANGELOG: "主站日誌",
     SOURCE_CLAUDE_CODE_CHANGELOG: "Claude Code",
     SOURCE_CLAUDE_CODE_DOCS: "Claude Code Docs",
+    SOURCE_CLAUDE_DEV_BLOG: "Claude 實戰教學",
 }
 
 REQUEST_HEADERS = {
@@ -84,7 +89,8 @@ SUMMARY_TOOL = {
                 "description": (
                     "發佈狀態枚舉值：GA（正式全面開放）、Beta（測試版／公開預覽）、"
                     "整合上線（新功能上線或產品整併）、退役（功能停用／下線）、"
-                    "改版（介面或指標／架構調整）、政策更新（安全、合規或使用政策調整）。"
+                    "改版（介面或指標／架構調整）、政策更新（安全、合規或使用政策調整）、"
+                    "教學指南（claude.dev 等官方實戰指南、Playbook 或工程教學文章）。"
                 ),
             },
             "tags": {
@@ -532,6 +538,102 @@ def fetch_doc_page_detail(
     }
 
 
+def fetch_claude_dev_details(
+    session: requests.Session,
+    existing_keys: set[str],
+    existing_ids: set[str],
+    initial_limit: int = DEFAULT_CLAUDE_DEV_LIMIT,
+    backfill: bool = False,
+    rss_url: str = CLAUDE_DEV_RSS_URL,
+) -> list[dict[str, Any]]:
+    """Fetch articles from https://claude.dev/rss.xml and download their official Markdown source."""
+    resp = session.get(rss_url, timeout=30)
+    resp.raise_for_status()
+    feed = feedparser.parse(resp.content)
+
+    has_existing = any(eid.startswith("claude-dev-") for eid in existing_ids)
+    max_scan = len(feed.entries) if (has_existing or backfill) else min(initial_limit, len(feed.entries))
+    if backfill:
+        max_scan = min(initial_limit, len(feed.entries))
+
+    new_details: list[dict[str, Any]] = []
+    today_str = datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
+
+    for idx in range(max_scan):
+        entry = feed.entries[idx]
+        raw_link = entry.get("link") or entry.get("id") or ""
+        canonical = normalize_url(raw_link)
+        if not canonical:
+            continue
+        slug = extract_slug(canonical)
+        item_id = f"claude-dev-{slug}"
+
+        if canonical in existing_keys or item_id in existing_ids:
+            if has_existing and not backfill:
+                break
+            continue
+
+        title = (entry.get("title") or slug).strip()
+        pub_date = parse_rss_date(entry) or today_str
+        lead = (entry.get("summary") or entry.get("description") or "").strip()
+        author = (entry.get("author") or "").strip()
+        categories = [
+            str(t.get("term", "")).strip()
+            for t in (entry.get("tags") or [])
+            if str(t.get("term", "")).strip()
+        ]
+        category = categories[0] if categories else "Playbooks"
+
+        # Fetch clean official Markdown endpoint ({canonical}.md), fallback to HTML .prose
+        md_url = f"{canonical}.md"
+        raw_markdown = ""
+        try:
+            md_resp = session.get(md_url, timeout=30)
+            if md_resp.status_code == 200 and len(md_resp.text.strip()) > 200:
+                raw_markdown = md_resp.text.strip()
+        except Exception:
+            pass
+
+        if not raw_markdown:
+            html_resp = session.get(raw_link or canonical, timeout=30)
+            html_resp.raise_for_status()
+            soup = BeautifulSoup(html_resp.text, "html.parser")
+            prose = soup.select_one(".prose") or soup.find("article") or soup.find("main") or soup
+            for bad in prose.select("script, style, nav"):
+                bad.decompose()
+            raw_markdown = f"# {title}\n\n{prose.get_text('\n\n', strip=True)}"
+
+        req_tags = ["Claude 教學"]
+        if category and category not in req_tags:
+            req_tags.append(category)
+
+        new_details.append(
+            {
+                "id": item_id,
+                "slug": slug,
+                "source": SOURCE_CLAUDE_DEV_BLOG,
+                "url": f"{canonical}/",
+                "guid": canonical,
+                "date": pub_date,
+                "title": title,
+                "lead": lead,
+                "author": author,
+                "category": category,
+                "meta": {
+                    "Source": ["claude.dev Blog"],
+                    "Category": [category],
+                    **({"Author": [author]} if author else {}),
+                },
+                "body": raw_markdown[:28000],
+                "raw_markdown": raw_markdown,
+                "required_tags": req_tags,
+                "default_status": "教學指南",
+            }
+        )
+
+    return new_details
+
+
 def fetch_detail_page(session: requests.Session, candidate: CandidateEntry) -> dict[str, Any]:
     """Fetch and parse a single changelog detail page."""
     resp = session.get(candidate.url, timeout=30)
@@ -639,7 +741,9 @@ def find_claude_cli() -> str | None:
 
 
 def build_summary_record(detail: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
-    status = result.get("status", "整合上線")
+    status = result.get("status", detail.get("default_status", "整合上線"))
+    if detail.get("default_status") == "教學指南":
+        status = "教學指南"
     if status not in VALID_STATUSES:
         status = "整合上線"
     raw_tags = [str(t).strip() for t in result.get("tags", []) if str(t).strip()]
@@ -652,7 +756,7 @@ def build_summary_record(detail: dict[str, Any], result: dict[str, Any]) -> dict
             tags.append(t)
     if not tags:
         tags = ["Claude"]
-    return {
+    record: dict[str, Any] = {
         "id": detail.get("id") or f"{detail['date']}-{extract_slug(detail['url'])}",
         "source": detail.get("source") or SOURCE_CLAUDE_CHANGELOG,
         "date": detail["date"],
@@ -665,6 +769,244 @@ def build_summary_record(detail: dict[str, Any], result: dict[str, Any]) -> dict
         "setup": str(result.get("setup", "")).strip(),
         "url": detail["url"],
     }
+    for extra_key in ("author", "category", "diagram", "translation_path"):
+        if detail.get(extra_key):
+            record[extra_key] = detail[extra_key]
+    return record
+
+
+def run_llm_text(
+    backend: str,
+    cli_path: str | None,
+    api_client: Any,
+    model: str,
+    prompt: str,
+    system_prompt: str = "",
+    timeout: int = 360,
+    max_tokens: int = 16000,
+) -> str:
+    """Invoke either local Claude CLI or Anthropic API for free-form Markdown / SVG generation."""
+    last_err: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            if backend == "claude-cli":
+                if not cli_path:
+                    raise RuntimeError("claude CLI not found")
+                combined = f"{system_prompt}\n\n{prompt}" if system_prompt else prompt
+                env = os.environ.copy()
+                env.pop("ANTHROPIC_API_KEY", None)
+                proc = subprocess.run(
+                    [
+                        cli_path,
+                        "-p",
+                        "--output-format",
+                        "text",
+                        "--no-session-persistence",
+                        "--tools",
+                        "",
+                        "--model",
+                        model,
+                    ],
+                    input=combined,
+                    capture_output=True,
+                    text=True,
+                    timeout=timeout,
+                    env=env,
+                )
+                if proc.returncode != 0:
+                    raise RuntimeError(
+                        f"claude CLI exited {proc.returncode}: {(proc.stderr or proc.stdout).strip()[:400]}"
+                    )
+                text = proc.stdout.strip()
+                if not text:
+                    raise RuntimeError("claude CLI returned empty text output.")
+                return text
+            else:
+                response = api_client.messages.create(
+                    model=model,
+                    max_tokens=max_tokens,
+                    temperature=0.2,
+                    system=system_prompt or SYSTEM_PROMPT,
+                    messages=[{"role": "user", "content": prompt}],
+                )
+                parts = [
+                    getattr(b, "text", "")
+                    for b in response.content
+                    if getattr(b, "type", None) == "text"
+                ]
+                text = "\n".join(p for p in parts if p).strip()
+                if not text:
+                    raise RuntimeError("Anthropic API returned empty text output.")
+                return text
+        except Exception as exc:
+            last_err = exc
+            if attempt < 3:
+                wait = 4 * attempt
+                print(f"    [WARN] LLM text attempt {attempt} failed ({exc}); retrying in {wait}s...", file=sys.stderr)
+                time.sleep(wait)
+    raise RuntimeError(f"LLM text generation failed after 3 attempts: {last_err}")
+
+
+def translate_guide_markdown(
+    backend: str,
+    cli_path: str | None,
+    api_client: Any,
+    model: str,
+    detail: dict[str, Any],
+) -> str:
+    """Translate a full claude.dev Markdown article faithfully into Traditional Chinese."""
+    sys_prompt = (
+        "你是一位專精 AI 工程與軟體開發的台灣繁體中文技術譯者。"
+        "請將整篇英文技術文章『完整、逐段、忠實地』翻譯成流暢自然的台灣繁體中文 Markdown。\n"
+        "嚴格規則：\n"
+        "1. 不可省略、跳過或濃縮任何章節、段落、條列或案例；必須從頭到尾完整翻譯。\n"
+        "2. 完整保留所有 Markdown 語法結構（# / ## / ### 標題、清單、引言、表格、連結網址、程式碼區塊與圖片連結 ![...](https://...)）。\n"
+        "3. 圖片與影片的說明文字（alt text / caption）請翻成繁體中文，但 URL 保持原樣不可修改。\n"
+        "4. 保留英文專有名詞、產品名稱、指令、模型名稱與程式碼原文（如 Claude Code、Agent Harness、CLAUDE.md、REVIEW.md、/ship、/eval-builder、Opus 5.5、Fable 5.2、Prompt Caching、Subagent 等）。\n"
+        "5. 直接輸出翻譯後的完整 Markdown 本文，不要加任何開場白、結語或外層 ```markdown 圍欄。"
+    )
+    user_prompt = (
+        f"請完整翻譯以下文章為繁體中文 Markdown：\n\n"
+        f"{detail.get('raw_markdown') or detail.get('body')}"
+    )
+    translated = run_llm_text(
+        backend=backend,
+        cli_path=cli_path,
+        api_client=api_client,
+        model=model,
+        prompt=user_prompt,
+        system_prompt=sys_prompt,
+        timeout=420,
+        max_tokens=16000,
+    )
+    # Strip accidental outer ```markdown fences if any
+    if translated.startswith("```"):
+        lines = translated.splitlines()
+        if len(lines) >= 2 and lines[-1].strip() == "```":
+            translated = "\n".join(lines[1:-1]).strip()
+    return translated + "\n"
+
+
+def build_fallback_svg(title: str, summary: str, mechanism: str, setup: str) -> str:
+    """Build a guaranteed-valid warm editorial fallback SVG if LLM SVG validation fails."""
+    def wrap_cjk(text: str, width: int = 18, max_lines: int = 5) -> list[str]:
+        clean = re.sub(r"\s+", " ", (text or "").strip())
+        lines: list[str] = []
+        cur = ""
+        for ch in clean:
+            cur += ch
+            if len(cur) >= width:
+                lines.append(cur)
+                cur = ""
+                if len(lines) >= max_lines:
+                    break
+        if cur and len(lines) < max_lines:
+            lines.append(cur)
+        return lines or ["（詳見摘要）"]
+
+    def render_lines(lines: list[str], x: int, y_start: int, dy: int = 24) -> str:
+        return "\n".join(
+            f'<text x="{x}" y="{y_start + i * dy}" font-size="14" fill="#3D3934">{html.escape(ln)}</text>'
+            for i, ln in enumerate(lines)
+        )
+
+    t = html.escape(title[:54])
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC','PingFang TC',-apple-system,sans-serif">
+  <rect width="960" height="540" rx="20" fill="#FAF6F0"/>
+  <rect x="28" y="24" width="904" height="74" rx="14" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="44" y="42" width="88" height="28" rx="14" fill="#FAEAE2"/>
+  <text x="88" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#C96442">一張圖看懂</text>
+  <text x="148" y="62" font-size="20" font-weight="700" fill="#1B1917">{t}</text>
+  <rect x="28" y="122" width="286" height="386" rx="16" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="28" y="122" width="286" height="8" rx="4" fill="#C96442"/>
+  <text x="48" y="164" font-size="16" font-weight="700" fill="#C96442">1. 核心問題與觀念</text>
+  {render_lines(wrap_cjk(summary, 16, 10), 48, 200, 26)}
+  <rect x="337" y="122" width="286" height="386" rx="16" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="337" y="122" width="286" height="8" rx="4" fill="#3730A3"/>
+  <text x="357" y="164" font-size="16" font-weight="700" fill="#3730A3">2. 運作機制與架構</text>
+  {render_lines(wrap_cjk(mechanism, 16, 10), 357, 200, 26)}
+  <rect x="646" y="122" width="286" height="386" rx="16" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="646" y="122" width="286" height="8" rx="4" fill="#0F6B58"/>
+  <text x="666" y="164" font-size="16" font-weight="700" fill="#0F6B58">3. 實戰落地做法</text>
+  {render_lines(wrap_cjk(setup, 16, 10), 666, 200, 26)}
+</svg>
+"""
+
+
+def extract_and_validate_svg(raw: str) -> str | None:
+    """Extract <svg>...</svg> block and validate it is well-formed XML."""
+    m = re.search(r"<svg\b[^>]*>.*?</svg>", raw, flags=re.S | re.I)
+    if not m:
+        return None
+    svg = m.group(0).strip()
+    try:
+        root = ET.fromstring(svg)
+        if not root.tag.lower().endswith("svg"):
+            return None
+        return svg + "\n"
+    except ET.ParseError:
+        return None
+
+
+def generate_guide_diagram_svg(
+    backend: str,
+    cli_path: str | None,
+    api_client: Any,
+    model: str,
+    detail: dict[str, Any],
+    summarized: dict[str, Any],
+) -> str:
+    """Generate a bespoke warm-editorial Traditional Chinese SVG concept diagram for a guide."""
+    sys_prompt = (
+        "你是一位資深技術資訊圖表設計師，擅長為 AI 工程教學文章繪製清晰易懂的『一張圖看懂』向量資訊圖（SVG）。\n"
+        "設計規範（務必嚴格遵守）：\n"
+        "1. 輸出單一合法、獨立的 <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 540\" width=\"960\" height=\"540\">。\n"
+        "2. 配色風格：暖白米紙底色 #FAF6F0、卡片白 #FFFFFF（邊框 #E6DFD3）、主色赤陶橘 #C96442（淡底 #FAEAE2）、"
+        "輔助靛藍 #3730A3（淡底 #EEF2FF）、輔助鼠尾草綠 #0F6B58（淡底 #E6F6F1）、深炭黑字 #1B1917、次要灰字 #545049。\n"
+        "3. 字體統一設在 <svg> 上：font-family=\"'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif\"。\n"
+        "4. 依文章內容挑選最適合的視覺結構：流程圖（步驟箭頭）、對比圖（舊做法 vs 新做法 / 反模式 vs 最佳實踐）、架構分層圖或決策樹。\n"
+        "5. 絕對防跑版與防重疊：\n"
+        "   - 每個方塊內文字務必精簡（每行最多 11~14 個中文字），多行請明確拆成多個 <text> 或 <tspan x=... dy=22>。\n"
+        "   - 卡片內預留足夠 padding（至少 16px），文字絕不超出方塊邊界或彼此重疊。\n"
+        "   - XML 特殊字元（如 & < >）務必跳脫為 &amp; &lt; &gt;。\n"
+        "   - 底部加一條橫幅總結『一句話核心 takeaways』。\n"
+        "6. 只輸出純 <svg>...</svg> 程式碼，不要加任何說明文字或 markdown 標記。"
+    )
+    user_prompt = (
+        f"請為以下文章繪製一張『一張圖看懂』繁體中文 SVG 資訊圖（viewBox 0 0 960 540）：\n\n"
+        f"標題：{detail['title']}\n"
+        f"核心摘要：{summarized['summary']}\n"
+        f"運作機制與重點：{summarized['mechanism']}\n"
+        f"實戰做法：{summarized['setup']}\n\n"
+        f"原文大綱節錄：\n{detail.get('body', '')[:7000]}"
+    )
+
+    for attempt in range(1, 3):
+        try:
+            raw = run_llm_text(
+                backend=backend,
+                cli_path=cli_path,
+                api_client=api_client,
+                model=model,
+                prompt=user_prompt,
+                system_prompt=sys_prompt,
+                timeout=240,
+                max_tokens=8000,
+            )
+            valid = extract_and_validate_svg(raw)
+            if valid:
+                return valid
+            print(f"    [WARN] SVG attempt {attempt} was not valid XML; retrying...", file=sys.stderr)
+        except Exception as exc:
+            print(f"    [WARN] SVG attempt {attempt} failed ({exc}); retrying...", file=sys.stderr)
+
+    print("    [WARN] Falling back to structured SVG template.", file=sys.stderr)
+    return build_fallback_svg(
+        detail["title"],
+        summarized["summary"],
+        summarized["mechanism"],
+        summarized["setup"],
+    )
 
 
 def build_user_prompt(detail: dict[str, Any]) -> str:
@@ -927,6 +1269,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help=f"Number of latest Claude Code versions to seed on initial sync (default: {DEFAULT_CLAUDE_CODE_LIMIT}).",
     )
     parser.add_argument(
+        "--claude-dev-limit",
+        type=int,
+        default=DEFAULT_CLAUDE_DEV_LIMIT,
+        help=f"Number of latest claude.dev guides to seed on initial sync (default: {DEFAULT_CLAUDE_DEV_LIMIT}).",
+    )
+    parser.add_argument(
+        "--backfill-claude-dev",
+        action="store_true",
+        help="Scan up to --claude-dev-limit older claude.dev articles even after initial sync.",
+    )
+    parser.add_argument(
         "--no-notify",
         action="store_true",
         help="Skip sending Telegram notifications even when new updates are found.",
@@ -1157,6 +1510,26 @@ def main(argv: list[str] | None = None) -> int:
                     file=sys.stderr,
                 )
 
+    # ------------------------------------------------------------------
+    # Source 4: claude.dev Blog (guides + full zh-TW translation + SVG diagram)
+    # ------------------------------------------------------------------
+    print(f"Fetching claude.dev blog RSS: {CLAUDE_DEV_RSS_URL}")
+    try:
+        dev_details = fetch_claude_dev_details(
+            session,
+            existing_keys=existing_keys,
+            existing_ids=existing_ids,
+            initial_limit=args.claude_dev_limit,
+            backfill=args.backfill_claude_dev,
+            rss_url=CLAUDE_DEV_RSS_URL,
+        )
+        print(f"  -> {len(dev_details)} new claude.dev guide(s)")
+        for offset, d in enumerate(dev_details):
+            source_order[normalize_url(d["url"])] = 6000 + offset
+            new_details.append(d)
+    except Exception as exc:
+        print(f"  [WARN] Failed to fetch claude.dev RSS: {exc}", file=sys.stderr)
+
     now_iso = datetime.now(TAIPEI_TZ).isoformat(timespec="seconds")
 
     if not new_details:
@@ -1194,7 +1567,12 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 1
 
+    repo_root = args.data.resolve().parent
+    guides_dir = repo_root / "guides"
+    diagrams_dir = repo_root / "assets" / "diagrams"
+
     new_items: list[dict[str, Any]] = []
+    api_client: Any = None
     if backend == "claude-cli":
         if not cli_path:
             print(
@@ -1207,11 +1585,6 @@ def main(argv: list[str] | None = None) -> int:
             f"Summarizing {len(new_details)} new update(s) via local Claude CLI "
             f"(model='{model}', subscription auth)..."
         )
-        for idx, detail in enumerate(new_details, 1):
-            print(f"  [{idx}/{len(new_details)}] [{detail['date']}] {detail['title']}")
-            summarized = summarize_with_claude_cli(cli_path, model, detail)
-            new_items.append(summarized)
-            existing_keys.add(normalize_url(summarized["url"]))
     else:
         if not api_key:
             print(
@@ -1222,13 +1595,49 @@ def main(argv: list[str] | None = None) -> int:
         from anthropic import Anthropic
 
         model = args.model or os.getenv("ANTHROPIC_MODEL", DEFAULT_ANTHROPIC_MODEL)
-        client = Anthropic(api_key=api_key)
+        api_client = Anthropic(api_key=api_key)
         print(f"Summarizing {len(new_details)} new update(s) with Anthropic API model '{model}'...")
-        for idx, detail in enumerate(new_details, 1):
-            print(f"  [{idx}/{len(new_details)}] [{detail['date']}] {detail['title']}")
-            summarized = summarize_with_claude(client, model, detail)
-            new_items.append(summarized)
-            existing_keys.add(normalize_url(summarized["url"]))
+
+    for idx, detail in enumerate(new_details, 1):
+        print(f"  [{idx}/{len(new_details)}] [{detail['date']}] {detail['title']}")
+        if backend == "claude-cli":
+            summarized = summarize_with_claude_cli(cli_path, model, detail)
+        else:
+            summarized = summarize_with_claude(api_client, model, detail)
+
+        # For claude.dev guides, also generate full zh-TW Markdown translation + editorial SVG diagram
+        if detail.get("source") == SOURCE_CLAUDE_DEV_BLOG:
+            slug = detail.get("slug") or extract_slug(detail["url"])
+            guides_dir.mkdir(parents=True, exist_ok=True)
+            diagrams_dir.mkdir(parents=True, exist_ok=True)
+
+            print(f"    -> Generating editorial SVG diagram ({slug}.svg)...")
+            svg_code = generate_guide_diagram_svg(
+                backend=backend,
+                cli_path=cli_path,
+                api_client=api_client,
+                model=model,
+                detail=detail,
+                summarized=summarized,
+            )
+            svg_path = diagrams_dir / f"{slug}.svg"
+            svg_path.write_text(svg_code, encoding="utf-8")
+            summarized["diagram"] = f"./assets/diagrams/{slug}.svg"
+
+            print(f"    -> Translating full article to Traditional Chinese ({slug}.md)...")
+            translated_md = translate_guide_markdown(
+                backend=backend,
+                cli_path=cli_path,
+                api_client=api_client,
+                model=model,
+                detail=detail,
+            )
+            guide_path = guides_dir / f"{slug}.md"
+            guide_path.write_text(translated_md, encoding="utf-8")
+            summarized["translation_path"] = f"./guides/{slug}.md"
+
+        new_items.append(summarized)
+        existing_keys.add(item_dedup_key(summarized))
 
     combined_items = existing_items + new_items
     # Final dedup pass by source-aware unique key

@@ -1,8 +1,185 @@
 {
-  "last_synced_at": "2026-12-15T23:48:39+08:00",
+  "last_synced_at": "2026-12-16T08:17:17+08:00",
   "rss_url": "https://claude.com/changelog/rss.xml",
   "tracked_since": "2026-12-04",
   "items": [
+    {
+      "id": "2026-12-16-docs-desktop-ssh",
+      "source": "claude-code-docs",
+      "date": "2026-12-16",
+      "title": "SSH sessions in Claude Desktop",
+      "status": "教學指南",
+      "tags": [
+        "Claude Code Docs",
+        "Claude Code",
+        "Claude Desktop",
+        "SSH sessions",
+        "Remote machine",
+        "MCP servers"
+      ],
+      "summary": "這份 Claude Code 官方文件說明如何從 Claude Desktop 透過 SSH，在 dev box 或 cloud VM 等遠端機器上執行 Claude Code。闔上筆電、離線或退出 Desktop 後，任務仍可在遠端繼續執行，回來後再開啟同一個 session 接續。文件也涵蓋 host key 驗證、外掛與 MCP servers 的同步範圍，以及長時間任務的登入效期限制。",
+      "mechanism": "【連線方式】Desktop 一般直接呼叫電腦上的 `ssh` 程式，沿用 SSH config、金鑰、SSH agent 與 jump host。在 Windows 以 Claude 帳號登入時，若 Desktop 來自 Microsoft Store，或沒有 Microsoft OpenSSH 9.4 以上版本，會改用內建 SSH client，不支援 `ProxyJump`、Kerberos 與 SSH certificates 等設定。Desktop 在連往遠端的連線上會關閉 agent、port 與 X11 forwarding，也不執行 `RemoteCommand`。\n\n【遠端安裝】首次連線時，Desktop 會在 `~/.claude/remote/` 安裝 Claude Code 與 helper program。\n\n【同步範圍】\n- 會複製：每次 session 啟動時，複製大部分已啟用的 user-scope 外掛，以及 Claude 帳號的大部分外掛與 skills。\n- 不會複製：本機的 `~/.claude/skills/`、`~/.claude/settings.json` 中的 hooks 與設定、`~/.claude.json` 或專案 `.mcp.json` 的 MCP servers，以及 Git 憑證。\n- `claude_desktop_config.json` 中的 MCP servers 大多在遠端啟動；Connectors 呼叫通常經由本機 Desktop，需保持連線。\n\n【任務存續】\n- Desktop 連線時封存或刪除 session、遠端重新開機，或遠端在 SSH 斷線時終止使用者程序，任務都會停止。\n- 登入到期也會使任務停止。Desktop 可提供最長 30 天的登入，但並非所有方案與組織都有，介面也不顯示是否取得或剩餘時間。\n- 斷線期間，worktree 內的編輯、新啟動的 workflow 與 Connectors 呼叫都可能失敗；組織若限制 session 可用的資料夾，讀取、編輯與搜尋也可能失敗。\n\n【安全風險】遠端機器若遭入侵，攻擊者可在 Desktop 連線期間以你的身分操作 Claude；在 Auto 或 Bypass permissions 模式下，還能使用本機上的部分 Claude 工具。複製的外掛與 skills 不會遮蔽機密，MCP server 的參數與 `MCP_` 開頭的環境變數也會原樣傳送。",
+      "plans": "原文未列出適用方案，僅指出最長 30 天的登入並非所有方案與組織都有。依內容推斷，對象為可在 Claude Desktop 的 Code 分頁使用 Claude Code，且能以 `ssh` 登入遠端機器的使用者。組織若透過 Amazon Bedrock 等 third-party provider 執行 Desktop，須改依 third-party SSH guide 設定；管理員可限制組織成員能連線的 SSH hosts。",
+      "setup": "【事前需求】\n- 遠端為 Linux、macOS 或 Windows（x86_64 或 arm64），並符合 Claude Code 的系統與網路需求。\n- SSH server 啟用 SFTP；家目錄約有 1 GB 可用空間，且檔案系統未以 `noexec` 掛載。\n\n【建立連線】\n1. 在 Desktop 的 Code 分頁開啟 environment selector，選擇 Other machines → Add SSH connection；若沒有該子選單，直接選 Add SSH connection…。\n2. 在 SSH host 輸入 `~/.ssh/config` 中的名稱或 `user@hostname`，視需要填寫 SSH port、SSH key 與 Worktree folder（Windows 遠端會忽略此欄位）。\n3. 選擇 Test connection。首次連線時，先向機器管理者取得 host key 指紋，或在該機器上執行 `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`，比對一致後才選 Trust and connect。\n4. 儲存連線、選擇專案資料夾並確認信任 workspace，即可送出任務。\n\n【遠端環境】自行在遠端設定所需的 skills、hooks、MCP servers 與 Git 憑證，再開新 session。若 hook 或 script 會執行 `claude`，也需在遠端另行登入。\n\n【離開前準備】\n- 先更新 Claude Desktop，並避免在 worktree 中執行任務。\n- 使用 Auto mode 或 allow rules 減少權限提示；也可在遠端 `~/.claude/settings.json` 將 `permissions.denyInsteadOfPrompting` 設為 `true`（遠端需 Claude Code v2.1.319 以上），讓系統直接拒絕而不等待回應。\n- Linux 遠端請向管理員確認 systemd-logind 的 `KillUserProcesses` 設定；Windows 遠端原則上應保持 Desktop 連線。\n- 任務在 6 小時以內：送出最後一則訊息，等 Claude 開始回應後再離開。登入若未成功續期，剩餘時間可能只有幾分鐘。\n- 任務超過 6 小時：保持 Desktop 連線，電腦不休眠、不闔蓋並維持上網。\n- 絕不能中斷的任務：建議改用 cloud session。\n\n【接續任務】重新開啟該 SSH session；若任務已提前停止，選擇 Try again 或傳送訊息。若顯示 `Claude can’t edit files`，請開新 session。",
+      "url": "https://code.claude.com/docs/en/desktop-ssh"
+    },
+    {
+      "id": "2026-12-16-docs-desktop-ssh-admin",
+      "source": "claude-code-docs",
+      "date": "2026-12-16",
+      "title": "Manage SSH sessions for your organization",
+      "status": "教學指南",
+      "tags": [
+        "Claude Code Docs",
+        "Claude Code",
+        "Claude Desktop",
+        "SSH sessions",
+        "Managed settings",
+        "Admin controls"
+      ],
+      "summary": "Claude Code Docs 的這份管理員指南，說明組織如何以 managed settings 控管 Claude Desktop 的 SSH sessions：限制可連線的主機、為團隊預先部署 SSH 連線，以及關閉本機 session。文件也揭露 Desktop 在遠端機器上安裝與執行的內容、登入憑證效期與離職處理方式，並說明如何在遠端強制套用 hooks，方便資安與 IT 團隊評估風險。",
+      "mechanism": "【主機與 session 限制】\n• `sshHostAllowlist`：以 `ssh -G` 解析出的 `hostname` 比對樣式，不符即拒絕連線，Desktop 會檢查的 jump host 也須符合；設為 `[]` 可關閉 SSH sessions。\n• `sshConfigs`：為使用者預先部署連線，但本身不具限制效果，使用者仍可在 `~/.claude/settings.json` 自行新增。\n• `disableDesktopLocalSessions`：設為 `true` 可關閉本機 session，並拒絕以 SSH 連回使用者自己的電腦；需 Claude Desktop v1.37937.0 以上。不影響 CLI、Cowork 與 Cloud sessions。\n\n【限制不等於網路邊界】\nallowlist 只管 Desktop 連往哪些主機，不管網路流量。Claude Code CLI 與 IDE 擴充套件不讀取此設定，Claude 透過 Bash tool 執行的 `ssh` 與使用者的 `ProxyCommand` 也可能連到其他主機。需要硬性邊界時，應搭配網路或 zero-trust 控管。\n\n【遠端機器上的內容】\n• Desktop 預設將 Claude Code 與 helper（`server`）裝在各登入使用者的 `~/.claude/remote/`，以該使用者身分執行，安裝與啟動不需 `sudo`。\n• helper 不監聽網路連接埠，而是經 SSH 連線使用 Unix socket `rpc.sock`（權限 600，資料夾 700）。\n• 在 Linux／macOS 上，程序可能在 Desktop 斷線後繼續執行；若 30 天未連線，helper 會停止並結束其下的 Claude Code 程序。\n• Windows 遠端須使用 Microsoft 的 OpenSSH Server；原生 Windows 上的指令不經 sandbox 執行，helper 也不會自行停止。\n\n【憑證與機密風險】\n• 使用 Claude 帳號時，遠端登入最長 30 天，或採較短的組織 session length；Code 分頁的獨立登入則最長 30 天，不受該設定影響。\n• 憑證存放於遠端機器，機器管理者或共用同一登入帳號的人都能讀取，因此應為每人配置獨立帳號。\n• Desktop 會複製使用者大部分已啟用的 plugins 與 skills，且不遮蔽其中的機密；`claude_desktop_config.json` 中 MCP server 的參數與 `MCP_` 開頭的環境變數也會原樣傳送。\n\n【轉送】\nDesktop 連線時預設關閉 `ForwardAgent`、`ForwardX11`、`LocalForward` 等轉送；v4.16336.0 以上版本的終端機與 `!` 指令也適用。jump host、執行 `ssh` 的 `ProxyCommand` 與 `ControlMaster` 共用連線則有例外。",
+      "plans": "原文未列出此功能的完整適用方案。依內容推斷，主要對象是以 managed settings 管理 Claude Desktop 與 Claude Code 的組織管理員。\n\n• 使用者電腦端的步驟適用於以 Claude 帳號登入 Desktop 的使用者。\n• 採用 third-party provider 時，SSH sessions 預設關閉，設定 `sshHostAllowlist` 反而可能將其開啟，部署前應先閱讀專屬的 third-party SSH 指南。\n• 並非所有方案與組織都有遠端機器的 Claude Code 登入功能，管理員也無法列出哪些成員具備，建議一律以每次登入最長 30 天來規劃。",
+      "setup": "設定不會自動生效，須由管理員部署。\n\n1. 使用者電腦：將 `sshConfigs`、`sshHostAllowlist`、`disableDesktopLocalSessions` 放入 Claude Code 的 managed settings。\n   • 有 MDM 時優先使用：macOS 為 `com.anthropic.claudecode`，Windows 為 `HKLM\\SOFTWARE\\Policies\\ClaudeCode`。\n   • 沒有 MDM 時使用設定檔，例如 macOS 的 `/Library/Application Support/ClaudeCode/managed-settings.json`。\n   • MDM 已設定任一 policy key 時，Desktop 預設會忽略設定檔中的 SSH 設定。\n   • 使用 server-managed settings 時，須在伺服器端與每台電腦設定相同內容，否則 Desktop 尚未取得組織設定時可能允許任何主機。\n   • 不要把這些設定放進 Desktop 自己的 device management policy；使用 Claude 帳號時會被忽略。\n\n2. 驗證：重新啟動 Desktop，在 **Code** 分頁開啟 environment selector，確認連線與本機選項符合預期。再新增不在清單內的主機並選擇 **Test connection**，應顯示 `Connection failed: Blocked by policy`。\n\n3. jump host：若 v3.1623.0 以上版本因 jump host 被擋，將錯誤訊息中的主機名稱加入所有設有清單的 managed source，再請使用者結束並重新開啟 Desktop。列入的主機也能直接用來執行 session。\n\n4. 遠端機器：hook 政策須部署在遠端機器的 managed settings。\n   • `allowManagedHooksOnly: true`：只執行組織部署的 hooks，設定後須開始新的 session。\n   • `forceRemoteSettingsRefresh: true`：無法取得 server-managed settings 時拒絕 session。\n   • `allowedProviders: [\"anthropic\"]`：拒絕使用其他 provider 的 session。\n   • 若為機器首次加入 managed settings，將 `parentSettingsBehavior` 設為 `\"merge\"`，以保留 Desktop 政策帶來的限制；多個來源並存時，另需評估 `managedSourcesBehavior`。\n\n5. 登入效期與離職處理：\n   • 在 **Organization settings > Organization and access** 的 **Security** 下設定 **Shortened session length**；只限制新的登入。\n   • 在 **Organization settings > Members** 使用 **Sign out everywhere** 或移除成員；由 SCIM 管理成員時，改在 identity provider 移除，並回到 **Members** 頁面確認。\n\n6. 移除遠端程式（Linux／macOS）：先結束使用者各台電腦上的 Desktop，再依序結束 Claude Code、`server` 與殘留的背景程式，最後刪除 `~/.claude/remote/`。",
+      "url": "https://code.claude.com/docs/en/desktop-ssh-admin"
+    },
+    {
+      "id": "2026-12-16-docs-desktop-ssh-troubleshooting",
+      "source": "claude-code-docs",
+      "date": "2026-12-16",
+      "title": "Troubleshoot SSH sessions in Claude Desktop",
+      "status": "教學指南",
+      "tags": [
+        "Claude Code Docs",
+        "Claude Code",
+        "Claude Desktop",
+        "SSH",
+        "Troubleshooting",
+        "MCP"
+      ],
+      "summary": "Claude Code Docs 的 Claude Desktop SSH 疑難排解指南，以 Desktop 顯示的錯誤訊息為索引，逐一對應原因與修復步驟。內容涵蓋連線失敗、登入遭拒、host key 變更、遠端安裝失敗與 session 中斷，也說明「終端機可連、Desktop 卻不行」的設定差異，以及遠端機器上的 API proxy／憑證、MCP server 登入與外掛 hooks 問題。",
+      "mechanism": "【連線與逾時】\n• Desktop 預設的 `ssh` 逾時為 30 秒。經 jump host 或 `ProxyCommand` 連線時，`ConnectTimeout` 需設為 90 秒以上；若遠端機器本身在登入時等待手機核准，最多只有 75 秒，調高 `ConnectTimeout` 也無法延長。\n• Desktop 的連線不啟用 port forwarding，要開啟遠端 dev server 需在本機終端機另外執行 `ssh -N -L`。\n\n【Host key】\n• 機器重建會出現新的 key，連線遭攔截時也會。若機器沒有異動卻出現警告，不應連線；指紋比對相符後才選 **Trust new key**，此動作會取代該主機所有已儲存的 key。\n\n【遠端安裝】\n• SSH 登入後，Desktop 會把 Claude Code 複製到遠端的 `~/.claude/remote/` 並啟動。`ForceCommand` wrapper、指令過濾器或 session 錄製工具都可能攔下指令（`[LINE_NOT_RUN]`）。\n\n【Session 中斷】\n• 對話紀錄預設存於遠端的 `~/.claude/projects/`，遺失時會顯示 `<host> doesn’t have this conversation`。\n• 失去連線後選 **Continue here anyway**，可能讓 Claude Code 重複執行工作。原程序仍在執行時不要使用 `claude --resume`，否則兩個程序會寫入同一對話；不確定時加上 `--fork-session`，但兩者仍會操作相同檔案。\n• 遠端為 macOS 時，系統可能阻擋 SSH 登入存取 `~/Desktop`、`~/Documents`、`~/Downloads`。\n\n【平台差異】\n• Windows 上若出現不支援 `ProxyJump`、Kerberos 或無法檢查 host key 的訊息，代表 Desktop 正在使用內建 SSH client，而非 Microsoft 的 OpenSSH client；內建版本也會忽略 `CertificateFile` 等設定。\n• `RemoteCommand` 無法讓 session 進入容器，session 仍會在 `ssh` 登入的機器上執行，需改用 `ProxyCommand`。\n\n【環境變數與 hooks】\n• 遠端 `~/.profile`、`~/.zshrc` 等檔案中的 proxy 與 CA 變數，預設不會傳入 SSH session 的 Claude Code。\n• Desktop 將外掛複製到遠端時可能略過其 hooks，例如本機或遠端為 Windows 時；依賴 hook 阻擋操作的組織需特別留意。",
+      "plans": "原文未標示方案限制。依內容推斷，適用於在 Claude Desktop 中使用 Claude Code SSH session 的使用者，以及負責遠端機器或組織政策的管理員。\n• 看到 `Blocked by policy` 或組織設定相關訊息時，應將訊息與「SSH for administrators」文件連結交給組織管理員。\n• 組織若透過 Amazon Bedrock 等第三方供應商執行 Desktop，部分原因與步驟不同，需另外參考 third-party SSH guide。",
+      "setup": "本文為疑難排解文件，無需啟用。建議依下列順序處理：\n1. 查看錯誤：點選錯誤卡片的 **View details**，或 **Test connection** 按鈕下方的 **Technical details**，再以訊息標題搜尋官方頁面。\n2. 終端機驗證：以連線設定中的值執行 `ssh -v -i <key> -p <port> <host>`。Windows 請用 PowerShell，因為 Desktop 不使用 Git Bash 或 WSL 的 `ssh`。\n3. 調整逾時：在本機 `~/.ssh/config` 的對應 `Host` 項目設定 `ConnectTimeout`（範例為 120），並置於設有同一參數的 `Host *` 之前，接著重新啟動 Desktop。\n4. 修正 jump host：改用 `ProxyJump <jump host>`，或將 `ProxyCommand` 寫成 `ssh -W %h:%p <jump host>`。\n5. Windows：若從 Microsoft Store 安裝 Desktop，請改用 Desktop 頁面的下載版本；以 `ssh -V` 確認為 `OpenSSH_for_Windows_` 9.4 以上，再重新啟動 Desktop。\n6. Proxy／CA：在 Linux 遠端機器的 `~/.claude/settings.json` 的 `env` 加入 `HTTPS_PROXY`、`NODE_EXTRA_CA_CERTS`，並保留既有設定。若仍失敗，執行 `ssh <host> env` 檢查是否有其他檔案設定了相同變數。\n7. MCP server：輸入 `/mcp` 查看狀態。需要瀏覽器登入時，可在遠端執行 `npx mcp-remote <URL>` 取得授權連結，完成後選 **Reconnect**。\n8. 外掛 hooks：依訊息指示處理，或在遠端機器安裝該外掛；組織提供的外掛或用於阻擋操作的 hook，應請管理員直接在遠端機器定義。\n\n若仍無法解決，請取得 Desktop 的記錄檔，連同完整錯誤訊息交給遠端機器管理員。註：所提供的原文在外掛 hooks 段落中途截斷，後續步驟請以官方頁面為準。",
+      "url": "https://code.claude.com/docs/en/desktop-ssh-troubleshooting"
+    },
+    {
+      "id": "2026-12-15-voice-conversations-in-claude-code",
+      "source": "claude-changelog",
+      "date": "2026-12-15",
+      "title": "Voice conversations in Claude Code",
+      "status": "Beta",
+      "tags": [
+        "Claude Code",
+        "Voice",
+        "Talk to Claude",
+        "Web",
+        "Desktop",
+        "Beta"
+      ],
+      "summary": "Claude Code 的網頁版與桌面版現在支援與 Claude 進行語音對話，目前為 Beta。使用者可在 session 中直接口述需求，Claude Code 會持續對話、執行交辦的工作並回報結果，不必全程以打字互動。",
+      "mechanism": "語音對話在 Claude Code 的 session 內進行：選取 Talk to Claude 後即開始通話，Claude Code 會維持對話不中斷，一邊依指示執行工作，一邊回報。\n\n適用範圍：\n- 介面：Claude Code 網頁版與桌面版；原文未提及 CLI、IDE 擴充功能或行動裝置。\n- Session 類型：cloud session 與 local session 皆可使用。\n\n原文未說明支援語言、用量計算方式、通話時間上限或語音資料的處理方式，導入前建議先查閱官方文件。",
+      "plans": "Pro、Max、Ultra、Team 方案（Beta）。官方中繼資料的 Account type 標示為 Individual 與 Team。原文未列出 Free 與 Enterprise，依此推斷目前不在開放範圍內。",
+      "setup": "在 Claude Code 網頁版或桌面版開啟 session（cloud 或 local 皆可），選取「Talk to Claude」即可開始語音對話。原文未提及需要額外啟用步驟或管理員設定。\n\n詳細說明請見官方文件：https://code.claude.com/docs/en/desktop#talk-to-claude-in-a-voice-call",
+      "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
+    },
+    {
+      "id": "2026-12-15-claude-profiles-on-max-plans",
+      "source": "claude-changelog",
+      "date": "2026-12-15",
+      "title": "Claude profiles now available on Max plans",
+      "status": "Beta",
+      "tags": [
+        "Claude profiles",
+        "Usernames",
+        "Artifacts",
+        "Max",
+        "Ultra"
+      ],
+      "summary": "Claude profiles 與 usernames（Beta）的適用範圍擴大，除 Ultra 外，Max 方案現在也包含此功能。Max 訂閱者可挑選專屬的 @name，並在自己的個人頁面上分享 Artifacts，讓作品集中在一個固定連結。",
+      "mechanism": "使用者選定不與他人重複的 @name 後，即擁有自己的 Claude profile，連結格式類似 claude.ai/u/your-username，可在該頁面分享自己的 Artifacts。本次變更的重點是將適用方案擴及 Max，原文未提及功能本身有其他調整。此功能仍為 Beta；原文也未說明 username 的命名規則、能否更改，以及個人頁面的可見範圍，建議建立前先查閱 Help Center（https://support.claude.com/en/articles/18519800）。",
+      "plans": "Max 與 Ultra 方案（Beta）。官方中繼資料標示的帳號類型為 Individual（個人帳號）；原文未提及 Free、Pro、Team 或 Enterprise 適用。",
+      "setup": "需由使用者自行建立：在 claude.ai 左下角點選自己的名稱或姓名縮寫，再選擇「Create Claude profile」，並挑選專屬的 @name。也可直接前往 https://claude.ai/explore?create 建立。原文未提及需要管理員設定或遷移步驟。",
+      "url": "https://claude.com/changelog/claude-profiles-on-max-plans"
+    },
+    {
+      "id": "2026-12-15-buddy-is-now-available-in-claude-code",
+      "source": "claude-changelog",
+      "date": "2026-12-15",
+      "title": "/buddy is back",
+      "status": "整合上線",
+      "tags": [
+        "Claude Code",
+        "/buddy",
+        "Pro",
+        "Max",
+        "Ultra",
+        "限時活動"
+      ],
+      "summary": "/buddy 指令限時回歸 Claude Code，即日起至 1 月 3 日開放 Pro、Max 與 Ultra 帳號使用。官方以「hatching」（孵化）形容這次回歸，使用者在 Claude Code 中輸入 /buddy 即可開始。公告內容相當簡短，未進一步說明具體功能。",
+      "mechanism": "使用者在 Claude Code 中以斜線指令 /buddy 觸發。依中繼資料，適用介面涵蓋 Desktop、CLI 與 Web。此功能有時效性，官方摘要標示開放至 1 月 3 日（依發佈日期推斷為 2027 年）。原文未說明 buddy 的互動方式、是否計入用量，以及活動結束後的處理方式，細節請參閱官方 Docs：https://code.claude.com/docs/en/buddy",
+      "plans": "Pro、Max、Ultra 個人帳號（中繼資料的 Account type 為 Individual）。原文未將 Free、Team、Enterprise 或 API 列入適用範圍。",
+      "setup": "在 Claude Code（Desktop、CLI 或 Web）中輸入 /buddy 即可開始，原文未提及其他設定步驟、管理員選項或最低版本需求。有意體驗者請於 1 月 3 日前使用。",
+      "url": "https://claude.com/changelog/buddy-is-now-available-in-claude-code"
+    },
+    {
+      "id": "2026-12-15-salesforce-in-claude-is-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-15",
+      "title": "Salesforce in Claude is now generally available",
+      "status": "GA",
+      "tags": [
+        "Salesforce",
+        "Plugins",
+        "Skills",
+        "Sales",
+        "Team",
+        "Enterprise"
+      ],
+      "summary": "Salesforce in Claude 正式 GA，除了 Salesforce 打造的銷售 skills 外，另新增 Marketing、Revenue Cloud 與 B2B Commerce 的 skills。使用者可直接在 Claude 中研究客戶、準備業務通話、檢視 pipeline，並更新 Salesforce 資料。",
+      "mechanism": "此功能以 plugin 形式提供，內含一組 skills，涵蓋銷售、Marketing、Revenue Cloud 與 B2B Commerce。除了查詢資料，也能從 Claude 將更新寫回 Salesforce。\n\n連線採兩層設計：先由管理員為組織連接 Salesforce，再由每位使用者以自己的 Salesforce 帳號登入。plugin 在使用者既有的 Salesforce 權限範圍內運作。\n\n原文未說明各項 skill 的詳細清單、支援的 Salesforce 版本或用量限制，可參閱 Help Center 文章。",
+      "plans": "Team 與 Enterprise 方案。使用者需有自己的 Salesforce 帳號，且組織管理員須先完成 Salesforce 連接。官方分類的適用部門為 Sales。",
+      "setup": "1. 管理員先為組織連接 Salesforce。\n2. 使用者前往 Customize > Plugins 加入 Salesforce plugin。\n3. 以自己的 Salesforce 帳號登入後即可使用。\n\n原文未提及管理員端的設定路徑，也未說明既有使用者是否需要遷移。詳細說明請見 Help Center：https://support.claude.com/en/articles/16952186-use-salesforce-in-claude",
+      "url": "https://claude.com/changelog/salesforce-in-claude-is-generally-available"
+    },
+    {
+      "id": "2026-12-15-ssh-sessions-in-claude-desktop-are-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-15",
+      "title": "SSH sessions in Claude Desktop are now generally available",
+      "status": "GA",
+      "tags": [
+        "Claude Code",
+        "Claude Desktop",
+        "SSH sessions",
+        "Code tab",
+        "遠端開發"
+      ],
+      "summary": "Claude Desktop 的 Code 分頁現已正式支援 SSH sessions（GA），可在自行管理的遠端機器上執行 Claude Code。開發者能從桌面介面直接操作遠端機器上的專案資料夾，適合程式碼或執行環境不在本機的情境。",
+      "mechanism": "SSH session 會讓 Claude Code 在遠端機器上執行，而非在本機執行；使用者於 Claude Desktop 選定連線後，再指定遠端機器上的資料夾作為工作位置。遠端機器可為 Linux、macOS 或 Windows。\n\n安全注意事項：Claude Code 會以使用者本人的身分登入遠端機器並執行指令，因此官方說明 SSH sessions 適用於您信任的機器。",
+      "plans": "Pro、Max、Ultra、Team、Enterprise 方案皆可使用；原文列出的適用方案不含 Free。官方中繼資料標示的帳號類型為 Individual、Team、Enterprise，主要對象為工程部門（Engineering）。",
+      "setup": "1. 開啟 Claude Desktop 的 Code 分頁。\n2. 點開提示輸入框下方的環境選擇器（environment selector）。\n3. 選擇「Add SSH connection」（可能位於「Other machines」之下）。\n4. 選取遠端機器上的資料夾。\n\n原文未提及管理員設定或遷移步驟，詳細說明請參閱官方文件：https://code.claude.com/docs/en/desktop-ssh#connect-to-a-remote-machine-and-start-a-session",
+      "url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available"
+    },
+    {
+      "id": "2026-12-15-mcp-event-subscriptions-in-claude-code",
+      "source": "claude-changelog",
+      "date": "2026-12-15",
+      "title": "MCP events are now in beta in Claude Code",
+      "status": "Beta",
+      "tags": [
+        "Claude Code",
+        "MCP",
+        "MCP events",
+        "Plugins",
+        "Beta"
+      ],
+      "summary": "Claude Code 現可訂閱 Model Context Protocol（MCP）伺服器提供的事件，並在事件送達時（例如 build 完成）由 Claude 據以採取行動。此功能讓 Claude Code 能對外部系統的狀態變化做出反應，目前為需主動啟用（opt-in）的 Beta，Anthropic 正徵求使用者回饋。",
+      "mechanism": "運作流程：MCP 伺服器提供事件 → Claude Code 訂閱 → 事件送達 → Claude 依事件採取行動。\n\n限制與影響範圍：\n- 僅適用於本身有提供事件的 MCP 伺服器。\n- 目前需在本機終端機啟動的 Claude Code 中試用。\n- Beta 期間的行為可能依回饋調整。\n\n公告未說明事件格式、訂閱設定方式與權限控管等細節，可參閱官方 Docs：https://code.claude.com/docs/en/mcp#mcp-events",
+      "plans": "Pro、Max、Ultra 方案（opt-in Beta）。官方中繼資料的 Account type 為 Individual，適用部門為 Engineering；原文未提及 Free、Team、Enterprise 或 API 是否支援。",
+      "setup": "預設不啟用，需手動開啟：\n1. 確認 Claude Code 為 v2.1.345 或更新版本。\n2. 在本機終端機以環境變數啟動，例如：`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude`。\n3. 搭配有提供事件的 MCP 伺服器使用。\n\n若遇到問題或有改善建議，可至 GitHub 開 issue 回報。原文未提及管理員設定。",
+      "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code"
+    },
     {
       "id": "2026-12-15-docs-eval-builder",
       "source": "claude-code-docs",
@@ -299,23 +476,6 @@
       "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
     },
     {
-      "id": "2026-12-10-new-menu-in-organization-settings",
-      "date": "2026-12-10",
-      "title": "Organization settings has a new menu",
-      "status": "改版",
-      "tags": [
-        "Admin controls",
-        "Claude",
-        "Team",
-        "Enterprise"
-      ],
-      "summary": "Team 與 Enterprise 方案的 Organization settings 側邊選單全面改版，新增可折疊分類區塊、頂部快速搜尋與通知鈴鐺，協助管理員在眾多企業控制項中更快定位所需設定。",
-      "mechanism": "Billing 與 Usage 整合進全新的 Spend 區塊，原 History 更名為 Billing history；Back to app 移至選單底部，個人設定則整合至個人頭像選單。所有既有設定值、權限與連結均維持不變（擁有 Home 頁面的 Enterprise 組織仍由 Home 呈現通知）。",
-      "plans": "Team / Enterprise 方案管理員（逐步推送中）。",
-      "setup": "介面自動更新，無須任何手動設定；管理員前往 Organization settings 即可體驗新導覽架構。",
-      "url": "https://claude.com/changelog/new-menu-in-organization-settings"
-    },
-    {
       "id": "2026-12-10-desktop-sharepoint-onenote",
       "date": "2026-12-10",
       "title": "SharePoint lists and OneNote now in Claude Desktop on third-party (3P)",
@@ -369,6 +529,23 @@
       "url": "https://claude.com/changelog/project-tags-admin-api-beta"
     },
     {
+      "id": "2026-12-10-new-menu-in-organization-settings",
+      "date": "2026-12-10",
+      "title": "Organization settings has a new menu",
+      "status": "改版",
+      "tags": [
+        "Admin controls",
+        "Claude",
+        "Team",
+        "Enterprise"
+      ],
+      "summary": "Team 與 Enterprise 方案的 Organization settings 側邊選單全面改版，新增可折疊分類區塊、頂部快速搜尋與通知鈴鐺，協助管理員在眾多企業控制項中更快定位所需設定。",
+      "mechanism": "Billing 與 Usage 整合進全新的 Spend 區塊，原 History 更名為 Billing history；Back to app 移至選單底部，個人設定則整合至個人頭像選單。所有既有設定值、權限與連結均維持不變（擁有 Home 頁面的 Enterprise 組織仍由 Home 呈現通知）。",
+      "plans": "Team / Enterprise 方案管理員（逐步推送中）。",
+      "setup": "介面自動更新，無須任何手動設定；管理員前往 Organization settings 即可體驗新導覽架構。",
+      "url": "https://claude.com/changelog/new-menu-in-organization-settings"
+    },
+    {
       "id": "claude-code-v2.1.345",
       "source": "claude-code-changelog",
       "date": "2026-12-10",
@@ -387,40 +564,6 @@
       "plans": "原文未列出整體適用方案；依中繼資料，此版適用於 Claude Code 的 CLI、IDE、Desktop 與 Web 使用者。原文明確提及的對象如下：\n• Team / Enterprise：Claude Tag in Slack 正式 GA。\n• 訂閱方案使用者：fast mode 會消耗 usage credits，啟動時（已開啟的情況下）與 `/fast` 中會顯示提醒。\n• 由 Anthropic Enterprise Admin Console 管理的組織：可使用 Workforce Identity（Vertex AI）與 Microsoft Entra ID（Foundry）登入。\n• Enterprise：修正管理員已設定預設模型時，曾儲存模型的成員在 `/model` 看到並使用錯誤預設模型的問題。\n• Bedrock、Vertex 與 Foundry 使用者：涉及模型清單、區域設定警告與模型選擇修正，各項適用平台不同。\n• Self-hosted runner 與 Claude Desktop 管理員：需留意相關行為變更。",
       "setup": "更新至 v2.1.345 後，多數變更自動生效。\n\n【一般使用者】\n• 續跑 workflow：在 `/workflows` 中按 `p`。\n• 查看更新內容：使用 `/changelog`（原 `/release-notes` 仍可用）。\n• 登入與登出：改用 `claude auth login` 與 `claude auth logout`。\n• Remote Control：在 claude.ai/code 的模型選單切換 Fast mode 需 v2.1.340 以上；subagent 面板的訊息框需 v2.1.339 以上。\n\n【企業管理員】\n• Workforce Identity：使用者更新前，先向身分識別提供者註冊結尾為 `/gateway-sign-in/callback` 的重新導向位址，否則使用者將無法登入。\n• 執行 `claude doctor`，檢查 managed `sandbox` 的無效值（可列出大部分）。\n• 可在 managed settings 設定 `permissions.webFetchAllowRulesSkipAsk`，讓已允許的網站免詢問；設定 `sandbox.allowManagedExcludedCommandsOnly`，則只有管理員能將指令排除於 sandbox 之外。\n• macOS managed preferences：將 `cleanupPeriodDays` 與 `desktopSessionCleanupPeriodDays` 移到 `Settings` 之外，否則會被忽略。\n• Claude Desktop：若僅由 `allowedWorkspaceFolders` 啟用 sandbox，Code 分頁中的 sandbox 指令可再次讀取已儲存的 SSH 與雲端登入資訊，請評估風險。\n\n【Self-hosted runner】\n• 停止 runner 時至少預留 110 秒；on-demand runner 的 liveness probe 設為 2 分鐘以上。\n• 使用 `--push-outcome-on-release` 時，每個 session 應使用新磁碟，以免舊檔案在 commit 時還原隊友的修改。\n• 位於 TLS 檢查 proxy 後方時，將 `GIT_SSL_CAINFO` 設為 proxy 的 CA 檔案。\n• 若要取代伺服器的 system prompt，wrapper 需改用旗標的 `-file` 形式。\n• 檢查自訂 `git` 腳本是否會阻擋未知內容、`--hooks-dir` 資料夾是否能正常回應，以及比對 log 文字的告警規則。\n• 其他 sandbox session 若需編輯 `--base-dir`，必須從該目錄啟動，或在 user 或 managed settings 中允許。",
       "url": "https://code.claude.com/docs/en/changelog#2-1-345"
-    },
-    {
-      "id": "2026-12-09-unified-claude-works-with-cmek",
-      "date": "2026-12-09",
-      "title": "Unified Claude now works with your own encryption keys",
-      "status": "整合上線",
-      "tags": [
-        "CMEK",
-        "Security and compliance",
-        "Enterprise",
-        "Claude"
-      ],
-      "summary": "統一版 Claude（Unified Claude）正式支援客戶自管加密金鑰（CMEK），讓具高度法規合規與資料主權要求的企業，能在享有完整統一產品體驗的同時保有加密金鑰控制權。",
-      "mechanism": "已配置 CMEK 的企業組織現可將自管金鑰套用於統一版 Claude 環境，相關加密涵蓋範圍及在 CMEK 模式下會關閉或調整的功能清單均詳列於官方 CMEK 覆蓋說明文件。",
-      "plans": "符合資格且已設定 CMEK 的 Claude Enterprise 組織（IT、資安與法務團隊）。",
-      "setup": "已完成 CMEK 設定的合格企業可參考官方「What CMEK covers on Claude Enterprise」文件核對功能差異並啟用統一版 Claude。",
-      "url": "https://claude.com/changelog/unified-claude-works-with-cmek"
-    },
-    {
-      "id": "2026-12-09-async-tools-keep-claude-working",
-      "date": "2026-12-09",
-      "title": "Async tools let Claude keep working while tools run",
-      "status": "GA",
-      "tags": [
-        "Async tools",
-        "Claude Platform",
-        "Claude Managed Agents",
-        "API"
-      ],
-      "summary": "推出非同步工具呼叫（Async tools），應用程式可回報工具仍在執行中並於稍後補送最終結果，讓 Claude 在等待耗時工具的同時持續進行其他推理或操作，大幅縮短複雜代理任務的整體延遲。",
-      "mechanism": "在 Messages API 中，當 Claude 呼叫自訂工具時，應用程式可先回傳標記為 \"status\": \"running\" 的 tool result，待工具完成後再於後續訊息送回結果；同時可加入 wait_20261101 工具讓 Claude 在無其他待辦時主動等待。支援 Claude Opus 4.8 及更新模型，但不適用於 Batch API 請求。",
-      "plans": "Messages API 正式全面開放（GA）；Claude Managed Agents 進入公開測試（Public Beta）；部分組織與雲端平台暫不支援。",
-      "setup": "於 Messages API 請求的 tools 陣列中加入 wait_20261101 工具，並修改應用程式的工具回傳邏輯以支援 \"status\": \"running\" 狀態與延後回傳結果。",
-      "url": "https://claude.com/changelog/async-tools-keep-claude-working"
     },
     {
       "id": "2026-12-09-mobile-restrictions-cover-browsers",
@@ -526,6 +669,40 @@
       "plans": "符合資格的 Team 與 Enterprise 方案（網頁版與桌面版，Beta）。",
       "setup": "Team 方案預設開啟；Enterprise 方案預設關閉，須由 Owner 至 Organization settings 開啟 Explore。個人若要上架作品，將 Artifact 分享給公司並保持「Show on Explore」開啟即可。",
       "url": "https://claude.com/changelog/explore-is-now-in-beta"
+    },
+    {
+      "id": "2026-12-09-async-tools-keep-claude-working",
+      "date": "2026-12-09",
+      "title": "Async tools let Claude keep working while tools run",
+      "status": "GA",
+      "tags": [
+        "Async tools",
+        "Claude Platform",
+        "Claude Managed Agents",
+        "API"
+      ],
+      "summary": "推出非同步工具呼叫（Async tools），應用程式可回報工具仍在執行中並於稍後補送最終結果，讓 Claude 在等待耗時工具的同時持續進行其他推理或操作，大幅縮短複雜代理任務的整體延遲。",
+      "mechanism": "在 Messages API 中，當 Claude 呼叫自訂工具時，應用程式可先回傳標記為 \"status\": \"running\" 的 tool result，待工具完成後再於後續訊息送回結果；同時可加入 wait_20261101 工具讓 Claude 在無其他待辦時主動等待。支援 Claude Opus 4.8 及更新模型，但不適用於 Batch API 請求。",
+      "plans": "Messages API 正式全面開放（GA）；Claude Managed Agents 進入公開測試（Public Beta）；部分組織與雲端平台暫不支援。",
+      "setup": "於 Messages API 請求的 tools 陣列中加入 wait_20261101 工具，並修改應用程式的工具回傳邏輯以支援 \"status\": \"running\" 狀態與延後回傳結果。",
+      "url": "https://claude.com/changelog/async-tools-keep-claude-working"
+    },
+    {
+      "id": "2026-12-09-unified-claude-works-with-cmek",
+      "date": "2026-12-09",
+      "title": "Unified Claude now works with your own encryption keys",
+      "status": "整合上線",
+      "tags": [
+        "CMEK",
+        "Security and compliance",
+        "Enterprise",
+        "Claude"
+      ],
+      "summary": "統一版 Claude（Unified Claude）正式支援客戶自管加密金鑰（CMEK），讓具高度法規合規與資料主權要求的企業，能在享有完整統一產品體驗的同時保有加密金鑰控制權。",
+      "mechanism": "已配置 CMEK 的企業組織現可將自管金鑰套用於統一版 Claude 環境，相關加密涵蓋範圍及在 CMEK 模式下會關閉或調整的功能清單均詳列於官方 CMEK 覆蓋說明文件。",
+      "plans": "符合資格且已設定 CMEK 的 Claude Enterprise 組織（IT、資安與法務團隊）。",
+      "setup": "已完成 CMEK 設定的合格企業可參考官方「What CMEK covers on Claude Enterprise」文件核對功能差異並啟用統一版 Claude。",
+      "url": "https://claude.com/changelog/unified-claude-works-with-cmek"
     },
     {
       "id": "2026-12-09-microsoft-365-write-tools-turning-on",
@@ -665,6 +842,54 @@
       "plans": "Claude Enterprise 與 Claude Console / Platform 組織（含經 Primary Owner 核准的 HIPAA-ready 組織）。",
       "setup": "前往 admin.claude.com 啟動集中式管理設定流程；設定前請確認組織架構與多 IdP 規劃，因加入母組織架構後無法撤銷。",
       "url": "https://claude.com/changelog/centralized-management-is-generally-available"
+    },
+    {
+      "id": "claude-dev-unhobbling-agent-harnesses",
+      "source": "claude-dev-blog",
+      "date": "2026-12-08",
+      "title": "Unhobbling agent harnesses",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Playbooks",
+        "Agent harness",
+        "Claude Code",
+        "claude-api skill",
+        "prompt-audit"
+      ],
+      "summary": "Anthropic 技術團隊成員 Lance Martin 撰文指出，過去為了彌補模型弱點而加進 agent harness 的結構（驗證儀式、逐步審查、固定流程、強制委派等），在 Claude 能力提升後往往只增加成本，甚至限制表現。文章整理三大類反模式，並以客服 benchmark 量化影響，同時提供 prompt-audit 與 harness-audit 兩個稽核指令，協助團隊找出並移除過時結構。",
+      "mechanism": "核心概念：harness 結構存在「剛剛好」的區間，且會隨模型改變；適合舊模型的 harness 可能過度約束新模型。\n\n一、修補 Claude 已不存在的缺口\n• 驗證儀式：Opus 5 起的進階模型會主動檢查成果。要求 Opus 5.5 在退款或升級處理後重查訂單，每張 ticket 成本增加約 23%，表現未提升。\n• 多餘審查：由 reviewer 模型檢查每次 tool call，成本增加約 89%，準確率未改善。建議改為完工後的單次檢查，例如 Claude Code 的 `/goal` 或 Claude Managed Agents（Beta）的 dynamic workflows。\n• 推理鷹架：Claude 4 起支援 interleaved thinking，多數情況不再需要 think tool；在 Opus 5.5 上，要求寫出推理過程甚至可能導致請求被拒。\n\n二、規定 Claude 如何解題\n• 固定流程：針對 Claude Opus 5 與 Claude Fable 5 等模型，Claude Code 移除超過 80% 的 system prompt，coding 評測沒有可測得的退步。\n• 狹窄工具：單一用途工具可能成為能力上限，宜優先提供 shell、SQL 等通用工具。在費馬最後定理形式化的後續執行中，團隊以 git 與 SQL 資料庫取代 Prove2Me，並由早期版本的 Fable 5.2 自行決定協作方式；該次以部分先前證明為起點，更快完成，output tokens 僅為三分之一。\n• sub-agent 失準：強制將查證工作委派給 specialist，比僅提供該選項的成本高約 55%。\n\n三、隱藏或扭曲資源訊號\n• token 預算過小：12 張 ticket 只給 6,000 tokens 並顯示倒數時，每班最後五張的解決率為 41%；預算為 40,000 tokens 時則為 100%。\n• 缺乏時間感：Opus 5.5 對已用時間的訊號反應靈敏，顯示時間有助於安排進度與平行運用 sub-agents。\n• 強調語（IMPORTANT、MUST、CRITICAL）：已成為未經校準的 effort 訊號；加入「be extra careful」使成本增加約 11%。\n\n稽核成效：在 benchmark 中逐一植入八種反模式後執行對應稽核，平均每張 ticket 成本下降約 23%，準確率由 99.1% 升至 99.9%。反模式由 Anthropic 自行植入，官方提醒結果僅供示意，且指引未必適用於所有 harness。",
+      "plans": "原文未標示方案限制。依內容推斷，主要對象為：\n• 使用 Claude Code，並維護 `CLAUDE.md` 與 skills 的開發者及團隊。\n• 在 Claude Platform（API）上自建 agent harness 的工程團隊。\n• 使用 Claude Managed Agents 的團隊；文中提到的 dynamic workflows 標示為 Beta。\n\n文中數據與建議多以 Opus 5、Opus 5.5、Fable 5 系列等較新模型為前提，沿用舊模型者應另行評估。",
+      "setup": "本文為實務指南，不會自動變更既有設定，需自行執行稽核並調整。\n\n1. 在終端機執行 `claude update` 更新，再以 `claude` 開啟 session。\n2. 稽核 Claude Code 指示（`CLAUDE.md`、skills）：執行 `/doctor prompt-audit`。\n3. 稽核自建 harness 的 prompts、tool descriptions 或 skills：在 agent 的工作目錄執行 `/claude-api prompt-audit`。\n4. 檢查 harness 程式碼：執行 `/claude-api harness-audit`。\n5. 套用建議前後各跑一次 evals，比較分數與成本。\n\n調整重點：\n• 驗證：依明確的完成條件檢查成品，將具體失敗資訊回傳給 Claude，並限制重試次數。\n• Effort：以 effort 參數控制投入程度；成果流於表面時，先調高 effort，再考慮增加指示。\n• 流程：提供目標、理由與完成條件，僅在順序或完整性重要時規定步驟；保留的規則應說明適用時機與原因。\n• 工具：優先採用通用工具，保留用於強制邊界或經測試證實有用的狹窄工具。\n• Multi-agent：說明何時值得委派，避免強制委派與固定角色。\n• 資源：顯示真實的時間與 token 限制，保留硬性上限作為最後防線，也保留必要的核准步驟。\n• 無人值守執行：提供問題回報工具，讓 Claude 回報檔案遺失、憑證失效或工具無聲失敗等狀況。",
+      "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "author": "Lance Martin",
+      "category": "Playbooks",
+      "diagram": "./assets/diagrams/unhobbling-agent-harnesses.svg",
+      "translation_path": "./guides/unhobbling-agent-harnesses.md"
+    },
+    {
+      "id": "claude-dev-our-prs-doubled-every-45-days",
+      "source": "claude-dev-blog",
+      "date": "2026-12-08",
+      "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Engineering",
+        "Claude Approvals",
+        "Code Review",
+        "PR Steward",
+        "Claude Code"
+      ],
+      "summary": "Anthropic 工程團隊分享在 Claude Code CLI 與 Claude 網頁、桌面、行動 App 的 PR 量約每 45 天翻倍時，如何判斷哪些變更需要人工審查，避免人力成為合併瓶頸。做法是以 Claude Approvals 制定可調整的核准政策，搭配以真實事故資料調校的 Code Review、安全掃描與風險分類器，再用每日檢視實際結果的「outer loop」把關品質。2026 年 6 月到 10 月，revert 率下降約三分之二，同期合併的變更量則超過 7 倍。",
+      "mechanism": "【核准政策】Claude Approvals 是確定性系統，對每個變更執行一組檢查並決定由誰核准（人工、Code Review 或其他訊號）。政策可細到「某檔案允許哪類變更」，並支援巢狀政策檔，讓團隊依資料夾或產品覆寫預設政策。它會偵測 PR 的意圖或形態是否改變到需要重新核准，不必每次 push 都重來。\n\n【以結果建立 eval】團隊發現審查留言主觀且不一致，改為蒐集過去 12 個月的事故、GitHub 公開 issue、revert、fix-forward，以及受阻的 CLI canary 發佈。到 9 月底，Code Review 可抓出 eval 中近 80% 的真實事故。它預設略過 draft，針對模式而非逐一實例給回饋，聚焦重要問題，後續輪次只看新變更。\n\n【風險分流】最初的多維決策樹 precision 不足，過度標記安全變更。後來改為描述系統性質、風險所在與修復成本高的部分，由分類器詢問模型是否需要額外人工判斷，並以歷史資料與保留集驗證。低風險變更在訊號全綠後只需一人把關，政策允許時可為零人工核准；帳務、使用者資料、安全、登入、憑證及合規路徑風險較高，其中部分合規路徑一律需要人工。11 月初，96% 的變更由一人或更少人經手，約三分之一完全沒有人工審查。\n\n【Outer loop】每天檢視可靠性、事故、bug 與 revert，比對 eval 基準並更新分類器。每 1,000 筆合併變更的 revert 數由 6 月的 4.9 降至 10 月的 1.6（未計入 fix-forward）。\n\n【核准到合併】PR Steward 處理合併衝突與測試失敗，main 損壞時會等修復後再更新其他分支，設計上不會自行核准或合併。\n\n【成效】claude.ai 網頁版從首次 push 到 production 的中位時間，約三個月內由 21 小時降至 8 小時；原文說明這也包含持續部署等其他改善。",
+      "plans": "原文未列出適用方案或帳號類型。本文是公開的工程實務文章，適合採用 AI coding agent 且遇到審查瓶頸的工程主管、DevEx／平台團隊與資安團隊參考。文中提到的 Claude Approvals 與 PR Steward 目前為 Beta；Code Review 與安全掃描的方案資格，請以各產品頁與官方文件為準。",
+      "setup": "本文為經驗分享，沒有需要啟用或遷移的項目，也未提供逐步設定指令。可依文中做法規劃導入：\n1. 盤點過去 12 個月的事故、revert 與 fix-forward，追溯肇因變更並建立 eval 資料集。\n2. 以該資料集驗證 Code Review，確認「綠燈」具有參考價值。\n3. 描述系統的風險所在與修復成本，建立風險分類器，並用歷史 PR 與保留集測試後再上線。\n4. 先讓低風險變更只需一人把關，再逐步放寬至零人工核准，同時設置指標異常監控；帳務、安全、憑證與合規路徑應維持較嚴格的審查。\n5. 建立預設政策，再開放各團隊依產品覆寫，並每日依實際結果更新分類器。\n\n相關資源：\n- Claude Approvals：https://claude.com/product/claude-ship\n- Code Review：https://claude.com/product/code-review\n- PR Steward：https://code.claude.com/docs/en/pr-steward\n- 安全掃描：https://code.claude.com/docs/en/claude-security\n- 10 月前篇文章：https://claude.dev/blog/solving-code-review-at-anthropic/",
+      "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "author": "Mohamed Hegazy",
+      "category": "Engineering",
+      "diagram": "./assets/diagrams/our-prs-doubled-every-45-days.svg",
+      "translation_path": "./guides/our-prs-doubled-every-45-days.md"
     },
     {
       "id": "2026-12-08-claude-tag-in-slack-is-generally-available",
@@ -859,6 +1084,78 @@
       "plans": "Claude Enterprise 方案（Beta，預設關閉）。",
       "setup": "先備妥企業檢查端點，再由組織 Owner 前往 Organization settings > Data and privacy > Inference hooks 開啟 Check files 選項。",
       "url": "https://claude.com/changelog/inference-hooks-check-uploaded-files"
+    },
+    {
+      "id": "claude-dev-the-work-after-you-open-a-pr",
+      "source": "claude-dev-blog",
+      "date": "2026-11-24",
+      "title": "A practical guide to shipping with Claude Code",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Playbooks",
+        "Claude Code",
+        "Claude Ship",
+        "/ship",
+        "Code Review"
+      ],
+      "summary": "Claude Code 團隊的 Addy Osmani 撰寫的實戰指南，說明如何把開 PR 之後的瑣碎後續工作（CI 失敗、審查留言、合併衝突）交給 Claude Code，減少情境切換。內容從個人即可使用的 `/code-review`、`/ship`、`/steward` 開始，接著把重複出現的問題寫成 repo 內的規則檔，最後以 observe mode 逐步將 Claude Ship 導入團隊。PR 的範圍、設計與合併門檻仍由人負責。",
+      "mechanism": "【Claude Ship 組成】包含三個 agent：Code Review（GA）、PR Steward（Beta）與 Claude Approvals（Beta），預設在 Anthropic 雲端執行。`/code-review`、`/ship`、`/steward` 則在使用者自己的 session 中執行；`/ship` 在管理員尚未啟用任何 agent 時也能使用。\n\n【/code-review】檢查分支上的 commit 與未提交變更的正確性錯誤。effort 可從 low 調到 max，等級越高列出的問題越多，但也包含較不確定的項目；系統會記住上次使用的等級。`ultra` 在雲端執行，需登入 claude.ai，且可能在方案之外另行計費。\n\n【/ship 流程】\n1. 以等同 `git add -A` 的方式提交變更，必要時建立分支。\n2. 以使用者身分 push 並建立 PR。\n3. 執行 `/code-review`，並修正它判定為有效的問題（若該 commit 已由 Code Review 審查過則略過）。\n4. 監看 PR 最多 7 天，處理失敗的檢查、衝突與審查留言，PR 合併或關閉即結束。\n\n【/steward】只執行監看，不先做審查。它以使用者身分在本機 session 執行，與由管理員啟用、以 `claude[bot]` 身分運作的 PR Steward 不同。\n\n【監看的限制】\n- 只監看自己開的 PR，會消耗個人用量；闔上筆電即停止，一個 session 同時只能有一個監看。\n- 非 auto mode 時，每次權限提示都會停下等待回應；bypass-permissions mode 下不會監看。Windows 上 `/ship` 可開 PR 與審查，但不會啟動監看。\n- repo 的 `.claude/settings.json` 若有針對 Bash 的 `PreToolUse` 或 `PermissionRequest` hook，無法啟動監看。\n- 同一問題最多 push 3 次，之後回報已嘗試的解法；重新設計或無法解決的安全問題會交回作者決定。\n\n【安全邊界】\n- 無人值守時會限制 `gh` 與 `git` 指令，防止直接合併或 force-push；但使用者在該回合中輸入訊息會解除該回合的限制。\n- 監看會合併 base branch 並以使用者憑證執行測試等指令，因此只應用於信任所有可合併者的 repo。\n- 監看產生的 commit 與 push 不受 repo 的 git hooks 影響，必要檢查應放在 CI 與 branch rules。\n- 若已啟用 auto-merge，監看的修正可能成為觸發 GitHub 合併的最後條件。\n\n【規則檔的讀取範圍】\n- `CLAUDE.md`：程式慣例，Claude Code、本機 `/code-review`、Code Review 與 PR Steward 都會讀取。\n- `REVIEW.md`：審查規則，僅 Code Review 與 PR Steward 讀取，本機 `/code-review` 不讀。\n- `.claude/skills/verify/SKILL.md`：啟動與驗證應用程式的步驟。\n- `.claude/skills/steward/SKILL.md`：PR 維護規則；本機監看讀取工作目錄版本，PR Steward 讀取預設分支版本。\n\n【Claude Approvals】讀取預設分支上的 `.claude/approvals.yml`，多條規則同時符合時採最嚴格者。observe mode 只回報原本會做的判定，不會實際核准；正式啟用後，Claude 的核准在 GitHub 上算作真正的核准。",
+      "plans": "原文未列出適用的訂閱方案。依內容可整理如下：\n\n- **個人開發者／Tech Lead**：對象為使用 GitHub 的團隊成員，不需管理員權限，使用最新版 Claude Code 即可執行 `/code-review`、`/ship` 與 `/steward`。監看會計入方案用量或 API 帳單。\n- **團隊導入 Claude Ship**：需由 Claude 組織的 Owner 啟用 Code Review 與 PR Steward，並由 repo 管理員設定分支保護與必要檢查。實際資格請查閱官方文件的「Who can use Claude Ship」。\n- **計費提醒**：`/code-review ultra` 可能另行計費。approval policy 只要指名 Code Review，就可能啟動計費審查，即使 Code Review 設定為關閉；若以審查結果作為 override 條件，observe mode 下也會計費。自訂 classifier 每次執行同樣計費。",
+      "setup": "【個人使用】\n1. 更新至最新版 Claude Code，在 push 前執行 `/code-review`。常用變化：`/code-review high 1234`、`--fix`、`--comment 1234`、`ultra`。背景審查時 `--fix` 的修改可能無法用 `/rewind` 還原，建議先 commit。\n2. 執行 `gh auth login`，並用 `git status` 確認待提交內容，首次使用前可先看 `/ship terms`。\n3. 執行 `/ship`，可加上 effort、PR 編號或 `+bot名稱`；既有 PR 改用 `/steward 41`。以 `/ship stop` 或 `/steward stop` 結束監看。\n4. 監看期間保持 session 開啟、電腦不休眠，並以獨立 worktree 進行其他工作。首次使用建議留在電腦旁觀察用量。\n\n【需手動提交的情況】`/ship` 不會提交疑似機密的檔案，以及 `CLAUDE.md`、`REVIEW.md`、`.claude/`、`.github/` 等規則檔；在公開 repo 中則完全不會代為提交變更。\n\n【沉澱 repo 規則】同一模式至少在 2 個 PR 重複出現，再考慮寫成規則，並由人核准該 PR；過時規則應刪除。\n\n【團隊試行】\n1. 先商定預算，選定單一 repo 與少數志願者。\n2. 保護預設分支：要求 PR 的最新 push 須經核准，且 Claude GitHub App 不在 bypass 名單。\n3. 由 Owner 啟用 Code Review，並以 Manual 模式啟用 PR Steward；以 `@claude steward` 觸發、`@claude stop` 停止。\n4. 建立 `mode: observe` 的 `.claude/approvals.yml`。合併此檔即為該 repo 啟用 Approvals，須先取得 Owner 同意。範例中的 `advisory: [claude/code_review]` 不可隨意移除，否則自動審查會停止。\n\n【轉為強制執行】\n1. 觀察一至兩週，比對 policy 判定與審查者的實際行為，優先處理「policy 會核准、但審查者要求修改」的案例。\n2. 為 auth、billing、CI 等路徑設定不含 `if` 或 override 的人工核准規則。\n3. 移除 `mode: observe` 並合併，約 5 分鐘後在開啟中的 PR 留言 `@claude approvals rerun`（可能再次產生 classifier 費用）。\n4. 請 repo 管理員將 Claude Approvals 設為必要檢查，並指定 Claude app 為來源；在此之前，無論檢查結果為何 PR 都可能被合併。\n\n既有的測試、掃描工具與人工審查者應全部保留。",
+      "url": "https://claude.dev/blog/the-work-after-you-open-a-pr/",
+      "author": "Addy Osmani",
+      "category": "Playbooks",
+      "diagram": "./assets/diagrams/the-work-after-you-open-a-pr.svg",
+      "translation_path": "./guides/the-work-after-you-open-a-pr.md"
+    },
+    {
+      "id": "claude-dev-chaos-loop-claude-docs-launch",
+      "source": "claude-dev-blog",
+      "date": "2026-11-17",
+      "title": "Using a \"chaos loop\" to harden the Claude Docs launch: 60 server errors across billions of requests",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Engineering",
+        "Claude Docs",
+        "Claude Code",
+        "Chaos loop",
+        "Sub-agents"
+      ],
+      "summary": "Anthropic 工程師 Vivek Nair 分享 Claude Docs 上線前的強化過程：讓 Claude 在 staging 環境連續約兩週執行「chaos loop」，反覆壓測、刻意破壞元件、讀取遙測並修正問題，把原本僅供內部數千人使用的單節點概念驗證推進到可承受正式上線的規模。Claude Docs 於 2026 年 9 月 16 日發佈，至 9 月 22 日已建立超過 460 萬份文件，20 億次請求中僅出現 60 次 server errors，且從未 rollback。文章歸納兩項關鍵：以上線規模持續進行混沌測試，以及讓系統的遙測與技術選型對 Claude 而言「可讀、可追溯」。",
+      "mechanism": "【迴圈流程】一個持續執行的 Claude Code session 擔任協調者，將多數工作交給 sub-agents（最忙的一週通常約 11 個同時執行，峰值 30 個）。每輪由測試 harness 將某項功能推至飽和，Claude 透過 Datadog MCP 讀取遙測，提出選項與建議；容易復原的變更由 Claude 直接撰寫、部署到 staging 並重測，難以復原的變更（如資料庫 schema、key layout、文件儲存與 materialize 方式）則須停下來由人核准。\n\n【測試情境】staging 叢集比照正式環境，每日產生超過 100 萬份合成文件；情境包括單日新建 1,000 萬份文件、22,000 條即時連線同時重連、數百人同看一份熱門文件、伺服器在載入文件途中被終止，以及資料庫停滯。\n\n【兩項不變條件】文件必須幾乎即時開啟（含歷史很長的文件）；伺服器一旦確認編輯，測試就必須證明該編輯仍存在。\n\n【診斷案例】一份大型文件原本占用約 3 GB 記憶體。Claude 起初想縮小快取，但下一輪測試顯示記憶體其實位於某個相依套件的另一個快取，因此放棄該修改；後續細部分析發現每次按鍵都會把文件複製到多個資料結構，改為 copy-on-write 後，約三天內峰值降至約 180 MB，上線所需的 memory-optimized pods 估計值也從 500 多個降至約 50 個。\n\n【技術選型】服務以 Rust 撰寫，避免 garbage collection 干擾記憶體與延遲訊號；相依套件降到最少，必要者以 vendoring 納入程式碼以便閱讀與量測。作者說明並未與 Go 做對照評比，這屬於自身經驗。\n\n【上線結果】9 月共更新正式環境 629 次，無 rollback；預演的 10 種情境有 7 種在正式環境實際發生，多半只需切換 runtime flag 即可因應。\n\n【成本與限制】從 8 月底到上線日，依 Claude Fable 5.2 的 API 定價（2026 年 11 月）計算約耗用 125,000 美元推論費用，作者認為以現有經驗約可減半。實際使用的是能力大致相當於 Claude Fable 5.2 的內部研究模型；作者指出較舊的模型在迭代 10 至 20 輪後容易出現 goal drift。",
+      "plans": "原文未標示適用方案。本文為工程實務分享，並非方案功能公告，適合使用 Claude Code、具備 staging 環境與可觀測性服務的工程、SRE 及平台團隊參考。文中成本以 API 定價估算；Claude Docs 本身的方案供應範圍，原文亦未說明。",
+      "setup": "本文為方法論，無需啟用任何功能或進行遷移。作者建議的起點是一名工程師搭配 Claude Code、staging 環境與可觀測性服務：\n\n1. 讓 Claude 存取遙測資料，多數可觀測性服務商已提供 MCP server。\n2. 請 Claude 撰寫負載腳本，對 staging 施加真實流量 10 倍的負載並刻意製造故障，例如終止執行個體、讓資料庫停滯、在流量尖峰中部署，再讓 Claude 持續修正。\n3. 選擇技術堆疊時，優先採用 Claude 最容易量測的方案。\n4. 開始前寫下最重要的技術不變條件並提供給 Claude。\n5. 遇到難以復原的變更，要求 Claude 停下來提出數個選項與明確建議，由人決定。\n\n成本參考：以數個中型 Kubernetes 節點加一個 Postgres 執行個體的小型團隊架構而言，作者粗估兩週約需 3,000 至 10,000 美元，但並未實際執行驗證。若 sub-agents 消耗 token 過快，改用單一 agent 應該也能有不錯的效果。",
+      "url": "https://claude.dev/blog/chaos-loop-claude-docs-launch/",
+      "author": "Vivek Nair",
+      "category": "Engineering",
+      "diagram": "./assets/diagrams/chaos-loop-claude-docs-launch.svg",
+      "translation_path": "./guides/chaos-loop-claude-docs-launch.md"
+    },
+    {
+      "id": "claude-dev-how-the-claude-code-team-thinks-about-verification",
+      "source": "claude-dev-blog",
+      "date": "2026-11-16",
+      "title": "How the Claude Code team thinks about verification",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Engineering",
+        "Claude Code",
+        "Verification",
+        "E2E tests",
+        "Code Review"
+      ],
+      "summary": "Claude Code 團隊約 90% 的程式碼由 Claude 撰寫並審查，本文由 Addy Osmani 說明團隊如何讓 agent 以證據驗證自己的成果，使開發者不必逐一人工檢查，進而能平行執行數十到數百個 Claude。文章主張優先投資 E2E、property 與 differential 三類測試，並公開團隊維持驗證機制可信度的做法，包括變更不得修改評判自己的檢查、新 gate 先以 observe 模式上線，以及把漏抓的問題轉成規則。",
+      "mechanism": "【三類值得投資的測試】\n• E2E tests：若只能選一種就選它。它模擬真實使用者流程，難以矇混過關，並能以截圖與步驟軌跡指出哪一步失敗。可用 skill 搭配 CDP、模擬器或 API harness 啟動、操作並檢查應用程式。\n• Property tests：先寫下「不可能被打破」的敘述，再由 fast-check（JS/TS）、Hypothesis（Python）、proptest（Rust）等工具產生數千組輸入嘗試推翻。常見性質有 round-trip encoding、invariants、idempotency 與 equivalence。\n• Differential tests：適合大規模遷移，以相同輸入同時執行新舊系統並比對結果。輸入宜採隨機產生或正式流量取樣，並需正規化空白等無關差異，以及維護已核准的差異清單。\n• 應避免的問題：flaky 測試會讓 agent 習慣重跑而非修正程式；測試過慢則會降低執行頻率，使問題難以定位。\n\n【Claude Code 團隊的做法】\n• 實際執行變更：端對端執行應用程式比測試本身更重要。\n• 人工介入時機：Claude 會嘗試修正失敗的檢查，三輪後仍失敗就停止並交由人員處理。\n• 檢查由 code owner 撰寫：檢查要求審查者介入時，應說明原因。\n• 依 diff 觸發：可靠性檢查清單共 39 項，Claude 只檢查觸發條件相符的項目，通常為 3 到 10 項。\n• 單一 reviewer、多輪累積：優先調校主要 reviewer，而非再疊加更昂貴的 reviewer；每輪沿用先前的脈絡與失敗紀錄。\n• 檢查不可被變更本身修改：Code Review 只從 base 或預設分支讀取 REVIEW.md，不採用 pull request 內的版本；針對過期 commit 的通過結果不具意義。\n• Commit gate：每個 commit 都標記驗證方式（包含「none」）。若 session 中沒有 /code-review 或 /verify，gate 可阻擋 commit，並提供 off、observe、enforce 三種模式。commit 訊息可說明未驗證的原因；同一 session 被阻擋兩次後，下一次會放行，以免 Claude 卡住。\n\n【評估與規則維護】\n• 追蹤合併後遭 revert、合併前遭維護者拒絕，以及規模相近且維持穩定的變更。\n• Code Review 團隊以過往事故與 revert 建立評估集，將調校集與固定測試集分開，並分別衡量原始發現、驗證後與最終審查的 recall。\n• 審查結果會標記為 Important、Nit 或 Pre-existing。\n• 候選規則須至少出現在兩個 PR 且能從 diff 辨識，再由三個 agent 嘗試推翻，最後經人工在 PR 中核准。\n• 另一種方法是以三個 bug finder 重播與已知事故相關的 PR，至少兩個找到才視為可偵測；若在小型 diff 中漏抓，就值得寫成 REVIEW.md 規則。\n• 遇到 flaky 測試，Claude 不得略過、加入 sleep 或重試到通過；找不到根本原因時，會刪除測試並記錄理由。",
+      "plans": "原文未標示適用方案或帳號類型。本文屬 claude.dev 的工程實務文章，並非產品發佈；依內容推斷，主要對象為使用 Claude Code 的開發者、code owner 與工程團隊。測試策略本身不限方案，但文中提及的 Code Review、Claude Chrome extension 等功能，可用性請以各自的官方文件為準。",
+      "setup": "本文為實務指南，無須啟用或遷移。可依下列步驟導入：\n1. 建立名為 verify 的 skill，寫明如何啟動模擬器或執行應用程式，放在 repo 的 .claude/skills/ 資料夾，並盡量靠近相關程式碼；可視需要建立多個，再請 Claude 反覆改進與壓力測試，確保快速可靠。\n2. 依平台提供執行工具：Web 使用 Claude Chrome extension，行動裝置使用 iOS 或 Android MCP，桌面應用程式使用 computer use，後端則在本機執行服務。\n3. 開啟 pull request 前，先讓 Claude 執行測試、build 與 linter；可用 hook 在 Claude 完成時自動執行測試，或以 /goal 設定「測試套件通過」為目標。\n4. 在 REVIEW.md 寫明 reviewer 應注意的事項，並將把關規則放在變更無法修改的分支。\n5. 若自行建置 commit gate，先以 observe 模式記錄原本會被阻擋的項目，檢視誤判後再切換至 enforce。文中的 gate 是團隊在自家 repo 建立的機制，原文未提供現成的啟用設定。\n6. 將反覆發生的失敗轉成 hook 或 CLAUDE.md 規則，並定期清理測試套件、驗證步驟與 .md 檔案。",
+      "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+      "author": "Addy Osmani",
+      "category": "Engineering",
+      "diagram": "./assets/diagrams/how-the-claude-code-team-thinks-about-verification.svg",
+      "translation_path": "./guides/how-the-claude-code-team-thinks-about-verification.md"
     }
   ]
 }

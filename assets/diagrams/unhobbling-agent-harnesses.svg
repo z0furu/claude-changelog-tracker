@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#545049"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="24" y="20" width="6" height="48" rx="3" fill="#C96442"/>
+  <text x="42" y="42" font-size="24" font-weight="700" fill="#1B1917">鬆綁 agent harness：別讓舊結構拖累 Claude</text>
+  <text x="42" y="65" font-size="13" fill="#545049">為舊模型加的結構，可能過度約束新模型｜三大類反模式與改法</text>
+  <circle cx="752" cy="60" r="5" fill="#C96442"/>
+  <text x="763" y="65" font-size="12" fill="#545049">反模式與影響</text>
+  <circle cx="862" cy="60" r="5" fill="#0F6B58"/>
+  <text x="873" y="65" font-size="12" fill="#545049">建議做法</text>
+
+  <!-- 卡片一 -->
+  <g transform="translate(24 84)">
+    <rect width="296" height="288" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <rect x="10" y="10" width="276" height="32" rx="8" fill="#FAEAE2"/>
+    <text x="22" y="32" font-size="15" font-weight="700" fill="#C96442">1　修補已不存在的缺口</text>
+
+    <text x="16" y="69" font-size="15" font-weight="700" fill="#1B1917">驗證儀式</text>
+    <text x="280" y="71" font-size="20" font-weight="700" fill="#C96442" text-anchor="end">+23%</text>
+    <text x="16" y="89" font-size="12" fill="#545049">退款後強制重查訂單</text>
+    <text x="280" y="89" font-size="11" fill="#545049" text-anchor="end">每張 ticket 成本</text>
+    <text x="16" y="110" font-size="13" font-weight="600" fill="#0F6B58">→ 依完成條件檢查成品</text>
+    <line x1="16" y1="124" x2="280" y2="124" stroke="#E6DFD3"/>
+
+    <text x="16" y="147" font-size="15" font-weight="700" fill="#1B1917">多餘審查</text>
+    <text x="280" y="149" font-size="20" font-weight="700" fill="#C96442" text-anchor="end">+89%</text>
+    <text x="16" y="167" font-size="12" fill="#545049">每次 tool call 都審</text>
+    <text x="280" y="167" font-size="11" fill="#545049" text-anchor="end">每張 ticket 成本</text>
+    <text x="16" y="188" font-size="13" font-weight="600" fill="#0F6B58">→ 完工後單次檢查</text>
+    <line x1="16" y1="202" x2="280" y2="202" stroke="#E6DFD3"/>
+
+    <text x="16" y="225" font-size="15" font-weight="700" fill="#1B1917">推理鷹架</text>
+    <text x="280" y="226" font-size="17" font-weight="700" fill="#C96442" text-anchor="end">可能被拒</text>
+    <text x="16" y="245" font-size="12" fill="#545049">要求寫出推理過程</text>
+    <text x="280" y="245" font-size="11" fill="#545049" text-anchor="end">Opus 5.5 請求</text>
+    <text x="16" y="266" font-size="13" font-weight="600" fill="#0F6B58">→ 用 interleaved thinking</text>
+  </g>
+
+  <!-- 卡片二 -->
+  <g transform="translate(332 84)">
+    <rect width="296" height="288" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <rect x="10" y="10" width="276" height="32" rx="8" fill="#EEF2FF"/>
+    <text x="22" y="32" font-size="15" font-weight="700" fill="#3730A3">2　規定 Claude 如何解題</text>
+
+    <text x="16" y="69" font-size="15" font-weight="700" fill="#1B1917">固定流程</text>
+    <text x="280" y="70" font-size="18" font-weight="700" fill="#0F6B58" text-anchor="end">刪逾 80%</text>
+    <text x="16" y="89" font-size="12" fill="#545049">規則寫死，限制判斷</text>
+    <text x="280" y="89" font-size="11" fill="#545049" text-anchor="end">system prompt 無退步</text>
+    <text x="16" y="110" font-size="13" font-weight="600" fill="#0F6B58">→ 給目標、理由、完成條件</text>
+    <line x1="16" y1="124" x2="280" y2="124" stroke="#E6DFD3"/>
+
+    <text x="16" y="147" font-size="15" font-weight="700" fill="#1B1917">狹窄工具</text>
+    <text x="280" y="149" font-size="20" font-weight="700" fill="#0F6B58" text-anchor="end">僅 1/3</text>
+    <text x="16" y="167" font-size="12" fill="#545049">單一用途變能力上限</text>
+    <text x="280" y="167" font-size="11" fill="#545049" text-anchor="end">證明案例 tokens</text>
+    <text x="16" y="188" font-size="13" font-weight="600" fill="#0F6B58">→ 優先給 shell、SQL</text>
+    <line x1="16" y1="202" x2="280" y2="202" stroke="#E6DFD3"/>
+
+    <text x="16" y="225" font-size="15" font-weight="700" fill="#1B1917">強制委派</text>
+    <text x="280" y="227" font-size="20" font-weight="700" fill="#C96442" text-anchor="end">+55%</text>
+    <text x="16" y="245" font-size="12" fill="#545049">查證必交 specialist</text>
+    <text x="280" y="245" font-size="11" fill="#545049" text-anchor="end">成本，相較自選</text>
+    <text x="16" y="266" font-size="13" font-weight="600" fill="#0F6B58">→ 說明何時值得委派</text>
+  </g>
+
+  <!-- 卡片三 -->
+  <g transform="translate(640 84)">
+    <rect width="296" height="288" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <rect x="10" y="10" width="276" height="32" rx="8" fill="#E6F6F1"/>
+    <text x="22" y="32" font-size="15" font-weight="700" fill="#0F6B58">3　隱藏或扭曲資源訊號</text>
+
+    <text x="16" y="69" font-size="15" font-weight="700" fill="#1B1917">token 預算過小</text>
+    <text x="280" y="71" font-size="20" font-weight="700" fill="#C96442" text-anchor="end">41%</text>
+    <text x="16" y="89" font-size="12" fill="#545049">12 張只給 6,000 tokens</text>
+    <text x="280" y="89" font-size="11" fill="#545049" text-anchor="end">末五張解決率</text>
+    <text x="16" y="110" font-size="13" font-weight="600" fill="#0F6B58">→ 給 40,000 時達 100%</text>
+    <line x1="16" y1="124" x2="280" y2="124" stroke="#E6DFD3"/>
+
+    <text x="16" y="147" font-size="15" font-weight="700" fill="#1B1917">缺乏時間感</text>
+    <text x="280" y="148" font-size="17" font-weight="700" fill="#C96442" text-anchor="end">未顯示</text>
+    <text x="16" y="167" font-size="12" fill="#545049">難以安排進度與平行</text>
+    <text x="280" y="167" font-size="11" fill="#545049" text-anchor="end">已用時間</text>
+    <text x="16" y="188" font-size="13" font-weight="600" fill="#0F6B58">→ 顯示真實時間與限制</text>
+    <line x1="16" y1="202" x2="280" y2="202" stroke="#E6DFD3"/>
+
+    <text x="16" y="225" font-size="15" font-weight="700" fill="#1B1917">濫用強調語</text>
+    <text x="280" y="227" font-size="20" font-weight="700" fill="#C96442" text-anchor="end">+11%</text>
+    <text x="16" y="245" font-size="12" fill="#545049">如 be extra careful</text>
+    <text x="280" y="245" font-size="11" fill="#545049" text-anchor="end">成本</text>
+    <text x="16" y="266" font-size="13" font-weight="600" fill="#0F6B58">→ 用 effort 參數控制</text>
+  </g>
+
+  <!-- 稽核流程 -->
+  <rect x="24" y="384" width="912" height="86" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+
+  <rect x="40" y="395" width="120" height="64" rx="8" fill="#FAEAE2"/>
+  <text x="100" y="423" font-size="14" font-weight="700" fill="#C96442" text-anchor="middle">① 先跑 evals</text>
+  <text x="100" y="444" font-size="12" fill="#545049" text-anchor="middle">記錄分數與成本</text>
+  <line x1="163" y1="427" x2="181" y2="427" stroke="#545049" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="184" y="395" width="380" height="64" rx="8" fill="#EEF2FF"/>
+  <g font-size="12" font-weight="600" fill="#3730A3" font-family="Menlo, Consolas, monospace">
+    <text x="224" y="413">/doctor prompt-audit</text>
+    <text x="224" y="432">/claude-api prompt-audit</text>
+    <text x="224" y="451">/claude-api harness-audit</text>
+  </g>
+  <text x="198" y="432" font-size="14" font-weight="700" fill="#3730A3">②</text>
+  <g font-size="12" fill="#545049">
+    <text x="420" y="413">CLAUDE.md、skills</text>
+    <text x="420" y="432">自建 prompts、工具</text>
+    <text x="420" y="451">harness 程式碼</text>
+  </g>
+  <line x1="567" y1="427" x2="585" y2="427" stroke="#545049" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="588" y="395" width="124" height="64" rx="8" fill="#FAEAE2"/>
+  <text x="650" y="423" font-size="14" font-weight="700" fill="#C96442" text-anchor="middle">③ 套用後重跑</text>
+  <text x="650" y="444" font-size="12" fill="#545049" text-anchor="middle">比較分數與成本</text>
+  <line x1="715" y1="427" x2="733" y2="427" stroke="#545049" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="736" y="395" width="184" height="64" rx="8" fill="#E6F6F1"/>
+  <text x="828" y="414" font-size="14" font-weight="700" fill="#0F6B58" text-anchor="middle">平均成本 −23%</text>
+  <text x="828" y="433" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="middle">準確率 99.1 → 99.9%</text>
+  <text x="828" y="451" font-size="11" fill="#545049" text-anchor="middle">官方植入測試，僅供示意</text>
+
+  <!-- 核心總結 -->
+  <rect x="24" y="482" width="912" height="42" rx="12" fill="#C96442"/>
+  <text x="480" y="509" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">模型變強，就重新稽核 harness：移除過時結構，保留必要邊界與真實訊號</text>
+</svg>

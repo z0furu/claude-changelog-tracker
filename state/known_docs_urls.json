@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T23:45:37+08:00",
+  "updated_at": "2026-12-16T08:03:54+08:00",
   "llms_txt_url": "https://code.claude.com/docs/llms.txt",
   "urls": [
     "https://code.claude.com/docs/_llms/de.txt",
@@ -110,6 +110,9 @@
     "https://code.claude.com/docs/en/desktop-linux",
     "https://code.claude.com/docs/en/desktop-quickstart",
     "https://code.claude.com/docs/en/desktop-scheduled-tasks",
+    "https://code.claude.com/docs/en/desktop-ssh",
+    "https://code.claude.com/docs/en/desktop-ssh-admin",
+    "https://code.claude.com/docs/en/desktop-ssh-troubleshooting",
     "https://code.claude.com/docs/en/desktop-wsl",
     "https://code.claude.com/docs/en/devcontainer",
     "https://code.claude.com/docs/en/env-vars",

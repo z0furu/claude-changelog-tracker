@@ -8,6 +8,7 @@ on:
       - "index.html"
       - "data.json"
       - "assets/**"
+      - "guides/**"
       - ".github/workflows/daily-sync.yml"
   workflow_dispatch:
     inputs:
@@ -66,16 +67,18 @@ jobs:
             python scripts/sync_changelog.py --backend anthropic-api
           fi
 
-      - name: Commit and push updated data.json and docs state
+      - name: Commit and push updated data.json, state, and guides
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-          if [ -f state/known_docs_urls.json ]; then
-            git add state/known_docs_urls.json
-          fi
+          for p in state/known_docs_urls.json guides assets/diagrams; do
+            if [ -e "$p" ]; then
+              git add "$p"
+            fi
+          done
           if git diff --cached --quiet; then
-            echo "No changes to data.json or state/known_docs_urls.json."
+            echo "No changes to data.json, state, or guides."
           else
             git commit -m "chore(data): sync Claude changelog ($(TZ=Asia/Taipei date +%Y-%m-%d))"
             git push
@@ -97,6 +100,9 @@ jobs:
           cp index.html data.json _site/
           if [ -d assets ]; then
             cp -R assets _site/assets
+          fi
+          if [ -d guides ]; then
+            cp -R guides _site/guides
           fi
 
       - name: Configure GitHub Pages

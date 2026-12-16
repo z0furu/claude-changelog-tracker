@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#C96442"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#3730A3"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0F6B58"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="24" y="20" width="6" height="46" rx="3" fill="#C96442"/>
+  <text x="42" y="41" font-size="24" font-weight="700" fill="#1B1917">Chaos Loop：讓 Claude 連續兩週弄壞並修好服務</text>
+  <text x="42" y="64" font-size="13" fill="#545049">Claude Docs 上線前，在比照正式環境的 staging，每日產生逾 100 萬份合成文件</text>
+
+  <!-- 迴圈流程 -->
+  <rect x="24" y="80" width="588" height="280" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="44" y="107" font-size="16" font-weight="700" fill="#C96442">每一輪怎麼跑</text>
+
+  <rect x="44" y="122" width="160" height="76" rx="10" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="124" y="154" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">① 施壓與破壞</text>
+  <text x="124" y="178" font-size="12" fill="#545049" text-anchor="middle">harness 推至飽和</text>
+
+  <rect x="234" y="122" width="160" height="76" rx="10" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="314" y="154" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">② 讀取遙測</text>
+  <text x="314" y="178" font-size="12" fill="#545049" text-anchor="middle">透過 Datadog MCP</text>
+
+  <rect x="424" y="122" width="160" height="76" rx="10" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="504" y="154" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">③ 提選項與建議</text>
+  <text x="504" y="178" font-size="12" fill="#545049" text-anchor="middle">依復原難度分流</text>
+
+  <path d="M204 160 H232" fill="none" stroke="#C96442" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M394 160 H422" fill="none" stroke="#C96442" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="314" y="223" font-size="12" fill="#545049" text-anchor="middle">協調者＋約 11 個 sub-agents（峰值 30）</text>
+
+  <path d="M504 198 V236" fill="none" stroke="#0F6B58" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <path d="M584 160 H598 V320 H586" fill="none" stroke="#3730A3" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <rect x="424" y="238" width="160" height="48" rx="10" fill="#E6F6F1" stroke="#0F6B58"/>
+  <text x="504" y="258" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="middle">④ 容易復原</text>
+  <text x="504" y="277" font-size="12" fill="#1B1917" text-anchor="middle">Claude 直接修改</text>
+
+  <rect x="424" y="296" width="160" height="48" rx="10" fill="#EEF2FF" stroke="#3730A3"/>
+  <text x="504" y="316" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">④ 難以復原</text>
+  <text x="504" y="335" font-size="12" fill="#1B1917" text-anchor="middle">停下來，由人核准</text>
+
+  <path d="M424 262 H396" fill="none" stroke="#0F6B58" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <path d="M424 320 H396" fill="none" stroke="#3730A3" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <rect x="234" y="238" width="160" height="106" rx="10" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="314" y="284" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">⑤ 部署並重測</text>
+  <text x="314" y="308" font-size="12" fill="#545049" text-anchor="middle">只部署到 staging</text>
+
+  <path d="M234 291 H206" fill="none" stroke="#C96442" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="44" y="238" width="160" height="106" rx="10" fill="#FFFFFF" stroke="#C96442" stroke-width="2"/>
+  <text x="124" y="268" font-size="15" font-weight="700" fill="#C96442" text-anchor="middle">⑥ 守住不變條件</text>
+  <text x="124" y="296" font-size="12" fill="#1B1917" text-anchor="middle">文件幾乎即時開啟</text>
+  <text x="124" y="320" font-size="12" fill="#1B1917" text-anchor="middle">已確認的編輯仍在</text>
+
+  <path d="M124 238 V200" fill="none" stroke="#C96442" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 上線結果 -->
+  <rect x="628" y="80" width="308" height="280" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="646" y="107" font-size="16" font-weight="700" fill="#0F6B58">上線結果</text>
+
+  <rect x="646" y="122" width="131" height="106" rx="10" fill="#E6F6F1"/>
+  <text x="711.5" y="162" font-size="28" font-weight="700" fill="#0F6B58" text-anchor="middle">60 次</text>
+  <text x="711.5" y="188" font-size="12" fill="#1B1917" text-anchor="middle">server errors</text>
+  <text x="711.5" y="208" font-size="12" fill="#545049" text-anchor="middle">20 億次請求中</text>
+
+  <rect x="787" y="122" width="131" height="106" rx="10" fill="#E6F6F1"/>
+  <text x="852.5" y="162" font-size="28" font-weight="700" fill="#0F6B58" text-anchor="middle">0 次</text>
+  <text x="852.5" y="188" font-size="12" fill="#1B1917" text-anchor="middle">rollback</text>
+  <text x="852.5" y="208" font-size="12" fill="#545049" text-anchor="middle">從未退版</text>
+
+  <rect x="646" y="238" width="131" height="106" rx="10" fill="#EEF2FF"/>
+  <text x="711.5" y="278" font-size="25" font-weight="700" fill="#3730A3" text-anchor="middle">460 萬+</text>
+  <text x="711.5" y="304" font-size="12" fill="#1B1917" text-anchor="middle">份文件</text>
+  <text x="711.5" y="324" font-size="12" fill="#545049" text-anchor="middle">9/16 至 9/22</text>
+
+  <rect x="787" y="238" width="131" height="106" rx="10" fill="#EEF2FF"/>
+  <text x="852.5" y="278" font-size="25" font-weight="700" fill="#3730A3" text-anchor="middle">7 / 10</text>
+  <text x="852.5" y="304" font-size="12" fill="#1B1917" text-anchor="middle">種預演情境</text>
+  <text x="852.5" y="324" font-size="12" fill="#545049" text-anchor="middle">後來真的發生</text>
+
+  <!-- 測試情境 -->
+  <rect x="24" y="372" width="293" height="102" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="42" y="396" font-size="15" font-weight="700" fill="#C96442">刻意測試的極端情境</text>
+  <circle cx="46" cy="414" r="3" fill="#C96442"/>
+  <text x="57" y="419" font-size="13" fill="#1B1917">單日新建 1,000 萬份文件</text>
+  <circle cx="46" cy="435" r="3" fill="#C96442"/>
+  <text x="57" y="440" font-size="13" fill="#1B1917">22,000 條連線同時重連</text>
+  <circle cx="46" cy="456" r="3" fill="#C96442"/>
+  <text x="57" y="461" font-size="13" fill="#1B1917">終止伺服器、資料庫停滯</text>
+
+  <!-- 診斷案例 -->
+  <rect x="333" y="372" width="294" height="102" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="351" y="396" font-size="15" font-weight="700" fill="#3730A3">案例：大型文件記憶體</text>
+  <text x="351" y="422" font-size="19" font-weight="700" fill="#545049">約 3 GB</text>
+  <path d="M432 415 H462" fill="none" stroke="#3730A3" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="474" y="422" font-size="19" font-weight="700" fill="#0F6B58">約 180 MB</text>
+  <text x="351" y="443" font-size="12" fill="#1B1917">原因：每次按鍵都複製文件</text>
+  <text x="351" y="462" font-size="12" fill="#1B1917">修正：改用 copy-on-write</text>
+
+  <!-- 可讀性 -->
+  <rect x="643" y="372" width="293" height="102" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="661" y="396" font-size="15" font-weight="700" fill="#0F6B58">讓系統對 Claude 可讀</text>
+  <circle cx="665" cy="414" r="3" fill="#0F6B58"/>
+  <text x="676" y="419" font-size="13" fill="#1B1917">用 MCP 開放遙測資料</text>
+  <circle cx="665" cy="435" r="3" fill="#0F6B58"/>
+  <text x="676" y="440" font-size="13" fill="#1B1917">選 Rust，避開 GC 干擾</text>
+  <circle cx="665" cy="456" r="3" fill="#0F6B58"/>
+  <text x="676" y="461" font-size="13" fill="#1B1917">相依套件降到最少</text>
+
+  <!-- 總結橫幅 -->
+  <rect x="24" y="486" width="912" height="38" rx="10" fill="#C96442"/>
+  <text x="480" y="511" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">先寫下不變條件，讓 Claude 持續破壞、量測、修正；難以復原的決定交給人</text>
+</svg>

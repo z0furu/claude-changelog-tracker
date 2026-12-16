@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#545049"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0F6B58"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="24" y="20" width="6" height="50" rx="3" fill="#C96442"/>
+  <text x="42" y="42" font-size="24" font-weight="700" fill="#1B1917">PR 每 45 天翻倍，程式碼審查如何跟上？</text>
+  <text x="42" y="66" font-size="13" fill="#545049">Anthropic 的做法：用政策與風險分類，決定哪些變更需要人工審查</text>
+
+  <!-- 步驟 1 -->
+  <rect x="24" y="92" width="148" height="112" rx="10" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <circle cx="50" cy="118" r="10" fill="#C96442"/>
+  <text x="50" y="122" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="66" y="123" font-size="15" font-weight="700" fill="#1B1917">變更提交</text>
+  <text x="40" y="150" font-size="13" fill="#545049">PR 量快速翻倍</text>
+  <text x="40" y="170" font-size="13" fill="#545049">若每筆都靠人看</text>
+  <text x="40" y="190" font-size="13" fill="#545049">人力就成為瓶頸</text>
+
+  <!-- 步驟 2 -->
+  <rect x="200" y="92" width="148" height="112" rx="10" fill="#FAEAE2" stroke="#C96442" stroke-width="1.5"/>
+  <circle cx="226" cy="118" r="10" fill="#C96442"/>
+  <text x="226" y="122" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="242" y="123" font-size="15" font-weight="700" fill="#1B1917">核准政策</text>
+  <text x="216" y="150" font-size="13" font-weight="700" fill="#C96442">Claude Approvals</text>
+  <text x="216" y="170" font-size="13" fill="#545049">確定性系統</text>
+  <text x="216" y="190" font-size="13" fill="#545049">決定由誰核准</text>
+
+  <!-- 步驟 3 -->
+  <rect x="376" y="92" width="148" height="112" rx="10" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.5"/>
+  <circle cx="402" cy="118" r="10" fill="#3730A3"/>
+  <text x="402" y="122" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="418" y="123" font-size="15" font-weight="700" fill="#1B1917">自動檢查</text>
+  <text x="392" y="150" font-size="13" font-weight="700" fill="#3730A3">Code Review</text>
+  <text x="392" y="170" font-size="13" fill="#545049">與安全掃描</text>
+  <text x="392" y="190" font-size="12" fill="#545049">eval 事故抓近 80%</text>
+
+  <!-- 步驟 4 -->
+  <rect x="552" y="92" width="148" height="112" rx="10" fill="#E6F6F1" stroke="#0F6B58" stroke-width="1.5"/>
+  <circle cx="578" cy="118" r="10" fill="#0F6B58"/>
+  <text x="578" y="122" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="594" y="123" font-size="15" font-weight="700" fill="#1B1917">風險分類器</text>
+  <text x="568" y="150" font-size="13" fill="#545049">由模型判斷是否</text>
+  <text x="568" y="170" font-size="13" fill="#545049">需要額外人工</text>
+  <text x="568" y="190" font-size="13" fill="#545049">以歷史資料驗證</text>
+
+  <!-- 步驟箭頭 -->
+  <g stroke="#545049" stroke-width="1.8" fill="none">
+    <path d="M175 148 H197" marker-end="url(#arrow)"/>
+    <path d="M351 148 H373" marker-end="url(#arrow)"/>
+    <path d="M527 148 H549" marker-end="url(#arrow)"/>
+    <path d="M626 204 V220 H130"/>
+    <path d="M130 220 V238" marker-end="url(#arrow)"/>
+    <path d="M362 220 V238" marker-end="url(#arrow)"/>
+    <path d="M594 220 V238" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- 分流：低風險 -->
+  <rect x="24" y="240" width="212" height="116" rx="10" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="24" y="252" width="5" height="92" rx="2.5" fill="#0F6B58"/>
+  <text x="44" y="265" font-size="14" font-weight="700" fill="#0F6B58">低風險變更</text>
+  <text x="44" y="295" font-size="22" font-weight="700" fill="#1B1917">0～1 人把關</text>
+  <text x="44" y="319" font-size="13" fill="#545049">訊號全綠後只需一人</text>
+  <text x="44" y="340" font-size="13" fill="#545049">政策允許時可零人工</text>
+
+  <!-- 分流：較高風險 -->
+  <rect x="256" y="240" width="212" height="116" rx="10" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="256" y="252" width="5" height="92" rx="2.5" fill="#C96442"/>
+  <text x="276" y="265" font-size="14" font-weight="700" fill="#C96442">較高風險變更</text>
+  <text x="276" y="295" font-size="22" font-weight="700" fill="#1B1917">較嚴格審查</text>
+  <text x="276" y="319" font-size="13" fill="#545049">帳務、使用者資料</text>
+  <text x="276" y="340" font-size="13" fill="#545049">安全、登入、憑證</text>
+
+  <!-- 分流：合規 -->
+  <rect x="488" y="240" width="212" height="116" rx="10" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="488" y="252" width="5" height="92" rx="2.5" fill="#3730A3"/>
+  <text x="508" y="265" font-size="14" font-weight="700" fill="#3730A3">部分合規路徑</text>
+  <text x="508" y="295" font-size="22" font-weight="700" fill="#1B1917">一律需人工</text>
+  <text x="508" y="319" font-size="13" fill="#545049">即使訊號全綠</text>
+  <text x="508" y="340" font-size="13" fill="#545049">也不開放零人工核准</text>
+
+  <!-- 匯流到合併 -->
+  <g stroke="#545049" stroke-width="1.8" fill="none">
+    <path d="M594 356 V369 H130"/>
+    <path d="M362 356 V369"/>
+    <path d="M130 356 V384" marker-end="url(#arrow)"/>
+    <path d="M317 422 H339" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- PR Steward -->
+  <rect x="24" y="386" width="290" height="72" rx="10" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="40" y="408" font-size="14" font-weight="700" fill="#1B1917">核准到合併：PR Steward</text>
+  <text x="40" y="428" font-size="12" fill="#545049">處理合併衝突與測試失敗</text>
+  <text x="40" y="445" font-size="12" fill="#545049">設計上不會自行核准或合併</text>
+
+  <!-- Outer loop -->
+  <rect x="342" y="386" width="358" height="72" rx="10" fill="#E6F6F1" stroke="#0F6B58" stroke-width="1.5"/>
+  <text x="358" y="408" font-size="14" font-weight="700" fill="#0F6B58">每日 Outer loop：用結果把關</text>
+  <text x="358" y="428" font-size="12" fill="#545049">檢視可靠性、事故、bug 與 revert</text>
+  <text x="358" y="445" font-size="12" fill="#545049">比對 eval 基準，回頭更新分類器</text>
+
+  <!-- 回饋箭頭 -->
+  <path d="M700 422 H713 V148 H703" fill="none" stroke="#0F6B58" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowGreen)"/>
+
+  <!-- 成效 -->
+  <rect x="728" y="92" width="208" height="366" rx="10" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="744" y="117" font-size="15" font-weight="700" fill="#1B1917">實際成效（2026 年）</text>
+
+  <text x="744" y="142" font-size="12" fill="#545049">每千筆合併的 revert 數</text>
+  <text x="744" y="169" font-size="22" font-weight="700" fill="#C96442">4.9 → 1.6</text>
+  <text x="744" y="188" font-size="11" fill="#545049">6 月到 10 月，未計 fix-forward</text>
+  <line x1="744" y1="200" x2="920" y2="200" stroke="#E6DFD3"/>
+
+  <text x="744" y="220" font-size="12" fill="#545049">同期合併的變更量</text>
+  <text x="744" y="248" font-size="22" font-weight="700" fill="#3730A3">超過 7 倍</text>
+  <line x1="744" y1="262" x2="920" y2="262" stroke="#E6DFD3"/>
+
+  <text x="744" y="282" font-size="12" fill="#545049">11 月初，一人或更少經手</text>
+  <text x="744" y="310" font-size="22" font-weight="700" fill="#0F6B58">96% 的變更</text>
+  <text x="744" y="329" font-size="11" fill="#545049">約三分之一完全無人工審查</text>
+  <line x1="744" y1="342" x2="920" y2="342" stroke="#E6DFD3"/>
+
+  <text x="744" y="362" font-size="12" fill="#545049">網頁版 push 到上線中位數</text>
+  <text x="744" y="390" font-size="22" font-weight="700" fill="#C96442">21 → 8 小時</text>
+  <text x="744" y="411" font-size="11" fill="#545049">約三個月內達成</text>
+  <text x="744" y="428" font-size="11" fill="#545049">也包含持續部署等其他改善</text>
+
+  <!-- 底部總結 -->
+  <rect x="24" y="474" width="912" height="48" rx="10" fill="#C96442"/>
+  <text x="480" y="504" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話核心：把人力留給真正有風險的變更，並每天用真實結果校準</text>
+</svg>
