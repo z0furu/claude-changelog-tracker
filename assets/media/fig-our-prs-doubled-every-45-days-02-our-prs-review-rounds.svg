@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="art-diagram-wide" aria-hidden="true" focusable="false" id="our-prs-review-rounds" width="683" height="374" viewBox="-16 -16 683 374" xmlns="http://www.w3.org/2000/svg">
+<style><![CDATA[
+:root, svg {
+  --bg: #faf9f5;
+  --bg-raised: #f1efe8;
+  --bg-panel: #ece9e0;
+  --ink: #141413;
+  --ink-2: #4c4b45;
+  --ink-3: #7b7a72;
+  --ink-4: #a8a69d;
+  --accent: #c15f3c;
+  --accent-deep: #a94e2f;
+  --paper: #141413;
+  --paper-2: #2a2927;
+  --line: #14141338;
+  --line-soft: #1414131c;
+  --panel: #f2f0ea;
+  --panel-2: #edeae2;
+  --fig-focal: #c15f3c;
+  --fig-mark: 1px;
+  --fig-num-variant: tabular-nums;
+  --viz-muted: #65645e;
+  --viz-wash: #f1efe8;
+  --viz-wash-2: #ece9e0;
+  --viz-b0: #788c5d;
+  --viz-b1: #b57da8;
+  --viz-b2: #955488;
+  --viz-b3: #763269;
+  --viz-b4: #501a47;
+  --viz-b5: #728eb7;
+  --viz-b6: #4f70a0;
+  --viz-b7: #31507e;
+  --viz-b8: #183053;
+  --viz-b9: #8e8c87;
+  --viz-m1: #3d3d3a;
+  --viz-g0: #b46d4f;
+  --viz-g1: #7a7973;
+  --viz-g2: #86847e;
+  --viz-g3: #9a9892;
+  --fig-series-1: #3d3d3a;
+  --fig-series-2: #65645e;
+  --fig-series-3: #8e8c87;
+  --fig-dash-1: none;
+  --fig-dash-2: 5 3;
+  --fig-dash-3: 1.5 3;
+  --fig-chart-ink: #65645e;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+.viz-t-ink { fill: var(--ink); }
+.viz-t-body { fill: var(--ink-2); }
+.viz-t-muted { fill: var(--fig-chart-ink); }
+.viz-num { font-variant-numeric: tabular-nums; }
+.viz-rule { stroke: var(--line); stroke-width: 1px; }
+.viz-grid { stroke: var(--line-soft); stroke-width: 1px; }
+.viz-sq.b0 { fill: var(--viz-b0); }
+.viz-sq.b1 { fill: var(--viz-b1); }
+.viz-sq.b2 { fill: var(--viz-b2); }
+.viz-sq.b3 { fill: var(--viz-b3); }
+.viz-sq.b4 { fill: var(--viz-b4); }
+.viz-sq.b5 { fill: var(--viz-b5); }
+.viz-sq.b6 { fill: var(--viz-b6); }
+.viz-sq.b7 { fill: var(--viz-b7); }
+.viz-sq.b8 { fill: var(--viz-b8); }
+.viz-sq.b9 { fill: var(--viz-b9); }
+.viz-sq.bx { fill: transparent; }
+.viz-hl { fill: none; stroke: var(--ink); stroke-width: 1px; }
+.viz-focus { fill: none; opacity: 0; }
+.m0 { --c: var(--fig-focal); }
+.m1 { --c: var(--fig-series-1); --dash: var(--fig-dash-1); }
+.m2 { --c: var(--fig-series-2); --dash: var(--fig-dash-2); }
+.m3 { --c: var(--fig-series-3); --dash: var(--fig-dash-3); }
+.ghost.m0 { --c: var(--viz-g0); }
+.ghost.m1 { --c: var(--viz-g1); }
+.ghost.m2 { --c: var(--viz-g2); }
+.ghost.m3 { --c: var(--viz-g3); }
+.viz-ring { fill: none; stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-dot { fill: var(--c); }
+.viz-bg, .viz-row { --under: var(--bg); }
+.viz-bg.band, .viz-row.band, .viz-bg.hot, .viz-row.hot { --under: var(--viz-wash); }
+.viz-bg.band.hot, .viz-row.band.hot { --under: var(--viz-wash-2); }
+.viz-bg { fill: var(--under); }
+.viz-mk line { stroke: var(--c); stroke-width: var(--fig-mark); stroke-dasharray: var(--dash, none); }
+.viz-mk .lo { fill: var(--under); stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-mk .hi { fill: var(--c); }
+.viz-halo { stroke: var(--under); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.viz-key-ring { fill: var(--bg); stroke: var(--viz-muted); stroke-width: var(--fig-mark); }
+.viz-key-dot { fill: var(--viz-muted); }
+]]></style>
+<rect x="-16" y="-16" width="683" height="374" fill="#faf9f5"/>
+<style>#our-prs-review-rounds text{font-family:'Anthropic Sans','Anthropic Sans Fallback','Anthropic Sans Fallback Roboto',system-ui,sans-serif}#our-prs-review-rounds .mono{font-family:'Anthropic Mono','Anthropic Mono Fallback',ui-monospace,'SF Mono',Menlo,monospace}#our-prs-review-rounds .tnum{font-variant-numeric:tabular-nums}</style>
+<path d="M0 9.5 L22 9.5" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--fig-focal)"/>
+<circle cx="11" cy="9.5" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<text x="30" y="14" font-size="13" style="fill:var(--ink-2)">95th percentile rounds</text>
+<path d="M200 9.5 L222 9.5" fill="none" stroke-width="1" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<circle cx="211" cy="9.5" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<text x="230" y="14" font-size="13" style="fill:var(--ink-2)">median time to land (hours, right)</text>
+<line x1="46" x2="593" y1="284.5" y2="284.5" stroke-width="1" style="stroke:var(--line)"/>
+<text x="40" y="288" text-anchor="end" font-size="12" class="tnum" style="fill:var(--viz-muted)">0</text>
+<text x="599" y="288" font-size="12" class="tnum" style="fill:var(--viz-muted)">0 h</text>
+<line x1="46" x2="593" y1="204" y2="204" stroke-width="1" style="stroke:var(--line-soft)"/>
+<text x="40" y="208" text-anchor="end" font-size="12" class="tnum" style="fill:var(--viz-muted)">6</text>
+<text x="599" y="208" font-size="12" class="tnum" style="fill:var(--viz-muted)">10 h</text>
+<line x1="46" x2="593" y1="124" y2="124" stroke-width="1" style="stroke:var(--line-soft)"/>
+<text x="40" y="128" text-anchor="end" font-size="12" class="tnum" style="fill:var(--viz-muted)">12</text>
+<text x="599" y="128" font-size="12" class="tnum" style="fill:var(--viz-muted)">20 h</text>
+<line x1="46" x2="593" y1="44" y2="44" stroke-width="1" style="stroke:var(--line-soft)"/>
+<text x="40" y="48" text-anchor="end" font-size="12" class="tnum" style="fill:var(--viz-muted)">18</text>
+<text x="599" y="48" font-size="12" class="tnum" style="fill:var(--viz-muted)">30 h</text>
+<text transform="translate(9 164) rotate(-90)" text-anchor="middle" font-size="13" style="fill:var(--viz-muted)">Review rounds, 95th percentile</text>
+<text transform="translate(637 164) rotate(90)" text-anchor="middle" font-size="13" style="fill:var(--viz-muted)">Median time to land, hours</text>
+<line x1="52" x2="52" y1="285" y2="289" stroke-width="1" style="stroke:var(--line)"/>
+<text x="52" y="305" text-anchor="middle" font-size="12" class="tnum" style="fill:var(--viz-muted)">Jul 6</text>
+<line x1="209.4" x2="209.4" y1="285" y2="289" stroke-width="1" style="stroke:var(--line)"/>
+<text x="209.4" y="305" text-anchor="middle" font-size="12" class="tnum" style="fill:var(--viz-muted)">Aug 10</text>
+<line x1="398.2" x2="398.2" y1="285" y2="289" stroke-width="1" style="stroke:var(--line)"/>
+<text x="398.2" y="305" text-anchor="middle" font-size="12" class="tnum" style="fill:var(--viz-muted)">Sep 21</text>
+<line x1="587" x2="587" y1="285" y2="289" stroke-width="1" style="stroke:var(--line)"/>
+<text x="587" y="305" text-anchor="middle" font-size="12" class="tnum" style="fill:var(--viz-muted)">Nov 2</text>
+<text x="319.5" y="334" text-anchor="middle" font-size="13" style="fill:var(--viz-muted)">Week starting, 2026</text>
+<g class="series">
+<path d="M52 186.6 L83.5 214.4 L114.9 196.2 L177.9 193.7 L209.4 178 L240.8 174.6 L272.3 214.3 L303.8 191.6 L335.2 215.6 L366.7 214.2 L398.2 227.8 L429.6 229.8 L461.1 241 L492.6 227.6 L524.1 229.9 L555.5 227.7 L587 238.2" fill="none" stroke-width="1" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<circle cx="52" cy="186.6" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="83.5" cy="214.4" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="114.9" cy="196.2" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="177.9" cy="193.7" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="209.4" cy="178" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="240.8" cy="174.6" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="272.3" cy="214.3" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="303.8" cy="191.6" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="335.2" cy="215.6" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="366.7" cy="214.2" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="398.2" cy="227.8" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="429.6" cy="229.8" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="461.1" cy="241" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="492.6" cy="227.6" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="524.1" cy="229.9" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="555.5" cy="227.7" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+<circle cx="587" cy="238.2" r="3.5" stroke-width="1" style="fill:var(--viz-m1);stroke:var(--bg)"/>
+</g>
+<g class="series">
+<path d="M52 137.3 L83.5 124 L114.9 97.3 L177.9 124 L209.4 97.3 L240.8 84 L272.3 70.7 L303.8 110.7 L335.2 137.3 L366.7 150.7 L398.2 177.3 L429.6 190.7 L461.1 204 L492.6 190.7 L524.1 177.3 L555.5 177.3 L587 190.7" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--fig-focal)"/>
+<circle cx="52" cy="137.3" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="83.5" cy="124" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="114.9" cy="97.3" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="177.9" cy="124" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="209.4" cy="97.3" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="240.8" cy="84" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="272.3" cy="70.7" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="303.8" cy="110.7" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="335.2" cy="137.3" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="366.7" cy="150.7" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="398.2" cy="177.3" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="429.6" cy="190.7" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="461.1" cy="204" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="492.6" cy="190.7" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="524.1" cy="177.3" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="555.5" cy="177.3" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+<circle cx="587" cy="190.7" r="3.5" stroke-width="1" style="fill:var(--fig-focal);stroke:var(--bg)"/>
+</g>
+
+</svg>

@@ -45,11 +45,15 @@ Code review 肩負兩項工作：
 
 一項典型的變更，從工程師的筆電（或 Slack 中的 Claude session）出發，會經過多層 code review。
 
+![一個 pull request 的各項檢查，由上到下。開 pull request 之前，先驗證工作成果。每個 pull request 上：必要的 CI、Claude code review 與安全性審查，全部自動化；接著是依風險而…](./assets/media/fig-solving-code-review-at-anthropic-01-code-review-life-of-a-change.svg)
+
 *圖：一個 pull request 的各項檢查，由上到下。開 pull request 之前，先驗證工作成果。每個 pull request 上：必要的 CI、Claude code review 與安全性審查，全部自動化；接著是依風險而定的核准，由人做決定。然後是 merge queue，合併後則有先供內部使用的 feature flag、漸進式發布，最後一步是監看、向前修復或回復。*
 
 *這條路徑大部分是自動化的；人的注意力會放在有風險的地方*
 
 ## 逐層解析
+
+![六個層次由上到下堆疊：驗證、必要的 CI、AI 審查、安全性審查、人工核准，以及 merge queue 加上 flag。每一層的破洞位置各不相同。從某個破洞掉落的問題會被後面的層次攔下；其中一個問題穿過了每一層的破洞，最後落入底部的…](./assets/media/fig-solving-code-review-at-anthropic-02-code-review-layers.svg)
 
 *圖：六個層次由上到下堆疊：驗證、必要的 CI、AI 審查、安全性審查、人工核准，以及 merge queue 加上 flag。每一層的破洞位置各不相同。從某個破洞掉落的問題會被後面的層次攔下；其中一個問題穿過了每一層的破洞，最後落入底部的快速回復。*
 
@@ -126,6 +130,8 @@ Merge queue 會將變更套用到 main 之上，並重新執行每一項檢查�
 
 **現在，任何事故都會變成一個 eval。** 團隊收集了過去曾引發事故的 PR，以及對應的向前修復與 revert，並請熟悉該程式碼的工程師確認每個 bug 及其所在位置。審查者每天都會針對這個集合執行一次。
 
+![一次事故或 revert 會成為經專家確認的案例，並加入 eval 集合。對審查者的變更會進入每日的 eval 執行，並針對每個案例評分；分數上升就保留變更，否則就捨棄，然後迴圈隨著下一項變更再次開始。](./assets/media/fig-solving-code-review-at-anthropic-03-code-review-incident-eval.svg)
+
 *圖：一次事故或 revert 會成為經專家確認的案例，並加入 eval 集合。對審查者的變更會進入每日的 eval 執行，並針對每個案例評分；分數上升就保留變更，否則就捨棄，然後迴圈隨著下一項變更再次開始。*
 
 *Eval 隨著每次事故而成長，而對審查者的每項變更都會以整個集合來評分。*
@@ -146,6 +152,8 @@ Merge queue 會將變更套用到 main 之上，並重新執行每一項檢查�
 - **不重複**已張貼過的發現。
 
 審查 Agent 也會在夜間針對既有程式碼執行，協助我們在舊 bug 於其他地方出現之前就抓到它們。
+
+![收斂工作前後的比較：經過一輪審查與修正即通過的 pull request 從 65% 上升到 78%；需要五輪以上的 pull request 從 8.9% 下降到 1.5%；通過所需的平均審查次數從 2.08 下降到 1.32。](./assets/media/fig-solving-code-review-at-anthropic-04-code-review-convergence.svg)
 
 *圖：收斂工作前後的比較：經過一輪審查與修正即通過的 pull request 從 65% 上升到 78%；需要五輪以上的 pull request 從 8.9% 下降到 1.5%；通過所需的平均審查次數從 2.08 下降到 1.32。*
 

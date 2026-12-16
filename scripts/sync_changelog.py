@@ -942,6 +942,236 @@ def localize_guide_media(
     return img_pattern.sub(_replace, md_text)
 
 
+CLAUDE_DEV_INLINE_SVG_STYLE = """
+:root, svg {
+  --bg: #faf9f5;
+  --bg-raised: #f1efe8;
+  --bg-panel: #ece9e0;
+  --ink: #141413;
+  --ink-2: #4c4b45;
+  --ink-3: #7b7a72;
+  --ink-4: #a8a69d;
+  --accent: #c15f3c;
+  --accent-deep: #a94e2f;
+  --paper: #141413;
+  --paper-2: #2a2927;
+  --line: #14141338;
+  --line-soft: #1414131c;
+  --panel: #f2f0ea;
+  --panel-2: #edeae2;
+  --fig-focal: #c15f3c;
+  --fig-mark: 1px;
+  --fig-num-variant: tabular-nums;
+  --viz-muted: #65645e;
+  --viz-wash: #f1efe8;
+  --viz-wash-2: #ece9e0;
+  --viz-b0: #788c5d;
+  --viz-b1: #b57da8;
+  --viz-b2: #955488;
+  --viz-b3: #763269;
+  --viz-b4: #501a47;
+  --viz-b5: #728eb7;
+  --viz-b6: #4f70a0;
+  --viz-b7: #31507e;
+  --viz-b8: #183053;
+  --viz-b9: #8e8c87;
+  --viz-m1: #3d3d3a;
+  --viz-g0: #b46d4f;
+  --viz-g1: #7a7973;
+  --viz-g2: #86847e;
+  --viz-g3: #9a9892;
+  --fig-series-1: #3d3d3a;
+  --fig-series-2: #65645e;
+  --fig-series-3: #8e8c87;
+  --fig-dash-1: none;
+  --fig-dash-2: 5 3;
+  --fig-dash-3: 1.5 3;
+  --fig-chart-ink: #65645e;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+.viz-t-ink { fill: var(--ink); }
+.viz-t-body { fill: var(--ink-2); }
+.viz-t-muted { fill: var(--fig-chart-ink); }
+.viz-num { font-variant-numeric: tabular-nums; }
+.viz-rule { stroke: var(--line); stroke-width: 1px; }
+.viz-grid { stroke: var(--line-soft); stroke-width: 1px; }
+.viz-sq.b0 { fill: var(--viz-b0); }
+.viz-sq.b1 { fill: var(--viz-b1); }
+.viz-sq.b2 { fill: var(--viz-b2); }
+.viz-sq.b3 { fill: var(--viz-b3); }
+.viz-sq.b4 { fill: var(--viz-b4); }
+.viz-sq.b5 { fill: var(--viz-b5); }
+.viz-sq.b6 { fill: var(--viz-b6); }
+.viz-sq.b7 { fill: var(--viz-b7); }
+.viz-sq.b8 { fill: var(--viz-b8); }
+.viz-sq.b9 { fill: var(--viz-b9); }
+.viz-sq.bx { fill: transparent; }
+.viz-hl { fill: none; stroke: var(--ink); stroke-width: 1px; }
+.viz-focus { fill: none; opacity: 0; }
+.m0 { --c: var(--fig-focal); }
+.m1 { --c: var(--fig-series-1); --dash: var(--fig-dash-1); }
+.m2 { --c: var(--fig-series-2); --dash: var(--fig-dash-2); }
+.m3 { --c: var(--fig-series-3); --dash: var(--fig-dash-3); }
+.ghost.m0 { --c: var(--viz-g0); }
+.ghost.m1 { --c: var(--viz-g1); }
+.ghost.m2 { --c: var(--viz-g2); }
+.ghost.m3 { --c: var(--viz-g3); }
+.viz-ring { fill: none; stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-dot { fill: var(--c); }
+.viz-bg, .viz-row { --under: var(--bg); }
+.viz-bg.band, .viz-row.band, .viz-bg.hot, .viz-row.hot { --under: var(--viz-wash); }
+.viz-bg.band.hot, .viz-row.band.hot { --under: var(--viz-wash-2); }
+.viz-bg { fill: var(--under); }
+.viz-mk line { stroke: var(--c); stroke-width: var(--fig-mark); stroke-dasharray: var(--dash, none); }
+.viz-mk .lo { fill: var(--under); stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-mk .hi { fill: var(--c); }
+.viz-halo { stroke: var(--under); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.viz-key-ring { fill: var(--bg); stroke: var(--viz-muted); stroke-width: var(--fig-mark); }
+.viz-key-dot { fill: var(--viz-muted); }
+""".strip()
+
+
+def wrap_standalone_claude_dev_svg(raw_svg: str, pad: float = 16.0) -> str:
+    """Turn an inline claude.dev <svg> into a self-contained light-theme SVG file."""
+    m = re.match(r"(<svg\b[^>]*>)(.*)(</svg>)", raw_svg.strip(), re.S)
+    if not m:
+        raise ValueError("Invalid inline <svg> block")
+    open_tag, inner, close_tag = m.group(1), m.group(2), m.group(3)
+    if "xmlns=" not in open_tag:
+        open_tag = open_tag[:-1] + ' xmlns="http://www.w3.org/2000/svg">'
+
+    bg_rect = ""
+    vb_match = re.search(r'viewBox="([^"]+)"', open_tag)
+    if vb_match:
+        parts = [float(x) for x in re.split(r"[\s,]+", vb_match.group(1).strip())]
+        if len(parts) == 4:
+            vx, vy, vw, vh = parts
+            nx, ny, nw, nh = vx - pad, vy - pad, vw + 2 * pad, vh + 2 * pad
+            fmt = lambda n: f"{n:g}"
+            new_vb = f"{fmt(nx)} {fmt(ny)} {fmt(nw)} {fmt(nh)}"
+            open_tag = re.sub(r'viewBox="[^"]+"', f'viewBox="{new_vb}"', open_tag, count=1)
+            if re.search(r'\bwidth="[^"]+"', open_tag):
+                open_tag = re.sub(r'\bwidth="[^"]+"', f'width="{fmt(nw)}"', open_tag, count=1)
+            else:
+                open_tag = open_tag[:-1] + f' width="{fmt(nw)}">'
+            if re.search(r'\bheight="[^"]+"', open_tag):
+                open_tag = re.sub(r'\bheight="[^"]+"', f'height="{fmt(nh)}"', open_tag, count=1)
+            else:
+                open_tag = open_tag[:-1] + f' height="{fmt(nh)}">'
+            bg_rect = (
+                f'<rect x="{fmt(nx)}" y="{fmt(ny)}" '
+                f'width="{fmt(nw)}" height="{fmt(nh)}" fill="#faf9f5"/>'
+            )
+
+    style_block = f"<style><![CDATA[\n{CLAUDE_DEV_INLINE_SVG_STYLE}\n]]></style>"
+    out = f'<?xml version="1.0" encoding="UTF-8"?>\n{open_tag}\n{style_block}\n{bg_rect}\n{inner}\n{close_tag}\n'
+    ET.fromstring(out)
+    return out
+
+
+def embed_claude_dev_inline_svgs(
+    session: requests.Session,
+    article_url: str,
+    slug: str,
+    md_text: str,
+    media_dir: Path,
+) -> str:
+    """Extract inline SVG diagrams from claude.dev HTML and embed them above text-only diagram placeholders."""
+    try:
+        resp = session.get(article_url, timeout=30)
+        resp.raise_for_status()
+        html = resp.content.decode("utf-8", errors="replace")
+    except Exception as exc:
+        print(f"    [WARN] Could not fetch HTML for inline SVG extraction ({article_url}): {exc}", file=sys.stderr)
+        return md_text
+
+    art_m = re.search(r"<article\b[^>]*>.*</article>", html, re.S)
+    scope = art_m.group(0) if art_m else html
+    extracted: list[tuple[str, str, str]] = []  # (kind, rel_path, svg_id)
+
+    media_dir.mkdir(parents=True, exist_ok=True)
+    fig_idx = 0
+    for fig_m in re.finditer(r"<figure\b[^>]*>(.*?)</figure>", scope, re.S):
+        fig_html = fig_m.group(1)
+        if re.search(r"<img\b", fig_html):
+            continue
+        svgs = re.findall(r"<svg\b[^>]*>.*?</svg>", fig_html, re.S)
+        if not svgs:
+            continue
+        chosen = None
+        kind = ""
+        for s in svgs:
+            tag = s[: s.find(">") + 1]
+            if "art-diagram-wide" in tag:
+                chosen = s
+                kind = "art-diagram-wide"
+                break
+        if chosen is None:
+            for s in svgs:
+                tag = s[: s.find(">") + 1]
+                if "viz-svg" in tag:
+                    chosen = s
+                    kind = "viz-svg"
+                    break
+        if chosen is None:
+            continue
+
+        fig_idx += 1
+        tag = chosen[: chosen.find(">") + 1]
+        id_m = re.search(r'\bid="([^"]+)"', tag)
+        svg_id = id_m.group(1) if id_m else ""
+        suffix = re.sub(r"[^a-z0-9-]+", "-", svg_id.lower()).strip("-") or f"fig-{fig_idx}"
+        fname = f"fig-{slug}-{fig_idx:02d}-{suffix}.svg"
+        target = media_dir / fname
+        try:
+            standalone = wrap_standalone_claude_dev_svg(chosen)
+            target.write_text(standalone, encoding="utf-8")
+            extracted.append((kind, f"./assets/media/{fname}", svg_id))
+        except Exception as exc:
+            print(f"    [WARN] Failed to serialize inline SVG #{fig_idx} for {slug}: {exc}", file=sys.stderr)
+
+    if not extracted:
+        return md_text
+
+    def _clean_alt(line: str) -> str:
+        s = re.sub(r"[*`\[\]]+", "", line.split("* 請到該頁面探索")[0]).strip()
+        s = re.sub(r"^(?:圖|Diagram|示意圖|互動式圖表)[：:]\s*", "", s)
+        return (s[:117] + "…") if len(s) > 120 else (s or "原文圖表")
+
+    lines = md_text.splitlines()
+    static_figs = [rel for kind, rel, _ in extracted if kind == "art-diagram-wide"]
+    viz_figs = [rel for kind, rel, _ in extracted if kind == "viz-svg"]
+
+    # Match art-diagram-wide SVGs to `*圖：...*` lines in order
+    static_indices = [
+        idx for idx, ln in enumerate(lines)
+        if re.match(r"^\*(?:圖|Diagram|示意圖)[：:]", ln)
+    ]
+    insertions: list[tuple[int, str]] = []
+    for idx, rel in zip(static_indices, static_figs):
+        if rel not in md_text:
+            insertions.append((idx, rel))
+
+    # Match viz-svg figures to trailing `*互動式圖表：...*` lines if present
+    if viz_figs:
+        inter_indices = [
+            idx for idx, ln in enumerate(lines)
+            if re.match(r"^\*互動式圖表[：:]", ln)
+        ]
+        matched_inter = inter_indices[-len(viz_figs) :] if len(inter_indices) >= len(viz_figs) else inter_indices
+        for idx, rel in zip(matched_inter, viz_figs):
+            if rel not in md_text:
+                insertions.append((idx, rel))
+
+    for idx, rel in sorted(insertions, key=lambda t: t[0], reverse=True):
+        alt = _clean_alt(lines[idx])
+        lines.insert(idx, "")
+        lines.insert(idx, f"![{alt}]({rel})")
+
+    return "\n".join(lines) + ("\n" if md_text.endswith("\n") else "")
+
+
 def translate_guide_markdown(
     backend: str,
     cli_path: str | None,
@@ -1742,6 +1972,13 @@ def main(argv: list[str] | None = None) -> int:
                 detail=detail,
             )
             translated_md = localize_guide_media(session, translated_md, media_dir)
+            translated_md = embed_claude_dev_inline_svgs(
+                session=session,
+                article_url=detail["url"],
+                slug=slug,
+                md_text=translated_md,
+                media_dir=media_dir,
+            )
             guide_path = guides_dir / f"{slug}.md"
             guide_path.write_text(translated_md, encoding="utf-8")
             summarized["translation_path"] = f"./guides/{slug}.md"

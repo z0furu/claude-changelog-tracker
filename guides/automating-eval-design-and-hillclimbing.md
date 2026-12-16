@@ -23,6 +23,8 @@
 3. **在最前沿仍有「可通過」的進步空間**。能力最強的模型在最高 effort 下，得分應明顯低於 100%，否則你無法可靠地判斷變更對表現的影響。重要的是，這個差距不應來自不可能完成或含糊不清的任務：一個常見的跡象是，無論重複執行多少次，某項任務在每次評估中都失敗。好的任務應該能讓兩位領域專家得出相同的判定，而且評分器檢查的所有項目都已在任務中說明。
 4. **各次執行之間的變異低**。高變異通常源自設計不良、含糊不清的任務，或是對相同輸出給出不同判定的評分器。變異也可能藏在設定中，例如 effort 可能沒有一致地套用。此外，環境也會影響評估結果：先前試驗殘留的狀態（某個檔案、git 歷史紀錄）可能會把答案直接送到 agent 手上。
 
+![小型、中型與能力最強的模型，在低、中、高 effort 下的得分與每次嘗試所用 action token 的關係。編號標註指出四個要素：模型能力越強、effort 越高，得分就越高；最上方的線仍低於滿分；誤差線保持緊密。](./assets/media/fig-automating-eval-design-and-hillclimbing-01-eval-four-elements.svg)
+
 *圖：小型、中型與能力最強的模型，在低、中、高 effort 下的得分與每次嘗試所用 action token 的關係。編號標註指出四個要素：模型能力越強、effort 越高，得分就越高；最上方的線仍低於滿分；誤差線保持緊密。*
 
 *良好 eval 的四個要素*
@@ -145,6 +147,8 @@ hillclimb 首先稽核提示詞，[移除了](https://claude.com/blog/reducing-c
 
 其中部分節省來自 [Opus 5.5 的定價](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/)：輸入與輸出 token 的成本比 Opus 4.8 低 20%，快取讀取的成本則低 60%。由於 Opus 5.5 越過了門檻，hillclimb 接著往下降一個層級，檢查更便宜的模型是否也能越過門檻。採用 low effort 的 Sonnet 5 得分大致相同，為 88.9%，成本則約為一半，每張工單 1 美分（圖 8）。
 
+![搜尋工單的決策準確率與每張工單成本（對數尺度）的關係，描繪出所採用的路徑：採用 high effort 的 Opus 4.8 基準為 74.4%、4.6¢；採用 low effort 與稽核後提示詞的 Opus 5.5 為 87.8%…](./assets/media/fig-automating-eval-design-and-hillclimbing-02-eval-cost-path.svg)
+
 *圖：搜尋工單的決策準確率與每張工單成本（對數尺度）的關係，描繪出所採用的路徑：採用 high effort 的 Opus 4.8 基準為 74.4%、4.6¢；採用 low effort 與稽核後提示詞的 Opus 5.5 為 87.8%、1.9¢；採用 low effort 與相同提示詞的 Sonnet 5 為 88.9%、約 1¢；採用改良後提示詞的 Sonnet 5 為 98.9%、約 1¢。虛線標示 74.4% 的起始準確率。*
 
 *以成本為重點的 hillclimbing。*
@@ -158,6 +162,8 @@ hillclimb 首先稽核提示詞，[移除了](https://claude.com/blog/reducing-c
 在我們的評估中，這個 skill 的起始得分為 66%。我們讓 hillclimber 存取文件與我們的 SDK，使 Claude 能找出錯誤並自行修正（圖 9）。Claude 發現這個 skill 缺少對八項功能的涵蓋。
 
 在 skill 中為這些功能新增段落後，表現提升至 74%。接著，它發現 C# 與 Java 型別表格中的錯誤，修正後表現提升至 77%。
+
+![claude-api skill 的 eval 在各輪 hillclimbing 中的通過率，從基準的 66.1% 上升至第 24 輪的 87.9%。三個編號階段標示了所做的工作：先補上缺少的段落與型別表格，再修正 skill 指示 …](./assets/media/fig-automating-eval-design-and-hillclimbing-03-eval-hillclimb-rounds.svg)
 
 *圖：claude-api skill 的 eval 在各輪 hillclimbing 中的通過率，從基準的 66.1% 上升至第 24 輪的 87.9%。三個編號階段標示了所做的工作：先補上缺少的段落與型別表格，再修正 skill 指示 Claude 撰寫程式碼的方式，最後修正評分器並進一步編輯 skill。*
 

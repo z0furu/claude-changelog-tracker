@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="-16 -16 690 591" width="690" height="591" class="viz-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<style><![CDATA[
+:root, svg {
+  --bg: #faf9f5;
+  --bg-raised: #f1efe8;
+  --bg-panel: #ece9e0;
+  --ink: #141413;
+  --ink-2: #4c4b45;
+  --ink-3: #7b7a72;
+  --ink-4: #a8a69d;
+  --accent: #c15f3c;
+  --accent-deep: #a94e2f;
+  --paper: #141413;
+  --paper-2: #2a2927;
+  --line: #14141338;
+  --line-soft: #1414131c;
+  --panel: #f2f0ea;
+  --panel-2: #edeae2;
+  --fig-focal: #c15f3c;
+  --fig-mark: 1px;
+  --fig-num-variant: tabular-nums;
+  --viz-muted: #65645e;
+  --viz-wash: #f1efe8;
+  --viz-wash-2: #ece9e0;
+  --viz-b0: #788c5d;
+  --viz-b1: #b57da8;
+  --viz-b2: #955488;
+  --viz-b3: #763269;
+  --viz-b4: #501a47;
+  --viz-b5: #728eb7;
+  --viz-b6: #4f70a0;
+  --viz-b7: #31507e;
+  --viz-b8: #183053;
+  --viz-b9: #8e8c87;
+  --viz-m1: #3d3d3a;
+  --viz-g0: #b46d4f;
+  --viz-g1: #7a7973;
+  --viz-g2: #86847e;
+  --viz-g3: #9a9892;
+  --fig-series-1: #3d3d3a;
+  --fig-series-2: #65645e;
+  --fig-series-3: #8e8c87;
+  --fig-dash-1: none;
+  --fig-dash-2: 5 3;
+  --fig-dash-3: 1.5 3;
+  --fig-chart-ink: #65645e;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+.viz-t-ink { fill: var(--ink); }
+.viz-t-body { fill: var(--ink-2); }
+.viz-t-muted { fill: var(--fig-chart-ink); }
+.viz-num { font-variant-numeric: tabular-nums; }
+.viz-rule { stroke: var(--line); stroke-width: 1px; }
+.viz-grid { stroke: var(--line-soft); stroke-width: 1px; }
+.viz-sq.b0 { fill: var(--viz-b0); }
+.viz-sq.b1 { fill: var(--viz-b1); }
+.viz-sq.b2 { fill: var(--viz-b2); }
+.viz-sq.b3 { fill: var(--viz-b3); }
+.viz-sq.b4 { fill: var(--viz-b4); }
+.viz-sq.b5 { fill: var(--viz-b5); }
+.viz-sq.b6 { fill: var(--viz-b6); }
+.viz-sq.b7 { fill: var(--viz-b7); }
+.viz-sq.b8 { fill: var(--viz-b8); }
+.viz-sq.b9 { fill: var(--viz-b9); }
+.viz-sq.bx { fill: transparent; }
+.viz-hl { fill: none; stroke: var(--ink); stroke-width: 1px; }
+.viz-focus { fill: none; opacity: 0; }
+.m0 { --c: var(--fig-focal); }
+.m1 { --c: var(--fig-series-1); --dash: var(--fig-dash-1); }
+.m2 { --c: var(--fig-series-2); --dash: var(--fig-dash-2); }
+.m3 { --c: var(--fig-series-3); --dash: var(--fig-dash-3); }
+.ghost.m0 { --c: var(--viz-g0); }
+.ghost.m1 { --c: var(--viz-g1); }
+.ghost.m2 { --c: var(--viz-g2); }
+.ghost.m3 { --c: var(--viz-g3); }
+.viz-ring { fill: none; stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-dot { fill: var(--c); }
+.viz-bg, .viz-row { --under: var(--bg); }
+.viz-bg.band, .viz-row.band, .viz-bg.hot, .viz-row.hot { --under: var(--viz-wash); }
+.viz-bg.band.hot, .viz-row.band.hot { --under: var(--viz-wash-2); }
+.viz-bg { fill: var(--under); }
+.viz-mk line { stroke: var(--c); stroke-width: var(--fig-mark); stroke-dasharray: var(--dash, none); }
+.viz-mk .lo { fill: var(--under); stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-mk .hi { fill: var(--c); }
+.viz-halo { stroke: var(--under); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.viz-key-ring { fill: var(--bg); stroke: var(--viz-muted); stroke-width: var(--fig-mark); }
+.viz-key-dot { fill: var(--viz-muted); }
+]]></style>
+<rect x="-16" y="-16" width="690" height="591" fill="#faf9f5"/>
+<g><circle class="viz-key-ring" cx="143" cy="22" r="5"></circle><text x="154" y="26.5" font-family="var(--sans)" font-size="12" class="viz-t-body">low effort</text><circle class="viz-key-dot" cx="250.2" cy="22" r="6"></circle><text x="261.2" y="26.5" font-family="var(--sans)" font-size="12" class="viz-t-body">top effort</text><rect class="viz-bg band" x="0" y="37" width="658" height="68"></rect><rect class="viz-bg" x="0" y="107" width="658" height="68"></rect><rect class="viz-bg" x="0" y="177" width="658" height="68"></rect><rect class="viz-bg" x="0" y="247" width="658" height="68"></rect><rect class="viz-bg" x="0" y="317" width="658" height="68"></rect><rect class="viz-bg" x="0" y="387" width="658" height="68"></rect><rect class="viz-bg" x="0" y="457" width="658" height="68"></rect><g pointer-events="none"><line class="viz-rule" x1="138" x2="138" y1="36" y2="526"></line><text x="138" y="543" font-family="var(--sans)" font-size="12" text-anchor="middle" class="viz-t-muted">0<!-- -->%</text></g><g pointer-events="none"><line class="viz-grid" x1="237" x2="237" y1="36" y2="526"></line><text x="237" y="543" font-family="var(--sans)" font-size="12" text-anchor="middle" class="viz-t-muted">25<!-- -->%</text></g><g pointer-events="none"><line class="viz-grid" x1="336" x2="336" y1="36" y2="526"></line><text x="336" y="543" font-family="var(--sans)" font-size="12" text-anchor="middle" class="viz-t-muted">50<!-- -->%</text></g><g pointer-events="none"><line class="viz-grid" x1="435" x2="435" y1="36" y2="526"></line><text x="435" y="543" font-family="var(--sans)" font-size="12" text-anchor="middle" class="viz-t-muted">75<!-- -->%</text></g><g pointer-events="none"><line class="viz-grid" x1="534" x2="534" y1="36" y2="526"></line><text x="534" y="543" font-family="var(--sans)" font-size="12" text-anchor="middle" class="viz-t-muted">100<!-- -->%</text></g></g><g class="viz-row band"><text x="16" y="70" font-family="var(--sans)" font-size="14" font-weight="500" class="viz-t-ink">Security</text><text x="16" y="87" font-family="var(--sans)" font-size="12" class="viz-t-muted">7 tasks</text><text x="642" y="77" text-anchor="end" xml:space="preserve" font-family="var(--sans)" class="viz-num"><tspan font-size="12" class="viz-t-muted">64%</tspan><tspan font-size="12" class="viz-t-muted"> → </tspan><tspan font-size="12" class="viz-t-ink">87%</tspan></text><g class="viz-mk m1 ghost"><line x1="347.88" x2="462.72" y1="71" y2="71" stroke-linecap="round"></line><circle class="lo" cx="347.88" cy="71" r="4"></circle><circle class="hi" cx="462.72" cy="71" r="4.5"></circle></g><g class="viz-mk m2 ghost"><line x1="268.68" x2="363.72" y1="89" y2="89" stroke-linecap="round"></line><circle class="lo" cx="268.68" cy="89" r="4"></circle><circle class="hi" cx="363.72" cy="89" r="4.5"></circle></g><g class="viz-mk m0"><line x1="391.44" x2="482.52" y1="53" y2="53" stroke-linecap="round"></line><circle class="lo" cx="391.44" cy="53" r="5.5"></circle><circle class="hi" cx="482.52" cy="53" r="6"></circle></g><text x="379.44" y="57.5" text-anchor="end" font-family="var(--sans)" font-size="12" class="viz-halo viz-t-ink">Fable 5.1</text><text x="335.88" y="75.5" text-anchor="end" font-family="var(--sans)" font-size="12" class="viz-halo viz-t-muted">Opus 5</text><text x="256.68" y="93.5" text-anchor="end" font-family="var(--sans)" font-size="12" class="viz-halo viz-t-muted">Fable 5</text></g><g class="viz-row"><text x="16" y="140" font-family="var(--sans)" font-size="14" font-weight="500" class="viz-t-ink">Hardware</text><text x="16" y="157" font-family="var(--sans)" font-size="12" class="viz-t-muted">5 tasks</text><text x="642" y="147" text-anchor="end" xml:space="preserve" font-family="var(--sans)" class="viz-num"><tspan font-size="12" class="viz-t-muted">34%</tspan><tspan font-size="12" class="viz-t-muted"> → </tspan><tspan font-size="12" class="viz-t-ink">75%</tspan></text><g class="viz-mk m1 ghost"><line x1="304.32" x2="407.28" y1="141" y2="141" stroke-linecap="round"></line><circle class="lo" cx="304.32" cy="141" r="4"></circle><circle class="hi" cx="407.28" cy="141" r="4.5"></circle></g><g class="viz-mk m2 ghost"><line x1="256.8" x2="379.56" y1="159" y2="159" stroke-linecap="round"></line><circle class="lo" cx="256.8" cy="159" r="4"></circle><circle class="hi" cx="379.56" cy="159" r="4.5"></circle></g><g class="viz-mk m0"><line x1="272.64" x2="435" y1="123" y2="123" stroke-linecap="round"></line><circle class="lo" cx="272.64" cy="123" r="5.5"></circle><circle class="hi" cx="435" cy="123" r="6"></circle></g></g><g class="viz-row"><text x="16" y="210" font-family="var(--sans)" font-size="14" font-weight="500" class="viz-t-ink">ML</text><text x="16" y="227" font-family="var(--sans)" font-size="12" class="viz-t-muted">13 tasks</text><text x="642" y="217" text-anchor="end" xml:space="preserve" font-family="var(--sans)" class="viz-num"><tspan font-size="12" class="viz-t-muted">54%</tspan><tspan font-size="12" class="viz-t-muted"> → </tspan><tspan font-size="12" class="viz-t-ink">73%</tspan></text><g class="viz-mk m1 ghost"><line x1="300.36" x2="391.44" y1="211" y2="211" stroke-linecap="round"></line><circle class="lo" cx="300.36" cy="211" r="4"></circle><circle class="hi" cx="391.44" cy="211" r="4.5"></circle></g><g class="viz-mk m2 ghost"><line x1="244.92000000000002" x2="308.28" y1="229" y2="229" stroke-linecap="round"></line><circle class="lo" cx="244.92000000000002" cy="229" r="4"></circle><circle class="hi" cx="308.28" cy="229" r="4.5"></circle></g><g class="viz-mk m0"><line x1="351.84000000000003" x2="427.08" y1="193" y2="193" stroke-linecap="round"></line><circle class="lo" cx="351.84000000000003" cy="193" r="5.5"></circle><circle class="hi" cx="427.08" cy="193" r="6"></circle></g></g><g class="viz-row"><text x="16" y="280" font-family="var(--sans)" font-size="14" font-weight="500" class="viz-t-ink">Science</text><text x="16" y="297" font-family="var(--sans)" font-size="12" class="viz-t-muted">15 tasks</text><text x="642" y="287" text-anchor="end" xml:space="preserve" font-family="var(--sans)" class="viz-num"><tspan font-size="12" class="viz-t-muted">41%</tspan><tspan font-size="12" class="viz-t-muted"> → </tspan><tspan font-size="12" class="viz-t-ink">61%</tspan></text><g class="viz-mk m1 ghost"><line x1="233.04000000000002" x2="316.2" y1="281" y2="281" stroke-linecap="round"></line><circle class="lo" cx="233.04000000000002" cy="281" r="4"></circle><circle class="hi" cx="316.2" cy="281" r="4.5"></circle></g><g class="viz-mk m2 ghost"><line x1="264.72" x2="288.48" y1="299" y2="299" stroke-linecap="round"></line><circle class="lo" cx="264.72" cy="299" r="4"></circle><circle class="hi" cx="288.48" cy="299" r="4.5"></circle></g><g class="viz-mk m0"><line x1="300.36" x2="379.56" y1="263" y2="263" stroke-linecap="round"></line><circle class="lo" cx="300.36" cy="263" r="5.5"></circle><circle class="hi" cx="379.56" cy="263" r="6"></circle></g></g><g class="viz-row"><text x="16" y="350" font-family="var(--sans)" font-size="14" font-weight="500" class="viz-t-ink">Software</text><text x="16" y="367" font-family="var(--sans)" font-size="12" class="viz-t-muted">20 tasks</text><text x="642" y="357" text-anchor="end" xml:space="preserve" font-family="var(--sans)" class="viz-num"><tspan font-size="12" class="viz-t-muted">43%</tspan><tspan font-size="12" class="viz-t-muted"> → </tspan><tspan font-size="12" class="viz-t-ink">56%</tspan></text><g class="viz-mk m1 ghost"><line x1="288.48" x2="336" y1="351" y2="351" stroke-linecap="round"></line><circle class="lo" cx="288.48" cy="351" r="4"></circle><circle class="hi" cx="336" cy="351" r="4.5"></circle></g><g class="viz-mk m2 ghost"><line x1="225.12" x2="328.08000000000004" y1="369" y2="369" stroke-linecap="round"></line><circle class="lo" cx="225.12" cy="369" r="4"></circle><circle class="hi" cx="328.08000000000004" cy="369" r="4.5"></circle></g><g class="viz-mk m0"><line x1="308.28" x2="359.76" y1="333" y2="333" stroke-linecap="round"></line><circle class="lo" cx="308.28" cy="333" r="5.5"></circle><circle class="hi" cx="359.76" cy="333" r="6"></circle></g></g><g class="viz-row"><text x="16" y="420" font-family="var(--sans)" font-size="14" font-weight="500" class="viz-t-ink">Media</text><text x="16" y="437" font-family="var(--sans)" font-size="12" class="viz-t-muted">4 tasks</text><text x="642" y="427" text-anchor="end" xml:space="preserve" font-family="var(--sans)" class="viz-num"><tspan font-size="12" class="viz-t-muted">18%</tspan><tspan font-size="12" class="viz-t-muted"> → </tspan><tspan font-size="12" class="viz-t-ink">30%</tspan></text><g class="viz-mk m1 ghost"><line x1="177.6" x2="237" y1="421" y2="421" stroke-linecap="round"></line><circle class="lo" cx="177.6" cy="421" r="4"></circle><circle class="hi" cx="237" cy="421" r="4.5"></circle></g><g class="viz-mk m2 ghost"><line x1="248.88" x2="237" y1="439" y2="439" stroke-linecap="round"></line><circle class="lo" cx="248.88" cy="439" r="4"></circle><circle class="hi" cx="237" cy="439" r="4.5"></circle></g><g class="viz-mk m0"><line x1="209.28" x2="256.8" y1="403" y2="403" stroke-linecap="round"></line><circle class="lo" cx="209.28" cy="403" r="5.5"></circle><circle class="hi" cx="256.8" cy="403" r="6"></circle></g></g><g class="viz-row"><text x="16" y="490" font-family="var(--sans)" font-size="14" font-weight="500" class="viz-t-ink">Operations</text><text x="16" y="507" font-family="var(--sans)" font-size="12" class="viz-t-muted">10 tasks</text><text x="642" y="497" text-anchor="end" xml:space="preserve" font-family="var(--sans)" class="viz-num"><tspan font-size="12" class="viz-t-muted">12%</tspan><tspan font-size="12" class="viz-t-muted"> → </tspan><tspan font-size="12" class="viz-t-ink">22%</tspan></text><g class="viz-mk m1 ghost"><line x1="145.92" x2="189.48" y1="491" y2="491" stroke-linecap="round"></line><circle class="lo" cx="145.92" cy="491" r="4"></circle><circle class="hi" cx="189.48" cy="491" r="4.5"></circle></g><g class="viz-mk m2 ghost"><line x1="149.88" x2="181.56" y1="509" y2="509" stroke-linecap="round"></line><circle class="lo" cx="149.88" cy="509" r="4"></circle><circle class="hi" cx="181.56" cy="509" r="4.5"></circle></g><g class="viz-mk m0"><line x1="185.52" x2="225.12" y1="473" y2="473" stroke-linecap="round"></line><circle class="lo" cx="185.52" cy="473" r="5.5"></circle><circle class="hi" cx="225.12" cy="473" r="6"></circle></g><text x="241.12" y="495.5" font-family="var(--sans)" font-size="12" class="viz-halo viz-t-muted">Rulebook-style work stays low</text></g>
+</svg>

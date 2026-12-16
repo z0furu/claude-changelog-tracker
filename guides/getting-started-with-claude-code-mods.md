@@ -45,6 +45,8 @@ on("tool.call", { tool: "Bash" }, async ($, e, next) => {
 
 hook 會像 middleware 一樣串成一條鏈。先執行你的 hook，`next(e)` 再把事件交給下一個 plugin，到了最底層，Claude Code 就會做它原本會做的事。hook 可以做以下三件事之一：
 
+![事件會先經過你的 hook，再經過其他 plugin，最後到達 Claude Code。每一層都呼叫 next(e) 把事件往下傳，結果再一路傳回來。負責回應的 hook 則直接回傳，不呼叫 next。](./assets/media/fig-getting-started-with-claude-code-mods-01-mods-hook-chain.svg)
+
 *圖：事件會先經過你的 hook，再經過其他 plugin，最後到達 Claude Code。每一層都呼叫 next(e) 把事件往下傳，結果再一路傳回來。負責回應的 hook 則直接回傳，不呼叫 next。*
 
 | 動作 | 做法 | 範例 |

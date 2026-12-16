@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="art-diagram-wide" aria-hidden="true" focusable="false" id="code-review-life-of-a-change" width="683" height="554" viewBox="-14 -16 683 554" xmlns="http://www.w3.org/2000/svg">
+<style><![CDATA[
+:root, svg {
+  --bg: #faf9f5;
+  --bg-raised: #f1efe8;
+  --bg-panel: #ece9e0;
+  --ink: #141413;
+  --ink-2: #4c4b45;
+  --ink-3: #7b7a72;
+  --ink-4: #a8a69d;
+  --accent: #c15f3c;
+  --accent-deep: #a94e2f;
+  --paper: #141413;
+  --paper-2: #2a2927;
+  --line: #14141338;
+  --line-soft: #1414131c;
+  --panel: #f2f0ea;
+  --panel-2: #edeae2;
+  --fig-focal: #c15f3c;
+  --fig-mark: 1px;
+  --fig-num-variant: tabular-nums;
+  --viz-muted: #65645e;
+  --viz-wash: #f1efe8;
+  --viz-wash-2: #ece9e0;
+  --viz-b0: #788c5d;
+  --viz-b1: #b57da8;
+  --viz-b2: #955488;
+  --viz-b3: #763269;
+  --viz-b4: #501a47;
+  --viz-b5: #728eb7;
+  --viz-b6: #4f70a0;
+  --viz-b7: #31507e;
+  --viz-b8: #183053;
+  --viz-b9: #8e8c87;
+  --viz-m1: #3d3d3a;
+  --viz-g0: #b46d4f;
+  --viz-g1: #7a7973;
+  --viz-g2: #86847e;
+  --viz-g3: #9a9892;
+  --fig-series-1: #3d3d3a;
+  --fig-series-2: #65645e;
+  --fig-series-3: #8e8c87;
+  --fig-dash-1: none;
+  --fig-dash-2: 5 3;
+  --fig-dash-3: 1.5 3;
+  --fig-chart-ink: #65645e;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+.viz-t-ink { fill: var(--ink); }
+.viz-t-body { fill: var(--ink-2); }
+.viz-t-muted { fill: var(--fig-chart-ink); }
+.viz-num { font-variant-numeric: tabular-nums; }
+.viz-rule { stroke: var(--line); stroke-width: 1px; }
+.viz-grid { stroke: var(--line-soft); stroke-width: 1px; }
+.viz-sq.b0 { fill: var(--viz-b0); }
+.viz-sq.b1 { fill: var(--viz-b1); }
+.viz-sq.b2 { fill: var(--viz-b2); }
+.viz-sq.b3 { fill: var(--viz-b3); }
+.viz-sq.b4 { fill: var(--viz-b4); }
+.viz-sq.b5 { fill: var(--viz-b5); }
+.viz-sq.b6 { fill: var(--viz-b6); }
+.viz-sq.b7 { fill: var(--viz-b7); }
+.viz-sq.b8 { fill: var(--viz-b8); }
+.viz-sq.b9 { fill: var(--viz-b9); }
+.viz-sq.bx { fill: transparent; }
+.viz-hl { fill: none; stroke: var(--ink); stroke-width: 1px; }
+.viz-focus { fill: none; opacity: 0; }
+.m0 { --c: var(--fig-focal); }
+.m1 { --c: var(--fig-series-1); --dash: var(--fig-dash-1); }
+.m2 { --c: var(--fig-series-2); --dash: var(--fig-dash-2); }
+.m3 { --c: var(--fig-series-3); --dash: var(--fig-dash-3); }
+.ghost.m0 { --c: var(--viz-g0); }
+.ghost.m1 { --c: var(--viz-g1); }
+.ghost.m2 { --c: var(--viz-g2); }
+.ghost.m3 { --c: var(--viz-g3); }
+.viz-ring { fill: none; stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-dot { fill: var(--c); }
+.viz-bg, .viz-row { --under: var(--bg); }
+.viz-bg.band, .viz-row.band, .viz-bg.hot, .viz-row.hot { --under: var(--viz-wash); }
+.viz-bg.band.hot, .viz-row.band.hot { --under: var(--viz-wash-2); }
+.viz-bg { fill: var(--under); }
+.viz-mk line { stroke: var(--c); stroke-width: var(--fig-mark); stroke-dasharray: var(--dash, none); }
+.viz-mk .lo { fill: var(--under); stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-mk .hi { fill: var(--c); }
+.viz-halo { stroke: var(--under); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.viz-key-ring { fill: var(--bg); stroke: var(--viz-muted); stroke-width: var(--fig-mark); }
+.viz-key-dot { fill: var(--viz-muted); }
+]]></style>
+<rect x="-14" y="-16" width="683" height="554" fill="#faf9f5"/>
+<style>#code-review-life-of-a-change text{font-family:'Anthropic Sans','Anthropic Sans Fallback','Anthropic Sans Fallback Roboto',system-ui,sans-serif}#code-review-life-of-a-change .mono{font-family:'Anthropic Mono','Anthropic Mono Fallback',ui-monospace,'SF Mono',Menlo,monospace}</style>
+<path d="M11 33.5 L11 460.5" fill="none" stroke-width="1" stroke-linejoin="round" style="stroke:var(--line)"/>
+<circle cx="11" cy="33.5" r="7" stroke-width="2" style="fill:var(--bg);stroke:var(--bg)"/>
+<circle cx="11" cy="33.5" r="6.5" fill="none" stroke-width="1" style="stroke:var(--viz-muted)"/>
+<path d="M8 33.5 L10.2 35.8 L14.2 31.3" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<circle cx="11" cy="114.5" r="7" stroke-width="2" style="fill:var(--bg);stroke:var(--bg)"/>
+<circle cx="11" cy="114.5" r="6.5" fill="none" stroke-width="1" style="stroke:var(--viz-muted)"/>
+<path d="M8 114.5 L10.2 116.8 L14.2 112.3" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<circle cx="11" cy="161.5" r="7" stroke-width="2" style="fill:var(--bg);stroke:var(--bg)"/>
+<circle cx="11" cy="161.5" r="6.5" fill="none" stroke-width="1" style="stroke:var(--viz-muted)"/>
+<path d="M8 161.5 L10.2 163.8 L14.2 159.3" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<circle cx="11" cy="208.5" r="7" stroke-width="2" style="fill:var(--bg);stroke:var(--bg)"/>
+<circle cx="11" cy="208.5" r="6.5" fill="none" stroke-width="1" style="stroke:var(--viz-muted)"/>
+<path d="M8 208.5 L10.2 210.8 L14.2 206.3" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<circle cx="11" cy="255.5" r="7" stroke-width="2" style="fill:var(--bg);stroke:var(--bg)"/>
+<polygon points="11,248.5 18,255.5 11,262.5 4,255.5" style="fill:var(--fig-focal)"/>
+<circle cx="11" cy="336.5" r="7" stroke-width="2" style="fill:var(--bg);stroke:var(--bg)"/>
+<circle cx="11" cy="336.5" r="6.5" fill="none" stroke-width="1" style="stroke:var(--viz-muted)"/>
+<path d="M8 336.5 L10.2 338.8 L14.2 334.3" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<circle cx="11" cy="400.5" r="7" stroke-width="2" style="fill:var(--bg);stroke:var(--bg)"/>
+<circle cx="11" cy="400.5" r="6.5" fill="none" stroke-width="1" style="stroke:var(--viz-muted)"/>
+<path d="M8 400.5 L10.2 402.8 L14.2 398.3" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<circle cx="11" cy="430.5" r="7" stroke-width="2" style="fill:var(--bg);stroke:var(--bg)"/>
+<circle cx="11" cy="430.5" r="6.5" fill="none" stroke-width="1" style="stroke:var(--viz-muted)"/>
+<path d="M8 430.5 L10.2 432.8 L14.2 428.3" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<circle cx="11" cy="460.5" r="7" stroke-width="2" style="fill:var(--bg);stroke:var(--bg)"/>
+<path d="M16.6 462.5 A6 6 0 1 1 14.4 455.5" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<path d="M11.6 453.9 L14.6 455.5 L13.6 458.7" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<text x="32" y="14" font-size="11" font-weight="500" letter-spacing="0.08em" class="mono" style="fill:var(--ink-2)">BEFORE THE PULL REQUEST</text>
+<text x="32" y="38" font-size="14" font-weight="500" style="fill:var(--ink)">The work is verified</text>
+<text x="277" y="38" font-size="13" style="fill:var(--ink-2)">Claude runs the tests, build and linter; a second agent</text>
+<text x="277" y="55" font-size="13" style="fill:var(--ink-2)">reviews the diff in a fresh context</text>
+<text x="32" y="95" font-size="11" font-weight="500" letter-spacing="0.08em" class="mono" style="fill:var(--ink-2)">ON EVERY PULL REQUEST</text>
+<text x="32" y="119" font-size="14" font-weight="500" style="fill:var(--ink)">Required CI</text>
+<text x="277" y="119" font-size="13" style="fill:var(--ink-2)">Lint, types, tests across platforms, build and packaging. Red</text>
+<text x="277" y="136" font-size="13" style="fill:var(--ink-2)">blocks the merge</text>
+<text x="32" y="166" font-size="14" font-weight="500" style="fill:var(--ink)">Claude code review</text>
+<text x="277" y="166" font-size="13" style="fill:var(--ink-2)">Agents hunt for bugs in parallel, verifiers vote on each</text>
+<text x="277" y="183" font-size="13" style="fill:var(--ink-2)">finding, survivors ranked by severity</text>
+<text x="32" y="213" font-size="14" font-weight="500" style="fill:var(--ink)">Security review</text>
+<text x="277" y="213" font-size="13" style="fill:var(--ink-2)">A separate pass. Open findings from either review block the</text>
+<text x="277" y="230" font-size="13" style="fill:var(--ink-2)">merge</text>
+<text x="32" y="260" font-size="14" font-weight="500" style="fill:var(--ink)">Risk-based approval</text>
+<text x="277" y="260" font-size="13" style="fill:var(--ink-2)">A classifier sets the tier: no person, one, or two. Some paths</text>
+<text x="277" y="277" font-size="13" style="fill:var(--ink-2)">always need a person</text>
+<text x="32" y="317" font-size="11" font-weight="500" letter-spacing="0.08em" class="mono" style="fill:var(--ink-2)">MERGING</text>
+<text x="32" y="341" font-size="14" font-weight="500" style="fill:var(--ink)">Merge queue</text>
+<text x="277" y="341" font-size="13" style="fill:var(--ink-2)">Checks run again on the latest main with the change applied</text>
+<text x="32" y="381" font-size="11" font-weight="500" letter-spacing="0.08em" class="mono" style="fill:var(--ink-2)">AFTER THE MERGE</text>
+<text x="32" y="405" font-size="14" font-weight="500" style="fill:var(--ink)">Behind a flag, used internally first</text>
+<text x="277" y="405" font-size="13" style="fill:var(--ink-2)">Anthropic employees run it before it reaches everyone</text>
+<text x="32" y="435" font-size="14" font-weight="500" style="fill:var(--ink)">Gradual release</text>
+<text x="277" y="435" font-size="13" style="fill:var(--ink-2)">The latest channel first; the stable channel trails it</text>
+<text x="32" y="465" font-size="14" font-weight="500" style="fill:var(--ink)">Watch, fix forward or roll back</text>
+<text x="277" y="465" font-size="13" style="fill:var(--ink-2)">The author and on-call watch; flags turn off quickly, broken</text>
+<text x="277" y="482" font-size="13" style="fill:var(--ink-2)">builds get reverted</text>
+<circle cx="11" cy="511.5" r="7" stroke-width="2" style="fill:var(--bg);stroke:var(--bg)"/>
+<circle cx="11" cy="511.5" r="6.5" fill="none" stroke-width="1" style="stroke:var(--viz-muted)"/>
+<path d="M8 511.5 L10.2 513.8 L14.2 509.3" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<text x="26" y="516" font-size="13" style="fill:var(--ink-2)">automated</text>
+<circle cx="122.66593017578126" cy="511.5" r="7" stroke-width="2" style="fill:var(--bg);stroke:var(--bg)"/>
+<polygon points="122.66593017578126,504.5 129.66593017578126,511.5 122.66593017578126,518.5 115.66593017578126,511.5" style="fill:var(--fig-focal)"/>
+<text x="137.66593017578126" y="516" font-size="13" style="fill:var(--ink-2)">a person decides, scaled by risk</text>
+<circle cx="355.21875244140625" cy="511.5" r="7" stroke-width="2" style="fill:var(--bg);stroke:var(--bg)"/>
+<path d="M360.8187524414063 513.5 A6 6 0 1 1 358.61875244140623 506.5" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<path d="M355.8187524414063 504.9 L358.8187524414063 506.5 L357.8187524414063 509.7" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--viz-m1)"/>
+<text x="370.21875244140625" y="516" font-size="13" style="fill:var(--ink-2)">recovery</text>
+
+</svg>

@@ -30,6 +30,8 @@ effort 究竟是什麼、在 Claude Code 中何時該用哪個等級：內容來
 
 Fable 5.1 與 Opus 5.5 的 effort 曲線是我們至今最好的：每提高一個等級，基準測試分數與 token 消耗量都會隨之上升。
 
+![僅限 Terminal-Bench 3.0：Opus 5.5、Fable 5.1、Opus 5 與 Fable 5 的嘗試通過比例，對照每次嘗試的 token 中位數（對數刻度），從 low 到 max 的每個 effort 設定各有…](./assets/media/fig-spending-your-effort-01-effort-curve-tb3.svg)
+
 *圖：僅限 Terminal-Bench 3.0：Opus 5.5、Fable 5.1、Opus 5 與 Fable 5 的嘗試通過比例，對照每次嘗試的 token 中位數（對數刻度），從 low 到 max 的每個 effort 設定各有一個資料點。Opus 5.5 在每個設定下得分都最高，從 low 的 36.6% 到 max 的 65.7%；Fable 5.1 在每個設定下的得分都高於 Opus 5 與 Fable 5。Opus 5.5 在 high 的表現與 Fable 5.1 在 max 的表現相當（58.9% 對 58.0%），token 用量卻只有一半。Fable 5 從 xhigh 到 max 則停在 43.4%，不再上升。*
 
 *Terminal-Bench 3.0，每個模型都使用相同的 70 項任務（排除 4 項 GPU 任務）。Opus 5.5 的執行時間晚了約三週，回應上限為 128k tokens，且無法存取 GitHub 或 PyPI；Opus 5 的 max 是其 effort 為 120 的那次執行。*
@@ -113,11 +115,15 @@ Terminal-Bench 3.0 的題目大致可分為資安、硬體、ML、科學、軟�
 
 下圖呈現了不同模型與 effort 等級下，每一筆 Terminal-Bench 3.0 的結果及其失敗方式。整體而言，提高 effort 往往能減少因遺漏邊界情況而導致的失敗（紫色區塊），但無法解決模型採取錯誤做法的問題（藍色區塊）。
 
+![依失敗方式分類的每一次 Terminal-Bench 3.0 嘗試，涵蓋各模型與各 effort 等級。](./assets/media/fig-spending-your-effort-02-fig-2.svg)
+
 *互動式圖表：依失敗方式分類的每一次 Terminal-Bench 3.0 嘗試，涵蓋各模型與各 effort 等級。* 請到該頁面探索：<https://claude.dev/blog/spending-your-effort/>
 
 ### effort 能發揮作用的問題領域
 
 在 Terminal-Bench 3.0 上評估這些模型時，我覺得最有意思的心得之一，是某些問題領域從 effort 中獲得的效益比其他領域更多。你可以在下圖中看到細項：
+
+![effort 在哪些地方划算，各模型在最低與最高 effort 下依任務類別劃分的通過率。](./assets/media/fig-spending-your-effort-03-fig-3.svg)
 
 *互動式圖表：effort 在哪些地方划算，各模型在最低與最高 effort 下依任務類別劃分的通過率。* 請到該頁面探索：<https://claude.dev/blog/spending-your-effort/>
 

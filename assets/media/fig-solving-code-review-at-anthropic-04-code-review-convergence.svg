@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="art-diagram-wide" aria-hidden="true" focusable="false" id="code-review-convergence" width="683" height="285" viewBox="-16 -16 683 285" xmlns="http://www.w3.org/2000/svg">
+<style><![CDATA[
+:root, svg {
+  --bg: #faf9f5;
+  --bg-raised: #f1efe8;
+  --bg-panel: #ece9e0;
+  --ink: #141413;
+  --ink-2: #4c4b45;
+  --ink-3: #7b7a72;
+  --ink-4: #a8a69d;
+  --accent: #c15f3c;
+  --accent-deep: #a94e2f;
+  --paper: #141413;
+  --paper-2: #2a2927;
+  --line: #14141338;
+  --line-soft: #1414131c;
+  --panel: #f2f0ea;
+  --panel-2: #edeae2;
+  --fig-focal: #c15f3c;
+  --fig-mark: 1px;
+  --fig-num-variant: tabular-nums;
+  --viz-muted: #65645e;
+  --viz-wash: #f1efe8;
+  --viz-wash-2: #ece9e0;
+  --viz-b0: #788c5d;
+  --viz-b1: #b57da8;
+  --viz-b2: #955488;
+  --viz-b3: #763269;
+  --viz-b4: #501a47;
+  --viz-b5: #728eb7;
+  --viz-b6: #4f70a0;
+  --viz-b7: #31507e;
+  --viz-b8: #183053;
+  --viz-b9: #8e8c87;
+  --viz-m1: #3d3d3a;
+  --viz-g0: #b46d4f;
+  --viz-g1: #7a7973;
+  --viz-g2: #86847e;
+  --viz-g3: #9a9892;
+  --fig-series-1: #3d3d3a;
+  --fig-series-2: #65645e;
+  --fig-series-3: #8e8c87;
+  --fig-dash-1: none;
+  --fig-dash-2: 5 3;
+  --fig-dash-3: 1.5 3;
+  --fig-chart-ink: #65645e;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+.viz-t-ink { fill: var(--ink); }
+.viz-t-body { fill: var(--ink-2); }
+.viz-t-muted { fill: var(--fig-chart-ink); }
+.viz-num { font-variant-numeric: tabular-nums; }
+.viz-rule { stroke: var(--line); stroke-width: 1px; }
+.viz-grid { stroke: var(--line-soft); stroke-width: 1px; }
+.viz-sq.b0 { fill: var(--viz-b0); }
+.viz-sq.b1 { fill: var(--viz-b1); }
+.viz-sq.b2 { fill: var(--viz-b2); }
+.viz-sq.b3 { fill: var(--viz-b3); }
+.viz-sq.b4 { fill: var(--viz-b4); }
+.viz-sq.b5 { fill: var(--viz-b5); }
+.viz-sq.b6 { fill: var(--viz-b6); }
+.viz-sq.b7 { fill: var(--viz-b7); }
+.viz-sq.b8 { fill: var(--viz-b8); }
+.viz-sq.b9 { fill: var(--viz-b9); }
+.viz-sq.bx { fill: transparent; }
+.viz-hl { fill: none; stroke: var(--ink); stroke-width: 1px; }
+.viz-focus { fill: none; opacity: 0; }
+.m0 { --c: var(--fig-focal); }
+.m1 { --c: var(--fig-series-1); --dash: var(--fig-dash-1); }
+.m2 { --c: var(--fig-series-2); --dash: var(--fig-dash-2); }
+.m3 { --c: var(--fig-series-3); --dash: var(--fig-dash-3); }
+.ghost.m0 { --c: var(--viz-g0); }
+.ghost.m1 { --c: var(--viz-g1); }
+.ghost.m2 { --c: var(--viz-g2); }
+.ghost.m3 { --c: var(--viz-g3); }
+.viz-ring { fill: none; stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-dot { fill: var(--c); }
+.viz-bg, .viz-row { --under: var(--bg); }
+.viz-bg.band, .viz-row.band, .viz-bg.hot, .viz-row.hot { --under: var(--viz-wash); }
+.viz-bg.band.hot, .viz-row.band.hot { --under: var(--viz-wash-2); }
+.viz-bg { fill: var(--under); }
+.viz-mk line { stroke: var(--c); stroke-width: var(--fig-mark); stroke-dasharray: var(--dash, none); }
+.viz-mk .lo { fill: var(--under); stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-mk .hi { fill: var(--c); }
+.viz-halo { stroke: var(--under); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.viz-key-ring { fill: var(--bg); stroke: var(--viz-muted); stroke-width: var(--fig-mark); }
+.viz-key-dot { fill: var(--viz-muted); }
+]]></style>
+<rect x="-16" y="-16" width="683" height="285" fill="#faf9f5"/>
+<style>#code-review-convergence text{font-family:'Anthropic Sans','Anthropic Sans Fallback','Anthropic Sans Fallback Roboto',system-ui,sans-serif}#code-review-convergence .mono{font-family:'Anthropic Mono','Anthropic Mono Fallback',ui-monospace,'SF Mono',Menlo,monospace}</style>
+<text x="2" y="14" font-size="13" font-weight="500" style="fill:var(--ink)">Pass after one review and fix round</text>
+<rect x="2" y="26" width="234.0" height="14" style="fill:var(--viz-b9)"/>
+<text x="244" y="37" font-size="13" font-weight="400" style="fill:var(--ink-2)">65%</text>
+<rect x="2" y="46" width="280.8" height="14" style="fill:var(--fig-focal)"/>
+<text x="290.8" y="57" font-size="13" font-weight="500" style="fill:var(--ink)">78%</text>
+<path d="M2 76 L647 76" fill="none" stroke-width="1" stroke-linejoin="round" style="stroke:var(--line-soft)"/>
+<text x="2" y="96" font-size="13" font-weight="500" style="fill:var(--ink)">Need five or more rounds</text>
+<rect x="2" y="108" width="32.0" height="14" style="fill:var(--viz-b9)"/>
+<text x="42.04" y="119" font-size="13" font-weight="400" style="fill:var(--ink-2)">8.9%</text>
+<rect x="2" y="128" width="5.4" height="14" style="fill:var(--fig-focal)"/>
+<text x="15.4" y="139" font-size="13" font-weight="500" style="fill:var(--ink)">1.5%</text>
+<path d="M2 158 L647 158" fill="none" stroke-width="1" stroke-linejoin="round" style="stroke:var(--line-soft)"/>
+<text x="2" y="178" font-size="13" font-weight="500" style="fill:var(--ink)">Mean reviews to pass</text>
+<rect x="2" y="190" width="249.6" height="14" style="fill:var(--viz-b9)"/>
+<text x="259.6" y="201" font-size="13" font-weight="400" style="fill:var(--ink-2)">2.08</text>
+<rect x="2" y="210" width="158.4" height="14" style="fill:var(--fig-focal)"/>
+<text x="168.4" y="221" font-size="13" font-weight="500" style="fill:var(--ink)">1.32</text>
+<rect x="2" y="239" width="10" height="10" style="fill:var(--viz-b9)"/>
+<text x="18" y="248" font-size="13" style="fill:var(--ink-2)">before</text>
+<rect x="84.26945755004883" y="239" width="10" height="10" style="fill:var(--fig-focal)"/>
+<text x="100.26945755004883" y="248" font-size="13" style="fill:var(--ink-2)">after the convergence work</text>
+
+</svg>

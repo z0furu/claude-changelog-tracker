@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="art-diagram-wide" aria-hidden="true" focusable="false" id="our-prs-weekly-merged" width="683" height="312" viewBox="-16 -16 683 312" xmlns="http://www.w3.org/2000/svg">
+<style><![CDATA[
+:root, svg {
+  --bg: #faf9f5;
+  --bg-raised: #f1efe8;
+  --bg-panel: #ece9e0;
+  --ink: #141413;
+  --ink-2: #4c4b45;
+  --ink-3: #7b7a72;
+  --ink-4: #a8a69d;
+  --accent: #c15f3c;
+  --accent-deep: #a94e2f;
+  --paper: #141413;
+  --paper-2: #2a2927;
+  --line: #14141338;
+  --line-soft: #1414131c;
+  --panel: #f2f0ea;
+  --panel-2: #edeae2;
+  --fig-focal: #c15f3c;
+  --fig-mark: 1px;
+  --fig-num-variant: tabular-nums;
+  --viz-muted: #65645e;
+  --viz-wash: #f1efe8;
+  --viz-wash-2: #ece9e0;
+  --viz-b0: #788c5d;
+  --viz-b1: #b57da8;
+  --viz-b2: #955488;
+  --viz-b3: #763269;
+  --viz-b4: #501a47;
+  --viz-b5: #728eb7;
+  --viz-b6: #4f70a0;
+  --viz-b7: #31507e;
+  --viz-b8: #183053;
+  --viz-b9: #8e8c87;
+  --viz-m1: #3d3d3a;
+  --viz-g0: #b46d4f;
+  --viz-g1: #7a7973;
+  --viz-g2: #86847e;
+  --viz-g3: #9a9892;
+  --fig-series-1: #3d3d3a;
+  --fig-series-2: #65645e;
+  --fig-series-3: #8e8c87;
+  --fig-dash-1: none;
+  --fig-dash-2: 5 3;
+  --fig-dash-3: 1.5 3;
+  --fig-chart-ink: #65645e;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+.viz-t-ink { fill: var(--ink); }
+.viz-t-body { fill: var(--ink-2); }
+.viz-t-muted { fill: var(--fig-chart-ink); }
+.viz-num { font-variant-numeric: tabular-nums; }
+.viz-rule { stroke: var(--line); stroke-width: 1px; }
+.viz-grid { stroke: var(--line-soft); stroke-width: 1px; }
+.viz-sq.b0 { fill: var(--viz-b0); }
+.viz-sq.b1 { fill: var(--viz-b1); }
+.viz-sq.b2 { fill: var(--viz-b2); }
+.viz-sq.b3 { fill: var(--viz-b3); }
+.viz-sq.b4 { fill: var(--viz-b4); }
+.viz-sq.b5 { fill: var(--viz-b5); }
+.viz-sq.b6 { fill: var(--viz-b6); }
+.viz-sq.b7 { fill: var(--viz-b7); }
+.viz-sq.b8 { fill: var(--viz-b8); }
+.viz-sq.b9 { fill: var(--viz-b9); }
+.viz-sq.bx { fill: transparent; }
+.viz-hl { fill: none; stroke: var(--ink); stroke-width: 1px; }
+.viz-focus { fill: none; opacity: 0; }
+.m0 { --c: var(--fig-focal); }
+.m1 { --c: var(--fig-series-1); --dash: var(--fig-dash-1); }
+.m2 { --c: var(--fig-series-2); --dash: var(--fig-dash-2); }
+.m3 { --c: var(--fig-series-3); --dash: var(--fig-dash-3); }
+.ghost.m0 { --c: var(--viz-g0); }
+.ghost.m1 { --c: var(--viz-g1); }
+.ghost.m2 { --c: var(--viz-g2); }
+.ghost.m3 { --c: var(--viz-g3); }
+.viz-ring { fill: none; stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-dot { fill: var(--c); }
+.viz-bg, .viz-row { --under: var(--bg); }
+.viz-bg.band, .viz-row.band, .viz-bg.hot, .viz-row.hot { --under: var(--viz-wash); }
+.viz-bg.band.hot, .viz-row.band.hot { --under: var(--viz-wash-2); }
+.viz-bg { fill: var(--under); }
+.viz-mk line { stroke: var(--c); stroke-width: var(--fig-mark); stroke-dasharray: var(--dash, none); }
+.viz-mk .lo { fill: var(--under); stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-mk .hi { fill: var(--c); }
+.viz-halo { stroke: var(--under); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.viz-key-ring { fill: var(--bg); stroke: var(--viz-muted); stroke-width: var(--fig-mark); }
+.viz-key-dot { fill: var(--viz-muted); }
+]]></style>
+<rect x="-16" y="-16" width="683" height="312" fill="#faf9f5"/>
+<style>#our-prs-weekly-merged text{font-family:'Anthropic Sans','Anthropic Sans Fallback','Anthropic Sans Fallback Roboto',system-ui,sans-serif}#our-prs-weekly-merged .mono{font-family:'Anthropic Mono','Anthropic Mono Fallback',ui-monospace,'SF Mono',Menlo,monospace}#our-prs-weekly-merged .tnum{font-variant-numeric:tabular-nums}</style>
+<rect x="6.5" y="232.6" width="18" height="17.4" style="fill:var(--viz-b9)"/>
+<rect x="33.4" y="235.2" width="18" height="14.8" style="fill:var(--viz-b9)"/>
+<rect x="60.4" y="234.6" width="18" height="15.4" style="fill:var(--viz-b9)"/>
+<rect x="87.4" y="230" width="18" height="20" style="fill:var(--viz-b9)"/>
+<rect x="114.3" y="231.7" width="18" height="18.3" style="fill:var(--viz-b9)"/>
+<rect x="141.3" y="230.6" width="18" height="19.4" style="fill:var(--viz-b9)"/>
+<rect x="168.2" y="226.9" width="18" height="23.1" style="fill:var(--viz-b9)"/>
+<rect x="195.2" y="231.8" width="18" height="18.2" style="fill:var(--viz-b9)"/>
+<rect x="249.1" y="224.4" width="18" height="25.6" style="fill:var(--viz-b9)"/>
+<rect x="276.1" y="213.2" width="18" height="36.8" style="fill:var(--viz-b9)"/>
+<rect x="303" y="205.8" width="18" height="44.2" style="fill:var(--viz-b9)"/>
+<rect x="330" y="193.8" width="18" height="56.2" style="fill:var(--viz-b9)"/>
+<rect x="356.9" y="191.7" width="18" height="58.3" style="fill:var(--viz-b9)"/>
+<rect x="383.9" y="182" width="18" height="68" style="fill:var(--viz-b9)"/>
+<rect x="410.9" y="179.1" width="18" height="70.9" style="fill:var(--viz-b9)"/>
+<rect x="437.8" y="164.1" width="18" height="85.9" style="fill:var(--viz-b9)"/>
+<rect x="464.8" y="147.6" width="18" height="102.4" style="fill:var(--viz-b9)"/>
+<rect x="491.7" y="137.5" width="18" height="112.5" style="fill:var(--viz-b9)"/>
+<rect x="518.7" y="121.8" width="18" height="128.2" style="fill:var(--viz-b9)"/>
+<rect x="545.6" y="100.8" width="18" height="149.2" style="fill:var(--viz-b9)"/>
+<rect x="572.6" y="118.4" width="18" height="131.6" style="fill:var(--viz-b9)"/>
+<rect x="599.6" y="80" width="18" height="170" style="fill:var(--viz-b9)"/>
+<rect x="626.5" y="32" width="18" height="218" style="fill:var(--fig-focal)"/>
+<line x1="2" x2="649" y1="250.5" y2="250.5" stroke-width="1" style="stroke:var(--line)"/>
+<text x="6.5" y="224.6" font-size="13" class="tnum" style="fill:var(--ink-2)">3,099</text>
+<text x="644.5" y="24" text-anchor="end" font-size="13" font-weight="500" class="tnum" style="fill:var(--ink)">38,876</text>
+<line x1="15.5" x2="15.5" y1="251" y2="255" stroke-width="1" style="stroke:var(--line)"/>
+<text x="6.5" y="271" font-size="12" class="tnum" style="fill:var(--viz-muted)">Jun 1</text>
+<line x1="258.1" x2="258.1" y1="251" y2="255" stroke-width="1" style="stroke:var(--line)"/>
+<text x="258.1" y="271" text-anchor="middle" font-size="12" class="tnum" style="fill:var(--viz-muted)">Aug 3</text>
+<line x1="473.8" x2="473.8" y1="251" y2="255" stroke-width="1" style="stroke:var(--line)"/>
+<text x="473.8" y="271" text-anchor="middle" font-size="12" class="tnum" style="fill:var(--viz-muted)">Sep 28</text>
+<line x1="635.5" x2="635.5" y1="251" y2="255" stroke-width="1" style="stroke:var(--line)"/>
+<text x="644.5" y="271" text-anchor="end" font-size="12" class="tnum" style="fill:var(--viz-muted)">Nov 9</text>
+
+</svg>

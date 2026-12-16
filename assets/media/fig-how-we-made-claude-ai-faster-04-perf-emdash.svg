@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="art-diagram-wide" aria-hidden="true" focusable="false" id="perf-emdash" width="683" height="408" viewBox="18.5 75.5 683 408" xmlns="http://www.w3.org/2000/svg">
+<style><![CDATA[
+:root, svg {
+  --bg: #faf9f5;
+  --bg-raised: #f1efe8;
+  --bg-panel: #ece9e0;
+  --ink: #141413;
+  --ink-2: #4c4b45;
+  --ink-3: #7b7a72;
+  --ink-4: #a8a69d;
+  --accent: #c15f3c;
+  --accent-deep: #a94e2f;
+  --paper: #141413;
+  --paper-2: #2a2927;
+  --line: #14141338;
+  --line-soft: #1414131c;
+  --panel: #f2f0ea;
+  --panel-2: #edeae2;
+  --fig-focal: #c15f3c;
+  --fig-mark: 1px;
+  --fig-num-variant: tabular-nums;
+  --viz-muted: #65645e;
+  --viz-wash: #f1efe8;
+  --viz-wash-2: #ece9e0;
+  --viz-b0: #788c5d;
+  --viz-b1: #b57da8;
+  --viz-b2: #955488;
+  --viz-b3: #763269;
+  --viz-b4: #501a47;
+  --viz-b5: #728eb7;
+  --viz-b6: #4f70a0;
+  --viz-b7: #31507e;
+  --viz-b8: #183053;
+  --viz-b9: #8e8c87;
+  --viz-m1: #3d3d3a;
+  --viz-g0: #b46d4f;
+  --viz-g1: #7a7973;
+  --viz-g2: #86847e;
+  --viz-g3: #9a9892;
+  --fig-series-1: #3d3d3a;
+  --fig-series-2: #65645e;
+  --fig-series-3: #8e8c87;
+  --fig-dash-1: none;
+  --fig-dash-2: 5 3;
+  --fig-dash-3: 1.5 3;
+  --fig-chart-ink: #65645e;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+.viz-t-ink { fill: var(--ink); }
+.viz-t-body { fill: var(--ink-2); }
+.viz-t-muted { fill: var(--fig-chart-ink); }
+.viz-num { font-variant-numeric: tabular-nums; }
+.viz-rule { stroke: var(--line); stroke-width: 1px; }
+.viz-grid { stroke: var(--line-soft); stroke-width: 1px; }
+.viz-sq.b0 { fill: var(--viz-b0); }
+.viz-sq.b1 { fill: var(--viz-b1); }
+.viz-sq.b2 { fill: var(--viz-b2); }
+.viz-sq.b3 { fill: var(--viz-b3); }
+.viz-sq.b4 { fill: var(--viz-b4); }
+.viz-sq.b5 { fill: var(--viz-b5); }
+.viz-sq.b6 { fill: var(--viz-b6); }
+.viz-sq.b7 { fill: var(--viz-b7); }
+.viz-sq.b8 { fill: var(--viz-b8); }
+.viz-sq.b9 { fill: var(--viz-b9); }
+.viz-sq.bx { fill: transparent; }
+.viz-hl { fill: none; stroke: var(--ink); stroke-width: 1px; }
+.viz-focus { fill: none; opacity: 0; }
+.m0 { --c: var(--fig-focal); }
+.m1 { --c: var(--fig-series-1); --dash: var(--fig-dash-1); }
+.m2 { --c: var(--fig-series-2); --dash: var(--fig-dash-2); }
+.m3 { --c: var(--fig-series-3); --dash: var(--fig-dash-3); }
+.ghost.m0 { --c: var(--viz-g0); }
+.ghost.m1 { --c: var(--viz-g1); }
+.ghost.m2 { --c: var(--viz-g2); }
+.ghost.m3 { --c: var(--viz-g3); }
+.viz-ring { fill: none; stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-dot { fill: var(--c); }
+.viz-bg, .viz-row { --under: var(--bg); }
+.viz-bg.band, .viz-row.band, .viz-bg.hot, .viz-row.hot { --under: var(--viz-wash); }
+.viz-bg.band.hot, .viz-row.band.hot { --under: var(--viz-wash-2); }
+.viz-bg { fill: var(--under); }
+.viz-mk line { stroke: var(--c); stroke-width: var(--fig-mark); stroke-dasharray: var(--dash, none); }
+.viz-mk .lo { fill: var(--under); stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-mk .hi { fill: var(--c); }
+.viz-halo { stroke: var(--under); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.viz-key-ring { fill: var(--bg); stroke: var(--viz-muted); stroke-width: var(--fig-mark); }
+.viz-key-dot { fill: var(--viz-muted); }
+]]></style>
+<rect x="18.5" y="75.5" width="683" height="408" fill="#faf9f5"/>
+<style>#perf-emdash text{font-family:'Anthropic Sans','Anthropic Sans Fallback','Anthropic Sans Fallback Roboto',system-ui,sans-serif}#perf-emdash .tnum{font-variant-numeric:tabular-nums}</style>
+<line x1="36" y1="372" x2="684" y2="372" stroke-width="1" style="stroke:var(--line)"/>
+<line x1="36" y1="307" x2="684" y2="307" stroke-width="1" style="stroke:var(--line-soft)"/>
+<text class="tnum" x="36" y="302" font-size="12" style="fill:var(--viz-muted)">250 ms</text>
+<line x1="36" y1="242" x2="684" y2="242" stroke-width="1" style="stroke:var(--line-soft)"/>
+<text class="tnum" x="36" y="237" font-size="12" style="fill:var(--viz-muted)">500 ms</text>
+<line x1="36" y1="177" x2="684" y2="177" stroke-width="1" style="stroke:var(--line-soft)"/>
+<text class="tnum" x="36" y="172" font-size="12" style="fill:var(--viz-muted)">750 ms</text>
+<line x1="36" y1="112" x2="684" y2="112" stroke-width="1" style="stroke:var(--line-soft)"/>
+<text class="tnum" x="36" y="107" font-size="12" style="fill:var(--viz-muted)">1 s</text>
+<path d="M248 372 V114 Q248 112 250 112 H286 Q288 112 288 114 V372 Z" style="fill:var(--viz-b9)"/>
+<text x="268" y="105" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--ink-2)">1.0 s</text>
+<text x="268" y="389" text-anchor="middle" font-size="12" style="fill:var(--viz-muted)">before</text>
+<path d="M296 372 V283 Q296 281 298 281 H334 Q336 281 336 283 V372 Z" style="fill:var(--fig-focal)"/>
+<text x="316" y="274" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">0.35 s</text>
+<text x="316" y="389" text-anchor="middle" font-size="12" style="fill:var(--viz-muted)">after</text>
+<text x="292" y="412" text-anchor="middle" font-size="13" style="fill:var(--viz-m1)">First TypeScript block</text>
+<text x="292" y="429" text-anchor="middle" font-size="13" style="fill:var(--viz-m1)">on a page</text>
+<path d="M432 372 V348 Q432 346 434 346 H470 Q472 346 472 348 V372 Z" style="fill:var(--viz-b9)"/>
+<text x="452" y="339" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--ink-2)">100 ms</text>
+<text x="452" y="389" text-anchor="middle" font-size="12" style="fill:var(--viz-muted)">before</text>
+<path d="M480 372 V363.6 Q480 361.6 482 361.6 H518 Q520 361.6 520 363.6 V372 Z" style="fill:var(--fig-focal)"/>
+<text x="500" y="354.6" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">40 ms</text>
+<text x="500" y="389" text-anchor="middle" font-size="12" style="fill:var(--viz-muted)">after</text>
+<text x="476" y="412" text-anchor="middle" font-size="13" style="fill:var(--viz-m1)">Each later pass</text>
+<text x="476" y="429" text-anchor="middle" font-size="13" style="fill:var(--viz-m1)">on that block</text>
+<text x="36" y="463" font-size="12" style="fill:var(--viz-muted)">4-vCPU container, headless Chrome, no CPU throttling; 2–3 runs per value; August 2026.</text>
+
+</svg>
