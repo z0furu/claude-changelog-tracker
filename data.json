@@ -1,8 +1,246 @@
 {
-  "last_synced_at": "2026-12-16T14:20:57+08:00",
+  "last_synced_at": "2026-12-17T08:45:21+08:00",
   "rss_url": "https://claude.com/changelog/rss.xml",
   "tracked_since": "2026-12-04",
   "items": [
+    {
+      "id": "2026-12-16-sign-in-with-claude-is-now-available",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "Sign in to plugins with your Claude account",
+      "status": "Beta",
+      "tags": [
+        "Plugins",
+        "Sign in with Claude",
+        "Claude Console",
+        "Claude Platform",
+        "Beta"
+      ],
+      "summary": "使用者現在可以直接用 Claude 帳號註冊或登入支援的 Plugins，新增外掛時不必另外建立一組帳號密碼，少管理一組登入資訊。開發者也能將 Claude 加為自家外掛、App 或網站的登入選項。此功能目前為 Beta。",
+      "mechanism": "以 Claude 帳號作為第三方服務的登入身分，使用者可在支援的外掛中完成「註冊新帳號」或「登入既有帳號」。\n\n範圍與限制：\n- 用途僅限帳號建立與登入（account creation and login only），原文未提及其他用途。\n- 僅適用於已支援此登入方式的外掛，並非所有 Plugins 都能使用；原文未列出支援清單。\n- 開發者端的整合對象不限於外掛，也包含一般 App 與網站。\n- 原文未說明採用的驗證協定、會分享的帳號資料欄位，以及既有帳號的綁定方式，整合前請以官方文件為準。",
+      "plans": "Free、Pro、Max、Ultra、Team 方案（Beta）。原文未列出 Enterprise，官方中繼資料的帳號類型也僅標示 Individual 與 Team，因此推斷目前尚未涵蓋 Enterprise。開發者端透過 Claude Console（Claude Platform）進行整合，原文未另述方案限制。",
+      "setup": "一般使用者：新增支援的外掛時，選擇以 Claude 帳號註冊或登入即可；原文未提及需要事先開啟的設定，也未說明管理員控制項。\n\n開發者：\n1. 在 Claude Console 建立一個 app。\n2. 依照官方文件的步驟，將 Claude 加入外掛、App 或網站的登入選項。",
+      "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available"
+    },
+    {
+      "id": "2026-12-16-opentelemetry-for-claude-platform-is-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "OpenTelemetry for the Claude Platform is generally available",
+      "status": "GA",
+      "tags": [
+        "OpenTelemetry",
+        "Claude Platform",
+        "Claude Managed Agents",
+        "Message Batches API",
+        "MCP",
+        "Observability"
+      ],
+      "summary": "Claude Platform 的 OpenTelemetry tracing 正式 GA,團隊可直接在既有的可觀測性平台中追蹤 Claude 請求。除了一般請求追蹤,還能追蹤 Message Batches API 請求、跟進工具呼叫進入自家 MCP servers 的過程,並依終端使用者檢視 token 用量與錯誤,有助於除錯與用量歸因。",
+      "mechanism": "原文列出的可追蹤範圍如下:\n1. Message Batches API:可追蹤批次請求。\n2. 工具使用:可沿著 tool use 一路追蹤到您的 MCP servers。\n3. 終端使用者維度:可依 end user 追蹤 token 用量與錯誤。\n\n相容性方面,可搭配任何相容於 OpenTelemetry 的工具,合作夥伴也提供設定指南。支援環境包含 Claude Platform、Claude Platform on AWS,以及 Claude Models on Google Cloud(Anthropic managed)。原文未說明 span 欄位、取樣、資料保留或額外費用等細節,請以官方文件為準。",
+      "plans": "適用於 Claude Platform(API)客戶,包含 Claude Platform on AWS 與 Claude Models on Google Cloud(Anthropic managed);中繼資料標示的產品為 Claude Platform 與 Claude Managed Agents,主要對象為 Engineering 團隊。原文未提及 Free / Pro / Max / Team / Enterprise 等訂閱方案,也未說明是否有特定帳號層級限制。",
+      "setup": "原文未列出具體啟用步驟,也未說明是否預設開啟。建議先參閱官方文件(https://platform.claude.com/docs/en/manage-claude/opentelemetry),再依所用可觀測性平台參考合作夥伴提供的設定指南。原文未提及從先前版本遷移的注意事項。",
+      "url": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available"
+    },
+    {
+      "id": "2026-12-16-rust-sdk-for-claude-api",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "Rust SDK for the Claude API is now available",
+      "status": "Beta",
+      "tags": [
+        "Rust SDK",
+        "Claude API",
+        "Claude Platform",
+        "Amazon Bedrock",
+        "Microsoft Foundry",
+        "OpenTelemetry"
+      ],
+      "summary": "Claude API 的官方 Rust SDK 已進入 public beta，開發者可直接在 Rust 專案中以具型別的請求與回應串接 Claude。SDK 同時支援 streaming、structured outputs、重試、分頁與 OpenTelemetry 追蹤，並可搭配多個雲端平台使用。",
+      "mechanism": "• 型別化介面：請求（requests）與回應（responses）皆具型別定義。\n• 內建能力：支援 streaming、structured outputs、重試（retries）、分頁（pagination），以及透過 OpenTelemetry 進行追蹤（tracing）。\n• 支援平台：Claude API、Amazon Bedrock、Claude Platform on AWS、Claude Models on Google Cloud（含 Anthropic managed 與 Google managed 兩種形式），以及 Microsoft Foundry。\n• 版本限制：在 1.0 版之前，minor 版本更新可能包含 breaking changes，升級前需留意相容性。",
+      "plans": "適用於 API 帳號類型（Claude Platform），主要對象為使用 Rust 的工程團隊。透過 Amazon Bedrock、Claude Platform on AWS、Claude Models on Google Cloud 或 Microsoft Foundry 使用 Claude 的開發者也可採用。原文未提及其他方案限制。",
+      "setup": "1. 在 Rust 專案中執行 `cargo add anthropic`，從 crates.io 安裝 SDK。\n2. 參考官方文件進行設定與串接：https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust\n3. 由於 1.0 版之前的 minor 版本可能有 breaking changes，建議在 Cargo.toml 限制版本範圍並提交 Cargo.lock，升級前先檢視變更內容並完成測試（此項為編輯建議，非原文說明）。",
+      "url": "https://claude.com/changelog/rust-sdk-for-claude-api"
+    },
+    {
+      "id": "2026-12-16-claude-for-powerpoint-parallel-slides",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "Claude for PowerPoint now builds slides in parallel",
+      "status": "GA",
+      "tags": [
+        "Claude for PowerPoint",
+        "Claude for Microsoft 365",
+        "PowerPoint",
+        "平行生成",
+        "簡報範本"
+      ],
+      "summary": "Claude for PowerPoint 現在可同時建立多張投影片，縮短等待整份簡報完成的時間。Claude 也會遵循既有簡報或範本的外觀與慣例、可從你的範本開始製作，並挑選適合資料的圖表類型。",
+      "mechanism": "主要變更是投影片改為平行建立，一次處理多張，讓整份簡報更快完成；原文未提供具體加速幅度或同時處理的張數上限。\n\n原文一併說明的製作行為：\n• 在既有簡報或範本中新增內容時，會沿用其外觀與慣例。\n• 可直接以你的範本作為起點。\n• 依資料特性選擇合適的圖表。\n\n使用範圍：支援網頁版、Windows 與 Mac 上受支援版本的 PowerPoint。用量計入既有 Claude 帳號的使用額度，原文未提及平行建立是否會影響用量消耗。",
+      "plans": "Pro、Max、Team、Enterprise 方案均已正式開放（GA）。官方中繼資料標示的帳號類型為 Individual、Team、Enterprise；原文的適用方案未列出 Free。",
+      "setup": "原文未提及需要另外開啟平行建立功能，也未列出管理員設定或遷移步驟，推斷為自動生效。使用時以既有 Claude 帳號搭配受支援版本的 PowerPoint（網頁、Windows 或 Mac）即可。\n\n操作說明請參考官方文件「Use Claude for PowerPoint」：https://claude.com/docs/office-agents/powerpoint",
+      "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides"
+    },
+    {
+      "id": "2026-12-16-security-center-covers-microsoft-365",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "Security center now covers Claude for Microsoft 365",
+      "status": "整合上線",
+      "tags": [
+        "Security center",
+        "Claude for Microsoft 365",
+        "Enterprise",
+        "Admin controls",
+        "Security and compliance",
+        "Microsoft Purview"
+      ],
+      "summary": "Claude Enterprise 的 Security center 現已納入 Claude for Microsoft 365，管理員可檢視 Claude in Excel、Word、PowerPoint 與 Outlook 的安全控制項。這些控制項會與組織的其他 Claude 設定並列呈現，並對照 Anthropic 的建議配置，方便 IT 與資安團隊在同一處檢視安全態勢。",
+      "mechanism": "Security center 會將組織目前的 Claude 設定與 Anthropic 建議的配置進行比對，這次更新把 Claude for Microsoft 365 的控制項加入檢視範圍。\n\n涵蓋的控制項包括：\n1. 存取權限：哪些人可以使用 Claude for Microsoft 365。\n2. 跨應用程式運作：Claude 是否可以跨 Office 應用程式作業。\n3. 程式碼執行（code execution）。\n4. Microsoft Purview 敏感度標籤（sensitivity labels）。\n\n適用的應用程式為 Excel、Word、PowerPoint 與 Outlook。原文描述的是檢視與比對功能，未說明能否在 Security center 內直接修改這些設定，也未列出各控制項的建議值。",
+      "plans": "Enterprise。主要對象為 Claude Enterprise 的組織管理員，以及 IT 與資安團隊。",
+      "setup": "前往 Organization settings > Security posture，即可查看 Claude for Microsoft 365 控制項；也可直接開啟 https://claude.ai/admin-settings/security-center。原文未提及需要另行啟用。\n\n建議管理員逐項檢視存取權限、跨 Office 應用程式運作、程式碼執行與 Microsoft Purview 敏感度標籤，確認與 Anthropic 建議配置的差異是否符合組織政策。詳細說明請參閱 Help Center：https://support.claude.com/en/articles/18246629",
+      "url": "https://claude.com/changelog/security-center-covers-microsoft-365"
+    },
+    {
+      "id": "2026-12-16-mcp-tunnels-is-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "MCP tunnels are now generally available on Claude Enterprise",
+      "status": "GA",
+      "tags": [
+        "MCP tunnels",
+        "MCP",
+        "Enterprise",
+        "Custom connectors",
+        "Security and compliance"
+      ],
+      "summary": "MCP tunnels 已在 Claude Enterprise 正式全面開放（GA），讓 Claude 能連線至企業私有網路內的 MCP servers。企業無須開放防火牆的 inbound 連接埠，即可讓成員在 Claude 中使用內部工具與資料來源，降低串接內部系統時的網路暴露疑慮。",
+      "mechanism": "由企業的基礎架構團隊在私有網路內執行 tunnel 軟體，Claude 再透過 tunnel 連線至內部的 MCP servers，過程中不需開放 inbound 防火牆連接埠。連線建立後，成員會以 custom connectors 的形式使用這些 servers。\n\n限制與影響範圍：\n- HIPAA-ready 組織無法使用 MCP tunnels。\n- Research preview 階段建立的 tunnels 可繼續運作，但不會自動移轉至 GA 版本。",
+      "plans": "Claude Enterprise，須聯絡 Anthropic 客戶團隊取得使用權限；HIPAA-ready 組織不適用。官方分類的對象部門為 Engineering 與 Security。公告未提及其他方案是否提供。",
+      "setup": "此功能並非自動啟用，步驟如下：\n1. 聯絡 Anthropic 客戶團隊（account team）申請開通。\n2. 由基礎架構團隊依官方文件，在私有網路內部署並執行 tunnel 軟體。\n3. 成員以 custom connectors 使用內部 MCP servers。\n\n遷移注意事項：research preview 的 tunnels 不會自動移轉，既有使用者應自行規劃轉換；公告未說明移轉步驟或 research preview 的終止日期，建議向客戶團隊確認。\n\n官方文件：https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/overview",
+      "url": "https://claude.com/changelog/mcp-tunnels-is-generally-available"
+    },
+    {
+      "id": "2026-12-16-claude-for-word-redlining",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "Claude for Word now lists its redlines in one place",
+      "status": "整合上線",
+      "tags": [
+        "Claude for Word",
+        "Claude for Microsoft 365",
+        "Tracked changes",
+        "Redlining",
+        "Legal"
+      ],
+      "summary": "Claude for Word 推出新的編輯與 redlining 體驗，可請 Claude 逐項處理對方（counterparty）在文件中的修訂標記。Claude 的每項編輯都會以 tracked changes 呈現並集中列在同一處，方便法務等審閱者逐筆檢視，自行決定接受或拒絕。",
+      "mechanism": "在 tracked changes 模式下，使用者請 Claude 處理對方的修訂標記後，Claude 所做的每項編輯都會以一筆追蹤修訂回傳。所有變更集中列於一處，由使用者逐筆審閱並接受或拒絕，最終決定權仍在使用者手上。此更新的適用介面為 Claude for Microsoft 365 中的 Claude for Word 增益集，官方歸類的適用部門為 Legal。原文未說明清單的顯示位置、是否支援批次接受或拒絕，以及非 tracked changes 模式下的行為。",
+      "plans": "Pro、Max、Team、Enterprise 方案（依正文）。中繼資料的 Account type 標示為 Individual、Team、Enterprise，其中 Individual 對應正文所列的 Pro 與 Max；正文未列出 Free 方案。",
+      "setup": "需在 Word 中使用 Claude for Word 增益集，並在 tracked changes 模式下請 Claude 處理對方的修訂標記，再從集中清單逐筆接受或拒絕。原文未提及額外的啟用步驟、管理員設定或遷移需求；操作細節可參考官方文件「Use Claude for Word」：https://claude.com/docs/office-agents/word",
+      "url": "https://claude.com/changelog/claude-for-word-redlining"
+    },
+    {
+      "id": "2026-12-16-desktop-3p-mcp-file-transfers",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "You can now send and save files with managed MCP servers",
+      "status": "整合上線",
+      "tags": [
+        "Claude Desktop",
+        "third-party (3P)",
+        "MCP",
+        "managedMcpServers",
+        "Admin controls",
+        "檔案傳輸"
+      ],
+      "summary": "Claude Desktop on third-party (3P) 現在可讓 Claude 將 session 中的檔案傳送至受管理的 Model Context Protocol (MCP) HTTP 伺服器，並儲存伺服器回傳的檔案。傳送與儲存各由獨立設定控制且預設關閉，由管理員決定是否開放。",
+      "mechanism": "• 適用伺服器：僅限 managedMcpServers 中的 http 伺服器。\n• 雙向傳輸：Claude 可將 session 的檔案傳送給這些伺服器，也可儲存伺服器回傳的檔案；兩個方向分別由 mcpFileUploadsEnabled 與 mcpFileDownloadsEnabled 控制。\n• 套用範圍：每項設定都會同時套用至所有上述伺服器，因此只要其中有任何一台不受管理員信任，就不應開啟任一設定。\n• 限制：SSH 與 WSL session 不支援此功能。",
+      "plans": "適用於 Claude Desktop on third-party (3P) 部署環境，主要對象為 IT 與系統管理員（官方分類 Department: IT and admins）。原文未列出 Free / Pro / Max / Team / Enterprise 等特定方案限制。",
+      "setup": "1. 將 Claude Desktop 更新至 19.28495.1 或更新版本。\n2. 確認 managedMcpServers 中的每一台 http 伺服器都受管理員信任。\n3. 依需求開啟設定（兩者預設皆為關閉）：mcpFileUploadsEnabled 開啟傳送檔案，mcpFileDownloadsEnabled 開啟儲存回傳檔案。\n4. 詳細說明請參閱官方文件：https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers#exchange-files-with-managed-servers",
+      "url": "https://claude.com/changelog/desktop-3p-mcp-file-transfers"
+    },
+    {
+      "id": "claude-code-v2.1.351",
+      "source": "claude-code-changelog",
+      "date": "2026-12-16",
+      "title": "Claude Code v2.1.351",
+      "status": "改版",
+      "tags": [
+        "Claude Code",
+        "CLI",
+        "v2.1.351",
+        "Bug fixes",
+        "Reliability"
+      ],
+      "summary": "Claude Code v2.1.351 於 2026-12-16 發佈，屬於維護性更新，內容為錯誤修正與可靠性改善（Bug fixes and reliability improvements）。官方未公布新功能，也未列出個別修正項目。",
+      "mechanism": "官方更新日誌僅有「Bug fixes and reliability improvements」一行，未說明修正了哪些問題、涉及哪些元件或底層行為有何變化。原文未提及新增功能、設定變更或不相容變更。依頁面中繼資料，相關使用介面為 CLI、IDE、Desktop 與 Web，但原文未說明各介面分別受到哪些影響。若正在追蹤特定問題，無法單憑這則日誌判斷是否已修復，建議更新後自行驗證。",
+      "plans": "原文未註明適用方案。依中繼資料（Product: Claude Code）推斷，適用對象為 Claude Code 使用者，未見特定方案限制的說明。",
+      "setup": "原文未提供啟用步驟或遷移注意事項，也未提及需要調整設定。CLI 使用者可執行 `claude --version` 確認目前版本，並以 `claude update` 更新；這兩個指令屬於 Claude Code 的一般操作，並非本次更新日誌的內容。由組織統一管理版本的團隊，可依既有流程驗證後再部署。",
+      "url": "https://code.claude.com/docs/en/changelog#2-1-351"
+    },
+    {
+      "id": "claude-code-v2.1.350",
+      "source": "claude-code-changelog",
+      "date": "2026-12-16",
+      "title": "Claude Code v2.1.350",
+      "status": "GA",
+      "tags": [
+        "Claude Code",
+        "CLI",
+        "v2.1.350",
+        "Bug fixes",
+        "Reliability"
+      ],
+      "summary": "Claude Code v2.1.350 是 2026-12-16 發佈的維護版本,官方說明僅有一項:「Bug fixes and reliability improvements」,即錯誤修正與可靠性改善。官方未公布新功能,也未說明修正了哪些具體問題。",
+      "mechanism": "官方 Changelog 未列出受影響的元件、修正項目或技術細節,也未提及新增功能、設定變更或 breaking changes,因此無法從原文判斷特定問題是否已在此版修復。依頁面中繼資料,此更新歸類的使用介面涵蓋 CLI、IDE、Desktop 與 Web,但原文未說明各介面分別有哪些變動。若團隊正在追蹤特定問題,建議升級後自行重現驗證。",
+      "plans": "原文未標示適用方案或限制。依中繼資料(Product: Claude Code)推斷,適用於所有可使用 Claude Code 的使用者,實際使用資格仍以各方案的官方說明為準。",
+      "setup": "原文未提供啟用步驟或遷移需求,也未提及需要調整設定。CLI 使用者可執行 `claude --version` 確認目前版本,並以 `claude update` 更新;若透過套件管理工具安裝,或由組織統一控管版本,請依原有的更新流程處理。",
+      "url": "https://code.claude.com/docs/en/changelog#2-1-350"
+    },
+    {
+      "id": "claude-code-v2.1.349",
+      "source": "claude-code-changelog",
+      "date": "2026-12-16",
+      "title": "Claude Code v2.1.349",
+      "status": "整合上線",
+      "tags": [
+        "Claude Code",
+        "CLI",
+        "MCP",
+        "Sandbox",
+        "Subagents",
+        "VS Code"
+      ],
+      "summary": "Claude Code v2.1.349 新增 MCP servers 事件訂閱（opt-in beta）與內建的 Claude Platform plugin，可在開發時直接搜尋 Claude API 文件；工具呼叫途中若 MCP server 或 claude.ai connector 要求驗證，也會直接顯示登入提示。此版同時調整 sandbox 網路授權、subagents 並行上限、長時間 `sleep` 指令與 plugin 載入規則，並因獨立版 Claude Design 關閉而移除相關指令。另有 5 項改進與 58 項錯誤修正，涵蓋 session 恢復、背景 agents、OpenTelemetry 計費資料與 VS Code 穩定性。",
+      "mechanism": "【Sandbox 與權限】\n• 指令連線至未允許的網站時會立即失敗，待該回合結束後才以卡片詢問；允許後 Claude 會自動重試。\n• macOS 與 Linux 的 sandboxed sessions 改在空資料夾執行 shell 啟動檔，因此專案專用的 alias 與函式不會載入；在 Claude Desktop 中，變數也不會載入。\n• 若 shell 每次執行指令都會讀取 `.zshenv` 這類啟動檔，設定變數的 Bash 指令要在 sandbox 外執行前會先詢問，在 `claude -p` 中則直接拒絕。\n• 在 macOS、Linux 與 WSL，`allowRead`／`allowWrite` 路徑結尾的空格會視為名稱的一部分，只開放完全相符的路徑。\n• 若只信任 repository 內的子資料夾，Claude 執行 `git status`、`diff`、`log` 會先詢問（auto mode 除外）。\n\n【背景工作與 subagents】\n• 單一 session 的 subagents 並行上限由 20 提高為 64；記憶體 4 GB 以下為 32。\n• 含長時間 `sleep` 的指令不再被封鎖，會在逾時或使用者送出訊息時移至背景；此時 `PostToolUse` hooks 只會收到少量輸出，或完全收不到。\n• 在 cloud、`-p` 與 Agent SDK sessions 中，背景指令達到兩小時上限後，Claude 可繼續等待或恢復長時間工作；因記憶體不足而停止的背景指令也可重新啟動。\n• 直接連線至 Anthropic 時，auto mode 在 subagent 中封鎖的指令，會於該 subagent 完成後詢問使用者。\n\n【Plugins】\n• 專案已設定 `extraKnownMarketplaces` 時，互動式 sessions 不再載入專案 `enabledPlugins` 中尚未安裝的 plugins。\n• 若 marketplace 僅由專案宣告，或專案設有自訂環境變數，啟動時不再自動下載使用者自己 `enabledPlugins` 中的 plugin。\n\n【Self-hosted runner】\n• Breaking change：未取得 workspace trust 的 sessions 會忽略 repository 中與內建 agent 同名（如 `Explore`）的 agent，連同其工具與回合限制。\n• `--release-idle-session-min` 也會釋放停在巢狀 subagent 權限提示的 session。\n\n【VS Code】\n• `claudeCode.transcriptWidth` 新增 `full` 選項，plan 分頁也會套用此設定。\n• Claude in Chrome 若為預設啟用，會跟隨 session 的權限模式；auto 與 bypass mode 下，瀏覽器操作前不再詢問。\n\n【重點修正】\n• 修正 Claude Code 當機或被終止後，恢復的 session 可能重複執行指令或編輯的問題。\n• 修正超過 10,000 字元的 Bash 指令，因 heredoc 內文提及 `deny`／`ask` 規則中的指令而遭封鎖或詢問（2.1.347 regression）。\n• 修正 Amazon Bedrock 與 Google Cloud's Agent Platform 在無可用 Opus 且 `deniedModels` 封鎖 Sonnet 時訊息失敗（2.1.348 regression）。\n• 修正單一工具格式錯誤導致 MCP server 失去所有工具的問題。\n• OpenTelemetry 補齊遺漏的 `api_request` 事件；`cost_usd` 改為每次嘗試各有獨立事件，計算總額須加總所有事件。\n• 修正 MacBook 闔蓋後短暫喚醒時重送長請求、耗用使用量的問題。",
+      "plans": "• Pro、Max、Ultra：可使用 MCP servers 事件訂閱（opt-in beta），以及互動式終端機 sessions 中的 Claude Platform plugin；原文只列出這三個方案。\n• 其他變更：原文多未標示方案限制，依中繼資料推斷適用於 CLI、IDE、Desktop 與 Web 的 Claude Code 使用者，實際範圍依作業系統與執行環境而異。\n• Team、Enterprise：修正付款逾期、方案已結束或沒有 Claude Code seat 的成員，被誤告知組織已停用 Claude Code 的問題。\n• 特定環境：部分項目僅影響 self-hosted runner、Agent SDK、Amazon Bedrock、Vertex、Foundry 或使用 API keys 的環境。",
+      "setup": "更新至 v2.1.349 後，多數變更會直接生效。若背景 sessions 或 agent view 提示需重新啟動，請依畫面顯示的 `claude respawn` 指令操作。\n\n【啟用與調整】\n• MCP 事件訂閱：須自行選擇加入，請參閱 https://code.claude.com/docs/en/mcp。\n• Claude Platform plugin：可在 `/plugin` 關閉。\n• Web search 模型：以 `CLAUDE_CODE_WEB_SEARCH_MODEL` 指定執行搜尋與摘要結果的模型。\n• Subagents 並行上限：以 `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` 調整。\n• Sandbox 網路授權：`Ctrl+X O` 為本次 session 允許，`Ctrl+X Y` 為永久允許。\n• VS Code 聊天寬度：將 `claudeCode.transcriptWidth` 設為 `full`（適用於新版外觀）。\n\n【遷移檢查】\n• Plugins：以 `claude plugin install` 安裝所需 plugin；專案 `enabledPlugins` 中未安裝者，也可執行 `/reload-plugins`。\n• Sandbox：Claude Desktop 所需變數改於 settings 的 `env` 設定，並移除 `allowRead`／`allowWrite` 路徑結尾多餘的空格。\n• Git 權限：信任 repository 的最上層資料夾；若該層是家目錄，改用 `--add-dir ~`。\n• Hooks：若 `PostToolUse` 依賴含 `sleep` 指令的完整輸出，可設定 `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1`，但會停用所有背景工作。\n• Self-hosted runner：將與內建 agent 同名的自訂 agent 重新命名，並在 `post-session` hook 儲存未提交的變更。\n• Claude Design：`/design-login`、`/design consent`、`/design revoke` 已移除；`/design-sync` 僅能發布至 Design System artifacts。\n• Windows：若 `git` 來自 Cygwin 或 MSYS2，請將 Git for Windows 放在 `PATH` 最前面，auto mode 才能檢查是否有未提交的工作。\n• OpenTelemetry：檢查成本報表，改為加總所有 `api_request` 事件的 `cost_usd`。",
+      "url": "https://code.claude.com/docs/en/changelog#2-1-349"
+    },
+    {
+      "id": "claude-dev-rethinking-claude-code-best-practices",
+      "source": "claude-dev-blog",
+      "date": "2026-12-16",
+      "title": "Rethinking Claude Code best practices",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Playbooks",
+        "Claude Code",
+        "auto mode",
+        "Sandbox",
+        "Permissions"
+      ],
+      "summary": "Claude Code 團隊的 Lydia Hallie 重新整理最佳實務，指出重點已從「怎麼寫 prompt」轉向「怎麼做好 setup」。隨著模型能連續執行數小時、開發者同時跑多個 session，人不再逐步把關，原本由人負責的引導、核准與檢查，必須改由模型、harness（Claude Code 本身）或執行環境接手。文章以 Steering、Approving、Checking、Orchestrating 四個部分，說明如何讓長時間 session 更安全、不偏題，並產出能通過自家檢查的程式碼。",
+      "mechanism": "**1. 精簡指令（Steering）**\n- Opus 5.5 等新模型更能理解意圖，沿用 IMPORTANT、MUST 等強烈語氣反而可能讓規則被過度套用。\n- 可移除：程式碼結構描述、「Think hard」類字句（改用 effort level）、逐步指示、針對舊模型錯誤的修補，以及 linter 或 hook 能檢查的項目。\n- CLAUDE.md 只留 Claude 無法從程式碼看出的資訊，並說明規則的原因。寫在其中的 never／always 仍由模型判斷，不可違反的規則應改為 deny rule、hook 或 CI check。\n\n**2. auto mode（Approving）**\n- 自 8 月起成為預設權限模式，由獨立的 classifier 審查大多數動作，專案內的讀檔與編輯除外。預設會封鎖未經要求的 force push 與 `git reset --hard`。\n- 連續封鎖 3 次或累計 20 次後，會改為請使用者核准。\n- 官方研究有 1,053 位付費測試者參與：只有約 14% 的人攔下刻意植入的危險指令，auto mode 則封鎖了 89%。它能降低風險但無法完全消除，正式環境基礎架構的變更仍應人工檢視。\n- 過去累積的具體 allow rule 仍有效，例如 `Bash(git push *)` 也會放行 `git push --force`，通常不經過 classifier。\n\n**3. deny rule**\n- 比對順序先於 classifier，命中即封鎖。判斷原則是「Claude 做錯一次，能不能復原」，無法復原的才需要規則。\n- Bash 規則只比對指令文字：`Bash(git checkout -- *)` 擋不住 `git checkout .`。Read 規則也可能被 `grep -r`、腳本或 `cat .env*` 繞過。\n\n**4. Sandbox**\n- deny rule 看不到指令執行後的行為，例如 `npm test` 載入的相依套件可能讀取 `.env` 並外傳。Sandbox 由作業系統限制可讀檔案、可寫資料夾與可連線主機，並涵蓋指令啟動的所有子程序。\n- 它不是安全邊界：預設仍可讀取機器上大部分內容，shell 匯出的 token 也要另設規則才會封鎖。\n\n**5. Cloud session**\n- Sandbox 只涵蓋 shell 指令及其子程序，Claude 的檔案工具、MCP servers 與 hooks 都在其外。Cloud session 則在獨立機器上以全新的 repo 副本執行，闔上筆電後仍會繼續。\n\n註：所提供的原文在 cloud session 段落中截斷，Checking 與 Orchestrating 的細節未能納入，請參閱官方全文。",
+      "plans": "原文未明列適用方案。依內容推斷，適用對象為 Claude Code 使用者，特別是執行長時間或多個並行 session 的開發者與團隊；auto mode、cloud session 等功能的實際方案限制，請以官方文件為準。\n\n平台限制：Sandbox 在 Linux 與 WSL2 需先安裝 `bubblewrap` 與 `socat`，原生 Windows 不支援。",
+      "setup": "本文為實戰指南，需自行調整設定，建議依序進行：\n\n1. **清理指令**：執行 `/doctor prompt-audit` 並審閱建議，確認前不會變更任何內容；每次換用新模型時應重做。可用 `/context` 查看 CLAUDE.md 占用的空間。\n2. **清理 allow rule**：以 `/permissions` 或 `.claude/settings.local.json` 檢查並移除不需要的規則。\n3. **設定 auto mode**：執行 `/auto-mode-setup` 產生草稿，審閱後存入 `~/.claude/settings.json`，再用 `claude auto-mode critique` 找出模糊或重複的規則。`autoMode` 可設定 `environment`、`allow`、`soft_deny`、`hard_deny`；要沿用官方預設規則，務必保留 `\"$defaults\"`。使用 `claude -p` 時需自行加上 `--permission-mode auto`。\n4. **控管 push**：若想自行核准，將 `Bash(git push *)` 加入個人設定的 `permissions.ask`。不要放進 repo，否則 cloud session 會停下來等待核准。\n5. **加入 deny rule**：將機密檔案與無法復原的指令寫入 repo 根目錄的 `.claude/settings.json`，並從根目錄啟動 Claude Code，否則規則不會套用。`Read(~/.ssh/**)`、`Read(~/.aws/**)` 則放在個人設定。提交前先開新 session，以 `/permissions` 確認生效。\n6. **啟用 Sandbox**：執行 `/sandbox`，或在 `~/.claude/settings.json` 設定 `sandbox.enabled: true`。文中範例另將 `autoAllowBashIfSandboxed` 與 `allowUnsandboxedCommands` 設為 `false`、`failIfUnavailable` 設為 `true`，並在 `credentials.envVars` 列出要移除的 token。\n7. **驗證 Sandbox**：請 Claude 執行 `touch ../hello.txt`，正常應該失敗；再於新 session 執行測試與建置，找出受影響的項目。\n\n注意事項：\n- Sandbox 內的 Git over SSH 會失效，HTTPS 通常仍可使用。\n- repo 內的 `.claude/settings.json` 可放寬甚至關閉 Sandbox，clone 後應先檢查再啟動 Claude。",
+      "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "author": "Lydia Hallie",
+      "category": "Playbooks",
+      "diagram": "./assets/diagrams/rethinking-claude-code-best-practices.svg",
+      "translation_path": "./guides/rethinking-claude-code-best-practices.md"
+    },
     {
       "id": "2026-12-16-docs-desktop-ssh",
       "source": "claude-code-docs",
@@ -395,21 +633,22 @@
       "url": "https://claude.com/changelog/also-shipped-december-7-2026"
     },
     {
-      "id": "2026-12-11-dispatch-is-now-retired",
+      "id": "2026-12-11-tags-on-chats-and-sessions-beta",
       "date": "2026-12-11",
-      "title": "Dispatch in Claude Cowork is now retired",
-      "status": "退役",
+      "title": "Tags on chats and sessions are now in beta",
+      "status": "Beta",
       "tags": [
-        "Cowork",
-        "Dispatch",
-        "Desktop",
-        "Claude"
+        "Cost Tags",
+        "Usage and billing",
+        "Claude Code",
+        "Enterprise",
+        "Admin controls"
       ],
-      "summary": "Claude Cowork 中的 Dispatch 功能正式全面退役，因 Claude Cowork 現已支援雲端執行，使用者可直接從網頁、桌面與行動端派發與追蹤任務，不再需要透過本機 Dispatch 中繼。",
-      "mechanism": "所有方案皆無法再傳送 Dispatch 訊息，先前於 Dispatch 建立的排程任務亦停止在本機電腦執行。原本的 Dispatch 記憶與對話紀錄不會自動遷移，但官方保留至少 30 天的資料匯出緩衝期。",
-      "plans": "全面影響 Individual（Free / Pro / Max / Ultra）、Team 與 Enterprise 所有方案使用者。",
-      "setup": "請在原先使用 Dispatch 的電腦開啟 Settings > Desktop app，在組織允許下下載 Dispatch 記憶、對話與任務清單（Pro / Max / Ultra 使用者亦可複製至私人專案）。後續行動端協作請改用雲端版 Cowork 或 Projects（beta）。",
-      "url": "https://claude.com/changelog/dispatch-is-now-retired"
+      "summary": "Claude Enterprise 擴充成本代碼標記能力（Beta），過去僅限專案層級可貼標籤，現在使用者可直接為單一對話、Claude Code session 或 Cowork 任務標上成本代碼（如 CC-1042），讓財務與管理員精準分攤 AI 費用。",
+      "mechanism": "使用者在輸入框中選定成本標籤後，該對話或工作階段產生的用量與花費會自動歸戶至對應標籤，管理員可於 Spend by tag 頁面檢視各代碼的支出統計。",
+      "plans": "符合資格的 Claude Enterprise 組織（IT 管理員與財務團隊，Beta）。",
+      "setup": "此功能預設關閉。須先由組織 Owner 前往 Organization settings > Organization > Tags 開啟目標標籤並將 Chats and sessions 設為 Optional；啟用後成員可在訊息框點選 + > Tags 或輸入 /tags 套用標籤。",
+      "url": "https://claude.com/changelog/tags-on-chats-and-sessions-beta"
     },
     {
       "id": "2026-12-11-status-page-uptime-from-requests",
@@ -429,6 +668,23 @@
       "url": "https://claude.com/changelog/status-page-uptime-from-requests"
     },
     {
+      "id": "2026-12-11-dispatch-is-now-retired",
+      "date": "2026-12-11",
+      "title": "Dispatch in Claude Cowork is now retired",
+      "status": "退役",
+      "tags": [
+        "Cowork",
+        "Dispatch",
+        "Desktop",
+        "Claude"
+      ],
+      "summary": "Claude Cowork 中的 Dispatch 功能正式全面退役，因 Claude Cowork 現已支援雲端執行，使用者可直接從網頁、桌面與行動端派發與追蹤任務，不再需要透過本機 Dispatch 中繼。",
+      "mechanism": "所有方案皆無法再傳送 Dispatch 訊息，先前於 Dispatch 建立的排程任務亦停止在本機電腦執行。原本的 Dispatch 記憶與對話紀錄不會自動遷移，但官方保留至少 30 天的資料匯出緩衝期。",
+      "plans": "全面影響 Individual（Free / Pro / Max / Ultra）、Team 與 Enterprise 所有方案使用者。",
+      "setup": "請在原先使用 Dispatch 的電腦開啟 Settings > Desktop app，在組織允許下下載 Dispatch 記憶、對話與任務清單（Pro / Max / Ultra 使用者亦可複製至私人專案）。後續行動端協作請改用雲端版 Cowork 或 Projects（beta）。",
+      "url": "https://claude.com/changelog/dispatch-is-now-retired"
+    },
+    {
       "id": "2026-12-11-request-full-microsoft-365-files",
       "date": "2026-12-11",
       "title": "Request full Microsoft 365 files",
@@ -443,24 +699,6 @@
       "plans": "陸續推送至 Pro / Max / Ultra 個人方案，以及符合資格的 Team / Enterprise 組織。",
       "setup": "確認已連結並啟用 Microsoft 365 connector，在支援檔案儲存的 Claude 介面中直接請 Claude 讀取目標檔案即可自動生效。",
       "url": "https://claude.com/changelog/request-full-microsoft-365-files"
-    },
-    {
-      "id": "2026-12-11-tags-on-chats-and-sessions-beta",
-      "date": "2026-12-11",
-      "title": "Tags on chats and sessions are now in beta",
-      "status": "Beta",
-      "tags": [
-        "Cost Tags",
-        "Usage and billing",
-        "Claude Code",
-        "Enterprise",
-        "Admin controls"
-      ],
-      "summary": "Claude Enterprise 擴充成本代碼標記能力（Beta），過去僅限專案層級可貼標籤，現在使用者可直接為單一對話、Claude Code session 或 Cowork 任務標上成本代碼（如 CC-1042），讓財務與管理員精準分攤 AI 費用。",
-      "mechanism": "使用者在輸入框中選定成本標籤後，該對話或工作階段產生的用量與花費會自動歸戶至對應標籤，管理員可於 Spend by tag 頁面檢視各代碼的支出統計。",
-      "plans": "符合資格的 Claude Enterprise 組織（IT 管理員與財務團隊，Beta）。",
-      "setup": "此功能預設關閉。須先由組織 Owner 前往 Organization settings > Organization > Tags 開啟目標標籤並將 Chats and sessions 設為 Optional；啟用後成員可在訊息框點選 + > Tags 或輸入 /tags 套用標籤。",
-      "url": "https://claude.com/changelog/tags-on-chats-and-sessions-beta"
     },
     {
       "id": "claude-code-v2.1.346",
@@ -483,20 +721,24 @@
       "url": "https://code.claude.com/docs/en/changelog#2-1-346"
     },
     {
-      "id": "2026-12-10-accept-artifact-invites-existing-account",
+      "id": "2026-12-10-desktop-turn-off-memory",
+      "source": "claude-changelog",
       "date": "2026-12-10",
-      "title": "Accept artifact invites with your existing Claude account",
+      "title": "Memory controls for Claude Desktop on third-party (3P)",
       "status": "整合上線",
       "tags": [
-        "Artifacts",
-        "Claude",
-        "Individual"
+        "Claude Desktop",
+        "third-party (3P)",
+        "Admin controls",
+        "Memory",
+        "disabledBuiltinTools",
+        "MCP"
       ],
-      "summary": "Artifacts 協作邀請不再強制要求受邀信箱與 Claude 帳號完全一致，即使邀請寄送至其他電子郵件地址，收件人也能直接用既有的 Claude 帳號接受並檢視分享內容。",
-      "mechanism": "使用者只需先登入常用的 Claude 帳號，再點擊郵件中的 Artifact 邀請連結即可完成授權綁定，省去重複註冊新帳號的麻煩。需注意企業網域存取限制（Company domain restrictions）仍會照常套用。",
-      "plans": "適用於由 Pro / Max / Ultra 方案擁有者發出的 Artifact 邀請。",
-      "setup": "無須額外設定。收到邀請信後，於瀏覽器登入既有 Claude 帳號並點擊邀請連結即可加入。",
-      "url": "https://claude.com/changelog/accept-artifact-invites-existing-account"
+      "summary": "若組織讓 Claude Desktop 透過自行設定的供應商進行推論(即 Claude Desktop on third-party (3P)),管理員現在可以關閉 Claude 在 Code 以外的記憶功能。做法是在 disabledBuiltinTools 加入 mcp__memory,讓 IT 能以既有的設定項目控管記憶功能。原本就用這個項目封鎖同名 MCP server 的組織,會一併受到影響。",
+      "mechanism": "管理員將 mcp__memory 加入 disabledBuiltinTools 後,Claude 在 Code 以外的記憶功能即會關閉;原文限定範圍為「outside Code」,因此這個項目不涵蓋 Code 的記憶。\n\n需留意的行為變更:如果先前為了封鎖名為 memory 的 MCP server,已在 disabledBuiltinTools 中列入 mcp__memory,該項目現在也會同時關閉 Claude 在 Code 以外的記憶功能。\n\n版本限制:mcp__memory 項目適用於 Claude Desktop on third-party (3P) 19.9903.0 及後續版本。原文未說明關閉後既有記憶資料的處理方式,可查閱官方 Docs 的 Memory 段落。",
+      "plans": "適用於採用 Claude Desktop on third-party (3P) 的組織,也就是由組織自行設定推論供應商的部署環境,主要對象為 IT 與管理員。原文與中繼資料均未列出特定方案名稱(如 Team、Enterprise),因此無法據此判定方案限制。",
+      "setup": "此功能需由管理員設定:\n1. 確認 Claude Desktop on third-party (3P) 為 19.9903.0 或後續版本。\n2. 在 disabledBuiltinTools 中加入 mcp__memory。\n3. 檢查現有設定:若已為了封鎖名為 memory 的 MCP server 而列入 mcp__memory,請確認是否也接受關閉 Claude 在 Code 以外的記憶功能。\n\n參考文件:\n- Docs:https://claude.com/docs/third-party/claude-desktop/data-storage#memory\n- Release notes:https://claude.com/docs/cowork/changelog",
+      "url": "https://claude.com/changelog/desktop-turn-off-memory"
     },
     {
       "id": "2026-12-10-desktop-sharepoint-onenote",
@@ -567,6 +809,22 @@
       "plans": "Pro / Max / Ultra 與 Team 方案使用者，支援 iOS、Android、Mac 與網頁版（暫不支援 EEA 歐洲經濟區、英國與瑞士）。",
       "setup": "個人訂閱者即日起可直接使用；Team 方案預計於 2026 年 12 月 17 日預設開啟，組織 Owner 可提前手動啟用或選擇維持關閉。",
       "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+    },
+    {
+      "id": "2026-12-10-accept-artifact-invites-existing-account",
+      "date": "2026-12-10",
+      "title": "Accept artifact invites with your existing Claude account",
+      "status": "整合上線",
+      "tags": [
+        "Artifacts",
+        "Claude",
+        "Individual"
+      ],
+      "summary": "Artifacts 協作邀請不再強制要求受邀信箱與 Claude 帳號完全一致，即使邀請寄送至其他電子郵件地址，收件人也能直接用既有的 Claude 帳號接受並檢視分享內容。",
+      "mechanism": "使用者只需先登入常用的 Claude 帳號，再點擊郵件中的 Artifact 邀請連結即可完成授權綁定，省去重複註冊新帳號的麻煩。需注意企業網域存取限制（Company domain restrictions）仍會照常套用。",
+      "plans": "適用於由 Pro / Max / Ultra 方案擁有者發出的 Artifact 邀請。",
+      "setup": "無須額外設定。收到邀請信後，於瀏覽器登入既有 Claude 帳號並點擊邀請連結即可加入。",
+      "url": "https://claude.com/changelog/accept-artifact-invites-existing-account"
     },
     {
       "id": "2026-12-10-new-menu-in-organization-settings",

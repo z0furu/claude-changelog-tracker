@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="32" y="20" width="5" height="38" rx="2.5" fill="#C96442"/>
+  <text x="48" y="38" font-size="23" font-weight="700" fill="#1B1917">Claude Code 最佳實務：從寫 prompt 到做好 setup</text>
+  <text x="48" y="58" font-size="12" fill="#545049">本圖聚焦 Steering 與 Approving；Checking、Orchestrating 請見官方全文</text>
+
+  <!-- 以前 vs 現在 -->
+  <rect x="32" y="72" width="230" height="78" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="48" y="96" font-size="12" font-weight="700" fill="#545049">以前</text>
+  <text x="48" y="117" font-size="15" font-weight="700" fill="#1B1917">人在迴圈中逐步把關</text>
+  <text x="48" y="137" font-size="12" fill="#545049">反覆提醒、手動核准指令</text>
+
+  <path d="M268 111 H284" stroke="#C96442" stroke-width="3" fill="none"/>
+  <path d="M283 104 L293 111 L283 118 Z" fill="#C96442"/>
+
+  <rect x="298" y="72" width="263" height="78" rx="10" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="314" y="96" font-size="12" font-weight="700" fill="#C96442">現在</text>
+  <text x="314" y="117" font-size="15" font-weight="700" fill="#1B1917">長時間、多 session 並行</text>
+  <text x="314" y="137" font-size="12" fill="#545049">由模型、harness、執行環境接手</text>
+
+  <!-- 研究數據 -->
+  <rect x="581" y="72" width="346" height="78" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="597" y="93" font-size="12" font-weight="700" fill="#1B1917">攔下危險指令的比例（1,053 人研究）</text>
+  <text x="597" y="115" font-size="12" fill="#545049">人工核准</text>
+  <rect x="668" y="105" width="200" height="12" rx="6" fill="#F1EBE1"/>
+  <rect x="668" y="105" width="28" height="12" rx="6" fill="#C96442"/>
+  <text x="878" y="116" font-size="13" font-weight="700" fill="#C96442">14%</text>
+  <text x="597" y="137" font-size="12" fill="#545049">auto mode</text>
+  <rect x="668" y="127" width="200" height="12" rx="6" fill="#F1EBE1"/>
+  <rect x="668" y="127" width="178" height="12" rx="6" fill="#0F6B58"/>
+  <text x="878" y="138" font-size="13" font-weight="700" fill="#0F6B58">89%</text>
+
+  <!-- 卡片 1：精簡指令 -->
+  <g transform="translate(32 166)">
+    <rect width="163" height="286" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <path d="M0 50 V12 A12 12 0 0 1 12 0 H151 A12 12 0 0 1 163 12 V50 Z" fill="#FAEAE2"/>
+    <circle cx="23" cy="25" r="12" fill="#C96442"/>
+    <text x="23" y="30" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="43" y="22" font-size="15" font-weight="700" fill="#1B1917">精簡指令</text>
+    <text x="43" y="39" font-size="11" fill="#C96442">模型層</text>
+    <text x="16" y="75" font-size="14" font-weight="700" fill="#C96442">只留必要的資訊</text>
+    <g fill="#C96442"><circle cx="19" cy="94" r="2.5"/><circle cx="19" cy="116" r="2.5"/><circle cx="19" cy="138" r="2.5"/></g>
+    <g font-size="12.5" fill="#1B1917">
+      <text x="28" y="98">刪除全大寫強調語氣</text>
+      <text x="28" y="120">刪除程式碼結構描述</text>
+      <text x="28" y="142">寫清楚規則的原因</text>
+    </g>
+    <rect x="10" y="158" width="143" height="72" rx="8" fill="#FAF6F0"/>
+    <text x="20" y="177" font-size="11" font-weight="700" fill="#C96442">注意</text>
+    <text x="20" y="197" font-size="12" fill="#545049">never 仍由模型判斷</text>
+    <text x="20" y="216" font-size="12" fill="#545049">硬規則要另外強制</text>
+    <rect x="10" y="244" width="143" height="28" rx="6" fill="#FAEAE2"/>
+    <text x="81.5" y="262" font-size="11" font-weight="600" fill="#C96442" text-anchor="middle">/doctor prompt-audit</text>
+  </g>
+
+  <!-- 卡片 2：deny rule -->
+  <g transform="translate(215 166)">
+    <rect width="163" height="286" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <path d="M0 50 V12 A12 12 0 0 1 12 0 H151 A12 12 0 0 1 163 12 V50 Z" fill="#EEF2FF"/>
+    <circle cx="23" cy="25" r="12" fill="#3730A3"/>
+    <text x="23" y="30" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="43" y="22" font-size="15" font-weight="700" fill="#1B1917">deny rule</text>
+    <text x="43" y="39" font-size="11" fill="#3730A3">harness 層</text>
+    <text x="16" y="75" font-size="14" font-weight="700" fill="#3730A3">擋下無法復原的事</text>
+    <g fill="#3730A3"><circle cx="19" cy="94" r="2.5"/><circle cx="19" cy="116" r="2.5"/><circle cx="19" cy="138" r="2.5"/></g>
+    <g font-size="12.5" fill="#1B1917">
+      <text x="28" y="98">比對先於分類器</text>
+      <text x="28" y="120">命中規則就直接封鎖</text>
+      <text x="28" y="142">機密檔案也要列入</text>
+    </g>
+    <rect x="10" y="158" width="143" height="72" rx="8" fill="#FAF6F0"/>
+    <text x="20" y="177" font-size="11" font-weight="700" fill="#3730A3">注意</text>
+    <text x="20" y="197" font-size="12" fill="#545049">只比對指令文字</text>
+    <text x="20" y="216" font-size="12" fill="#545049">看不到執行後行為</text>
+    <rect x="10" y="244" width="143" height="28" rx="6" fill="#EEF2FF"/>
+    <text x="81.5" y="262" font-size="11" font-weight="600" fill="#3730A3" text-anchor="middle">permissions.deny</text>
+  </g>
+
+  <!-- 卡片 3：auto mode -->
+  <g transform="translate(398 166)">
+    <rect width="163" height="286" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <path d="M0 50 V12 A12 12 0 0 1 12 0 H151 A12 12 0 0 1 163 12 V50 Z" fill="#EEF2FF"/>
+    <circle cx="23" cy="25" r="12" fill="#3730A3"/>
+    <text x="23" y="30" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="43" y="22" font-size="15" font-weight="700" fill="#1B1917">auto mode</text>
+    <text x="43" y="39" font-size="11" fill="#3730A3">harness 層</text>
+    <text x="16" y="75" font-size="14" font-weight="700" fill="#3730A3">由分類器代為審查</text>
+    <g fill="#3730A3"><circle cx="19" cy="94" r="2.5"/><circle cx="19" cy="116" r="2.5"/></g>
+    <g font-size="12.5" fill="#1B1917">
+      <text x="28" y="98">審查大多數動作</text>
+      <text x="28" y="120">連續封鎖 3 次或</text>
+      <text x="28" y="142">累計 20 次改問人</text>
+    </g>
+    <rect x="10" y="158" width="143" height="72" rx="8" fill="#FAF6F0"/>
+    <text x="20" y="177" font-size="11" font-weight="700" fill="#3730A3">注意</text>
+    <text x="20" y="197" font-size="12" fill="#545049">既有 allow rule</text>
+    <text x="20" y="216" font-size="12" fill="#545049">通常會略過審查</text>
+    <rect x="10" y="244" width="143" height="28" rx="6" fill="#EEF2FF"/>
+    <text x="81.5" y="262" font-size="11" font-weight="600" fill="#3730A3" text-anchor="middle">/auto-mode-setup</text>
+  </g>
+
+  <!-- 卡片 4：Sandbox -->
+  <g transform="translate(581 166)">
+    <rect width="163" height="286" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <path d="M0 50 V12 A12 12 0 0 1 12 0 H151 A12 12 0 0 1 163 12 V50 Z" fill="#E6F6F1"/>
+    <circle cx="23" cy="25" r="12" fill="#0F6B58"/>
+    <text x="23" y="30" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="43" y="22" font-size="15" font-weight="700" fill="#1B1917">Sandbox</text>
+    <text x="43" y="39" font-size="11" fill="#0F6B58">執行環境層</text>
+    <text x="16" y="75" font-size="14" font-weight="700" fill="#0F6B58">由作業系統設限</text>
+    <g fill="#0F6B58"><circle cx="19" cy="94" r="2.5"/><circle cx="19" cy="116" r="2.5"/><circle cx="19" cy="138" r="2.5"/></g>
+    <g font-size="12.5" fill="#1B1917">
+      <text x="28" y="98">限制檔案讀寫範圍</text>
+      <text x="28" y="120">限制可連線的主機</text>
+      <text x="28" y="142">涵蓋指令的子程序</text>
+    </g>
+    <rect x="10" y="158" width="143" height="72" rx="8" fill="#FAF6F0"/>
+    <text x="20" y="177" font-size="11" font-weight="700" fill="#0F6B58">注意</text>
+    <text x="20" y="197" font-size="12" fill="#545049">它不是安全邊界</text>
+    <text x="20" y="216" font-size="12" fill="#545049">預設可讀多數檔案</text>
+    <rect x="10" y="244" width="143" height="28" rx="6" fill="#E6F6F1"/>
+    <text x="81.5" y="262" font-size="11" font-weight="600" fill="#0F6B58" text-anchor="middle">/sandbox</text>
+  </g>
+
+  <!-- 卡片 5：Cloud session -->
+  <g transform="translate(764 166)">
+    <rect width="163" height="286" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <path d="M0 50 V12 A12 12 0 0 1 12 0 H151 A12 12 0 0 1 163 12 V50 Z" fill="#E6F6F1"/>
+    <circle cx="23" cy="25" r="12" fill="#0F6B58"/>
+    <text x="23" y="30" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="43" y="22" font-size="15" font-weight="700" fill="#1B1917">Cloud session</text>
+    <text x="43" y="39" font-size="11" fill="#0F6B58">執行環境層</text>
+    <text x="16" y="75" font-size="14" font-weight="700" fill="#0F6B58">換到獨立機器執行</text>
+    <g fill="#0F6B58"><circle cx="19" cy="94" r="2.5"/><circle cx="19" cy="116" r="2.5"/><circle cx="19" cy="138" r="2.5"/></g>
+    <g font-size="12.5" fill="#1B1917">
+      <text x="28" y="98">使用全新 repo 副本</text>
+      <text x="28" y="120">闔上筆電仍會繼續</text>
+      <text x="28" y="142">適合長時間任務</text>
+    </g>
+    <rect x="10" y="158" width="143" height="72" rx="8" fill="#FAF6F0"/>
+    <text x="20" y="177" font-size="11" font-weight="700" fill="#0F6B58">為何需要</text>
+    <text x="20" y="197" font-size="12" fill="#545049">檔案工具與 MCP</text>
+    <text x="20" y="216" font-size="12" fill="#545049">不受 Sandbox 限制</text>
+    <rect x="10" y="244" width="143" height="28" rx="6" fill="#E6F6F1"/>
+    <text x="81.5" y="262" font-size="11" font-weight="600" fill="#0F6B58" text-anchor="middle">與本機隔離</text>
+  </g>
+
+  <!-- 卡片間箭頭 -->
+  <g fill="#C96442">
+    <path d="M200 303 L210 310 L200 317 Z"/>
+    <path d="M383 303 L393 310 L383 317 Z"/>
+    <path d="M566 303 L576 310 L566 317 Z"/>
+    <path d="M749 303 L759 310 L749 317 Z"/>
+  </g>
+
+  <!-- 底部總結 -->
+  <rect x="32" y="468" width="895" height="50" rx="12" fill="#C96442"/>
+  <text x="479.5" y="499" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話總結：人退出迴圈的每一步，都要有模型、harness 或環境接手把關</text>
+</svg>
