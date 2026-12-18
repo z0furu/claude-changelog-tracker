@@ -1,6 +1,13 @@
 ---
-description: 任務完成後的驗證、自動 Commit 與部署交付流程規則
+description: 本專案的 UI 原型溝通規範與驗證、自動 Commit、部署交付流程規則
 ---
+
+# UI／版面設計溝通規則（Prototype First）
+
+凡使用者提出 UI 設計、版面調整、RWD／手機體驗優化或改版建議提問時：
+- **必須優先提供可視化 Prototype**（例如互動式 HTML Prototype Artifact 或視覺設計圖／前後對照圖），讓使用者直接看畫面比較，不可只用純文字方案要使用者腦補。
+- 若有多個改版選項（如方案 A／B），Prototype 應清楚呈現各方案的版面差異與關鍵互動（支援點擊切換或並排對照佳）。
+- 待使用者看完 Prototype 確認方向後，再進入實際程式碼修改與下方交付部署流程。
 
 # 交付與部署規則（Verify, Commit & Deploy）
 
