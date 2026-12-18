@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#545049"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Title -->
+  <text x="24" y="42" font-size="23" font-weight="700" fill="#1B1917">一張圖看懂：Claude Enterprise × Microsoft Purview 標籤</text>
+  <text x="24" y="68" font-size="14" fill="#545049">把公司既有的檔案 / Email 分類，直接套用到員工使用 Claude 的情境</text>
+
+  <!-- Source card -->
+  <rect x="24" y="90" width="170" height="236" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="64" y="101" width="90" height="22" rx="11" fill="#FAEAE2"/>
+  <text x="109" y="116" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">標籤來源</text>
+  <text x="109" y="150" font-size="14" fill="#545049" text-anchor="middle">Microsoft</text>
+  <text x="109" y="173" font-size="19" font-weight="700" fill="#1B1917" text-anchor="middle">Purview</text>
+  <text x="109" y="195" font-size="13" fill="#1B1917" text-anchor="middle">sensitivity labels</text>
+  <text x="109" y="215" font-size="13" fill="#545049" text-anchor="middle">（MIP）</text>
+  <rect x="40" y="230" width="138" height="22" rx="6" fill="#E6F6F1"/>
+  <text x="109" y="245" font-size="12" fill="#0F6B58" text-anchor="middle">Public</text>
+  <rect x="40" y="258" width="138" height="22" rx="6" fill="#EEF2FF"/>
+  <text x="109" y="273" font-size="12" fill="#3730A3" text-anchor="middle">Confidential</text>
+  <rect x="40" y="286" width="138" height="22" rx="6" fill="#FAEAE2"/>
+  <text x="109" y="301" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">Highly Confidential</text>
+
+  <!-- Arrow source -> stages -->
+  <line x1="196" y1="208" x2="216" y2="208" stroke="#C96442" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Stage 1 -->
+  <rect x="220" y="90" width="228" height="236" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="220" y="90" width="228" height="40" rx="12" fill="#C96442"/>
+  <rect x="220" y="112" width="228" height="18" fill="#C96442"/>
+  <text x="236" y="116" font-size="14" font-weight="700" fill="#FFFFFF">① 開啟前：標籤封鎖</text>
+  <rect x="392" y="100" width="40" height="20" rx="10" fill="#FFFFFF"/>
+  <text x="412" y="114" font-size="11" font-weight="700" fill="#C96442" text-anchor="middle">GA</text>
+  <text x="236" y="150" font-size="13" fill="#1B1917">Owner 連接 Entra tenant</text>
+  <text x="236" y="171" font-size="13" fill="#1B1917">勾選要封鎖的 Purview 標籤</text>
+  <text x="236" y="192" font-size="13" fill="#1B1917">一份清單同時套用：</text>
+  <text x="236" y="213" font-size="13" font-weight="700" fill="#C96442">M365 connector + add-in</text>
+  <rect x="232" y="226" width="204" height="50" rx="8" fill="#FAEAE2"/>
+  <text x="244" y="246" font-size="12.5" fill="#1B1917">connector：只收通知、無內容</text>
+  <text x="244" y="266" font-size="12.5" fill="#1B1917">add-in：顯示「無法使用」</text>
+  <text x="236" y="296" font-size="12" fill="#545049">Excel・PPT・Word・Outlook</text>
+  <text x="236" y="314" font-size="12" fill="#545049">不改變 M365 既有存取權限</text>
+
+  <line x1="449" y1="208" x2="462" y2="208" stroke="#545049" stroke-width="2" marker-end="url(#arrGray)"/>
+
+  <!-- Stage 2 -->
+  <rect x="464" y="90" width="228" height="236" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="464" y="90" width="228" height="40" rx="12" fill="#3730A3"/>
+  <rect x="464" y="112" width="228" height="18" fill="#3730A3"/>
+  <text x="480" y="116" font-size="14" font-weight="700" fill="#FFFFFF">② 上傳時：檔案檢查</text>
+  <rect x="636" y="100" width="40" height="20" rx="10" fill="#FFFFFF"/>
+  <text x="656" y="114" font-size="11" font-weight="700" fill="#3730A3" text-anchor="middle">Beta</text>
+  <text x="480" y="150" font-size="13" fill="#1B1917">Inference hooks 接企業 DLP</text>
+  <text x="480" y="171" font-size="13" fill="#1B1917">附加檔案到聊天 / 專案時</text>
+  <text x="480" y="192" font-size="13" fill="#1B1917">依標籤或內容 允許／拒絕</text>
+  <text x="480" y="213" font-size="13" font-weight="700" fill="#3730A3">規則在企業自家工具設定</text>
+  <rect x="476" y="226" width="204" height="50" rx="8" fill="#EEF2FF"/>
+  <text x="488" y="246" font-size="12.5" fill="#1B1917">拒絕 → 檔案不會被儲存</text>
+  <text x="488" y="266" font-size="12.5" fill="#1B1917">也不會傳給 Claude</text>
+  <text x="480" y="296" font-size="12" fill="#545049">傳送內容另開，可只查標籤</text>
+  <text x="480" y="314" font-size="12" fill="#545049">既有客戶預設關閉，需啟用</text>
+
+  <line x1="693" y1="208" x2="706" y2="208" stroke="#545049" stroke-width="2" marker-end="url(#arrGray)"/>
+
+  <!-- Stage 3 -->
+  <rect x="708" y="90" width="228" height="236" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="708" y="90" width="228" height="40" rx="12" fill="#0F6B58"/>
+  <rect x="708" y="112" width="228" height="18" fill="#0F6B58"/>
+  <text x="724" y="116" font-size="14" font-weight="700" fill="#FFFFFF">③ 上傳後：稽核追蹤</text>
+  <rect x="880" y="100" width="40" height="20" rx="10" fill="#FFFFFF"/>
+  <text x="900" y="114" font-size="11" font-weight="700" fill="#0F6B58" text-anchor="middle">Beta</text>
+  <text x="724" y="150" font-size="13" font-weight="700" fill="#0F6B58">Compliance API</text>
+  <text x="724" y="171" font-size="13" fill="#1B1917">upload 事件帶 label ID</text>
+  <text x="724" y="192" font-size="13" fill="#1B1917">Word・Excel・PPT・PDF</text>
+  <text x="724" y="213" font-size="13" fill="#1B1917">同一 feed，無新 endpoint</text>
+  <rect x="720" y="226" width="204" height="50" rx="8" fill="#E6F6F1"/>
+  <text x="732" y="246" font-size="12.5" fill="#1B1917">SIEM 依標籤 ID 設告警</text>
+  <text x="732" y="266" font-size="12.5" fill="#1B1917">例：Highly Confidential</text>
+  <text x="724" y="296" font-size="12" fill="#545049">回溯查看已上傳檔案的標籤</text>
+  <text x="724" y="314" font-size="12" fill="#545049">並非所有標籤或上傳都涵蓋</text>
+
+  <!-- Bottom: Security center -->
+  <rect x="24" y="340" width="448" height="112" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="24" y="340" width="6" height="112" rx="3" fill="#C96442"/>
+  <text x="46" y="368" font-size="16" font-weight="700" fill="#1B1917">Security center：檢視安全態勢</text>
+  <rect x="408" y="353" width="48" height="20" rx="10" fill="#FAEAE2"/>
+  <text x="432" y="367" font-size="11" font-weight="700" fill="#C96442" text-anchor="middle">GA</text>
+  <text x="46" y="392" font-size="13" fill="#1B1917">對照 Anthropic 組態最佳實務，逐項看控制狀態</text>
+  <text x="46" y="413" font-size="13" fill="#1B1917">無法自動檢查的項目可記錄 attestation・匯出 PDF</text>
+  <text x="46" y="434" font-size="13" fill="#545049">RBAC 自訂角色（如 security auditor），免給 Owner</text>
+
+  <!-- Bottom: Connector visibility -->
+  <rect x="488" y="340" width="448" height="112" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="488" y="340" width="6" height="112" rx="3" fill="#3730A3"/>
+  <text x="510" y="368" font-size="16" font-weight="700" fill="#1B1917">Connector 可視性</text>
+  <rect x="872" y="353" width="48" height="20" rx="10" fill="#EEF2FF"/>
+  <text x="896" y="367" font-size="11" font-weight="700" fill="#3730A3" text-anchor="middle">Beta</text>
+  <text x="510" y="392" font-size="13" fill="#1B1917">透過 Admin API 與 Compliance API 查詢</text>
+  <text x="510" y="413" font-size="13" fill="#1B1917">每個 connector 的設定方式、建立者、最後更新者</text>
+  <text x="510" y="434" font-size="13" fill="#545049">端點：beta organization/connectors（不含 HIPAA-ready）</text>
+
+  <!-- Takeaway banner -->
+  <rect x="24" y="466" width="912" height="60" rx="12" fill="#C96442"/>
+  <text x="480" y="490" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話：沿用 Purview 標籤，在「開啟前封鎖、上傳時檢查、上傳後稽核」守住資料邊界</text>
+  <text x="480" y="512" font-size="12" fill="#FAEAE2" text-anchor="middle">注意：涵蓋範圍取決於 Microsoft 回報的標籤，並非所有檔案與介面都適用，上線前請先讀 Help Center</text>
+</svg>

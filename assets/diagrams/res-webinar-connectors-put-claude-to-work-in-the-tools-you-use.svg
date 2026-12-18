@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#545049"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="30" y="42" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂：Connectors 讓 Claude 進駐日常工具</text>
+  <text x="30" y="68" font-size="13" fill="#545049">Anthropic × Andela 線上研討會｜2026/12/18 10:00–11:00 AM PT（台灣 12/19 02:00–03:00）</text>
+
+  <!-- Left card: old way -->
+  <rect x="30" y="92" width="270" height="220" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="30" y="92" width="270" height="44" rx="12" fill="#FAEAE2"/>
+  <rect x="30" y="124" width="270" height="12" fill="#FAEAE2"/>
+  <text x="48" y="120" font-size="16" font-weight="700" fill="#C96442">✕ 舊做法：複製貼上</text>
+  <text x="48" y="168" font-size="14" fill="#1B1917">• 從郵件、檔案逐段複製</text>
+  <text x="48" y="200" font-size="14" fill="#1B1917">• 手動貼進對話當脈絡</text>
+  <text x="48" y="232" font-size="14" fill="#1B1917">• 資訊零散、容易漏掉</text>
+  <text x="48" y="264" font-size="14" fill="#1B1917">• Claude 只能回答</text>
+  <text x="48" y="288" font-size="13" fill="#545049">  無法在工具中動手</text>
+
+  <!-- Arrow left -> hub -->
+  <line x1="302" y1="202" x2="322" y2="202" stroke="#545049" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Hub -->
+  <rect x="326" y="92" width="308" height="220" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <!-- connector lines -->
+  <line x1="420" y1="142" x2="452" y2="172" stroke="#C96442" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="540" y1="142" x2="508" y2="172" stroke="#C96442" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="420" y1="262" x2="452" y2="232" stroke="#C96442" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="540" y1="262" x2="508" y2="232" stroke="#C96442" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <rect x="340" y="102" width="104" height="42" rx="8" fill="#EEF2FF" stroke="#3730A3"/>
+  <text x="392" y="121" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">電子郵件</text>
+  <text x="392" y="137" font-size="11" fill="#545049" text-anchor="middle">Email</text>
+
+  <rect x="516" y="102" width="104" height="42" rx="8" fill="#EEF2FF" stroke="#3730A3"/>
+  <text x="568" y="121" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">行事曆</text>
+  <text x="568" y="137" font-size="11" fill="#545049" text-anchor="middle">Calendar</text>
+
+  <rect x="340" y="260" width="104" height="42" rx="8" fill="#EEF2FF" stroke="#3730A3"/>
+  <text x="392" y="279" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">檔案</text>
+  <text x="392" y="295" font-size="11" fill="#545049" text-anchor="middle">Files</text>
+
+  <rect x="516" y="260" width="104" height="42" rx="8" fill="#EEF2FF" stroke="#3730A3"/>
+  <text x="568" y="279" font-size="14" font-weight="700" fill="#3730A3" text-anchor="middle">聊天工具</text>
+  <text x="568" y="295" font-size="11" fill="#545049" text-anchor="middle">Chat</text>
+
+  <circle cx="480" cy="202" r="40" fill="#C96442"/>
+  <text x="480" y="199" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Claude</text>
+  <text x="480" y="216" font-size="11" fill="#FAEAE2" text-anchor="middle">Connectors</text>
+
+  <text x="388" y="198" font-size="12" font-weight="700" fill="#0F6B58" text-anchor="middle">讀取脈絡</text>
+  <text x="388" y="214" font-size="12" fill="#0F6B58" text-anchor="middle">→ 帶入</text>
+  <text x="572" y="198" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">採取行動</text>
+  <text x="572" y="214" font-size="12" fill="#C96442" text-anchor="middle">→ 執行</text>
+
+  <!-- Arrow hub -> right -->
+  <line x1="638" y1="202" x2="658" y2="202" stroke="#545049" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Right card: new way -->
+  <rect x="660" y="92" width="270" height="220" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="660" y="92" width="270" height="44" rx="12" fill="#E6F6F1"/>
+  <rect x="660" y="124" width="270" height="12" fill="#E6F6F1"/>
+  <text x="678" y="120" font-size="16" font-weight="700" fill="#0F6B58">✓ 新做法：Connectors</text>
+  <text x="678" y="168" font-size="14" fill="#1B1917">• 直接讀取工具內容</text>
+  <text x="678" y="200" font-size="14" fill="#1B1917">• 自動帶入完整脈絡</text>
+  <text x="678" y="232" font-size="14" fill="#1B1917">• 在工具中採取行動</text>
+  <text x="678" y="264" font-size="14" fill="#1B1917">• 省去手動搬運資料</text>
+  <text x="678" y="294" font-size="12" fill="#545049">※ 企業版可能需管理員核准</text>
+
+  <!-- Agenda -->
+  <text x="30" y="338" font-size="15" font-weight="700" fill="#1B1917">研討會議程（60 分鐘）</text>
+
+  <rect x="30" y="348" width="180" height="112" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="56" cy="374" r="13" fill="#3730A3"/>
+  <text x="56" y="379" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="78" y="380" font-size="15" font-weight="700" fill="#3730A3">現場示範</text>
+  <text x="46" y="412" font-size="13" fill="#1B1917">日常工作情境</text>
+  <text x="46" y="434" font-size="13" fill="#545049">實際接上工具操作</text>
+
+  <line x1="212" y1="404" x2="232" y2="404" stroke="#C96442" stroke-width="2" marker-end="url(#arrC)"/>
+
+  <rect x="235" y="348" width="180" height="112" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="261" cy="374" r="13" fill="#3730A3"/>
+  <text x="261" y="379" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="283" y="380" font-size="15" font-weight="700" fill="#3730A3">第一個任務</text>
+  <text x="251" y="412" font-size="13" fill="#1B1917">帶走一項任務</text>
+  <text x="251" y="434" font-size="13" fill="#545049">本週就能動手試做</text>
+
+  <line x1="417" y1="404" x2="437" y2="404" stroke="#C96442" stroke-width="2" marker-end="url(#arrC)"/>
+
+  <rect x="440" y="348" width="180" height="112" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="466" cy="374" r="13" fill="#3730A3"/>
+  <text x="466" y="379" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="488" y="380" font-size="15" font-weight="700" fill="#3730A3">現場 Q&amp;A</text>
+  <text x="456" y="412" font-size="13" fill="#1B1917">講者即時解答</text>
+  <text x="456" y="434" font-size="13" fill="#545049">導入與使用疑問</text>
+
+  <!-- Speakers -->
+  <rect x="640" y="348" width="290" height="112" rx="10" fill="#EEF2FF" stroke="#E6DFD3"/>
+  <text x="656" y="372" font-size="14" font-weight="700" fill="#3730A3">講者</text>
+  <text x="656" y="394" font-size="14" font-weight="700" fill="#1B1917">Cory Hymel</text>
+  <text x="656" y="412" font-size="12" fill="#545049">Head of Research, Andela</text>
+  <text x="656" y="434" font-size="14" font-weight="700" fill="#1B1917">Ethan Abrams</text>
+  <text x="656" y="452" font-size="12" fill="#545049">Customer Success, Anthropic</text>
+
+  <!-- Takeaway banner -->
+  <rect x="30" y="476" width="900" height="48" rx="10" fill="#C96442"/>
+  <text x="480" y="506" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話：別再複製貼上——用 Connectors 讓 Claude 讀得到脈絡，也動得了手</text>
+</svg>

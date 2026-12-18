@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrowT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#545049"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <text x="30" y="48" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂：EFS 零資料保留延伸到你的客戶</text>
+  <text x="30" y="74" font-size="13" fill="#545049">Enterprise Frontier Safeguards（EFS）× Zero Data Retention（ZDR）· Product updates · 2026-12-17</text>
+  <rect x="826" y="30" width="104" height="28" rx="14" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="878" y="49" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">Public Beta</text>
+
+  <!-- ===== 欄 1：範圍變更 ===== -->
+  <rect x="30" y="95" width="290" height="360" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="46" y="124" font-size="16" font-weight="700" fill="#C96442">① 範圍變更：往下游延伸</text>
+
+  <!-- 過去 -->
+  <rect x="46" y="140" width="258" height="76" rx="8" fill="#FAF6F0" stroke="#E6DFD3" stroke-dasharray="5 4"/>
+  <rect x="58" y="151" width="44" height="22" rx="11" fill="#E6DFD3"/>
+  <text x="80" y="167" font-size="12" font-weight="700" fill="#545049" text-anchor="middle">過去</text>
+  <text x="112" y="167" font-size="14" font-weight="700" fill="#545049">EFS ZDR 只涵蓋</text>
+  <text x="62" y="199" font-size="14" fill="#545049">企業自己「內部使用」Claude</text>
+
+  <line x1="175" y1="219" x2="175" y2="241" stroke="#C96442" stroke-width="2" marker-end="url(#arrowT)"/>
+
+  <!-- 現在 -->
+  <rect x="46" y="246" width="258" height="112" rx="8" fill="#FAEAE2" stroke="#C96442"/>
+  <rect x="58" y="257" width="44" height="22" rx="11" fill="#C96442"/>
+  <text x="80" y="273" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">現在</text>
+  <text x="112" y="273" font-size="14" font-weight="700" fill="#1B1917">「客戶的客戶」也享 ZDR</text>
+  <!-- 鏈條 -->
+  <rect x="58" y="296" width="72" height="30" rx="6" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="94" y="316" font-size="12" fill="#1B1917" text-anchor="middle">Anthropic</text>
+  <line x1="132" y1="311" x2="146" y2="311" stroke="#C96442" stroke-width="1.5" marker-end="url(#arrowT)"/>
+  <rect x="150" y="296" width="66" height="30" rx="6" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="183" y="316" font-size="12" fill="#1B1917" text-anchor="middle">你的產品</text>
+  <line x1="218" y1="311" x2="232" y2="311" stroke="#C96442" stroke-width="1.5" marker-end="url(#arrowT)"/>
+  <rect x="236" y="296" width="60" height="30" rx="6" fill="#C96442"/>
+  <text x="266" y="316" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">你的客戶</text>
+  <text x="62" y="346" font-size="12" fill="#545049">建構在 Claude Platform 上的產品</text>
+
+  <!-- 發展歷程 -->
+  <rect x="46" y="370" width="258" height="72" rx="8" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="62" y="391" font-size="13" font-weight="700" fill="#1B1917">發展歷程</text>
+  <text x="62" y="411" font-size="12" fill="#545049">100+ 客戶共同開發，約 1/4 為 Fortune 100</text>
+  <text x="62" y="430" font-size="12" fill="#545049">Blitzy、Grok Build、Harvey 已先試行</text>
+
+  <!-- ===== 欄 2：核心組合 ===== -->
+  <rect x="335" y="95" width="290" height="360" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="351" y="124" font-size="16" font-weight="700" fill="#C96442">② 核心組合：ZDR ＋ 安全監控</text>
+
+  <rect x="351" y="140" width="116" height="80" rx="8" fill="#EEF2FF" stroke="#3730A3"/>
+  <text x="409" y="172" font-size="18" font-weight="700" fill="#3730A3" text-anchor="middle">ZDR</text>
+  <text x="409" y="198" font-size="12" fill="#3730A3" text-anchor="middle">資料零保留</text>
+
+  <text x="480" y="188" font-size="24" font-weight="700" fill="#545049" text-anchor="middle">＋</text>
+
+  <rect x="493" y="140" width="116" height="80" rx="8" fill="#E6F6F1" stroke="#0F6B58"/>
+  <text x="551" y="172" font-size="16" font-weight="700" fill="#0F6B58" text-anchor="middle">安全監控</text>
+  <text x="551" y="198" font-size="12" fill="#0F6B58" text-anchor="middle">自動偵測複雜濫用</text>
+
+  <line x1="480" y1="224" x2="480" y2="244" stroke="#C96442" stroke-width="2" marker-end="url(#arrowT)"/>
+
+  <rect x="351" y="248" width="258" height="70" rx="8" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="480" y="276" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">前沿模型也能在 ZDR 下使用</text>
+  <text x="480" y="300" font-size="13" fill="#C96442" text-anchor="middle">例如 Claude Fable 5.2</text>
+
+  <text x="351" y="346" font-size="13" font-weight="700" fill="#1B1917">適用情境：處理敏感資料的垂直產品</text>
+  <rect x="351" y="358" width="124" height="30" rx="15" fill="#EEF2FF"/>
+  <text x="413" y="378" font-size="12" fill="#3730A3" text-anchor="middle">Coding agent</text>
+  <rect x="485" y="358" width="124" height="30" rx="15" fill="#EEF2FF"/>
+  <text x="547" y="378" font-size="12" fill="#3730A3" text-anchor="middle">分析工具</text>
+  <rect x="351" y="398" width="124" height="30" rx="15" fill="#E6F6F1"/>
+  <text x="413" y="418" font-size="12" fill="#0F6B58" text-anchor="middle">法務合約審閱</text>
+  <rect x="485" y="398" width="124" height="30" rx="15" fill="#E6F6F1"/>
+  <text x="547" y="418" font-size="12" fill="#0F6B58" text-anchor="middle">金融研究工具</text>
+
+  <!-- ===== 欄 3：實戰步驟 ===== -->
+  <rect x="640" y="95" width="290" height="360" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="656" y="124" font-size="16" font-weight="700" fill="#C96442">③ 實戰：主動申請才會生效</text>
+
+  <!-- 步驟 1 -->
+  <rect x="656" y="140" width="258" height="62" rx="8" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <circle cx="680" cy="171" r="13" fill="#3730A3"/>
+  <text x="680" y="176" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="704" y="166" font-size="14" font-weight="700" fill="#1B1917">閱讀官方 EFS 說明</text>
+  <text x="704" y="187" font-size="12" fill="#545049">了解運作方式與資格條件</text>
+
+  <line x1="785" y1="203" x2="785" y2="213" stroke="#545049" stroke-width="1.5" marker-end="url(#arrowG)"/>
+
+  <!-- 步驟 2 -->
+  <rect x="656" y="216" width="258" height="62" rx="8" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <circle cx="680" cy="247" r="13" fill="#3730A3"/>
+  <text x="680" y="252" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="704" y="242" font-size="14" font-weight="700" fill="#1B1917">聯絡 Anthropic 業務</text>
+  <text x="704" y="263" font-size="12" fill="#545049">確認資格並辦理 ZDR＋EFS</text>
+
+  <line x1="785" y1="279" x2="785" y2="289" stroke="#545049" stroke-width="1.5" marker-end="url(#arrowG)"/>
+
+  <!-- 步驟 3 -->
+  <rect x="656" y="292" width="258" height="62" rx="8" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <circle cx="680" cy="323" r="13" fill="#3730A3"/>
+  <text x="680" y="328" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="704" y="318" font-size="14" font-weight="700" fill="#1B1917">更新隱私與資料條款</text>
+  <text x="704" y="339" font-size="12" fill="#545049">載明 ZDR 範圍與監控機制</text>
+
+  <!-- 限制 -->
+  <rect x="656" y="366" width="258" height="76" rx="8" fill="#FAEAE2" stroke="#C96442" stroke-dasharray="5 4"/>
+  <text x="672" y="389" font-size="13" font-weight="700" fill="#C96442">⚠ 限制</text>
+  <text x="672" y="410" font-size="12" fill="#1B1917">僅限 eligible 客戶，需主動申請</text>
+  <text x="672" y="429" font-size="12" fill="#545049">資格條件與監控細節原文未列</text>
+
+  <!-- ===== 底部總結橫幅 ===== -->
+  <rect x="30" y="470" width="900" height="52" rx="10" fill="#C96442"/>
+  <rect x="46" y="483" width="92" height="26" rx="13" fill="#FFFFFF"/>
+  <text x="92" y="501" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">Takeaway</text>
+  <text x="156" y="502" font-size="16" font-weight="700" fill="#FFFFFF">EFS 讓 ZDR 從「你自己」延伸到「你的客戶」：前沿模型也能零保留＋安全監控</text>
+</svg>

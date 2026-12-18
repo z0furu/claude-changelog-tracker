@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="32" y="46" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂：別讓基礎設施拖慢 Agent 開發</text>
+  <text x="32" y="72" font-size="13" fill="#545049">Notes from the Field｜Best practices｜以應付帳款「發票例外處理 agent」為例</text>
+  <rect x="772" y="26" width="160" height="30" rx="15" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="852" y="46" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">Production-ready</text>
+
+  <!-- ===== Left column ===== -->
+  <!-- Problem card -->
+  <rect x="24" y="92" width="280" height="220" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="42" y="117" font-size="15" font-weight="700" fill="#C96442">問題現況：卡的不是 agent</text>
+
+  <text x="42" y="161" font-size="30" font-weight="700" fill="#C96442">14/15</text>
+  <text x="134" y="150" font-size="13" fill="#1B1917">位 FDE 表示開工時</text>
+  <text x="134" y="168" font-size="13" fill="#1B1917">基礎設施還沒到位</text>
+
+  <text x="42" y="203" font-size="22" font-weight="700" fill="#3730A3">~5 個月</text>
+  <text x="134" y="202" font-size="13" fill="#1B1917">光是資料存取</text>
+
+  <text x="42" y="240" font-size="22" font-weight="700" fill="#0F6B58">~2 個月</text>
+  <text x="134" y="239" font-size="13" fill="#1B1917">正式 MCP servers</text>
+
+  <line x1="42" y1="256" x2="286" y2="256" stroke="#E6DFD3" stroke-width="1"/>
+  <text x="42" y="276" font-size="12" fill="#545049">近半 tool calls 屬軟體工程</text>
+  <text x="42" y="294" font-size="12" fill="#545049">Finance、Sales、客服各僅數 %</text>
+
+  <!-- Definition card -->
+  <rect x="24" y="324" width="280" height="130" rx="12" fill="#E6F6F1" stroke="#0F6B58" stroke-opacity="0.35"/>
+  <text x="42" y="349" font-size="14" font-weight="700" fill="#0F6B58">Production-ready 的定義</text>
+  <text x="42" y="377" font-size="13" fill="#1B1917">✓ 單一受治理路徑連到系統</text>
+  <text x="42" y="403" font-size="13" fill="#1B1917">✓ 每次執行都留 transcript</text>
+  <text x="42" y="429" font-size="13" fill="#1B1917">✓ 真實業務資料上有 eval 結果</text>
+
+  <!-- ===== Middle column: 7 components ===== -->
+  <text x="320" y="112" font-size="15" font-weight="700" fill="#1B1917">Production-ready 七大元件</text>
+  <text x="700" y="112" font-size="11" text-anchor="end"><tspan fill="#C96442">● 接系統</tspan><tspan fill="#3730A3">  ● 跑起來</tspan><tspan fill="#0F6B58">  ● 驗品質</tspan></text>
+
+  <!-- 1 -->
+  <rect x="320" y="122" width="380" height="44" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="342" cy="144" r="12" fill="#C96442"/>
+  <text x="342" y="148" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="364" y="141" font-size="13.5" font-weight="700" fill="#1B1917">Backend 存取與容量</text>
+  <text x="364" y="158" font-size="11.5" fill="#545049">向系統負責人確認 rate limit，上線前做負載測試</text>
+
+  <!-- 2 -->
+  <rect x="320" y="170" width="380" height="44" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="342" cy="192" r="12" fill="#C96442"/>
+  <text x="342" y="196" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="364" y="189" font-size="13.5" font-weight="700" fill="#1B1917">Test case schema ＋ 資料匯入</text>
+  <text x="364" y="206" font-size="11.5" fill="#545049">專家案例與凍結副本同一套；遮蔽解答，起步 20–50 題</text>
+
+  <!-- 3 -->
+  <rect x="320" y="218" width="380" height="44" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="342" cy="240" r="12" fill="#C96442"/>
+  <text x="342" y="244" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="364" y="237" font-size="13.5" font-weight="700" fill="#1B1917">MCP gateway</text>
+  <text x="364" y="254" font-size="11.5" fill="#545049">單一驗證入口：授權 tool、記錄呼叫、依憑證分流</text>
+
+  <!-- 4 -->
+  <rect x="320" y="266" width="380" height="44" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="342" cy="288" r="12" fill="#3730A3"/>
+  <text x="342" y="292" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="364" y="285" font-size="13.5" font-weight="700" fill="#1B1917">Agent runtime</text>
+  <text x="364" y="302" font-size="11.5" fill="#545049">固定 harness 的容器；eval 與正式環境同一套</text>
+
+  <!-- 5 -->
+  <rect x="320" y="314" width="380" height="44" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="342" cy="336" r="12" fill="#0F6B58"/>
+  <text x="342" y="340" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="364" y="333" font-size="13.5" font-weight="700" fill="#1B1917">Observability platform</text>
+  <text x="364" y="350" font-size="11.5" fill="#545049">transcript 連同版本存檔；專家審閱頁標記對錯</text>
+
+  <!-- 6 -->
+  <rect x="320" y="362" width="380" height="44" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="342" cy="384" r="12" fill="#0F6B58"/>
+  <text x="342" y="388" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="364" y="381" font-size="13.5" font-weight="700" fill="#1B1917">Evaluation harness</text>
+  <text x="364" y="398" font-size="11.5" fill="#545049">一行指令跑 trial ＋ grader，兼做回歸測試</text>
+
+  <!-- 7 -->
+  <rect x="320" y="410" width="380" height="44" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="342" cy="432" r="12" fill="#0F6B58"/>
+  <text x="342" y="436" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+  <text x="364" y="429" font-size="13.5" font-weight="700" fill="#1B1917">Agent release CI/CD</text>
+  <text x="364" y="446" font-size="11.5" fill="#545049">新版本先跑回歸評估集，達門檻才升級上線</text>
+
+  <!-- ===== Right column ===== -->
+  <!-- First-week requests -->
+  <rect x="716" y="92" width="220" height="174" rx="12" fill="#FAEAE2" stroke="#C96442" stroke-opacity="0.35"/>
+  <text x="730" y="114" font-size="14" font-weight="700" fill="#C96442">第一週就提出申請</text>
+  <text x="730" y="134" font-size="11.5" fill="#1B1917">▸ 正式資料唯讀權限</text>
+  <text x="730" y="151" font-size="11.5" fill="#1B1917">▸ API 存取＋rate limit 資訊</text>
+  <text x="730" y="168" font-size="11.5" fill="#1B1917">▸ 談定 schema＋5 個專家案例</text>
+  <text x="730" y="185" font-size="11.5" fill="#1B1917">▸ gateway 分 eval／正式身分</text>
+  <text x="730" y="202" font-size="11.5" fill="#1B1917">▸ sandbox runtime 基礎設施</text>
+  <text x="730" y="219" font-size="11.5" fill="#1B1917">▸ transcript 儲存與保留政策</text>
+  <text x="730" y="236" font-size="11.5" fill="#1B1917">▸ 指派 eval harness 工程師</text>
+  <text x="730" y="253" font-size="11.5" fill="#1B1917">▸ 書面資安／合規需求</text>
+
+  <!-- Ownership -->
+  <rect x="716" y="274" width="220" height="104" rx="12" fill="#EEF2FF" stroke="#3730A3" stroke-opacity="0.3"/>
+  <text x="730" y="295" font-size="14" font-weight="700" fill="#3730A3">權責分工</text>
+  <text x="730" y="313" font-size="11.5" fill="#1B1917">Agent 團隊：harness＋觀測平台</text>
+  <text x="730" y="329" font-size="11.5" fill="#1B1917">系統負責人：MCP＋容量</text>
+  <text x="730" y="345" font-size="11.5" fill="#1B1917">資安／治理：存取權限＋保留</text>
+  <text x="730" y="361" font-size="11.5" fill="#1B1917">業務單位：測試集＋專家審閱</text>
+
+  <!-- When not needed -->
+  <rect x="716" y="386" width="220" height="68" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="730" y="405" font-size="13" font-weight="700" fill="#0F6B58">何時不必建整套？</text>
+  <text x="730" y="423" font-size="11.5" fill="#545049">原型階段先用 mock 資料</text>
+  <text x="730" y="440" font-size="11.5" fill="#545049">靜態文件改用 Claude Code</text>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="24" y="468" width="912" height="54" rx="12" fill="#C96442"/>
+  <rect x="40" y="481" width="116" height="28" rx="14" fill="#FFFFFF"/>
+  <text x="98" y="500" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">核心 Takeaway</text>
+  <text x="172" y="501" font-size="15" font-weight="700" fill="#FFFFFF">Agent 不難做，難在跨團隊的基礎設施：第一週就把申請全部發出去，價值優先</text>
+</svg>

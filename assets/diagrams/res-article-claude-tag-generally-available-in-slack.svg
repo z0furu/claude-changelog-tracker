@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="24" y="46" font-size="26" font-weight="700" fill="#1B1917">一張圖看懂：Claude Tag 在 Slack 正式 GA</text>
+  <text x="24" y="76" font-size="13" fill="#545049">GA 新增：personal connectors · group DMs · Slack Connect · Enterprise 委派管理與 Claude Tag API（Beta）</text>
+  <rect x="680" y="24" width="256" height="30" rx="15" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="808" y="44" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">每週 20,000+ 組織 · 100+ 國家</text>
+
+  <!-- Card 1 -->
+  <rect x="24" y="96" width="296" height="200" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="24" y="96" width="296" height="6" rx="3" fill="#C96442"/>
+  <text x="44" y="130" font-size="17" font-weight="700" fill="#C96442">① 頻道參與：像隊友一樣</text>
+  <g font-size="14" fill="#1B1917">
+    <text x="44" y="160">讀懂整段對話與討論串</text>
+    <text x="44" y="184">依近期訊息＋記憶＋指示</text>
+    <text x="44" y="208">判斷何時主動加入</text>
+    <text x="44" y="232">每頻道筆記，成員可修正</text>
+    <text x="44" y="256" fill="#545049">不想被打擾：設 Only when</text>
+    <text x="44" y="278" fill="#545049">@-mentioned</text>
+  </g>
+
+  <!-- Card 2 -->
+  <rect x="332" y="96" width="296" height="200" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="332" y="96" width="296" height="6" rx="3" fill="#3730A3"/>
+  <text x="352" y="130" font-size="17" font-weight="700" fill="#3730A3">② 角色擴充：用對話設定</text>
+  <rect x="352" y="146" width="256" height="52" rx="8" fill="#EEF2FF"/>
+  <text x="366" y="168" font-size="14" font-weight="700" fill="#3730A3">連 GitHub</text>
+  <text x="366" y="189" font-size="13" fill="#1B1917">回報 Bug → 拿回 draft PR</text>
+  <rect x="352" y="206" width="256" height="52" rx="8" fill="#EEF2FF"/>
+  <text x="366" y="228" font-size="14" font-weight="700" fill="#3730A3">連 Snowflake 等資料倉儲</text>
+  <text x="366" y="249" font-size="13" fill="#1B1917">自然語言提問 → query＋圖表</text>
+  <text x="352" y="282" font-size="13" fill="#545049">不需寫設定檔，說清楚指示即可</text>
+
+  <!-- Card 3 -->
+  <rect x="640" y="96" width="296" height="200" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="640" y="96" width="296" height="6" rx="3" fill="#0F6B58"/>
+  <text x="660" y="130" font-size="17" font-weight="700" fill="#0F6B58">③ On-call 第一線分流</text>
+  <rect x="660" y="144" width="122" height="58" rx="8" fill="#E6F6F1"/>
+  <text x="721" y="170" font-size="20" font-weight="700" fill="#0F6B58" text-anchor="middle">&lt; 1 分鐘</text>
+  <text x="721" y="191" font-size="12" fill="#545049" text-anchor="middle">接手告警回覆</text>
+  <rect x="794" y="144" width="122" height="58" rx="8" fill="#E6F6F1"/>
+  <text x="855" y="170" font-size="20" font-weight="700" fill="#0F6B58" text-anchor="middle">4 / 5</text>
+  <text x="855" y="191" font-size="12" fill="#545049" text-anchor="middle">調查無人標記自啟</text>
+  <g font-size="13" fill="#1B1917">
+    <text x="660" y="228">Carvana：告警量下降 56%</text>
+    <text x="660" y="252">Anthropic：44 個測試停擺</text>
+    <text x="660" y="274">→ 追到當天開的 feature flag</text>
+  </g>
+
+  <!-- Row 2 left: steps -->
+  <rect x="24" y="312" width="600" height="160" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="44" y="338" font-size="16" font-weight="700" fill="#1B1917">導入四步（Team / Enterprise 方案）</text>
+
+  <rect x="40" y="350" width="128" height="108" rx="8" fill="#FAEAE2"/>
+  <text x="54" y="374" font-size="14" font-weight="700" fill="#C96442">1 Owner 開啟</text>
+  <g font-size="12" fill="#1B1917">
+    <text x="54" y="398">配對 workspace</text>
+    <text x="54" y="418">設定 spend limit</text>
+    <text x="54" y="438">Team 先買 credits</text>
+  </g>
+  <polygon points="172,398 182,404 172,410" fill="#C96442"/>
+
+  <rect x="186" y="350" width="128" height="108" rx="8" fill="#FAEAE2"/>
+  <text x="200" y="374" font-size="14" font-weight="700" fill="#C96442">2 加 connector</text>
+  <g font-size="12" fill="#1B1917">
+    <text x="200" y="398">指定可共用頻道</text>
+    <text x="200" y="418">成員可連個人帳號</text>
+    <text x="200" y="438">行事曆、雲端、CRM</text>
+  </g>
+  <polygon points="318,398 328,404 318,410" fill="#C96442"/>
+
+  <rect x="332" y="350" width="128" height="108" rx="8" fill="#FAEAE2"/>
+  <text x="346" y="374" font-size="14" font-weight="700" fill="#C96442">3 收斂權限</text>
+  <g font-size="12" fill="#1B1917">
+    <text x="346" y="398">限制誰能標記</text>
+    <text x="346" y="418">限制公開頻道搜尋</text>
+    <text x="346" y="438">外部頻道手動開啟</text>
+  </g>
+  <polygon points="464,398 474,404 464,410" fill="#C96442"/>
+
+  <rect x="478" y="350" width="128" height="108" rx="8" fill="#E6F6F1"/>
+  <text x="492" y="374" font-size="14" font-weight="700" fill="#0F6B58">4 從分流開始</text>
+  <g font-size="12" fill="#1B1917">
+    <text x="492" y="398">設定監看告警頻道</text>
+    <text x="492" y="418">加進忙碌頻道</text>
+    <text x="492" y="438">直接 @Claude 試用</text>
+  </g>
+
+  <!-- Row 2 right: security / billing / limits -->
+  <rect x="640" y="312" width="296" height="160" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="660" y="338" font-size="16" font-weight="700" fill="#3730A3">權限 · 計費 · 限制</text>
+  <g font-size="13" fill="#1B1917">
+    <circle cx="664" cy="361" r="3" fill="#3730A3"/>
+    <text x="674" y="366">預設零存取，connector 逐頻道授權</text>
+    <circle cx="664" cy="383" r="3" fill="#3730A3"/>
+    <text x="674" y="388">sandbox 執行，憑證不放進去</text>
+    <circle cx="664" cy="405" r="3" fill="#3730A3"/>
+    <text x="674" y="410">個人 connector 動作記在成員名下</text>
+    <circle cx="664" cy="427" r="3" fill="#0F6B58"/>
+    <text x="674" y="432">不按席位；頻道依用量＋spend limit</text>
+    <circle cx="664" cy="449" r="3" fill="#C96442"/>
+    <text x="674" y="454" fill="#C96442">不支援 ZDR／CMEK／HIPAA／PHI</text>
+  </g>
+
+  <!-- Takeaway -->
+  <rect x="24" y="484" width="912" height="44" rx="10" fill="#C96442"/>
+  <text x="480" y="512" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話：把 Claude 當成會讀脈絡的隊友，從 on-call 頻道開始，用 connector 權限與 spend limit 守好邊界</text>
+</svg>

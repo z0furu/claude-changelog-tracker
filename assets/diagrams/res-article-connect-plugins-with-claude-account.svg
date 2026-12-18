@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <text x="24" y="40" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂：用 Claude 帳號註冊／登入外掛</text>
+  <rect x="566" y="20" width="58" height="26" rx="13" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="595" y="38" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">Beta</text>
+  <text x="24" y="66" font-size="13" fill="#545049">Sign in with Claude for plugins｜Product updates｜2026-12-16</text>
+
+  <!-- ========== 欄 1：使用者流程 ========== -->
+  <rect x="24" y="84" width="296" height="308" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <path d="M24,96 a12,12 0 0 1 12,-12 h272 a12,12 0 0 1 12,12 v24 h-296 z" fill="#C96442"/>
+  <text x="40" y="108" font-size="15" font-weight="700" fill="#FFFFFF">① 使用者流程</text>
+
+  <rect x="40" y="132" width="264" height="40" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="172" y="157" font-size="14" fill="#1B1917" text-anchor="middle">Claude 對話中推薦相關外掛</text>
+  <line x1="172" y1="174" x2="172" y2="186" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="40" y="190" width="264" height="40" rx="8" fill="#FAEAE2" stroke="#C96442" stroke-dasharray="4 3"/>
+  <text x="172" y="215" font-size="14" fill="#C96442" text-anchor="middle" font-weight="700">卡關：得先建帳號 → 流失</text>
+  <line x1="172" y1="232" x2="172" y2="244" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="40" y="248" width="264" height="40" rx="8" fill="#C96442"/>
+  <text x="172" y="273" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">改選「用 Claude 登入」</text>
+  <line x1="106" y1="290" x2="106" y2="304" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="238" y1="290" x2="238" y2="304" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="40" y="308" width="128" height="68" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="104" y="334" font-size="13" fill="#545049" text-anchor="middle">新使用者</text>
+  <text x="104" y="358" font-size="14" fill="#1B1917" text-anchor="middle" font-weight="700">直接建立帳號</text>
+  <rect x="176" y="308" width="128" height="68" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="240" y="334" font-size="13" fill="#545049" text-anchor="middle">既有使用者</text>
+  <text x="240" y="358" font-size="14" fill="#1B1917" text-anchor="middle" font-weight="700">連結原帳號</text>
+
+  <!-- ========== 欄 2：開發者 ========== -->
+  <rect x="332" y="84" width="296" height="308" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <path d="M332,96 a12,12 0 0 1 12,-12 h272 a12,12 0 0 1 12,12 v24 h-296 z" fill="#3730A3"/>
+  <text x="348" y="108" font-size="15" font-weight="700" fill="#FFFFFF">② 開發者怎麼接</text>
+
+  <rect x="348" y="132" width="264" height="60" rx="8" fill="#EEF2FF"/>
+  <circle cx="372" cy="162" r="12" fill="#3730A3"/>
+  <text x="372" y="167" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="394" y="156" font-size="14" fill="#1B1917" font-weight="700">在 Claude Console</text>
+  <text x="394" y="178" font-size="13" fill="#545049">建立 OAuth app</text>
+
+  <rect x="348" y="202" width="264" height="60" rx="8" fill="#EEF2FF"/>
+  <circle cx="372" cy="232" r="12" fill="#3730A3"/>
+  <text x="372" y="237" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="394" y="226" font-size="14" fill="#1B1917" font-weight="700">依官方文件串接</text>
+  <text x="394" y="248" font-size="13" fill="#545049">在 MCP server 加入登入選項</text>
+
+  <rect x="348" y="272" width="264" height="60" rx="8" fill="#EEF2FF"/>
+  <circle cx="372" cy="302" r="12" fill="#3730A3"/>
+  <text x="372" y="307" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="394" y="296" font-size="14" fill="#1B1917" font-weight="700">一併支援 auto-connect</text>
+  <text x="394" y="318" font-size="13" fill="#545049">同時觸及企業組織客戶</text>
+
+  <text x="348" y="358" font-size="12" fill="#3730A3">＋ 也能放到自家 App／網站登入頁</text>
+  <text x="348" y="378" font-size="12" fill="#3730A3">＋ Claude Platform 客戶可連結帳務</text>
+
+  <!-- ========== 欄 3：並存與限制 ========== -->
+  <rect x="640" y="84" width="296" height="308" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <path d="M640,96 a12,12 0 0 1 12,-12 h272 a12,12 0 0 1 12,12 v24 h-296 z" fill="#0F6B58"/>
+  <text x="656" y="108" font-size="15" font-weight="700" fill="#FFFFFF">③ 並存與限制</text>
+
+  <rect x="656" y="132" width="264" height="112" rx="8" fill="#E6F6F1"/>
+  <text x="672" y="156" font-size="14" font-weight="700" fill="#0F6B58">兩種連線方式可並存</text>
+  <text x="672" y="180" font-size="13" fill="#1B1917">個人：Sign in with Claude</text>
+  <text x="672" y="202" font-size="13" fill="#1B1917">組織：auto-connect</text>
+  <text x="672" y="226" font-size="12" fill="#545049">Team／Enterprise 管理員一次連好</text>
+
+  <rect x="656" y="254" width="264" height="124" rx="8" fill="#FAEAE2"/>
+  <text x="672" y="278" font-size="14" font-weight="700" fill="#C96442">注意限制</text>
+  <text x="672" y="302" font-size="13" fill="#1B1917">• 僅用於建立帳號與登入</text>
+  <text x="672" y="324" font-size="13" fill="#1B1917">• 不含 Claude credits</text>
+  <text x="672" y="346" font-size="13" fill="#1B1917">• 不共用方案用量額度</text>
+  <text x="672" y="368" font-size="12" fill="#545049">適用：Free／Pro／Max／Ultra／Team</text>
+
+  <!-- ========== 首波支援外掛 ========== -->
+  <rect x="24" y="402" width="912" height="62" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="40" y="429" font-size="14" font-weight="700" fill="#1B1917">首波支援外掛</text>
+  <text x="40" y="450" font-size="12" fill="#545049">共 22 款</text>
+  <text x="150" y="421" font-size="12" fill="#545049">Airtable · Apollo · Clerk · Consensus · Descript · Evernote · Harvest · HyperFrames</text>
+  <text x="150" y="438" font-size="12" fill="#545049">Lucid · monday.com · Netlify · Runway · Sentry · Supabase · Supermetrics · Vercel</text>
+  <text x="150" y="455" font-size="12" fill="#545049">vidIQ · Webflow · Wix · WordPress.com · Zapier · Zoho　<tspan fill="#C96442" font-weight="700">即將支援：HubSpot、Plaud</tspan></text>
+
+  <!-- ========== 一句話 takeaway ========== -->
+  <rect x="24" y="474" width="912" height="52" rx="10" fill="#C96442"/>
+  <rect x="40" y="487" width="112" height="26" rx="13" fill="#FFFFFF"/>
+  <text x="96" y="505" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">核心 takeaway</text>
+  <text x="168" y="506" font-size="16" font-weight="700" fill="#FFFFFF">用 Claude 帳號一鍵註冊／登入外掛：開發者減少流失，使用者少記一組帳密</text>
+</svg>

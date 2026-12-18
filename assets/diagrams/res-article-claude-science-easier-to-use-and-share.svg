@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <text x="24" y="46" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂：Claude Science 整合進 Claude</text>
+  <text x="24" y="72" font-size="14" fill="#545049">核心功能全數移入網頁版與桌面版，可分享、免安裝，Beta 不加價</text>
+
+  <rect x="628" y="30" width="112" height="34" rx="17" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="684" y="52" font-size="13" fill="#545049" text-anchor="middle">獨立 App</text>
+  <line x1="746" y1="47" x2="782" y2="47" stroke="#C96442" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="790" y="30" width="146" height="34" rx="17" fill="#C96442"/>
+  <text x="863" y="52" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Claude 網頁／桌面</text>
+
+  <rect x="24" y="88" width="300" height="374" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="44" y="116" font-size="16" font-weight="700" fill="#3730A3">① 整合後的核心能力</text>
+
+  <rect x="40" y="132" width="268" height="44" rx="10" fill="#EEF2FF"/>
+  <circle cx="60" cy="154" r="11" fill="#3730A3"/>
+  <text x="60" y="159" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="80" y="159" font-size="14" font-weight="700" fill="#1B1917">搜尋科學資料庫</text>
+
+  <rect x="40" y="184" width="268" height="58" rx="10" fill="#EEF2FF"/>
+  <circle cx="60" cy="207" r="11" fill="#3730A3"/>
+  <text x="60" y="212" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="80" y="207" font-size="14" font-weight="700" fill="#1B1917">在自有叢集跑長時間分析</text>
+  <text x="80" y="229" font-size="13" fill="#545049">支援數小時的 GPU 工作</text>
+
+  <rect x="40" y="250" width="268" height="58" rx="10" fill="#EEF2FF"/>
+  <circle cx="60" cy="273" r="11" fill="#3730A3"/>
+  <text x="60" y="278" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="80" y="273" font-size="14" font-weight="700" fill="#1B1917">原始資料 → 可重現圖表</text>
+  <text x="80" y="295" font-size="13" fill="#545049">每張圖附上產生它的程式碼</text>
+
+  <line x1="40" y1="320" x2="308" y2="320" stroke="#E6DFD3"/>
+  <text x="44" y="340" font-size="15" font-weight="700" fill="#3730A3">② 協作與存取</text>
+
+  <rect x="40" y="350" width="268" height="48" rx="10" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="56" y="370" font-size="13" font-weight="700" fill="#1B1917">Team／Enterprise 可分享</text>
+  <text x="56" y="389" font-size="13" fill="#545049">同事從中斷處直接接手</text>
+
+  <rect x="40" y="406" width="268" height="48" rx="10" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="56" y="426" font-size="13" font-weight="700" fill="#1B1917">不需另外安裝軟體</text>
+  <text x="56" y="445" font-size="13" fill="#545049">他台電腦或手機 App 看進度</text>
+
+  <rect x="336" y="88" width="288" height="374" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="356" y="116" font-size="16" font-weight="700" fill="#0F6B58">③ 官方實戰案例</text>
+
+  <rect x="352" y="132" width="256" height="92" rx="10" fill="#E6F6F1"/>
+  <text x="368" y="156" font-size="14" font-weight="700" fill="#0F6B58">天文物理</text>
+  <text x="592" y="156" font-size="12" font-weight="700" fill="#0F6B58" text-anchor="end">數天 vs 人工數週</text>
+  <text x="368" y="182" font-size="13" fill="#1B1917">校準整合多份局部巡天資料</text>
+  <text x="368" y="204" font-size="13" fill="#545049">首張全天 UV 地圖＋推估 1/3</text>
+
+  <rect x="352" y="232" width="256" height="92" rx="10" fill="#E6F6F1"/>
+  <text x="368" y="256" font-size="14" font-weight="700" fill="#0F6B58">化學</text>
+  <text x="592" y="256" font-size="12" font-weight="700" fill="#0F6B58" text-anchor="end">&lt; 25 分鐘</text>
+  <text x="368" y="282" font-size="13" fill="#1B1917">處理並解讀品管樣本原始檔</text>
+  <text x="368" y="304" font-size="13" fill="#545049">純度 96.4% vs 實驗室 96.33%</text>
+
+  <rect x="352" y="332" width="256" height="92" rx="10" fill="#E6F6F1"/>
+  <text x="368" y="356" font-size="14" font-weight="700" fill="#0F6B58">物理</text>
+  <text x="592" y="356" font-size="12" font-weight="700" fill="#0F6B58" text-anchor="end">九圈散射振幅</text>
+  <text x="368" y="382" font-size="13" fill="#1B1917">一個簡單 prompt 就算出</text>
+  <text x="368" y="404" font-size="13" fill="#545049">破紀錄一圈，經原紀錄者驗證</text>
+
+  <rect x="352" y="432" width="256" height="24" rx="12" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="480" y="448" font-size="12" fill="#545049" text-anchor="middle">生科可加裝 PubMed、UniProt 等 plugins</text>
+
+  <rect x="636" y="88" width="300" height="374" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="656" y="116" font-size="16" font-weight="700" fill="#C96442">④ 啟用與搬移</text>
+
+  <rect x="652" y="128" width="268" height="62" rx="10" fill="#FAEAE2"/>
+  <text x="668" y="151" font-size="13" fill="#1B1917">個人方案：claude.ai/science</text>
+  <text x="668" y="175" font-size="13" fill="#1B1917">團隊方案：Owner 先開→成員再開</text>
+
+  <text x="656" y="214" font-size="13" font-weight="700" fill="#1B1917">從獨立 App 搬移</text>
+
+  <rect x="652" y="222" width="268" height="52" rx="10" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <circle cx="672" cy="248" r="11" fill="#C96442"/>
+  <text x="672" y="253" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="692" y="243" font-size="13" font-weight="700" fill="#1B1917">在原電腦開啟搬移頁</text>
+  <text x="692" y="263" font-size="11" fill="#545049">claude.ai/move-claude-science</text>
+
+  <rect x="652" y="280" width="268" height="52" rx="10" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <circle cx="672" cy="306" r="11" fill="#C96442"/>
+  <text x="672" y="311" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="692" y="301" font-size="13" font-weight="700" fill="#1B1917">搬移專案、對話、檔案、記憶</text>
+  <text x="692" y="321" font-size="12" fill="#545049">團隊方案可能需 Admin 先允許</text>
+
+  <rect x="652" y="338" width="268" height="52" rx="10" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <circle cx="672" cy="364" r="11" fill="#C96442"/>
+  <text x="672" y="369" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="692" y="359" font-size="13" font-weight="700" fill="#1B1917">重新設定實驗室機器／叢集</text>
+  <text x="692" y="379" font-size="12" fill="#545049">資料存在本機，無法自動搬移</text>
+
+  <rect x="652" y="398" width="268" height="56" rx="10" fill="#FFFFFF" stroke="#C96442" stroke-width="1.5"/>
+  <text x="668" y="420" font-size="12" font-weight="700" fill="#C96442">Pro／Max／Ultra／Team：12/16 已停</text>
+  <text x="668" y="442" font-size="12" font-weight="700" fill="#C96442">Enterprise：2027/01/08 截止</text>
+
+  <rect x="24" y="474" width="912" height="48" rx="12" fill="#C96442"/>
+  <text x="480" y="504" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話：Claude Science 變成 Claude 內建功能，能力不減又能協作，但舊資料得自己搬</text>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#545049"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Title -->
+  <text x="480" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂：Anthropic FDE 如何把構想變成上線 Agent</text>
+  <text x="480" y="68" text-anchor="middle" font-size="14" fill="#545049">5 個階段 · 13 個步驟 · 每個新 use case 回到 Step 1、共用同一套平台</text>
+
+  <!-- Phase 1 -->
+  <rect x="24" y="88" width="168" height="180" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="24" y="88" width="168" height="46" rx="10" fill="#C96442"/>
+  <rect x="24" y="114" width="168" height="20" fill="#C96442"/>
+  <text x="108" y="106" text-anchor="middle" font-size="11" fill="#FAEAE2">PHASE 1 · Prioritize</text>
+  <text x="108" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">篩選 Use case</text>
+  <text x="40" y="158" font-size="12.5" fill="#1B1917">① agent-shaped？</text>
+  <text x="40" y="179" font-size="12.5" fill="#1B1917">② 準備好可以做？</text>
+  <text x="40" y="200" font-size="12.5" fill="#545049">先排除 code/ML/API</text>
+  <text x="40" y="221" font-size="12.5" font-weight="700" fill="#C96442">→ Build / Delay /</text>
+  <text x="40" y="242" font-size="12.5" font-weight="700" fill="#C96442">Redirect / Backlog</text>
+
+  <!-- Phase 2 -->
+  <rect x="210" y="88" width="168" height="180" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="210" y="88" width="168" height="46" rx="10" fill="#3730A3"/>
+  <rect x="210" y="114" width="168" height="20" fill="#3730A3"/>
+  <text x="294" y="106" text-anchor="middle" font-size="11" fill="#EEF2FF">PHASE 2 · Discover</text>
+  <text x="294" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">探索與設計</text>
+  <text x="226" y="158" font-size="12.5" fill="#1B1917">SME 深度訪談</text>
+  <text x="226" y="179" font-size="12.5" fill="#1B1917">記錄 baseline 指標</text>
+  <text x="226" y="200" font-size="12.5" fill="#1B1917">Day 1 起寫 ARD</text>
+  <text x="226" y="221" font-size="12.5" fill="#1B1917">設計架構與共用平台</text>
+  <text x="226" y="242" font-size="12.5" font-weight="700" fill="#3730A3">書面鎖定驗收標準</text>
+
+  <!-- Phase 3 -->
+  <rect x="396" y="88" width="168" height="180" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="396" y="88" width="168" height="46" rx="10" fill="#0F6B58"/>
+  <rect x="396" y="114" width="168" height="20" fill="#0F6B58"/>
+  <text x="480" y="106" text-anchor="middle" font-size="11" fill="#E6F6F1">PHASE 3 · Build &amp; Eval</text>
+  <text x="480" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">建置・評測・驗證</text>
+  <text x="412" y="158" font-size="12.5" fill="#1B1917">Day-zero prototype</text>
+  <text x="412" y="179" font-size="12.5" fill="#1B1917">快照建 golden set</text>
+  <text x="412" y="200" font-size="12.5" fill="#1B1917">Hillclimb 迭代修補</text>
+  <text x="412" y="221" font-size="12.5" fill="#1B1917">部署 + smoke test</text>
+  <text x="412" y="242" font-size="12.5" font-weight="700" fill="#0F6B58">Shadow mode 並行</text>
+
+  <!-- Phase 4 -->
+  <rect x="582" y="88" width="168" height="180" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="582" y="88" width="168" height="46" rx="10" fill="#C96442"/>
+  <rect x="582" y="114" width="168" height="20" fill="#C96442"/>
+  <text x="666" y="106" text-anchor="middle" font-size="11" fill="#FAEAE2">PHASE 4 · Go live</text>
+  <text x="666" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">正式上線</text>
+  <text x="598" y="158" font-size="12.5" fill="#1B1917">依證據 go/no-go</text>
+  <text x="598" y="179" font-size="12.5" fill="#1B1917">Sponsor + 治理簽核</text>
+  <text x="598" y="200" font-size="12.5" font-weight="700" fill="#C96442">常見失敗：</text>
+  <text x="598" y="221" font-size="12.5" fill="#545049">· 沒有單一決策者</text>
+  <text x="598" y="242" font-size="12.5" fill="#545049">· 營運端未就緒</text>
+
+  <!-- Phase 5 -->
+  <rect x="768" y="88" width="168" height="180" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="768" y="88" width="168" height="46" rx="10" fill="#3730A3"/>
+  <rect x="768" y="114" width="168" height="20" fill="#3730A3"/>
+  <text x="852" y="106" text-anchor="middle" font-size="11" fill="#EEF2FF">PHASE 5 · Sustain</text>
+  <text x="852" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">持續營運</text>
+  <text x="784" y="158" font-size="12.5" fill="#1B1917">逐步擴大部署</text>
+  <text x="784" y="179" font-size="12.5" fill="#1B1917">累積信任後</text>
+  <text x="784" y="200" font-size="12.5" fill="#1B1917">降低人工審閱比例</text>
+  <text x="784" y="221" font-size="12.5" fill="#1B1917">指定 owner</text>
+  <text x="784" y="242" font-size="12.5" font-weight="700" fill="#3730A3">持續衡量成效</text>
+
+  <!-- Arrows between phases -->
+  <line x1="194" y1="190" x2="207" y2="190" stroke="#545049" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="380" y1="190" x2="393" y2="190" stroke="#545049" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="566" y1="190" x2="579" y2="190" stroke="#545049" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="752" y1="190" x2="765" y2="190" stroke="#545049" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Left panel: why slow -->
+  <rect x="24" y="284" width="396" height="176" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="40" y="310" font-size="15" font-weight="700" fill="#1B1917">為什麼上線比 build 慢很多？</text>
+  <text x="40" y="342" font-size="13" fill="#545049">Agent 本身</text>
+  <rect x="130" y="329" width="70" height="18" rx="4" fill="#C96442"/>
+  <text x="210" y="342" font-size="13" font-weight="700" fill="#C96442">幾天就能做出</text>
+  <text x="40" y="376" font-size="13" fill="#545049">周邊工作</text>
+  <rect x="130" y="363" width="270" height="18" rx="4" fill="#3730A3"/>
+  <text x="142" y="376" font-size="12" font-weight="700" fill="#FFFFFF">耗時最久、最常臨時卡關</text>
+  <rect x="40" y="396" width="110" height="30" rx="15" fill="#EEF2FF" stroke="#3730A3" stroke-width="1"/>
+  <text x="95" y="416" text-anchor="middle" font-size="13" fill="#3730A3">系統存取權限</text>
+  <rect x="160" y="396" width="110" height="30" rx="15" fill="#EEF2FF" stroke="#3730A3" stroke-width="1"/>
+  <text x="215" y="416" text-anchor="middle" font-size="13" fill="#3730A3">SME 審閱時間</text>
+  <rect x="280" y="396" width="110" height="30" rx="15" fill="#EEF2FF" stroke="#3730A3" stroke-width="1"/>
+  <text x="335" y="416" text-anchor="middle" font-size="13" fill="#3730A3">風險合規簽核</text>
+  <text x="40" y="448" font-size="12.5" fill="#545049">→ 可重複的 Playbook 讓團隊提早預見關卡</text>
+
+  <!-- Right panel: practical tips -->
+  <rect x="436" y="284" width="500" height="176" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="452" y="310" font-size="15" font-weight="700" fill="#1B1917">實戰做法：第一天就平行啟動</text>
+
+  <rect x="452" y="324" width="226" height="58" rx="8" fill="#FAEAE2"/>
+  <circle cx="474" cy="353" r="12" fill="#C96442"/>
+  <text x="474" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="496" y="349" font-size="13" fill="#1B1917">存取申請、環境建置</text>
+  <text x="496" y="369" font-size="13" fill="#1B1917">與安全審查 Day 1 啟動</text>
+
+  <rect x="694" y="324" width="226" height="58" rx="8" fill="#EEF2FF"/>
+  <circle cx="716" cy="353" r="12" fill="#3730A3"/>
+  <text x="716" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="738" y="349" font-size="13" fill="#1B1917">邊談需求邊寫 ARD</text>
+  <text x="738" y="369" font-size="13" fill="#1B1917">動工前書面約定驗收</text>
+
+  <rect x="452" y="392" width="226" height="58" rx="8" fill="#E6F6F1"/>
+  <circle cx="474" cy="421" r="12" fill="#0F6B58"/>
+  <text x="474" y="426" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="496" y="417" font-size="13" fill="#1B1917">production 唯讀快照</text>
+  <text x="496" y="437" font-size="13" fill="#1B1917">+ mock MCP 建 evals</text>
+
+  <rect x="694" y="392" width="226" height="58" rx="8" fill="#FAEAE2"/>
+  <circle cx="716" cy="421" r="12" fill="#C96442"/>
+  <text x="716" y="426" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="738" y="417" font-size="13" fill="#1B1917">SME 免寫程式審閱 UI</text>
+  <text x="738" y="437" font-size="13" fill="#1B1917">盡早進 shadow mode</text>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="24" y="474" width="912" height="50" rx="10" fill="#C96442"/>
+  <text x="480" y="505" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">核心 takeaway：Prototype 幾天就能做出來，第一天就並行處理權限、評測與簽核才能順利上線</text>
+</svg>

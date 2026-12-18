@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0F6B58"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Title -->
+  <text x="480" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂：Salesforce in Claude 外掛正式 GA</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#545049">在既有 Salesforce 權限內，把帳戶、商機與 pipeline 帶進 Claude，業務核准後才寫回</text>
+
+  <!-- ========== Column 1: Architecture ========== -->
+  <rect x="24" y="92" width="280" height="364" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="40" y="120" font-size="16" font-weight="700" fill="#C96442">① 外掛架構</text>
+
+  <rect x="40" y="134" width="248" height="58" rx="10" fill="#FAEAE2" stroke="#C96442" stroke-opacity="0.4"/>
+  <text x="164" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#C96442">37 個 Skills</text>
+  <text x="164" y="180" text-anchor="middle" font-size="12" fill="#545049">帳戶研究・會前準備・Pipeline・CRM</text>
+
+  <rect x="40" y="204" width="248" height="70" rx="10" fill="#EEF2FF" stroke="#3730A3" stroke-opacity="0.35"/>
+  <text x="56" y="226" font-size="14" font-weight="700" fill="#3730A3">Salesforce connector</text>
+  <text x="56" y="246" font-size="12" fill="#545049">讀取資料、摘要帳戶歷史</text>
+  <text x="56" y="264" font-size="12" fill="#545049">更新商機、記通話、建追蹤任務</text>
+
+  <rect x="40" y="286" width="248" height="56" rx="10" fill="#EEF2FF" stroke="#3730A3" stroke-opacity="0.35"/>
+  <text x="56" y="308" font-size="14" font-weight="700" fill="#3730A3">Slack connector</text>
+  <text x="56" y="328" font-size="12" fill="#545049">讀寫 deal channel 摘要與討論串</text>
+
+  <line x1="164" y1="343" x2="164" y2="354" stroke="#0F6B58" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="40" y="356" width="248" height="86" rx="10" fill="#E6F6F1" stroke="#0F6B58" stroke-opacity="0.35"/>
+  <text x="56" y="378" font-size="14" font-weight="700" fill="#0F6B58">首次使用：設定 skill</text>
+  <text x="56" y="398" font-size="12" fill="#545049">自動辨識工具與 connector</text>
+  <text x="56" y="416" font-size="12" fill="#545049">依角色與負責客戶產生</text>
+  <text x="56" y="434" font-size="12" fill="#545049">專屬 Claude Artifact</text>
+
+  <!-- ========== Column 2: Use cases ========== -->
+  <rect x="320" y="92" width="320" height="364" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="336" y="120" font-size="16" font-weight="700" fill="#C96442">② 五大使用情境</text>
+
+  <rect x="336" y="134" width="288" height="56" rx="10" fill="#FAEAE2"/>
+  <circle cx="358" cy="162" r="12" fill="#C96442"/>
+  <text x="358" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="380" y="157" font-size="14" font-weight="700" fill="#1B1917">每日簡報</text>
+  <text x="380" y="177" font-size="12" fill="#545049">背景排程執行，週五草擬主管週報</text>
+
+  <rect x="336" y="196" width="288" height="56" rx="10" fill="#FAEAE2"/>
+  <circle cx="358" cy="224" r="12" fill="#C96442"/>
+  <text x="358" y="229" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="380" y="219" font-size="14" font-weight="700" fill="#1B1917">會議準備</text>
+  <text x="380" y="239" font-size="12" fill="#545049">彙整 SF、Slack、Email，補聯絡人</text>
+
+  <rect x="336" y="258" width="288" height="56" rx="10" fill="#FAEAE2"/>
+  <circle cx="358" cy="286" r="12" fill="#C96442"/>
+  <text x="358" y="291" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="380" y="281" font-size="14" font-weight="700" fill="#1B1917">交易評估與成交計畫</text>
+  <text x="380" y="301" font-size="12" fill="#545049">依方法論評分，草擬 close plan</text>
+
+  <rect x="336" y="320" width="288" height="56" rx="10" fill="#FAEAE2"/>
+  <circle cx="358" cy="348" r="12" fill="#C96442"/>
+  <text x="358" y="353" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="380" y="343" font-size="14" font-weight="700" fill="#1B1917">會後更新</text>
+  <text x="380" y="363" font-size="12" fill="#545049">逐字稿 → 追蹤信、Slack 摘要、商機草稿</text>
+
+  <rect x="336" y="382" width="288" height="56" rx="10" fill="#FAEAE2"/>
+  <circle cx="358" cy="410" r="12" fill="#C96442"/>
+  <text x="358" y="415" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="380" y="405" font-size="14" font-weight="700" fill="#1B1917">Pipeline 與預測</text>
+  <text x="380" y="425" font-size="12" fill="#545049">互動儀表板、延誤風險、forecast 敘述</text>
+
+  <!-- ========== Column 3a: Governance ========== -->
+  <rect x="656" y="92" width="280" height="192" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="672" y="120" font-size="16" font-weight="700" fill="#3730A3">③ 權限與資料治理</text>
+
+  <g font-size="12.5" fill="#1B1917">
+    <circle cx="680" cy="142" r="7" fill="#EEF2FF" stroke="#3730A3"/>
+    <path d="M676.5,142 l2.5,2.5 l4.5,-5" fill="none" stroke="#3730A3" stroke-width="1.6"/>
+    <text x="694" y="146">Salesforce 為唯一資料來源</text>
+
+    <circle cx="680" cy="166" r="7" fill="#EEF2FF" stroke="#3730A3"/>
+    <path d="M676.5,166 l2.5,2.5 l4.5,-5" fill="none" stroke="#3730A3" stroke-width="1.6"/>
+    <text x="694" y="170">自己帳號登入，只讀權限內資料</text>
+
+    <circle cx="680" cy="190" r="7" fill="#EEF2FF" stroke="#3730A3"/>
+    <path d="M676.5,190 l2.5,2.5 l4.5,-5" fill="none" stroke="#3730A3" stroke-width="1.6"/>
+    <text x="694" y="194">每筆寫入前，預設需業務核准</text>
+
+    <circle cx="680" cy="214" r="7" fill="#EEF2FF" stroke="#3730A3"/>
+    <path d="M676.5,214 l2.5,2.5 l4.5,-5" fill="none" stroke="#3730A3" stroke-width="1.6"/>
+    <text x="694" y="218">Team/Enterprise 預設不訓練</text>
+  </g>
+
+  <line x1="672" y1="232" x2="920" y2="232" stroke="#E6DFD3" stroke-dasharray="4 3"/>
+  <text x="672" y="252" font-size="12" font-weight="700" fill="#0F6B58">已採用：GitLab・Siemens・Legora</text>
+  <text x="672" y="272" font-size="12" fill="#545049">Salesforce 內部 14,000 名業務使用</text>
+
+  <!-- ========== Column 3b: Enablement ========== -->
+  <rect x="656" y="296" width="280" height="160" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="672" y="322" font-size="16" font-weight="700" fill="#0F6B58">④ 三步啟用</text>
+
+  <circle cx="682" cy="342" r="10" fill="#0F6B58"/>
+  <text x="682" y="346" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="700" y="347" font-size="12.5" fill="#1B1917">SF 管理員在 Salesforce 開啟</text>
+
+  <circle cx="682" cy="372" r="10" fill="#0F6B58"/>
+  <text x="682" y="376" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="700" y="377" font-size="12.5" fill="#1B1917">Claude 管理員新增外掛</text>
+  <text x="700" y="395" font-size="12" fill="#545049">全組織連接一次、選擇群組</text>
+
+  <circle cx="682" cy="418" r="10" fill="#0F6B58"/>
+  <text x="682" y="422" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="700" y="423" font-size="12.5" fill="#1B1917">業務以自己 SF 帳號登入即用</text>
+
+  <text x="672" y="446" font-size="11.5" fill="#C96442">＊每日簡報需另外設定排程</text>
+
+  <!-- ========== Bottom banner ========== -->
+  <rect x="24" y="470" width="912" height="52" rx="12" fill="#C96442"/>
+  <text x="480" y="502" text-anchor="middle" font-size="15.5" font-weight="700" fill="#FFFFFF">一句話：Claude 代辦業務行政工作，資料留在 Salesforce、權限照舊、核准後才寫回</text>
+</svg>

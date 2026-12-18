@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Title -->
+  <text x="24" y="40" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂：讓防禦方在 AI 轉型中佔上風</text>
+  <text x="24" y="66" font-size="13" fill="#545049">Anthropic 資安負責人 Michael Moore｜AI 同時加速攻防，但長期有利防禦方</text>
+
+  <!-- Left panel: Why now -->
+  <rect x="24" y="84" width="276" height="376" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="40" y="112" font-size="16" font-weight="700" fill="#1B1917">為什麼現在要行動</text>
+
+  <text x="40" y="156" font-size="30" font-weight="700" fill="#C96442">72.4%</text>
+  <text x="150" y="155" font-size="13" fill="#545049">vs Opus 4.6 &lt;1%</text>
+  <text x="40" y="178" font-size="12.5" fill="#1B1917">Mythos Preview 對已修補漏洞</text>
+  <text x="40" y="196" font-size="12.5" fill="#1B1917">寫出可用 exploit 的比例</text>
+
+  <text x="40" y="234" font-size="26" font-weight="700" fill="#3730A3">8 / 18</text>
+  <text x="150" y="233" font-size="13" fill="#545049">最快 &lt;1 小時</text>
+  <text x="40" y="254" font-size="12.5" fill="#1B1917">修補程式被反推成 exploit</text>
+
+  <rect x="40" y="268" width="244" height="50" rx="8" fill="#FAEAE2"/>
+  <text x="54" y="289" font-size="12.5" fill="#1B1917">防禦方發現漏洞的速度</text>
+  <text x="54" y="308" font-size="12.5" font-weight="700" fill="#C96442">已超過驗證與修補的速度</text>
+
+  <line x1="40" y1="334" x2="284" y2="334" stroke="#E6DFD3"/>
+  <text x="40" y="356" font-size="14" font-weight="700" fill="#0F6B58">長期展望：AI 有利防禦</text>
+  <circle cx="45" cy="375" r="3" fill="#0F6B58"/>
+  <text x="54" y="379" font-size="12.5" fill="#1B1917">上線前 agent 先做 red-team</text>
+  <circle cx="45" cy="397" r="3" fill="#0F6B58"/>
+  <text x="54" y="401" font-size="12.5" fill="#1B1917">agent 即時回應外部掃描</text>
+  <circle cx="45" cy="419" r="3" fill="#0F6B58"/>
+  <text x="54" y="423" font-size="12.5" fill="#1B1917">形式化驗證排除記憶體 bug</text>
+
+  <!-- Card 1 -->
+  <rect x="316" y="84" width="196" height="182" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="346" cy="114" r="14" fill="#C96442"/>
+  <text x="346" y="119" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="368" y="119" font-size="15" font-weight="700" fill="#1B1917">減少網際網路暴露</text>
+  <line x1="332" y1="140" x2="496" y2="140" stroke="#FAEAE2" stroke-width="2"/>
+  <circle cx="335" cy="160" r="2.5" fill="#C96442"/>
+  <text x="344" y="164" font-size="12.5" fill="#1B1917">掃描索引比對資產清冊</text>
+  <circle cx="335" cy="184" r="2.5" fill="#C96442"/>
+  <text x="344" y="188" font-size="12.5" fill="#1B1917">管理介面移出公網</text>
+  <circle cx="335" cy="208" r="2.5" fill="#C96442"/>
+  <text x="344" y="212" font-size="12.5" fill="#1B1917">攻擊面分析 skill</text>
+  <circle cx="335" cy="232" r="2.5" fill="#C96442"/>
+  <text x="344" y="236" font-size="12.5" fill="#545049">25 專案找出 493 問題</text>
+
+  <!-- Card 2 -->
+  <rect x="528" y="84" width="196" height="182" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="558" cy="114" r="14" fill="#C96442"/>
+  <text x="558" y="119" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="580" y="119" font-size="15" font-weight="700" fill="#1B1917">對外系統優先修補</text>
+  <line x1="544" y1="140" x2="708" y2="140" stroke="#FAEAE2" stroke-width="2"/>
+  <circle cx="547" cy="160" r="2.5" fill="#C96442"/>
+  <text x="556" y="164" font-size="12.5" fill="#1B1917">重大漏洞 24 小時內修</text>
+  <circle cx="547" cy="184" r="2.5" fill="#C96442"/>
+  <text x="556" y="188" font-size="12.5" fill="#1B1917">分階段推出＋可回復</text>
+  <circle cx="547" cy="208" r="2.5" fill="#C96442"/>
+  <text x="556" y="212" font-size="12.5" fill="#1B1917">命中 CISA KEV 即緊急</text>
+  <circle cx="547" cy="232" r="2.5" fill="#C96442"/>
+  <text x="556" y="236" font-size="12.5" fill="#545049">漏洞入侵占比 20%→31%</text>
+
+  <!-- Card 3 -->
+  <rect x="740" y="84" width="196" height="182" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="770" cy="114" r="14" fill="#3730A3"/>
+  <text x="770" y="119" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="792" y="119" font-size="15" font-weight="700" fill="#1B1917">防釣魚驗證</text>
+  <line x1="756" y1="140" x2="920" y2="140" stroke="#EEF2FF" stroke-width="2"/>
+  <circle cx="759" cy="160" r="2.5" fill="#3730A3"/>
+  <text x="768" y="164" font-size="12.5" fill="#1B1917">管理員先改用 passkey</text>
+  <circle cx="759" cy="184" r="2.5" fill="#3730A3"/>
+  <text x="768" y="188" font-size="12.5" fill="#1B1917">關閉簡訊／電話備援</text>
+  <circle cx="759" cy="208" r="2.5" fill="#3730A3"/>
+  <text x="768" y="212" font-size="12.5" fill="#1B1917">服務台重設先回撥確認</text>
+  <circle cx="759" cy="232" r="2.5" fill="#3730A3"/>
+  <text x="768" y="236" font-size="12.5" fill="#545049">語音釣魚占入侵 11%</text>
+
+  <!-- Card 4 -->
+  <rect x="316" y="278" width="196" height="182" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="346" cy="308" r="14" fill="#3730A3"/>
+  <text x="346" y="313" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="368" y="313" font-size="15" font-weight="700" fill="#1B1917">縮減常駐權限</text>
+  <line x1="332" y1="334" x2="496" y2="334" stroke="#EEF2FF" stroke-width="2"/>
+  <circle cx="335" cy="354" r="2.5" fill="#3730A3"/>
+  <text x="344" y="358" font-size="12.5" fill="#1B1917">盤點第三方 App 權限</text>
+  <circle cx="335" cy="378" r="2.5" fill="#3730A3"/>
+  <text x="344" y="382" font-size="12.5" fill="#1B1917">撤銷說不出用途的權限</text>
+  <circle cx="335" cy="402" r="2.5" fill="#3730A3"/>
+  <text x="344" y="406" font-size="12.5" fill="#1B1917">停用前先保留記錄</text>
+  <circle cx="335" cy="426" r="2.5" fill="#3730A3"/>
+  <text x="344" y="430" font-size="12.5" fill="#545049">長期密鑰→短期 token</text>
+
+  <!-- Card 5 -->
+  <rect x="528" y="278" width="196" height="182" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="558" cy="308" r="14" fill="#0F6B58"/>
+  <text x="558" y="313" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="580" y="313" font-size="15" font-weight="700" fill="#1B1917">全面部署 EDR</text>
+  <line x1="544" y1="334" x2="708" y2="334" stroke="#E6F6F1" stroke-width="2"/>
+  <circle cx="547" cy="354" r="2.5" fill="#0F6B58"/>
+  <text x="556" y="358" font-size="12.5" fill="#1B1917">依清冊補齊覆蓋缺口</text>
+  <circle cx="547" cy="378" r="2.5" fill="#0F6B58"/>
+  <text x="556" y="382" font-size="12.5" fill="#1B1917">設為直接封鎖或隔離</text>
+  <circle cx="547" cy="402" r="2.5" fill="#0F6B58"/>
+  <text x="556" y="406" font-size="12.5" fill="#1B1917">事先指定處置權責</text>
+  <circle cx="547" cy="426" r="2.5" fill="#0F6B58"/>
+  <text x="556" y="430" font-size="12.5" fill="#545049">入侵可能不到 3 小時</text>
+
+  <!-- Card 6 -->
+  <rect x="740" y="278" width="196" height="182" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="770" cy="308" r="14" fill="#0F6B58"/>
+  <text x="770" y="313" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="792" y="313" font-size="15" font-weight="700" fill="#1B1917">記錄給 agent 讀</text>
+  <line x1="756" y1="334" x2="920" y2="334" stroke="#E6F6F1" stroke-width="2"/>
+  <circle cx="759" cy="354" r="2.5" fill="#0F6B58"/>
+  <text x="768" y="358" font-size="12.5" fill="#1B1917">集中、防竄改、&gt;90 天</text>
+  <circle cx="759" cy="378" r="2.5" fill="#0F6B58"/>
+  <text x="768" y="382" font-size="12.5" fill="#1B1917">MCP／API 唯讀存取</text>
+  <circle cx="759" cy="402" r="2.5" fill="#0F6B58"/>
+  <text x="768" y="406" font-size="12.5" fill="#1B1917">記錄視為不可信輸入</text>
+  <circle cx="759" cy="426" r="2.5" fill="#0F6B58"/>
+  <text x="768" y="430" font-size="12.5" fill="#545049">87% 事件需 2+ 種來源</text>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="24" y="474" width="912" height="50" rx="12" fill="#FAEAE2" stroke="#C96442" stroke-opacity="0.35"/>
+  <rect x="38" y="486" width="112" height="26" rx="13" fill="#C96442"/>
+  <text x="94" y="504" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心 takeaway</text>
+  <text x="166" y="505" font-size="14.5" font-weight="600" fill="#1B1917">AI 讓攻擊規模化，但最有效的防禦並不新：先做好六項基本功，並提早申請 Defense Access</text>
+</svg>

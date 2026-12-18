@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#F1ECE4"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#E0D6C6" stroke-width="3"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3730A3"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Title -->
+  <text x="32" y="46" font-size="25" font-weight="700" fill="#1B1917">一張圖看懂：Async tools 讓 agent 不再空等</text>
+  <text x="32" y="74" font-size="14" fill="#545049">Messages API 正式 GA ・ Claude Managed Agents（public beta）也可使用</text>
+
+  <!-- Card A: sync -->
+  <rect x="32" y="92" width="488" height="116" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="52" y="120" font-size="16" font-weight="700" fill="#545049">① 一般模式：每個 tool call 都要等</text>
+  <rect x="52" y="136" width="90" height="36" rx="8" fill="#EEF2FF" stroke="#3730A3"/>
+  <text x="97" y="159" font-size="13" fill="#3730A3" text-anchor="middle">Tool call</text>
+  <rect x="150" y="136" width="200" height="36" rx="8" fill="url(#hatch)" stroke="#C9BFAF"/>
+  <text x="250" y="159" font-size="13" fill="#545049" text-anchor="middle">空等測試（約 20 分鐘）</text>
+  <rect x="358" y="136" width="70" height="36" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="393" y="159" font-size="13" fill="#1B1917" text-anchor="middle">分析結果</text>
+  <rect x="436" y="136" width="68" height="36" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="470" y="159" font-size="13" fill="#1B1917" text-anchor="middle">寫 notes</text>
+  <text x="52" y="194" font-size="12" fill="#545049">總時間 = 等待 + 所有工作，全部依序排隊</text>
+
+  <!-- Card B: async -->
+  <rect x="32" y="218" width="488" height="132" rx="12" fill="#FFFFFF" stroke="#0F6B58" stroke-width="1.5"/>
+  <text x="52" y="246" font-size="16" font-weight="700" fill="#0F6B58">② Async 模式：等待時先做別的</text>
+  <text x="52" y="283" font-size="13" font-weight="700" fill="#3730A3">Tool</text>
+  <text x="52" y="325" font-size="13" font-weight="700" fill="#C96442">Claude</text>
+  <rect x="110" y="264" width="250" height="28" rx="7" fill="#EEF2FF" stroke="#3730A3"/>
+  <text x="235" y="283" font-size="13" fill="#3730A3" text-anchor="middle">測試執行中（約 20 分鐘）</text>
+  <rect x="110" y="306" width="96" height="28" rx="7" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="158" y="325" font-size="13" fill="#C96442" text-anchor="middle">「稍後送達」</text>
+  <rect x="212" y="306" width="148" height="28" rx="7" fill="#E6F6F1" stroke="#0F6B58"/>
+  <text x="286" y="325" font-size="13" fill="#0F6B58" text-anchor="middle">撰寫 release notes</text>
+  <rect x="366" y="306" width="138" height="28" rx="7" fill="#E6F6F1" stroke="#0F6B58"/>
+  <text x="435" y="325" font-size="13" fill="#0F6B58" text-anchor="middle">結果送達 → 排查</text>
+  <line x1="362" y1="278" x2="430" y2="278" stroke="#3730A3" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="430" y1="278" x2="430" y2="303" stroke="#3730A3" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+  <!-- Card C: key points -->
+  <rect x="540" y="92" width="388" height="258" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="540" y="92" width="6" height="258" rx="3" fill="#3730A3"/>
+  <text x="562" y="120" font-size="16" font-weight="700" fill="#3730A3">技術重點</text>
+  <text x="562" y="148" font-size="14" fill="#1B1917">✓ 沿用現有 tool definitions</text>
+  <text x="562" y="175" font-size="14" fill="#1B1917">✓ 逐次決定：同步回傳或延後送出</text>
+  <text x="562" y="202" font-size="14" fill="#1B1917">✓ 適合：測試、大型資料、跨文件搜尋</text>
+  <text x="562" y="229" font-size="14" fill="#1B1917">✓ Managed Agents：subagents 也續跑</text>
+  <text x="562" y="256" font-size="14" fill="#1B1917">✓ 等待期間仍可回應使用者訊息</text>
+  <line x1="562" y1="276" x2="908" y2="276" stroke="#E6DFD3"/>
+  <text x="562" y="300" font-size="14" font-weight="700" fill="#C96442">⚠ 前提與限制</text>
+  <text x="562" y="322" font-size="13" fill="#545049">等待時 Claude 要有別的事可做，否則效益有限</text>
+  <text x="562" y="341" font-size="13" fill="#545049">僅支援 Claude Opus 4.8 及更新模型</text>
+
+  <!-- Enable steps -->
+  <text x="32" y="382" font-size="15" font-weight="700" fill="#1B1917">如何啟用</text>
+  <text x="104" y="382" font-size="13" fill="#545049">（不會自動生效，需開發者手動開啟）</text>
+
+  <rect x="32" y="392" width="288" height="80" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="50" y="416" font-size="15" font-weight="700" fill="#C96442">① Messages API</text>
+  <text x="50" y="439" font-size="13" fill="#1B1917">對 tool call 先回「稍後送達」</text>
+  <text x="50" y="459" font-size="13" fill="#1B1917">完成後再把結果送給 Claude</text>
+
+  <rect x="336" y="392" width="288" height="80" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="354" y="416" font-size="15" font-weight="700" fill="#C96442">② Managed Agents</text>
+  <text x="354" y="439" font-size="13" fill="#1B1917">建立 session 時開啟 async tools</text>
+  <text x="354" y="459" font-size="13" fill="#1B1917">Claude 與 subagents 持續工作</text>
+
+  <rect x="640" y="392" width="288" height="80" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="658" y="416" font-size="15" font-weight="700" fill="#C96442">③ 平台確認</text>
+  <text x="658" y="439" font-size="13" fill="#1B1917">Bedrock、Foundry、GCP(Google)</text>
+  <text x="658" y="459" font-size="13" fill="#1B1917">→ 僅支援 Messages API</text>
+
+  <!-- Takeaway -->
+  <rect x="32" y="484" width="896" height="42" rx="10" fill="#C96442"/>
+  <text x="480" y="511" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話：讓 Claude 利用等 tool 的空檔先做別的事，agent 不再乾等</text>
+</svg>

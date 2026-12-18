@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0F6B58"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <text x="480" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#1B1917">一張圖看懂：Claude for Microsoft 365 升級</text>
+  <text x="480" y="66" text-anchor="middle" font-size="13.5" fill="#545049">Outlook 正式 GA（所有付費方案）× Word／PowerPoint 改版 × Enterprise 安全控管</text>
+
+  <!-- ===== 第一列：三個增益集卡片 ===== -->
+  <!-- Outlook -->
+  <rect x="24" y="84" width="288" height="178" rx="12" fill="#FFFFFF"/>
+  <rect x="24" y="84" width="288" height="44" rx="12" fill="#FAEAE2"/>
+  <rect x="24" y="106" width="288" height="22" fill="#FAEAE2"/>
+  <rect x="24" y="84" width="288" height="178" rx="12" fill="none" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="42" y="112" font-size="17" font-weight="700" fill="#C96442">Outlook｜郵件與會議</text>
+  <rect x="250" y="96" width="46" height="22" rx="11" fill="#C96442"/>
+  <text x="273" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">GA</text>
+  <text x="42" y="156" font-size="14.5" fill="#1B1917">• 快速掌握未讀郵件</text>
+  <text x="42" y="182" font-size="14.5" fill="#1B1917">• 草擬回覆，可回饋語氣長短</text>
+  <text x="42" y="208" font-size="14.5" fill="#1B1917">• 風格回饋保存、下次套用</text>
+  <text x="42" y="234" font-size="14.5" fill="#1B1917">• 新增週期性會議支援</text>
+
+  <!-- Word -->
+  <rect x="336" y="84" width="288" height="178" rx="12" fill="#FFFFFF"/>
+  <rect x="336" y="84" width="288" height="44" rx="12" fill="#EEF2FF"/>
+  <rect x="336" y="106" width="288" height="22" fill="#EEF2FF"/>
+  <rect x="336" y="84" width="288" height="178" rx="12" fill="none" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="354" y="112" font-size="17" font-weight="700" fill="#3730A3">Word｜Redlining</text>
+  <rect x="562" y="96" width="46" height="22" rx="11" fill="#3730A3"/>
+  <text x="585" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">改版</text>
+  <text x="354" y="156" font-size="14.5" fill="#1B1917">• 修訂集中列出，逐項接受／拒絕</text>
+  <text x="354" y="182" font-size="14.5" fill="#1B1917">• 展開側邊欄：修改與聊天並排</text>
+  <text x="354" y="208" font-size="14.5" fill="#1B1917">• 對任一處修改可直接追問</text>
+  <text x="354" y="234" font-size="14.5" fill="#1B1917">• 特別適合法務審閱合約</text>
+
+  <!-- PowerPoint -->
+  <rect x="648" y="84" width="288" height="178" rx="12" fill="#FFFFFF"/>
+  <rect x="648" y="84" width="288" height="44" rx="12" fill="#E6F6F1"/>
+  <rect x="648" y="106" width="288" height="22" fill="#E6F6F1"/>
+  <rect x="648" y="84" width="288" height="178" rx="12" fill="none" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="666" y="112" font-size="17" font-weight="700" fill="#0F6B58">PowerPoint｜簡報產生</text>
+  <rect x="874" y="96" width="46" height="22" rx="11" fill="#0F6B58"/>
+  <text x="897" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">改版</text>
+  <text x="666" y="156" font-size="14.5" fill="#1B1917">• 更能遵循公司既有範本</text>
+  <text x="666" y="182" font-size="14.5" fill="#1B1917">• 依資料性質挑選合適圖表</text>
+  <text x="666" y="208" font-size="14.5" fill="#1B1917">• 多張投影片同時處理</text>
+  <text x="666" y="234" font-size="14.5" fill="#1B1917">• 首張成品＝整份 style guide</text>
+
+  <!-- ===== 第二列左：安全控管 ===== -->
+  <rect x="24" y="278" width="444" height="172" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="42" y="304" font-size="16" font-weight="700" fill="#1B1917">🔒 安全團隊控管</text>
+  <rect x="330" y="288" width="122" height="22" rx="11" fill="#FAEAE2"/>
+  <text x="391" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#C96442">限 Enterprise 方案</text>
+
+  <rect x="40" y="318" width="198" height="56" rx="8" fill="#FAEAE2"/>
+  <text x="54" y="341" font-size="14" font-weight="700" fill="#C96442">Compliance API</text>
+  <text x="54" y="362" font-size="12" fill="#545049">審閱增益集 session 紀錄</text>
+
+  <rect x="254" y="318" width="198" height="56" rx="8" fill="#EEF2FF"/>
+  <text x="268" y="341" font-size="14" font-weight="700" fill="#3730A3">OpenTelemetry</text>
+  <text x="268" y="362" font-size="12" fill="#545049">活動串流到自有 collector</text>
+
+  <rect x="40" y="382" width="198" height="56" rx="8" fill="#E6F6F1"/>
+  <text x="54" y="405" font-size="14" font-weight="700" fill="#0F6B58">CMEK 加密</text>
+  <text x="54" y="426" font-size="12" fill="#545049">客戶自管金鑰保護資料</text>
+
+  <rect x="254" y="382" width="198" height="56" rx="8" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="268" y="405" font-size="14" font-weight="700" fill="#1B1917">Microsoft Purview</text>
+  <text x="268" y="426" font-size="12" fill="#545049">指定禁止存取的敏感度標籤</text>
+
+  <!-- ===== 第二列右：導入步驟 ===== -->
+  <rect x="492" y="278" width="444" height="172" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="510" y="304" font-size="16" font-weight="700" fill="#1B1917">🚀 導入三步驟</text>
+  <text x="918" y="304" text-anchor="end" font-size="12" fill="#545049">大規模導入可洽業務</text>
+
+  <rect x="508" y="318" width="412" height="36" rx="8" fill="#E6F6F1"/>
+  <circle cx="528" cy="336" r="11" fill="#0F6B58"/>
+  <text x="528" y="340.5" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="548" y="341" font-size="13.5" fill="#1B1917">從 M365 admin center 部署（2 個 listing）</text>
+
+  <line x1="528" y1="347" x2="528" y2="360" stroke="#0F6B58" stroke-width="0"/>
+
+  <rect x="508" y="360" width="412" height="36" rx="8" fill="#E6F6F1"/>
+  <circle cx="528" cy="378" r="11" fill="#0F6B58"/>
+  <text x="528" y="382.5" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="548" y="383" font-size="13.5" fill="#1B1917">新功能安裝／更新後自動生效，免另外開啟</text>
+
+  <rect x="508" y="402" width="412" height="36" rx="8" fill="#E6F6F1"/>
+  <circle cx="528" cy="420" r="11" fill="#0F6B58"/>
+  <text x="528" y="424.5" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="548" y="425" font-size="13.5" fill="#1B1917">雲端／gateway 客戶 → Admin Console（beta）</text>
+
+  <!-- ===== 底部總結橫幅 ===== -->
+  <rect x="24" y="466" width="912" height="54" rx="12" fill="#C96442"/>
+  <rect x="40" y="480" width="104" height="26" rx="13" fill="#FFFFFF"/>
+  <text x="92" y="498" text-anchor="middle" font-size="13" font-weight="700" fill="#C96442">一句話總結</text>
+  <text x="160" y="499" font-size="15.5" font-weight="700" fill="#FFFFFF">Outlook GA 補齊 M365 增益集；新功能自動生效，Enterprise 可稽核、加密、管權限</text>
+</svg>

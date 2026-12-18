@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#545049"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Title -->
+  <text x="24" y="42" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂：Claude Enterprise 模型路由 Auto（Beta）</text>
+  <text x="24" y="68" font-size="13" fill="#545049">依每個新對話的第一則訊息，自動挑選模型與 effort level：簡單工作不浪費算力，複雜工作用上強模型</text>
+
+  <!-- ===== Left: Routing flow ===== -->
+  <!-- Input card -->
+  <rect x="24" y="164" width="130" height="110" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="89" y="196" font-size="14" font-weight="700" fill="#1B1917" text-anchor="middle">新對話</text>
+  <text x="89" y="218" font-size="14" font-weight="700" fill="#1B1917" text-anchor="middle">第一則訊息</text>
+  <text x="89" y="242" font-size="11" fill="#545049" text-anchor="middle">僅問候或一般問題</text>
+  <text x="89" y="258" font-size="11" fill="#545049" text-anchor="middle">→ 先用 Sonnet</text>
+
+  <!-- Arrow input -> router -->
+  <path d="M154,219 L170,219" stroke="#C96442" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Router card -->
+  <rect x="172" y="164" width="120" height="110" rx="12" fill="#C96442"/>
+  <text x="232" y="202" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">Auto</text>
+  <text x="232" y="226" font-size="12" fill="#FFFFFF" text-anchor="middle">讀取具體任務</text>
+  <text x="232" y="246" font-size="12" fill="#FFFFFF" text-anchor="middle">選模型 + effort</text>
+
+  <!-- Arrows router -> models -->
+  <path d="M292,219 C302,219 300,131 310,131" stroke="#C96442" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M292,219 L310,219" stroke="#C96442" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M292,219 C302,219 300,307 310,307" stroke="#C96442" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Haiku -->
+  <rect x="312" y="92" width="264" height="78" rx="12" fill="#E6F6F1" stroke="#0F6B58" stroke-width="1.5"/>
+  <text x="328" y="118" font-size="15" font-weight="700" fill="#0F6B58">Haiku 5.5</text>
+  <text x="420" y="118" font-size="13" font-weight="700" fill="#1B1917">簡短單純任務</text>
+  <text x="328" y="146" font-size="12" fill="#545049">摘要 email 串・擷取資料・修正文法</text>
+
+  <!-- Sonnet -->
+  <rect x="312" y="180" width="264" height="78" rx="12" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.5"/>
+  <text x="328" y="206" font-size="15" font-weight="700" fill="#3730A3">Sonnet 5.5</text>
+  <text x="430" y="206" font-size="13" font-weight="700" fill="#1B1917">日常工作</text>
+  <text x="328" y="234" font-size="12" fill="#545049">撰寫文件・更新連接 App 紀錄・財會</text>
+
+  <!-- Opus -->
+  <rect x="312" y="268" width="264" height="78" rx="12" fill="#FAEAE2" stroke="#C96442" stroke-width="1.5"/>
+  <text x="328" y="294" font-size="15" font-weight="700" fill="#C96442">Opus 5.5</text>
+  <text x="414" y="294" font-size="13" font-weight="700" fill="#1B1917">多步驟／高風險工作</text>
+  <text x="328" y="322" font-size="12" fill="#545049">資料分析・策略與規劃</text>
+
+  <!-- Cache card -->
+  <rect x="24" y="360" width="552" height="76" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="24" y="360" width="6" height="76" rx="3" fill="#3730A3"/>
+  <text x="44" y="384" font-size="14" font-weight="700" fill="#3730A3">選定後同一對話沿用該模型 → 保留 prompt cache</text>
+  <text x="44" y="406" font-size="12" fill="#545049">cache 命中：先前內容約為標準 input 價格的 5–10%</text>
+  <text x="44" y="425" font-size="12" fill="#545049">各模型 cache 獨立，中途換模型需重算整段；使用者仍可手動切換</text>
+
+  <!-- ===== Right column ===== -->
+  <!-- Cost -->
+  <rect x="596" y="92" width="340" height="110" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="596" y="92" width="6" height="110" rx="3" fill="#C96442"/>
+  <text x="616" y="116" font-size="14" font-weight="700" fill="#C96442">💰 成本影響</text>
+  <text x="616" y="138" font-size="12" fill="#1B1917">• router 不另收費，按選中模型標準計費</text>
+  <text x="616" y="157" font-size="12" fill="#1B1917">• 內部測試：整體大致成本持平</text>
+  <text x="616" y="176" font-size="12" fill="#1B1917">• 原本預設小模型的組織 → 費用略增</text>
+  <text x="616" y="195" font-size="12" fill="#545049">目標非更省，而是把 frontier 花在刀口上</text>
+
+  <!-- Permissions -->
+  <rect x="596" y="212" width="340" height="138" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="596" y="212" width="6" height="138" rx="3" fill="#3730A3"/>
+  <text x="616" y="236" font-size="14" font-weight="700" fill="#3730A3">🔐 啟用與權限</text>
+  <text x="616" y="258" font-size="12" fill="#1B1917">• Opt-in：管理員開給全組織或 custom roles</text>
+  <text x="616" y="277" font-size="12" fill="#1B1917">• 覆寫 Haiku／Sonnet／Opus 模型與 effort 限制</text>
+  <text x="616" y="296" font-size="12" fill="#1B1917">• Fable 等其他模型的限制維持不變</text>
+  <text x="616" y="315" font-size="12" fill="#1B1917">• Efficient mode 成員無法使用</text>
+  <text x="616" y="334" font-size="12" fill="#1B1917">• ZDR／HIPAA-ready／CMEK 組織暫不支援</text>
+
+  <!-- Analytics -->
+  <rect x="596" y="360" width="340" height="76" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="596" y="360" width="6" height="76" rx="3" fill="#0F6B58"/>
+  <text x="616" y="384" font-size="14" font-weight="700" fill="#0F6B58">📊 成效觀測（Analytics 專屬頁）</text>
+  <text x="616" y="406" font-size="12" fill="#1B1917">使用 Auto 的成員數與對話數・模型分布</text>
+  <text x="616" y="425" font-size="12" fill="#1B1917">啟用前後的用量與支出變化</text>
+
+  <!-- ===== Bottom takeaway banner ===== -->
+  <rect x="24" y="452" width="912" height="68" rx="14" fill="#FAEAE2" stroke="#C96442" stroke-width="1.5"/>
+  <text x="44" y="480" font-size="15" font-weight="700" fill="#C96442">一句話重點</text>
+  <text x="140" y="480" font-size="15" font-weight="700" fill="#1B1917">Auto 依任務自動分派 Haiku／Sonnet／Opus，讓強模型用在真正需要的工作上</text>
+  <text x="140" y="504" font-size="13" fill="#545049">啟用前先評估 Opus 用量增加與限制被覆寫的影響；啟用後用 Analytics 追蹤採用率與支出</text>
+</svg>

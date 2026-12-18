@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrowO" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#545049"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <text x="30" y="48" font-size="26" font-weight="700" fill="#1B1917">一張圖看懂 Claude Duet：主動出擊的工作 Agent</text>
+  <text x="30" y="78" font-size="14" fill="#545049">Anthropic 官方 Webinar ・ On demand ・ 2026-12-09 ・ 無需技術背景</text>
+
+  <!-- 傳統模式 -->
+  <rect x="30" y="100" width="245" height="260" rx="14" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="152" y="132" font-size="16" font-weight="700" fill="#545049" text-anchor="middle">傳統模式：被動回應</text>
+  <rect x="48" y="150" width="209" height="38" rx="8" fill="#F3EFE8"/>
+  <text x="152" y="174" font-size="14" fill="#1B1917" text-anchor="middle">使用者發問</text>
+  <rect x="48" y="200" width="209" height="38" rx="8" fill="#F3EFE8"/>
+  <text x="152" y="224" font-size="14" fill="#1B1917" text-anchor="middle">AI 回應</text>
+  <rect x="48" y="250" width="209" height="38" rx="8" fill="#F3EFE8"/>
+  <text x="152" y="274" font-size="14" fill="#1B1917" text-anchor="middle">再下 prompt，循環往復</text>
+  <rect x="48" y="300" width="209" height="38" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="152" y="324" font-size="14" font-weight="700" fill="#545049" text-anchor="middle">反覆下指令負擔重</text>
+
+  <!-- 中間箭頭 -->
+  <line x1="280" y1="230" x2="303" y2="230" stroke="#C96442" stroke-width="3" marker-end="url(#arrowO)"/>
+
+  <!-- Claude Duet 模式 -->
+  <rect x="315" y="100" width="245" height="260" rx="14" fill="#FAEAE2" stroke="#C96442" stroke-width="1.5"/>
+  <text x="437" y="132" font-size="16" font-weight="700" fill="#C96442" text-anchor="middle">Claude Duet：主動出擊</text>
+  <rect x="333" y="150" width="209" height="38" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="437" y="174" font-size="14" fill="#1B1917" text-anchor="middle">Claude 主動找上你</text>
+  <rect x="333" y="200" width="209" height="38" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="437" y="224" font-size="14" fill="#1B1917" text-anchor="middle">判斷哪些事需要你處理</text>
+  <rect x="333" y="250" width="209" height="38" rx="8" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="437" y="274" font-size="14" fill="#1B1917" text-anchor="middle">其餘工作自動推進</text>
+  <rect x="333" y="300" width="209" height="38" rx="8" fill="#C96442"/>
+  <text x="437" y="324" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">不必持續下 prompt</text>
+
+  <!-- Webinar 四大重點 -->
+  <rect x="580" y="100" width="350" height="260" rx="14" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="600" y="132" font-size="16" font-weight="700" fill="#3730A3">Webinar 四大重點</text>
+
+  <circle cx="614" cy="166" r="13" fill="#EEF2FF"/>
+  <text x="614" y="171" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">1</text>
+  <text x="638" y="164" font-size="14" font-weight="700" fill="#1B1917">核心設計：proactive agent</text>
+  <text x="638" y="184" font-size="12" fill="#545049">減少反覆下指令的負擔</text>
+
+  <circle cx="614" cy="218" r="13" fill="#EEF2FF"/>
+  <text x="614" y="223" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">2</text>
+  <text x="638" y="216" font-size="14" font-weight="700" fill="#1B1917">research preview 後新功能</text>
+  <text x="638" y="236" font-size="12" fill="#545049">knowledge work 最佳模型支援</text>
+
+  <circle cx="614" cy="270" r="13" fill="#EEF2FF"/>
+  <text x="614" y="275" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">3</text>
+  <text x="638" y="268" font-size="14" font-weight="700" fill="#1B1917">搭配其他 Claude 產品</text>
+  <text x="638" y="288" font-size="12" fill="#545049">實際示範整合用法</text>
+
+  <circle cx="614" cy="322" r="13" fill="#EEF2FF"/>
+  <text x="614" y="327" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">4</text>
+  <text x="638" y="320" font-size="14" font-weight="700" fill="#1B1917">Live Q&amp;A</text>
+  <text x="638" y="340" font-size="12" fill="#545049">開發團隊現場解答</text>
+
+  <!-- 講者 -->
+  <rect x="30" y="376" width="530" height="80" rx="14" fill="#EEF2FF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="48" y="402" font-size="14" font-weight="700" fill="#3730A3">講者</text>
+  <text x="48" y="428" font-size="13" font-weight="700" fill="#1B1917">Karan Ahuja</text>
+  <text x="48" y="446" font-size="12" fill="#545049">Duet 產品負責人</text>
+  <text x="222" y="428" font-size="13" font-weight="700" fill="#1B1917">Gabe Mulley</text>
+  <text x="222" y="446" font-size="12" fill="#545049">Technical Staff</text>
+  <text x="392" y="428" font-size="13" font-weight="700" fill="#1B1917">Nicole Zhang</text>
+  <text x="392" y="446" font-size="12" fill="#545049">Product Marketing</text>
+
+  <!-- 實戰做法 -->
+  <rect x="580" y="376" width="350" height="80" rx="14" fill="#E6F6F1" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="600" y="402" font-size="14" font-weight="700" fill="#0F6B58">實戰做法</text>
+  <text x="600" y="426" font-size="13" fill="#1B1917">1. 到官方頁面註冊、隨選觀看</text>
+  <text x="600" y="446" font-size="13" fill="#1B1917">2. 再依官方公告確認方案與開通方式</text>
+
+  <!-- 底部總結 -->
+  <rect x="30" y="472" width="900" height="50" rx="12" fill="#C96442"/>
+  <text x="480" y="503" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話：Claude Duet 讓 AI 從「等你問」變成「主動推進」，你只需處理真正需要你的事</text>
+</svg>

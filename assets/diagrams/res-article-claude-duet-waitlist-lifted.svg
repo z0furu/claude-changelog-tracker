@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="24" y="46" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂｜Claude Duet 正式開放：工作有了新節奏</text>
+  <text x="24" y="72" font-size="13.5" fill="#545049">Research preview 結束・取消 waitlist・150+ 國家開放 Pro / Max / Ultra / Team 訂閱</text>
+  <rect x="800" y="24" width="136" height="30" rx="15" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="868" y="44" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">2026-12-10 發布</text>
+
+  <!-- Left card: What is it -->
+  <rect x="24" y="90" width="250" height="350" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <path d="M24,128 V102 Q24,90 36,90 H262 Q274,90 274,102 V128 Z" fill="#C96442"/>
+  <text x="40" y="115" font-size="15" font-weight="700" fill="#FFFFFF">Claude Duet 是什麼？</text>
+  <text x="40" y="152" font-size="13" fill="#1B1917">主動型工作 agent（獨立 app）</text>
+  <text x="40" y="174" font-size="13" fill="#1B1917">主動查看 email、行事曆</text>
+  <text x="40" y="196" font-size="13" fill="#1B1917">不必開口就接手並交你審核</text>
+  <rect x="40" y="210" width="218" height="30" rx="8" fill="#EEF2FF"/>
+  <text x="52" y="230" font-size="12.5" font-weight="700" fill="#3730A3">模型｜預設 Claude Opus 5.5</text>
+  <rect x="40" y="246" width="218" height="30" rx="8" fill="#E6F6F1"/>
+  <text x="52" y="266" font-size="12.5" font-weight="700" fill="#0F6B58">環境｜雲端專屬電腦＋瀏覽器</text>
+  <text x="40" y="298" font-size="13" font-weight="700" fill="#C96442">一天的節奏</text>
+  <rect x="40" y="308" width="218" height="30" rx="8" fill="#FAEAE2"/>
+  <text x="52" y="328" font-size="12.5" fill="#1B1917">早上｜簡報＋會議準備</text>
+  <rect x="40" y="346" width="218" height="30" rx="8" fill="#FAEAE2"/>
+  <text x="52" y="366" font-size="12.5" fill="#1B1917">白天｜提示緊急 vs 可延後</text>
+  <rect x="40" y="384" width="218" height="30" rx="8" fill="#FAEAE2"/>
+  <text x="52" y="404" font-size="12.5" fill="#1B1917">隨時｜單一對話交付目標</text>
+
+  <!-- Middle: Four improvements -->
+  <text x="290" y="106" font-size="14" font-weight="700" fill="#1B1917">與 research preview 相比：四大改進</text>
+
+  <!-- Card 1 -->
+  <rect x="290" y="118" width="192" height="152" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="314" cy="143" r="12" fill="#C96442"/>
+  <text x="314" y="148" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="334" y="148" font-size="14" font-weight="700" fill="#C96442">完成更多工作</text>
+  <line x1="306" y1="162" x2="466" y2="162" stroke="#E6DFD3"/>
+  <circle cx="310" cy="176" r="2.5" fill="#C96442"/>
+  <text x="318" y="180" font-size="12.5" fill="#1B1917">自己完成步驟再交回審核</text>
+  <circle cx="310" cy="194" r="2.5" fill="#C96442"/>
+  <text x="318" y="198" font-size="12.5" fill="#1B1917">15,000+ 個 connectors</text>
+  <circle cx="310" cy="212" r="2.5" fill="#C96442"/>
+  <text x="318" y="216" font-size="12.5" fill="#1B1917">其餘網站用遠端瀏覽器</text>
+  <circle cx="310" cy="230" r="2.5" fill="#C96442"/>
+  <text x="318" y="234" font-size="12.5" fill="#1B1917">Mac 可開 computer use</text>
+  <circle cx="310" cy="248" r="2.5" fill="#C96442"/>
+  <text x="318" y="252" font-size="12.5" fill="#1B1917">指定檔案唯讀存取</text>
+
+  <!-- Card 2 -->
+  <rect x="498" y="118" width="192" height="152" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="522" cy="143" r="12" fill="#3730A3"/>
+  <text x="522" y="148" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="542" y="148" font-size="14" font-weight="700" fill="#3730A3">確認核准更精準</text>
+  <line x1="514" y1="162" x2="674" y2="162" stroke="#E6DFD3"/>
+  <circle cx="518" cy="176" r="2.5" fill="#3730A3"/>
+  <text x="526" y="180" font-size="12.5" fill="#1B1917">詢問次數約少三分之一</text>
+  <circle cx="518" cy="194" r="2.5" fill="#3730A3"/>
+  <text x="526" y="198" font-size="12.5" fill="#1B1917">需要決定時附上建議</text>
+  <circle cx="518" cy="212" r="2.5" fill="#3730A3"/>
+  <text x="526" y="216" font-size="12.5" fill="#1B1917">常駐規則免重複詢問</text>
+  <circle cx="518" cy="230" r="2.5" fill="#3730A3"/>
+  <text x="526" y="234" font-size="12.5" fill="#1B1917">付款、刪除仍先核准</text>
+  <circle cx="518" cy="248" r="2.5" fill="#3730A3"/>
+  <text x="526" y="252" font-size="12.5" fill="#1B1917">通知更會挑時機</text>
+
+  <!-- Card 3 -->
+  <rect x="290" y="286" width="192" height="154" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="314" cy="311" r="12" fill="#0F6B58"/>
+  <text x="314" y="316" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="334" y="316" font-size="14" font-weight="700" fill="#0F6B58">跨 Claude 產品協調</text>
+  <line x1="306" y1="330" x2="466" y2="330" stroke="#E6DFD3"/>
+  <circle cx="310" cy="344" r="2.5" fill="#0F6B58"/>
+  <text x="318" y="348" font-size="12.5" fill="#1B1917">可啟動 project 或</text>
+  <text x="318" y="366" font-size="12.5" fill="#1B1917">Claude Code session</text>
+  <circle cx="310" cy="380" r="2.5" fill="#0F6B58"/>
+  <text x="318" y="384" font-size="12.5" fill="#1B1917">指定可讀取／執行範圍</text>
+  <circle cx="310" cy="398" r="2.5" fill="#0F6B58"/>
+  <text x="318" y="402" font-size="12.5" fill="#1B1917">Auto mode 逐一檢查</text>
+  <circle cx="310" cy="416" r="2.5" fill="#0F6B58"/>
+  <text x="318" y="420" font-size="12.5" fill="#1B1917">重大請求仍會詢問你</text>
+
+  <!-- Card 4 -->
+  <rect x="498" y="286" width="192" height="154" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="522" cy="311" r="12" fill="#C96442"/>
+  <text x="522" y="316" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="542" y="316" font-size="14" font-weight="700" fill="#C96442">更高的可見度</text>
+  <line x1="514" y1="330" x2="674" y2="330" stroke="#E6DFD3"/>
+  <circle cx="518" cy="344" r="2.5" fill="#C96442"/>
+  <text x="526" y="348" font-size="12.5" fill="#1B1917">即時看它操作瀏覽器</text>
+  <circle cx="518" cy="362" r="2.5" fill="#C96442"/>
+  <text x="526" y="366" font-size="12.5" fill="#1B1917">隨時接手、完成後交還</text>
+  <circle cx="518" cy="380" r="2.5" fill="#C96442"/>
+  <text x="526" y="384" font-size="12.5" fill="#1B1917">可用 1Password 登入</text>
+  <circle cx="518" cy="398" r="2.5" fill="#C96442"/>
+  <text x="526" y="402" font-size="12.5" fill="#1B1917">瀏覽器看不到你的憑證</text>
+  <circle cx="518" cy="416" r="2.5" fill="#C96442"/>
+  <text x="526" y="420" font-size="12.5" fill="#1B1917">Tasks 分頁＝共用待辦</text>
+
+  <!-- Right: Safeguards -->
+  <rect x="706" y="90" width="230" height="194" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <path d="M706,128 V102 Q706,90 718,90 H924 Q936,90 936,102 V128 Z" fill="#E6F6F1"/>
+  <text x="722" y="115" font-size="15" font-weight="700" fill="#0F6B58">安全防護與控制</text>
+  <circle cx="726" cy="148" r="2.5" fill="#0F6B58"/>
+  <text x="734" y="152" font-size="12.5" fill="#1B1917">獨立 classifier 把關</text>
+  <text x="734" y="171" font-size="12.5" fill="#545049">確認動作符合你的要求</text>
+  <text x="734" y="190" font-size="12.5" fill="#545049">與 Claude Code 同機制</text>
+  <circle cx="726" cy="212" r="2.5" fill="#0F6B58"/>
+  <text x="734" y="216" font-size="12.5" fill="#1B1917">可刪除歷史、重設記憶</text>
+  <circle cx="726" cy="234" r="2.5" fill="#0F6B58"/>
+  <text x="734" y="238" font-size="12.5" fill="#1B1917">學寫作風格前先詢問</text>
+  <circle cx="726" cy="256" r="2.5" fill="#0F6B58"/>
+  <text x="734" y="260" font-size="12.5" fill="#1B1917">強化防敏感資訊外流</text>
+
+  <!-- Right: Get started -->
+  <rect x="706" y="298" width="230" height="142" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <path d="M706,332 V310 Q706,298 718,298 H924 Q936,298 936,310 V332 Z" fill="#EEF2FF"/>
+  <text x="722" y="321" font-size="15" font-weight="700" fill="#3730A3">怎麼開始</text>
+  <text x="722" y="352" font-size="12.5" fill="#1B1917">Pro／Max／Ultra／Team</text>
+  <text x="722" y="371" font-size="12.5" fill="#1B1917">iOS・Android・Mac・Web</text>
+  <text x="722" y="390" font-size="12.5" fill="#1B1917">免排隊，直接下載使用</text>
+  <text x="722" y="409" font-size="12.5" fill="#1B1917">Enterprise 洽 private beta</text>
+  <text x="722" y="428" font-size="12.5" font-weight="700" fill="#C96442">暫不含 EEA／英國／瑞士</text>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="24" y="456" width="912" height="64" rx="14" fill="#C96442"/>
+  <rect x="44" y="474" width="128" height="28" rx="14" fill="#FFFFFF"/>
+  <text x="108" y="493" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">一句話 Takeaway</text>
+  <text x="192" y="494" font-size="16" font-weight="700" fill="#FFFFFF">Claude Duet 從被動助理變主動夥伴：做更多、問更少、看得見、守得住，送出前由你把關。</text>
+</svg>

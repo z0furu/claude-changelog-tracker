@@ -35,21 +35,45 @@
       --bg-glow-1: rgba(235, 166, 130, 0.18);
       --bg-glow-2: rgba(127, 169, 155, 0.14);
 
-      /* Hero cover overlay (light) */
+      /* Hero animated cover tokens (light) */
+      --hero-bg-grad: linear-gradient(112deg, #fbf7f0 0%, #f7efe2 52%, #f4e6d6 100%);
       --hero-overlay: linear-gradient(
         95deg,
-        rgba(250, 245, 237, 0.94) 0%,
-        rgba(250, 245, 237, 0.82) 44%,
-        rgba(250, 245, 237, 0.28) 72%,
-        rgba(250, 245, 237, 0.04) 100%
+        rgba(251, 247, 240, 0.94) 0%,
+        rgba(251, 247, 240, 0.84) 40%,
+        rgba(251, 247, 240, 0.24) 62%,
+        rgba(251, 247, 240, 0) 78%
       );
       --hero-mobile-overlay: linear-gradient(
-        100deg,
-        rgba(250, 245, 237, 0.93) 0%,
-        rgba(250, 245, 237, 0.78) 56%,
-        rgba(250, 245, 237, 0.22) 100%
+        102deg,
+        rgba(251, 247, 240, 0.95) 0%,
+        rgba(251, 247, 240, 0.84) 50%,
+        rgba(251, 247, 240, 0.34) 76%,
+        rgba(251, 247, 240, 0.08) 100%
       );
-      --hero-img-filter: none;
+      --hero-ink: #2c2622;
+      --hero-card-fill: #fffdf8;
+      --hero-card-fill-2: #f9f2e6;
+      --hero-card-wash: rgba(217, 134, 96, 0.16);
+      --hero-card-wash-teal: rgba(94, 158, 142, 0.16);
+      --hero-card-shade: rgba(154, 114, 84, 0.22);
+      --hero-line: #d6cbb9;
+      --hero-line-strong: #9f9282;
+      --hero-ribbon-1: #d46d49;
+      --hero-ribbon-1-soft: #f0ae7b;
+      --hero-ribbon-2: #5b78cf;
+      --hero-ribbon-3: #639c8e;
+      --hero-ribbon-4: #eab267;
+      --hero-leaf-sage: #73a294;
+      --hero-leaf-dark: #2f2a25;
+      --hero-star-outer: #d26642;
+      --hero-star-mid: #f1a16b;
+      --hero-star-core: #fff9f0;
+      --hero-star-ring: rgba(210, 102, 66, 0.3);
+      --hero-aura-1: rgba(232, 137, 96, 0.28);
+      --hero-aura-2: rgba(103, 166, 150, 0.22);
+      --hero-aura-3: rgba(105, 130, 214, 0.16);
+      --hero-grain-opacity: 0.04;
 
       /* Status badge palette (light) */
       --st-ga-bg: #e7f5ec;
@@ -97,6 +121,10 @@
       --src-dev-fg: #92400e;
       --src-dev-bd: #f6d58e;
 
+      --src-res-bg: #f5eef8;
+      --src-res-fg: #7e2d7d;
+      --src-res-bd: #dfc7e8;
+
       --shadow-xs: 0 1px 2px rgba(27, 25, 23, 0.04);
       --shadow-sm: 0 2px 8px rgba(27, 25, 23, 0.05);
       --shadow-md: 0 10px 28px rgba(27, 25, 23, 0.08);
@@ -136,20 +164,45 @@
       --bg-glow-1: rgba(217, 119, 87, 0.12);
       --bg-glow-2: rgba(94, 176, 154, 0.09);
 
+      /* Hero animated cover tokens (dark) */
+      --hero-bg-grad: linear-gradient(112deg, #1b1a18 0%, #201d1a 52%, #261f1b 100%);
       --hero-overlay: linear-gradient(
         95deg,
-        rgba(24, 23, 21, 0.95) 0%,
-        rgba(24, 23, 21, 0.84) 46%,
-        rgba(24, 23, 21, 0.44) 74%,
-        rgba(24, 23, 21, 0.24) 100%
+        rgba(26, 25, 23, 0.95) 0%,
+        rgba(26, 25, 23, 0.84) 40%,
+        rgba(26, 25, 23, 0.28) 62%,
+        rgba(26, 25, 23, 0) 78%
       );
       --hero-mobile-overlay: linear-gradient(
-        100deg,
-        rgba(24, 23, 21, 0.94) 0%,
-        rgba(24, 23, 21, 0.82) 58%,
-        rgba(24, 23, 21, 0.36) 100%
+        102deg,
+        rgba(26, 25, 23, 0.95) 0%,
+        rgba(26, 25, 23, 0.84) 52%,
+        rgba(26, 25, 23, 0.36) 78%,
+        rgba(26, 25, 23, 0.12) 100%
       );
-      --hero-img-filter: brightness(0.76) contrast(1.06) saturate(1.1);
+      --hero-ink: #e5d8c8;
+      --hero-card-fill: #272420;
+      --hero-card-fill-2: #302c27;
+      --hero-card-wash: rgba(224, 124, 89, 0.18);
+      --hero-card-wash-teal: rgba(79, 179, 157, 0.18);
+      --hero-card-shade: rgba(0, 0, 0, 0.45);
+      --hero-line: #524b43;
+      --hero-line-strong: #877d72;
+      --hero-ribbon-1: #e07c59;
+      --hero-ribbon-1-soft: #f2b47c;
+      --hero-ribbon-2: #7b93eb;
+      --hero-ribbon-3: #4fb39d;
+      --hero-ribbon-4: #f2be6b;
+      --hero-leaf-sage: #59b09c;
+      --hero-leaf-dark: #a6998a;
+      --hero-star-outer: #e47d58;
+      --hero-star-mid: #f6b685;
+      --hero-star-core: #fff3e4;
+      --hero-star-ring: rgba(228, 125, 88, 0.38);
+      --hero-aura-1: rgba(224, 124, 89, 0.24);
+      --hero-aura-2: rgba(79, 179, 157, 0.18);
+      --hero-aura-3: rgba(123, 147, 235, 0.16);
+      --hero-grain-opacity: 0.032;
 
       --st-ga-bg: rgba(34, 197, 94, 0.14);
       --st-ga-fg: #6ee7a0;
@@ -194,6 +247,10 @@
       --src-dev-bg: rgba(245, 158, 11, 0.16);
       --src-dev-fg: #fbbf24;
       --src-dev-bd: rgba(245, 158, 11, 0.36);
+
+      --src-res-bg: rgba(192, 132, 252, 0.16);
+      --src-res-fg: #d8b4fe;
+      --src-res-bd: rgba(192, 132, 252, 0.34);
 
       --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
       --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.32);
@@ -706,29 +763,411 @@
     }
 
     /* ============================================================
-       Editorial Hero Cover Card
+       Animated Editorial Hero Cover Card
        ============================================================ */
     .hero-card {
       position: relative;
       border-radius: var(--radius-xl);
       overflow: hidden;
       border: 1px solid var(--border);
-      background-color: var(--bg-surface);
+      background: var(--hero-bg-grad);
       box-shadow: var(--shadow-sm);
-      min-height: 176px;
+      min-height: 184px;
       display: flex;
       align-items: center;
+      isolation: isolate;
+      --px: 0;
+      --py: 0;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .hero-bg {
+    .hero-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Full-bleed animated ambient backdrop */
+    .hero-scene {
       position: absolute;
       inset: 0;
-      background-image: url("./assets/hero-cover.jpg");
-      background-size: cover;
-      background-position: right center;
-      filter: var(--hero-img-filter);
-      transform: scale(1.01);
+      overflow: hidden;
       pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-aura {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(42px);
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .hero-aura-1 {
+      width: 340px;
+      height: 260px;
+      right: 12%;
+      top: -64px;
+      background: radial-gradient(circle, var(--hero-aura-1) 0%, transparent 72%);
+      animation: heroAuraDriftA 13s ease-in-out infinite;
+    }
+
+    .hero-aura-2 {
+      width: 300px;
+      height: 240px;
+      right: -2%;
+      bottom: -80px;
+      background: radial-gradient(circle, var(--hero-aura-2) 0%, transparent 72%);
+      animation: heroAuraDriftB 16s ease-in-out infinite;
+    }
+
+    .hero-aura-3 {
+      width: 260px;
+      height: 220px;
+      left: 28%;
+      bottom: -95px;
+      background: radial-gradient(circle, var(--hero-aura-3) 0%, transparent 72%);
+      animation: heroAuraDriftC 18s ease-in-out infinite;
+    }
+
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      opacity: var(--hero-grain-opacity);
+      background-image: radial-gradient(var(--hero-ink) 0.75px, transparent 0.75px);
+      background-size: 9px 9px;
+      mix-blend-mode: multiply;
+    }
+
+    html[data-theme="dark"] .hero-grain {
+      mix-blend-mode: screen;
+    }
+
+    /* Right-anchored living editorial SVG artwork */
+    .hero-svg-stage {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      bottom: -6px;
+      height: calc(100% + 12px);
+      width: auto;
+      max-width: none;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Smooth pointer parallax layers (driven by --px / --py) */
+    .hero-layer-ribbons {
+      transform: translate3d(calc(var(--px) * 6px), calc(var(--py) * 4px), 0);
+      will-change: transform;
+    }
+    .hero-layer-star {
+      transform: translate3d(calc(var(--px) * 11px), calc(var(--py) * 8px), 0);
+      will-change: transform;
+    }
+    .hero-layer-cards {
+      transform: translate3d(calc(var(--px) * 15px), calc(var(--py) * 10px), 0);
+      will-change: transform;
+    }
+    .hero-layer-sparkles {
+      transform: translate3d(calc(var(--px) * 19px), calc(var(--py) * 13px), 0);
+      will-change: transform;
+    }
+
+    /* SVG Element Animations */
+    .hero-ribbon-sway-a {
+      animation: heroRibbonSwayA 9.5s ease-in-out infinite;
+    }
+    .hero-ribbon-sway-b {
+      animation: heroRibbonSwayB 11.2s ease-in-out infinite;
+    }
+    .hero-ribbon-sway-c {
+      animation: heroRibbonSwayC 10.4s ease-in-out infinite;
+    }
+
+    /* Glowing update pulses gliding along the 4 source ribbons */
+    .hero-pulse-stream {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 28 240;
+      animation: heroStreamFlow 5.6s linear infinite;
+    }
+    .hero-pulse-stream.s2 {
+      stroke-dasharray: 22 250;
+      animation-duration: 6.4s;
+      animation-delay: -2.1s;
+    }
+    .hero-pulse-stream.s3 {
+      stroke-dasharray: 26 230;
+      animation-duration: 5.9s;
+      animation-delay: -3.7s;
+    }
+    .hero-pulse-stream.s4 {
+      stroke-dasharray: 18 210;
+      animation-duration: 7.1s;
+      animation-delay: -1.4s;
+    }
+
+    /* Radiant Claude Starburst */
+    .hero-star-glow {
+      animation: heroStarBreathe 4.2s ease-in-out infinite;
+    }
+    .hero-star-orbit {
+      animation: heroOrbitSpin 30s linear infinite;
+    }
+    .hero-star-pulse-wrap {
+      animation: heroStarScaleBreathe 4.2s ease-in-out infinite;
+    }
+    .hero-star-outer {
+      animation: heroStarSpinSlow 38s linear infinite;
+    }
+    .hero-star-inner {
+      animation: heroStarSpinRev 26s linear infinite;
+    }
+    .hero-star-core {
+      animation: heroCorePulse 3.2s ease-in-out infinite;
+    }
+    .hero-sonar-ring {
+      fill: none;
+      stroke: var(--hero-star-outer);
+      stroke-width: 1.5;
+      animation: heroSonarExpand 4.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+    }
+    .hero-sonar-ring.r2 {
+      animation-delay: -2.1s;
+    }
+
+    /* Interactive burst wave on click */
+    .hero-click-wave {
+      fill: none;
+      stroke: var(--hero-star-outer);
+      stroke-width: 2;
+      opacity: 0;
+      transform: scale(0.35);
+    }
+    .hero-card.bursting .hero-click-wave {
+      animation: heroClickBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Hover vitality boost */
+    .hero-card:hover .hero-star-glow {
+      filter: brightness(1.1);
+    }
+
+    /* Buoyant Floating Editorial Cards */
+    .hero-float-card-1 {
+      animation: heroCardFloat1 5.8s ease-in-out infinite;
+    }
+    .hero-float-card-2 {
+      animation: heroCardFloat2 4.8s ease-in-out infinite;
+    }
+    .hero-float-card-3 {
+      animation: heroCardFloat3 6.4s ease-in-out infinite;
+    }
+
+    /* Live micro-details inside floating cards */
+    .hero-live-dot {
+      animation: heroLiveBlink 2.2s ease-in-out infinite;
+    }
+    .hero-live-halo {
+      fill: none;
+      stroke: #22c55e;
+      stroke-width: 1.2;
+      animation: heroLiveHalo 2.2s ease-out infinite;
+    }
+    .hero-term-cursor {
+      animation: heroCursorBlink 1.05s steps(1, end) infinite;
+    }
+    .hero-code-type {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: heroCodeType 4.4s ease-in-out infinite;
+    }
+    .hero-code-type.c2 {
+      animation-duration: 5.2s;
+      animation-delay: -1.8s;
+    }
+    .hero-card-sheen {
+      animation: heroCardSheen 5.6s ease-in-out infinite;
+    }
+    .hero-line-shimmer {
+      animation: heroLineShimmer 3.8s ease-in-out infinite;
+    }
+    .hero-line-shimmer.d2 { animation-delay: 0.45s; }
+    .hero-line-shimmer.d3 { animation-delay: 0.9s; }
+
+    .hero-sparkline {
+      stroke-dasharray: 84;
+      stroke-dashoffset: 84;
+      animation: heroSparklineDraw 5.2s ease-in-out infinite;
+    }
+
+    /* Swaying Botanical Leaves */
+    .hero-leaf-sway-1 {
+      animation: heroLeafSway1 5.4s ease-in-out infinite;
+    }
+    .hero-leaf-sway-2 {
+      animation: heroLeafSway2 6.6s ease-in-out infinite;
+    }
+    .hero-leaf-sway-3 {
+      animation: heroLeafSway3 5.1s ease-in-out infinite;
+    }
+
+    /* Twinkling 4-point Editorial Sparkles & Drifting Motes */
+    .hero-twinkle {
+      animation: heroTwinkle 3.4s ease-in-out infinite;
+    }
+    .hero-twinkle.t2 { animation-duration: 4.1s; animation-delay: -1.3s; }
+    .hero-twinkle.t3 { animation-duration: 3.1s; animation-delay: -2.2s; }
+    .hero-twinkle.t4 { animation-duration: 4.5s; animation-delay: -0.7s; }
+    .hero-twinkle.t5 { animation-duration: 3.7s; animation-delay: -2.6s; }
+    .hero-twinkle.t6 { animation-duration: 4.3s; animation-delay: -1.8s; }
+
+    .hero-mote {
+      animation: heroMoteRise 6.2s ease-in-out infinite;
+    }
+    .hero-mote.m2 { animation-duration: 7.4s; animation-delay: -2.1s; }
+    .hero-mote.m3 { animation-duration: 5.8s; animation-delay: -3.6s; }
+    .hero-mote.m4 { animation-duration: 8.1s; animation-delay: -1.4s; }
+    .hero-mote.m5 { animation-duration: 6.6s; animation-delay: -4.5s; }
+
+    /* Pause animations cleanly when scrolled offscreen */
+    .hero-card.hero-paused *,
+    .hero-card.hero-paused *::before,
+    .hero-card.hero-paused *::after {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes heroAuraDriftA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
+      50% { transform: translate3d(-26px, 14px, 0) scale(1.12); opacity: 1; }
+    }
+    @keyframes heroAuraDriftB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+      50% { transform: translate3d(-20px, -16px, 0) scale(1.14); opacity: 1; }
+    }
+    @keyframes heroAuraDriftC {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+      50% { transform: translate3d(28px, -12px, 0) scale(1.1); opacity: 0.95; }
+    }
+    @keyframes heroRibbonSwayA {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(5px, -5px, 0); }
+    }
+    @keyframes heroRibbonSwayB {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-6px, 4px, 0); }
+    }
+    @keyframes heroRibbonSwayC {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(4px, 5px, 0); }
+    }
+    @keyframes heroStreamFlow {
+      from { stroke-dashoffset: 268; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes heroStarBreathe {
+      0%, 100% { transform: scale(0.94); opacity: 0.74; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    @keyframes heroStarScaleBreathe {
+      0%, 100% { transform: scale(0.96); }
+      50% { transform: scale(1.045); }
+    }
+    @keyframes heroOrbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes heroStarSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes heroStarSpinRev {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+    @keyframes heroCorePulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.88; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    @keyframes heroSonarExpand {
+      0% { transform: scale(0.42); opacity: 0; }
+      18% { opacity: 0.56; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+    @keyframes heroClickBurst {
+      0% { transform: scale(0.35); opacity: 0.82; stroke-width: 2.4; }
+      100% { transform: scale(1.72); opacity: 0; stroke-width: 0.5; }
+    }
+    @keyframes heroCardFloat1 {
+      0%, 100% { transform: translate3d(0, 2px, 0) rotate(10.5deg); }
+      50% { transform: translate3d(2.5px, -7.5px, 0) rotate(12.8deg); }
+    }
+    @keyframes heroCardFloat2 {
+      0%, 100% { transform: translate3d(0, 2px, 0) rotate(-7.2deg); }
+      50% { transform: translate3d(-2.5px, -8.5px, 0) rotate(-4.5deg); }
+    }
+    @keyframes heroCardFloat3 {
+      0%, 100% { transform: translate3d(0, -1px, 0) rotate(14.2deg); }
+      50% { transform: translate3d(3.5px, 7px, 0) rotate(11.6deg); }
+    }
+    @keyframes heroLiveBlink {
+      0%, 100% { opacity: 0.55; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    @keyframes heroLiveHalo {
+      0% { transform: scale(0.7); opacity: 0.85; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes heroCursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes heroCodeType {
+      0%, 100% { transform: scaleX(0.45); opacity: 0.65; }
+      45%, 75% { transform: scaleX(1); opacity: 0.92; }
+    }
+    @keyframes heroCardSheen {
+      0%, 58% { transform: translateX(-115px); opacity: 0; }
+      68% { opacity: 0.55; }
+      92% { transform: translateX(115px); opacity: 0; }
+      100% { transform: translateX(115px); opacity: 0; }
+    }
+    @keyframes heroLineShimmer {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.98; }
+    }
+    @keyframes heroSparklineDraw {
+      0% { stroke-dashoffset: 84; opacity: 0.35; }
+      42% { stroke-dashoffset: 0; opacity: 1; }
+      78% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -84; opacity: 0.25; }
+    }
+    @keyframes heroLeafSway1 {
+      0%, 100% { transform: rotate(-4.8deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes heroLeafSway2 {
+      0%, 100% { transform: rotate(4.2deg); }
+      50% { transform: rotate(-4.8deg); }
+    }
+    @keyframes heroLeafSway3 {
+      0%, 100% { transform: rotate(-3.8deg); }
+      50% { transform: rotate(4.2deg); }
+    }
+    @keyframes heroTwinkle {
+      0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.32; }
+      50% { transform: scale(1.25) rotate(18deg); opacity: 1; }
+    }
+    @keyframes heroMoteRise {
+      0% { transform: translate3d(0, 12px, 0) scale(0.65); opacity: 0; }
+      25% { opacity: 0.88; }
+      75% { opacity: 0.78; }
+      100% { transform: translate3d(7px, -24px, 0) scale(1.1); opacity: 0; }
+    }
+    @keyframes eyebrowSparkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+      50% { transform: scale(1.22) rotate(18deg); opacity: 1; }
     }
 
     .hero-overlay {
@@ -736,13 +1175,14 @@
       inset: 0;
       background: var(--hero-overlay);
       pointer-events: none;
+      z-index: 1;
     }
 
     .hero-content {
       position: relative;
       z-index: 2;
       padding: 22px 26px;
-      max-width: 66%;
+      max-width: 64%;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -761,6 +1201,11 @@
       font-weight: 600;
       color: var(--accent);
       backdrop-filter: blur(6px);
+    }
+
+    .hero-eyebrow-star {
+      display: inline-block;
+      animation: eyebrowSparkle 3.6s ease-in-out infinite;
     }
 
     .hero-title {
@@ -1484,6 +1929,7 @@
     .source-claude-code-changelog { background: var(--src-cc-bg); color: var(--src-cc-fg); border-color: var(--src-cc-bd); }
     .source-claude-code-docs { background: var(--src-docs-bg); color: var(--src-docs-fg); border-color: var(--src-docs-bd); }
     .source-claude-dev-blog { background: var(--src-dev-bg); color: var(--src-dev-fg); border-color: var(--src-dev-bd); }
+    .source-claude-resources { background: var(--src-res-bg); color: var(--src-res-fg); border-color: var(--src-res-bd); }
 
     .status-badge {
       display: inline-flex;
@@ -2274,11 +2720,11 @@
       .shell { padding: 12px 12px 48px; }
       .main-col { min-width: 0; max-width: 100%; }
 
-      /* Compact, vibrant Hero Cover on mobile */
-      .hero-card { min-height: 146px; border-radius: var(--radius-lg); }
-      .hero-bg { background-position: 78% center; }
+      /* Compact, vibrant Animated Hero Cover on mobile */
+      .hero-card { min-height: 148px; border-radius: var(--radius-lg); }
+      .hero-svg-stage { right: -52px; top: -4px; bottom: -4px; height: calc(100% + 8px); }
       .hero-overlay { background: var(--hero-mobile-overlay); }
-      .hero-content { padding: 16px 16px; max-width: 82%; gap: 5px; }
+      .hero-content { padding: 16px 16px; max-width: 79%; gap: 5px; }
       .hero-eyebrow { font-size: 0.7rem; padding: 2px 8px; }
       .hero-title { font-size: 1.32rem; }
       .hero-desc { font-size: 0.8rem; line-height: 1.45; }
@@ -2407,17 +2853,462 @@
 
     <!-- Main Column -->
     <main class="main-col">
-      <!-- Lively Editorial Hero Cover Banner -->
-      <section class="hero-card" aria-label="頁面封面與總覽">
-        <div class="hero-bg" aria-hidden="true"></div>
+      <!-- Lively Animated Editorial Hero Cover Banner -->
+      <section class="hero-card" id="heroCard" aria-label="頁面封面與總覽">
+        <div class="hero-scene" aria-hidden="true">
+          <div class="hero-aura hero-aura-1"></div>
+          <div class="hero-aura hero-aura-2"></div>
+          <div class="hero-aura hero-aura-3"></div>
+          <div class="hero-grain"></div>
+
+          <svg
+            class="hero-svg-stage"
+            viewBox="0 0 600 220"
+            preserveAspectRatio="xMaxYMid meet"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <radialGradient id="heroStarAuraGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--hero-star-mid)" stop-opacity="0.52" />
+                <stop offset="52%" stop-color="var(--hero-star-outer)" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="var(--hero-star-outer)" stop-opacity="0" />
+              </radialGradient>
+
+              <linearGradient id="heroRibbonTerra" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--hero-ribbon-1)" stop-opacity="0.92" />
+                <stop offset="55%" stop-color="var(--hero-ribbon-1-soft)" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="var(--hero-ribbon-1)" stop-opacity="0.88" />
+              </linearGradient>
+
+              <linearGradient id="heroRibbonCobalt" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--hero-ribbon-2)" stop-opacity="0.82" />
+                <stop offset="100%" stop-color="var(--hero-ribbon-2)" stop-opacity="0.94" />
+              </linearGradient>
+
+              <linearGradient id="heroRibbonSage" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--hero-ribbon-3)" stop-opacity="0.8" />
+                <stop offset="100%" stop-color="var(--hero-ribbon-3)" stop-opacity="0.94" />
+              </linearGradient>
+
+              <linearGradient id="heroRibbonAmber" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--hero-ribbon-4)" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="var(--hero-ribbon-1-soft)" stop-opacity="0.9" />
+              </linearGradient>
+
+              <linearGradient id="heroCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--hero-card-fill)" />
+                <stop offset="100%" stop-color="var(--hero-card-fill-2)" />
+              </linearGradient>
+
+              <filter id="heroCardShadow" x="-18%" y="-18%" width="145%" height="145%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1b1917" flood-opacity="0.14" />
+              </filter>
+
+              <clipPath id="heroCard2Clip">
+                <rect x="-49" y="-36" width="98" height="72" rx="10.5" />
+              </clipPath>
+
+              <linearGradient id="heroSheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+
+              <filter id="heroSoftGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Layer 1: Four Flowing Editorial Ribbons (4 Official Sources) & Swaying Botanical Sprigs -->
+            <g class="hero-layer-ribbons">
+              <!-- Terracotta & Apricot Ribbon (Main Claude Changelog) -->
+              <g class="hero-ribbon-sway-a">
+                <path
+                  id="heroPathTerra"
+                  d="M 108 228 C 178 182, 266 198, 336 154 C 414 106, 424 38, 476 -14"
+                  fill="none"
+                  stroke="url(#heroRibbonTerra)"
+                  stroke-width="24"
+                  stroke-linecap="round"
+                  opacity="0.88"
+                />
+                <path
+                  d="M 124 234 C 194 188, 280 202, 348 158 C 424 110, 440 42, 494 -12"
+                  fill="none"
+                  stroke="var(--hero-ribbon-1-soft)"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                  opacity="0.72"
+                />
+                <!-- Editorial ink edge trace -->
+                <path
+                  d="M 118 220 C 186 176, 272 192, 342 148 C 416 102, 430 34, 482 -14"
+                  fill="none"
+                  stroke="var(--hero-ink)"
+                  stroke-width="1.15"
+                  stroke-linecap="round"
+                  opacity="0.4"
+                />
+                <!-- Luminous update pulse gliding upward -->
+                <path
+                  class="hero-pulse-stream"
+                  d="M 108 228 C 178 182, 266 198, 336 154 C 414 106, 424 38, 476 -14"
+                  stroke="var(--hero-star-core)"
+                  stroke-width="3.2"
+                  opacity="0.88"
+                  filter="url(#heroSoftGlow)"
+                />
+                <g filter="url(#heroSoftGlow)">
+                  <circle r="6.5" fill="var(--hero-star-core)" opacity="0.34" />
+                  <circle r="3.1" fill="var(--hero-star-core)" opacity="0.96" />
+                  <animateMotion dur="5.2s" repeatCount="indefinite" rotate="auto">
+                    <mpath href="#heroPathTerra" />
+                  </animateMotion>
+                </g>
+              </g>
+
+              <!-- Cobalt / Indigo Ribbon (Claude Code) -->
+              <g class="hero-ribbon-sway-b">
+                <path
+                  id="heroPathCobalt"
+                  d="M 192 232 C 266 192, 348 198, 424 156 C 492 118, 540 128, 614 96"
+                  fill="none"
+                  stroke="url(#heroRibbonCobalt)"
+                  stroke-width="19"
+                  stroke-linecap="round"
+                  opacity="0.86"
+                />
+                <path
+                  class="hero-pulse-stream s2"
+                  d="M 192 232 C 266 192, 348 198, 424 156 C 492 118, 540 128, 614 96"
+                  stroke="#eef2ff"
+                  stroke-width="2.6"
+                  opacity="0.82"
+                  filter="url(#heroSoftGlow)"
+                />
+                <g filter="url(#heroSoftGlow)">
+                  <circle r="5.5" fill="#eef2ff" opacity="0.34" />
+                  <circle r="2.7" fill="#ffffff" opacity="0.94" />
+                  <animateMotion dur="6.1s" begin="-2.2s" repeatCount="indefinite">
+                    <mpath href="#heroPathCobalt" />
+                  </animateMotion>
+                </g>
+              </g>
+
+              <!-- Sage-Teal Ribbon (Official Docs) -->
+              <g class="hero-ribbon-sway-c">
+                <path
+                  id="heroPathSage"
+                  d="M 262 234 C 332 198, 396 184, 466 138 C 522 102, 558 64, 616 34"
+                  fill="none"
+                  stroke="url(#heroRibbonSage)"
+                  stroke-width="16"
+                  stroke-linecap="round"
+                  opacity="0.84"
+                />
+                <path
+                  class="hero-pulse-stream s3"
+                  d="M 262 234 C 332 198, 396 184, 466 138 C 522 102, 558 64, 616 34"
+                  stroke="#ecfdf5"
+                  stroke-width="2.5"
+                  opacity="0.84"
+                  filter="url(#heroSoftGlow)"
+                />
+                <g filter="url(#heroSoftGlow)">
+                  <circle r="5.5" fill="#d1fae5" opacity="0.34" />
+                  <circle r="2.6" fill="#ffffff" opacity="0.94" />
+                  <animateMotion dur="5.7s" begin="-3.8s" repeatCount="indefinite">
+                    <mpath href="#heroPathSage" />
+                  </animateMotion>
+                </g>
+              </g>
+
+              <!-- Warm Amber Accent Stream (claude.dev Guides) -->
+              <g class="hero-ribbon-sway-a">
+                <path
+                  id="heroPathAmber"
+                  d="M 332 230 C 402 204, 470 182, 536 164 C 568 155, 594 154, 618 148"
+                  fill="none"
+                  stroke="url(#heroRibbonAmber)"
+                  stroke-width="12"
+                  stroke-linecap="round"
+                  opacity="0.78"
+                />
+                <path
+                  class="hero-pulse-stream s4"
+                  d="M 332 230 C 402 204, 470 182, 536 164 C 568 155, 594 154, 618 148"
+                  stroke="#fffbeb"
+                  stroke-width="2.2"
+                  opacity="0.84"
+                  filter="url(#heroSoftGlow)"
+                />
+                <g filter="url(#heroSoftGlow)">
+                  <circle r="5" fill="#fef3c7" opacity="0.34" />
+                  <circle r="2.4" fill="#ffffff" opacity="0.94" />
+                  <animateMotion dur="6.6s" begin="-1.3s" repeatCount="indefinite">
+                    <mpath href="#heroPathAmber" />
+                  </animateMotion>
+                </g>
+              </g>
+
+              <!-- Swaying Botanical Fern Sprig (Bottom-Left) -->
+              <g transform="translate(234, 198)">
+                <g class="hero-leaf-sway-1">
+                  <path d="M 0 0 Q -26 -24 -52 -56" fill="none" stroke="var(--hero-leaf-sage)" stroke-width="1.6" stroke-linecap="round" />
+                  <ellipse cx="-16" cy="-14" rx="11" ry="4.2" transform="rotate(-55 -16 -14)" fill="var(--hero-leaf-sage)" opacity="0.85" />
+                  <ellipse cx="-12" cy="-24" rx="10" ry="3.8" transform="rotate(-12 -12 -24)" fill="var(--hero-leaf-sage)" opacity="0.78" />
+                  <ellipse cx="-29" cy="-28" rx="11" ry="4" transform="rotate(-62 -29 -28)" fill="var(--hero-leaf-sage)" opacity="0.82" />
+                  <ellipse cx="-26" cy="-38" rx="10" ry="3.6" transform="rotate(-18 -26 -38)" fill="var(--hero-leaf-sage)" opacity="0.76" />
+                  <ellipse cx="-42" cy="-42" rx="9" ry="3.4" transform="rotate(-58 -42 -42)" fill="var(--hero-leaf-sage)" opacity="0.78" />
+                  <ellipse cx="-48" cy="-54" rx="8.5" ry="3.2" transform="rotate(-42 -48 -54)" fill="var(--hero-leaf-sage)" opacity="0.88" />
+                </g>
+              </g>
+
+              <!-- Swaying Botanical Branch (Upper-Right) -->
+              <g transform="translate(534, 98)">
+                <g class="hero-leaf-sway-2">
+                  <path d="M 0 0 Q 22 -36 42 -76" fill="none" stroke="var(--hero-leaf-sage)" stroke-width="1.7" stroke-linecap="round" />
+                  <ellipse cx="14" cy="-18" rx="13" ry="4.5" transform="rotate(-22 14 -18)" fill="var(--hero-leaf-sage)" opacity="0.84" />
+                  <ellipse cx="4" cy="-28" rx="11" ry="4.2" transform="rotate(-76 4 -28)" fill="var(--hero-leaf-sage)" opacity="0.76" />
+                  <ellipse cx="26" cy="-38" rx="13" ry="4.4" transform="rotate(-26 26 -38)" fill="var(--hero-leaf-sage)" opacity="0.86" />
+                  <ellipse cx="16" cy="-50" rx="11" ry="4" transform="rotate(-74 16 -50)" fill="var(--hero-leaf-sage)" opacity="0.78" />
+                  <ellipse cx="36" cy="-58" rx="11" ry="3.8" transform="rotate(-32 36 -58)" fill="var(--hero-leaf-sage)" opacity="0.82" />
+                  <ellipse cx="41" cy="-73" rx="9.5" ry="3.4" transform="rotate(-56 41 -73)" fill="var(--hero-leaf-sage)" opacity="0.88" />
+                </g>
+              </g>
+
+              <!-- Crisp Editorial Ink Accent Twigs -->
+              <g transform="translate(486, 48)">
+                <g class="hero-leaf-sway-3">
+                  <path d="M 0 0 Q 6 -16 14 -30" fill="none" stroke="var(--hero-leaf-dark)" stroke-width="1.4" stroke-linecap="round" opacity="0.75" />
+                  <ellipse cx="2" cy="-14" rx="5.5" ry="2.2" transform="rotate(-72 2 -14)" fill="var(--hero-leaf-dark)" opacity="0.75" />
+                  <ellipse cx="11" cy="-12" rx="5.5" ry="2.2" transform="rotate(-18 11 -12)" fill="var(--hero-leaf-dark)" opacity="0.75" />
+                  <ellipse cx="14" cy="-26" rx="5" ry="2.1" transform="rotate(-48 14 -26)" fill="var(--hero-leaf-dark)" opacity="0.8" />
+                </g>
+              </g>
+              <g transform="translate(508, 178)">
+                <g class="hero-leaf-sway-1">
+                  <path d="M 0 0 Q 10 16 18 32" fill="none" stroke="var(--hero-leaf-dark)" stroke-width="1.4" stroke-linecap="round" opacity="0.72" />
+                  <ellipse cx="3" cy="14" rx="5.5" ry="2.2" transform="rotate(64 3 14)" fill="var(--hero-leaf-dark)" opacity="0.72" />
+                  <ellipse cx="14" cy="14" rx="5.5" ry="2.2" transform="rotate(14 14 14)" fill="var(--hero-leaf-dark)" opacity="0.72" />
+                  <ellipse cx="16" cy="27" rx="5" ry="2.1" transform="rotate(44 16 27)" fill="var(--hero-leaf-dark)" opacity="0.76" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Layer 2: Signature Radiant Claude Starburst & Pulse Rings -->
+            <g class="hero-layer-star">
+              <g transform="translate(226, 98)">
+                <!-- Warm Breathing Radial Aura -->
+                <circle class="hero-star-glow" cx="0" cy="0" r="68" fill="url(#heroStarAuraGrad)" />
+
+                <!-- Expanding Sonar Pulse Ripples ("更新脈動") -->
+                <circle class="hero-sonar-ring" cx="0" cy="0" r="52" />
+                <circle class="hero-sonar-ring r2" cx="0" cy="0" r="52" />
+                <circle class="hero-click-wave" cx="0" cy="0" r="46" />
+
+                <!-- Concentric Editorial Sun Rings -->
+                <circle cx="0" cy="0" r="44" fill="none" stroke="var(--hero-star-mid)" stroke-width="5.5" opacity="0.28" />
+                <circle cx="0" cy="0" r="32" fill="none" stroke="var(--hero-star-outer)" stroke-width="2" opacity="0.25" />
+
+                <!-- Revolving Orbit Dashed Ring & 12 Dots -->
+                <g class="hero-star-orbit">
+                  <circle cx="0" cy="0" r="54" fill="none" stroke="var(--hero-star-ring)" stroke-width="1.2" stroke-dasharray="2.5 7" />
+                  <circle cx="0" cy="-60" r="2.2" fill="var(--hero-star-outer)" opacity="0.88" />
+                  <circle cx="30" cy="-52" r="1.7" fill="var(--hero-star-mid)" opacity="0.82" />
+                  <circle cx="52" cy="-30" r="2.1" fill="var(--hero-star-outer)" opacity="0.85" />
+                  <circle cx="60" cy="0" r="1.8" fill="var(--hero-star-outer)" opacity="0.88" />
+                  <circle cx="52" cy="30" r="1.6" fill="var(--hero-star-mid)" opacity="0.78" />
+                  <circle cx="30" cy="52" r="2.1" fill="var(--hero-star-outer)" opacity="0.84" />
+                  <circle cx="0" cy="60" r="1.8" fill="var(--hero-star-outer)" opacity="0.88" />
+                  <circle cx="-30" cy="52" r="1.7" fill="var(--hero-star-mid)" opacity="0.82" />
+                  <circle cx="-52" cy="30" r="2.1" fill="var(--hero-star-outer)" opacity="0.85" />
+                  <circle cx="-60" cy="0" r="1.8" fill="var(--hero-star-outer)" opacity="0.88" />
+                  <circle cx="-52" cy="-30" r="1.7" fill="var(--hero-star-mid)" opacity="0.78" />
+                  <circle cx="-30" cy="-52" r="2.1" fill="var(--hero-star-outer)" opacity="0.84" />
+                </g>
+
+                <!-- Outer Sculpted 8-Ray Editorial Starburst -->
+                <g class="hero-star-pulse-wrap">
+                  <g class="hero-star-outer">
+                    <path
+                      d="M 0 -64 Q 4 -18 12 -12 Q 18 -4 64 0 Q 18 4 12 12 Q 4 18 0 64 Q -4 18 -12 12 Q -18 4 -64 0 Q -18 -4 -12 -12 Q -4 -18 0 -64 Z"
+                      fill="var(--hero-star-outer)"
+                      opacity="0.92"
+                    />
+                    <path
+                      d="M 0 -52 Q 4 -15 10 -10 Q 15 -4 52 0 Q 15 4 10 10 Q 4 15 0 52 Q -4 15 -10 10 Q -15 4 -52 0 Q -15 -4 -10 -10 Q -4 -15 0 -52 Z"
+                      transform="rotate(45)"
+                      fill="var(--hero-star-outer)"
+                      opacity="0.88"
+                    />
+                  </g>
+                </g>
+
+                <!-- Inner Counter-Rotating Peach-Gold Starburst -->
+                <g class="hero-star-inner">
+                  <path
+                    d="M 0 -36 Q 3.5 -10 8 -8 Q 10 -3.5 36 0 Q 10 3.5 8 8 Q 3.5 10 0 36 Q -3.5 10 -8 8 Q -10 3.5 -36 0 Q -10 -3.5 -8 -8 Q -3.5 -10 0 -36 Z"
+                    fill="var(--hero-star-mid)"
+                    opacity="0.94"
+                  />
+                  <path
+                    d="M 0 -29 Q 3 -8 6.5 -6.5 Q 8 -3 29 0 Q 8 3 6.5 6.5 Q 3 8 0 29 Q -3 8 -6.5 6.5 Q -8 3 -29 0 Q -8 -3 -6.5 -6.5 Q -3 -8 0 -29 Z"
+                    transform="rotate(45)"
+                    fill="var(--hero-star-mid)"
+                    opacity="0.9"
+                  />
+                </g>
+
+                <!-- Luminous Cream Core Star -->
+                <g class="hero-star-core">
+                  <path
+                    d="M 0 -17 Q 2.2 -5 5 -5 Q 5 -2.2 17 0 Q 5 2.2 5 5 Q 2.2 5 0 17 Q -2.2 5 -5 5 Q -5 2.2 -17 0 Q -5 -2.2 -5 -5 Q -2.2 -5 0 -17 Z"
+                    fill="var(--hero-star-core)"
+                    filter="url(#heroSoftGlow)"
+                  />
+                  <path
+                    d="M 0 -12 Q 1.8 -4 3.8 -3.8 Q 4 -1.8 12 0 Q 4 1.8 3.8 3.8 Q 1.8 4 0 12 Q -1.8 4 -3.8 3.8 Q -4 1.8 -12 0 Q -4 -1.8 -3.8 -3.8 Q -1.8 -4 0 -12 Z"
+                    transform="rotate(45)"
+                    fill="var(--hero-star-core)"
+                  />
+                </g>
+              </g>
+            </g>
+
+            <!-- Layer 3: Three Buoyant Floating Editorial Cards -->
+            <g class="hero-layer-cards">
+              <!-- Card 1 (Back-Right): Claude Code Terminal Card -->
+              <g transform="translate(476, 86)">
+                <g class="hero-float-card-1" filter="url(#heroCardShadow)">
+                  <rect x="-46" y="-54" width="92" height="108" rx="11" fill="url(#heroCardGrad)" stroke="var(--hero-ink)" stroke-width="1.5" />
+                  <!-- Soft diagonal sage tint wash -->
+                  <path d="M 46 -26 L 46 43 A 11 11 0 0 1 35 54 L -12 54 Q 24 22 46 -26 Z" fill="var(--hero-card-wash-teal)" />
+                  <!-- Mini window dots -->
+                  <circle cx="-32" cy="-40" r="2.6" fill="var(--hero-ribbon-1)" opacity="0.88" />
+                  <circle cx="-23" cy="-40" r="2.6" fill="var(--hero-ribbon-4)" opacity="0.88" />
+                  <circle cx="-14" cy="-40" r="2.6" fill="var(--hero-ribbon-3)" opacity="0.88" />
+                  <line x1="-38" y1="-31" x2="38" y2="-31" stroke="var(--hero-line)" stroke-width="1" />
+                  <!-- Terminal prompt & live code diff lines -->
+                  <path d="M -33 -19 L -26 -14.5 L -33 -10" fill="none" stroke="var(--hero-ribbon-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect class="hero-code-type" x="-20" y="-16.5" width="38" height="4" rx="2" fill="var(--hero-ribbon-2)" opacity="0.82" />
+                  <rect class="hero-term-cursor" x="22" y="-18" width="5.5" height="7.5" rx="1.2" fill="var(--hero-star-outer)" />
+
+                  <rect class="hero-code-type c2" x="-33" y="-2" width="54" height="3.6" rx="1.8" fill="var(--hero-ribbon-3)" opacity="0.82" />
+                  <rect class="hero-line-shimmer d3" x="-33" y="8" width="64" height="3.4" rx="1.7" fill="var(--hero-line-strong)" opacity="0.58" />
+                  <rect class="hero-line-shimmer" x="-33" y="18" width="44" height="3.4" rx="1.7" fill="var(--hero-ribbon-1)" opacity="0.68" />
+                  <rect x="-33" y="30" width="28" height="9" rx="4.5" fill="var(--hero-ribbon-2)" opacity="0.18" stroke="var(--hero-ribbon-2)" stroke-width="0.9" />
+                  <rect x="-27" y="33.5" width="16" height="2" rx="1" fill="var(--hero-ribbon-2)" opacity="0.8" />
+                </g>
+              </g>
+
+              <!-- Card 3 (Lower-Right): Official Docs & Guides Sheet -->
+              <g transform="translate(422, 152)">
+                <g class="hero-float-card-3" filter="url(#heroCardShadow)">
+                  <rect x="-52" y="-33" width="104" height="66" rx="10" fill="url(#heroCardGrad)" stroke="var(--hero-ink)" stroke-width="1.5" />
+                  <!-- Editorial curve accent -->
+                  <path d="M -52 10 Q -8 30 52 12 L 52 23 A 10 10 0 0 1 42 33 L -42 33 A 10 10 0 0 1 -52 23 Z" fill="var(--hero-card-wash)" />
+                  <!-- Tiny teal pill & self-drawing growth sparkline -->
+                  <rect x="-40" y="-21" width="24" height="7" rx="3.5" fill="var(--hero-ribbon-3)" opacity="0.24" />
+                  <circle cx="-34" cy="-17.5" r="2" fill="var(--hero-ribbon-3)" />
+                  <rect x="-29" y="-18.6" width="9" height="2.2" rx="1.1" fill="var(--hero-ribbon-3)" opacity="0.85" />
+
+                  <path
+                    d="M -38 14 C -24 12, -16 -4, -2 -2 C 10 0, 18 -14, 38 -17"
+                    fill="none"
+                    stroke="var(--hero-line)"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    opacity="0.5"
+                  />
+                  <path
+                    class="hero-sparkline"
+                    d="M -38 14 C -24 12, -16 -4, -2 -2 C 10 0, 18 -14, 38 -17"
+                    fill="none"
+                    stroke="var(--hero-ribbon-3)"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="38" cy="-17" r="3" fill="var(--hero-ribbon-3)" class="hero-live-dot" style="transform-box: fill-box; transform-origin: center;" />
+                </g>
+              </g>
+
+              <!-- Card 2 (Front-Center Hero Focal Card): Main Changelog Digest Card -->
+              <g transform="translate(362, 102)">
+                <g class="hero-float-card-2" filter="url(#heroCardShadow)">
+                  <rect x="-49" y="-36" width="98" height="72" rx="10.5" fill="url(#heroCardGrad)" stroke="var(--hero-ink)" stroke-width="1.6" />
+                  <!-- Warm editorial peach highlight corner -->
+                  <path d="M -49 12 Q 2 24 49 -4 L 49 25.5 A 10.5 10.5 0 0 1 38.5 36 L -38.5 36 A 10.5 10.5 0 0 1 -49 25.5 Z" fill="var(--hero-card-wash)" />
+                  <!-- Mini terracotta status badge + live green sync pulse -->
+                  <rect x="-37" y="-24" width="32" height="9" rx="4.5" fill="var(--hero-ribbon-1)" opacity="0.2" stroke="var(--hero-ribbon-1)" stroke-width="0.9" />
+                  <rect x="-31" y="-20.6" width="20" height="2.4" rx="1.2" fill="var(--hero-ribbon-1)" opacity="0.9" />
+                  <g transform="translate(33, -19.5)">
+                    <circle class="hero-live-halo" cx="0" cy="0" r="3.4" />
+                    <circle class="hero-live-dot" cx="0" cy="0" r="3.4" fill="#22c55e" />
+                  </g>
+
+                  <!-- Animated editorial digest lines -->
+                  <rect class="hero-line-shimmer" x="-37" y="-6" width="70" height="4.2" rx="2.1" fill="var(--hero-ink)" opacity="0.72" />
+                  <rect class="hero-line-shimmer d2" x="-37" y="4.5" width="58" height="3.6" rx="1.8" fill="var(--hero-line-strong)" opacity="0.65" />
+                  <rect class="hero-line-shimmer d3" x="-37" y="14.5" width="42" height="3.6" rx="1.8" fill="var(--hero-ribbon-1)" opacity="0.58" />
+
+                  <!-- Subtle diagonal glossy light sheen sweep -->
+                  <g clip-path="url(#heroCard2Clip)">
+                    <rect class="hero-card-sheen" x="-22" y="-50" width="38" height="110" transform="skewX(-22)" fill="url(#heroSheenGrad)" />
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Layer 4: Twinkling 4-Point Sparkles, Confetti & Rising Warm Motes -->
+            <g class="hero-layer-sparkles">
+              <!-- Twinkling 4-point Editorial Sparkles -->
+              <g transform="translate(148, 56)">
+                <path class="hero-twinkle" d="M 0 -9 Q 0 0 9 0 Q 0 0 0 9 Q 0 0 -9 0 Q 0 0 0 -9 Z" fill="none" stroke="var(--hero-star-outer)" stroke-width="1.35" stroke-linejoin="round" />
+              </g>
+              <g transform="translate(296, 30)">
+                <path class="hero-twinkle t2" d="M 0 -10 Q 0 0 10 0 Q 0 0 0 10 Q 0 0 -10 0 Q 0 0 0 -10 Z" fill="var(--hero-star-mid)" opacity="0.88" />
+              </g>
+              <g transform="translate(158, 154)">
+                <path class="hero-twinkle t3" d="M 0 -7.5 Q 0 0 7.5 0 Q 0 0 0 7.5 Q 0 0 -7.5 0 Q 0 0 0 -7.5 Z" fill="none" stroke="var(--hero-ribbon-1-soft)" stroke-width="1.3" />
+              </g>
+              <g transform="translate(314, 174)">
+                <path class="hero-twinkle t4" d="M 0 -7 Q 0 0 7 0 Q 0 0 0 7 Q 0 0 -7 0 Q 0 0 0 -7 Z" fill="var(--hero-ribbon-3)" opacity="0.85" />
+              </g>
+              <g transform="translate(556, 114)">
+                <path class="hero-twinkle t5" d="M 0 -8.5 Q 0 0 8.5 0 Q 0 0 0 8.5 Q 0 0 -8.5 0 Q 0 0 0 -8.5 Z" fill="var(--hero-ribbon-3)" opacity="0.9" />
+              </g>
+              <g transform="translate(494, 198)">
+                <path class="hero-twinkle t6" d="M 0 -6.5 Q 0 0 6.5 0 Q 0 0 0 6.5 Q 0 0 -6.5 0 Q 0 0 0 -6.5 Z" fill="none" stroke="var(--hero-ribbon-2)" stroke-width="1.3" />
+              </g>
+
+              <!-- Tiny Geometric Editorial Confetti Accents -->
+              <path d="M 142 116 L 148 110 L 154 116" fill="none" stroke="var(--hero-ribbon-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />
+              <path d="M 176 178 L 184 182 L 181 172" fill="none" stroke="var(--hero-ribbon-3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+              <polygon points="392,24 400,20 397,30" fill="none" stroke="var(--hero-ribbon-3)" stroke-width="1.3" opacity="0.72" />
+
+              <!-- Buoyant Rising Warm Motes -->
+              <circle class="hero-mote" cx="272" cy="144" r="2.2" fill="var(--hero-star-outer)" />
+              <circle class="hero-mote m2" cx="318" cy="64" r="2" fill="var(--hero-ribbon-2)" />
+              <circle class="hero-mote m3" cx="412" cy="48" r="2.2" fill="var(--hero-ribbon-4)" />
+              <circle class="hero-mote m4" cx="526" cy="146" r="1.9" fill="var(--hero-ribbon-1)" />
+              <circle class="hero-mote m5" cx="204" cy="42" r="1.8" fill="var(--hero-ribbon-3)" />
+            </g>
+          </svg>
+        </div>
+
         <div class="hero-overlay" aria-hidden="true"></div>
         <div class="hero-content">
-          <span class="hero-eyebrow">✦ 每日自動同步・繁體中文深度整理</span>
+          <span class="hero-eyebrow"><span class="hero-eyebrow-star" aria-hidden="true">✦</span> 每日自動同步・繁體中文深度整理</span>
           <h2 class="hero-title">Claude 更新脈動</h2>
-          <p class="hero-desc">一次掌握官方主站日誌、Claude Code 版本、最新官方文件與 claude.dev 實戰教學全譯。</p>
+          <p class="hero-desc">一次掌握官方主站日誌、Claude Code 版本、最新官方文件、claude.dev 實戰教學與 Claude 官方資源全譯。</p>
           <div class="hero-stats" id="heroStats">
             <span class="hero-stat-pill">收錄 <strong id="heroTotalCount">--</strong> 則內容</span>
-            <span class="hero-stat-pill">涵蓋 <strong>4</strong> 大官方來源</span>
+            <span class="hero-stat-pill">涵蓋 <strong>5</strong> 大官方來源</span>
           </div>
         </div>
       </section>
@@ -2576,6 +3467,7 @@
       ・<a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener noreferrer">Claude Code Changelog</a>
       ・<a href="https://code.claude.com/docs/llms.txt" target="_blank" rel="noopener noreferrer">Claude Code Docs</a>
       ・<a href="https://claude.dev/" target="_blank" rel="noopener noreferrer">claude.dev 實戰教學</a>
+      ・<a href="https://claude.com/resources" target="_blank" rel="noopener noreferrer">Claude 官方資源</a>
     </div>
     <div>每日 08:45 (UTC+8) 自動同步並產出繁體中文深度摘要與教學全譯</div>
   </footer>
@@ -2589,12 +3481,14 @@
         { key: "claude-code-changelog", label: "Claude Code 版本" },
         { key: "claude-code-docs", label: "Claude Code 新文件" },
         { key: "claude-dev-blog", label: "實戰教學" },
+        { key: "claude-resources", label: "官方資源" },
       ];
       const SOURCE_LABEL_MAP = {
         "claude-changelog": "主站日誌",
         "claude-code-changelog": "Claude Code 版本",
         "claude-code-docs": "Claude Code 新文件",
         "claude-dev-blog": "實戰教學",
+        "claude-resources": "官方資源",
       };
       const guideCache = new Map();
       const THEME_STORAGE_KEY = "claude-changelog-theme";
@@ -3372,6 +4266,7 @@
           "claude-code-changelog": 0,
           "claude-code-docs": 0,
           "claude-dev-blog": 0,
+          "claude-resources": 0,
         };
         for (const item of state.items) {
           const src = getItemSource(item);
@@ -4222,7 +5117,101 @@
         }
       }
 
+      /* ---------- Animated Hero Parallax & Offscreen Pause ---------- */
+      function initHeroMotion() {
+        const card = document.getElementById("heroCard");
+        if (!card) return;
+        const svg = card.querySelector(".hero-svg-stage");
+
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) {
+          if (svg && typeof svg.pauseAnimations === "function") svg.pauseAnimations();
+          return;
+        }
+
+        // Automatically pause CSS & SVG animations when scrolled offscreen
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              const visible = entries[0] && entries[0].isIntersecting;
+              card.classList.toggle("hero-paused", !visible);
+              if (svg && typeof svg.pauseAnimations === "function") {
+                if (visible) svg.unpauseAnimations();
+                else svg.pauseAnimations();
+              }
+            },
+            { threshold: 0.02 }
+          );
+          io.observe(card);
+        }
+
+        // Subtle interactive pulse wave on click (non-intrusive)
+        let burstTimer = null;
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("a, button")) return;
+          card.classList.remove("bursting");
+          void card.offsetWidth;
+          card.classList.add("bursting");
+          clearTimeout(burstTimer);
+          burstTimer = setTimeout(() => card.classList.remove("bursting"), 1000);
+        });
+
+        // Smooth damped pointer parallax on desktop fine pointers (stops RAF when settled)
+        const finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+        if (!finePointer) return;
+
+        let targetX = 0;
+        let targetY = 0;
+        let curX = 0;
+        let curY = 0;
+        let rafId = 0;
+
+        function tick() {
+          curX += (targetX - curX) * 0.1;
+          curY += (targetY - curY) * 0.1;
+          card.style.setProperty("--px", curX.toFixed(4));
+          card.style.setProperty("--py", curY.toFixed(4));
+
+          if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            curX = targetX;
+            curY = targetY;
+            card.style.setProperty("--px", curX.toFixed(4));
+            card.style.setProperty("--py", curY.toFixed(4));
+            rafId = 0;
+          }
+        }
+
+        function scheduleTick() {
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        }
+
+        card.addEventListener(
+          "pointermove",
+          (e) => {
+            const rect = card.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            scheduleTick();
+          },
+          { passive: true }
+        );
+
+        card.addEventListener(
+          "pointerleave",
+          () => {
+            targetX = 0;
+            targetY = 0;
+            scheduleTick();
+          },
+          { passive: true }
+        );
+      }
+
       initTheme();
+      initHeroMotion();
       loadFavorites();
       updateFavoritesUI();
       initDesktopSidebar();

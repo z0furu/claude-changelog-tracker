@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題區 -->
+  <text x="40" y="50" font-size="26" font-weight="700" fill="#1B1917">一張圖看懂：Claude Explore 頁面（Beta）</text>
+  <text x="40" y="78" font-size="15" fill="#545049">找到同事分享的 Artifacts，直接使用或改成自己的版本</text>
+
+  <!-- 數據徽章 -->
+  <rect x="720" y="28" width="200" height="56" rx="12" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="820" y="51" font-size="13" fill="#545049" text-anchor="middle">Klaviyo 今年已建立</text>
+  <text x="820" y="73" font-size="15" font-weight="700" fill="#C96442" text-anchor="middle">7,000+ 個 Artifacts</text>
+
+  <!-- 流程列 -->
+  <rect x="40" y="100" width="200" height="50" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="140" y="130" font-size="14" font-weight="600" fill="#1B1917" text-anchor="middle">① 瀏覽 Explore 頁面</text>
+
+  <line x1="242" y1="125" x2="262" y2="125" stroke="#C96442" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="266" y="100" width="200" height="50" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="366" y="130" font-size="14" font-weight="600" fill="#1B1917" text-anchor="middle">② 找到同事的好作品</text>
+
+  <line x1="468" y1="125" x2="488" y2="125" stroke="#C96442" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="492" y="100" width="200" height="50" rx="10" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="592" y="130" font-size="14" font-weight="700" fill="#C96442" text-anchor="middle">③ 按「Make your own」</text>
+
+  <line x1="694" y1="125" x2="714" y2="125" stroke="#C96442" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="718" y="100" width="200" height="50" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="818" y="130" font-size="14" font-weight="600" fill="#1B1917" text-anchor="middle">④ 用說的請 Claude 修改</text>
+
+  <!-- 卡片 1：公司 Explore -->
+  <rect x="40" y="168" width="280" height="264" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="40" y="168" width="6" height="264" rx="3" fill="#C96442"/>
+  <text x="62" y="200" font-size="17" font-weight="700" fill="#C96442">公司 Explore 頁面</text>
+  <text x="62" y="222" font-size="12" fill="#545049">Team／Enterprise 專屬</text>
+  <line x1="62" y1="236" x2="304" y2="236" stroke="#E6DFD3"/>
+  <g font-size="14" fill="#1B1917">
+    <circle cx="66" cy="257" r="3.5" fill="#C96442"/>
+    <text x="78" y="262">只顯示你本來就能開的作品</text>
+    <circle cx="66" cy="287" r="3.5" fill="#C96442"/>
+    <text x="78" y="292">分享時開啟「Show on Explore」</text>
+    <circle cx="66" cy="317" r="3.5" fill="#C96442"/>
+    <text x="78" y="322">可看同一創作者的其他作品</text>
+    <circle cx="66" cy="347" r="3.5" fill="#C96442"/>
+    <text x="78" y="352">Owner／Admin 可置頂作品</text>
+    <circle cx="66" cy="377" r="3.5" fill="#C96442"/>
+    <text x="78" y="382">創作者關閉顯示就無法置頂</text>
+    <circle cx="66" cy="407" r="3.5" fill="#C96442"/>
+    <text x="78" y="412" fill="#C96442" font-weight="600">⚠ 副本可能含原作檔案與資料</text>
+  </g>
+
+  <!-- 卡片 2：公開 Explore -->
+  <rect x="340" y="168" width="280" height="264" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="340" y="168" width="6" height="264" rx="3" fill="#3730A3"/>
+  <text x="362" y="200" font-size="17" font-weight="700" fill="#3730A3">公開 Explore 頁面</text>
+  <text x="362" y="222" font-size="12" fill="#545049">任何人免登入即可瀏覽</text>
+  <line x1="362" y1="236" x2="604" y2="236" stroke="#E6DFD3"/>
+  <g font-size="14" fill="#1B1917">
+    <circle cx="366" cy="257" r="3.5" fill="#3730A3"/>
+    <text x="378" y="262">claude.ai/explore 免登入看</text>
+    <circle cx="366" cy="287" r="3.5" fill="#3730A3"/>
+    <text x="378" y="292">Anthropic 親自挑選作品</text>
+    <circle cx="366" cy="317" r="3.5" fill="#3730A3"/>
+    <text x="378" y="322">例：團隊簽名卡、Kudos Garden</text>
+    <circle cx="366" cy="347" r="3.5" fill="#3730A3"/>
+    <text x="378" y="352">需 Claude 帳號，免寫程式</text>
+    <circle cx="366" cy="377" r="3.5" fill="#3730A3"/>
+    <text x="378" y="382">副本不含已儲存的資料</text>
+    <circle cx="366" cy="407" r="3.5" fill="#3730A3"/>
+    <text x="378" y="412" fill="#3730A3" font-weight="600">⚠ 連結帳號前先確認權限</text>
+  </g>
+
+  <!-- 卡片 3：分享、管理與限制 -->
+  <rect x="640" y="168" width="280" height="264" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="640" y="168" width="6" height="264" rx="3" fill="#0F6B58"/>
+  <text x="662" y="200" font-size="17" font-weight="700" fill="#0F6B58">管理與使用限制</text>
+  <text x="662" y="222" font-size="12" fill="#545049">給創作者與管理員</text>
+  <line x1="662" y1="236" x2="904" y2="236" stroke="#E6DFD3"/>
+  <g font-size="14" fill="#1B1917">
+    <circle cx="666" cy="257" r="3.5" fill="#0F6B58"/>
+    <text x="678" y="262">Team 預設開啟 Explore</text>
+    <circle cx="666" cy="287" r="3.5" fill="#0F6B58"/>
+    <text x="678" y="292">Enterprise 需 Owner 開啟</text>
+    <circle cx="666" cy="317" r="3.5" fill="#0F6B58"/>
+    <text x="678" y="322">Owner 可移除任何作品</text>
+    <circle cx="666" cy="347" r="3.5" fill="#0F6B58"/>
+    <text x="678" y="352">Ultra 可申請 username</text>
+    <circle cx="666" cy="377" r="3.5" fill="#0F6B58"/>
+    <text x="678" y="382">HIPAA-ready 組織暫不可用</text>
+    <circle cx="666" cy="407" r="3.5" fill="#0F6B58"/>
+    <text x="678" y="412">EU／UK 無公開頁與公開檔案</text>
+  </g>
+
+  <!-- 底部總結橫幅 -->
+  <rect x="40" y="448" width="880" height="58" rx="12" fill="#C96442"/>
+  <text x="480" y="483" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話：先上 Explore 找現成 Artifact，按「Make your own」請 Claude 改，別從零重做</text>
+
+  <!-- 註腳 -->
+  <text x="480" y="528" font-size="11" fill="#545049" text-anchor="middle">Explore 目前於 Web 與桌面版 Beta｜username 設定後不可更改｜詳見 support.claude.com/en/articles/18944548</text>
+</svg>

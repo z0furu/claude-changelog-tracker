@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="40" y="46" font-size="26" font-weight="700" fill="#1B1917">一張圖看懂：用 Claude 打造手機桌面小工具</text>
+  <text x="40" y="74" font-size="13" fill="#545049">Beta｜Pro・Max・Ultra 方案｜iPhone・iPad・Android｜需 iOS 26.4+ 或 Android 12+</text>
+  <rect x="640" y="24" width="280" height="30" rx="15" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="780" y="44" font-size="12" fill="#C96442" text-anchor="middle" font-weight="600">範例：會議準備・上線倒數・訂單・計分板</text>
+
+  <!-- Row 1: Flow -->
+  <!-- Card 1 -->
+  <rect x="40" y="96" width="196" height="150" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="70" cy="126" r="14" fill="#C96442"/>
+  <text x="70" y="131" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="92" y="131" font-size="15" font-weight="700" fill="#1B1917">描述內容與樣式</text>
+  <text x="56" y="168" font-size="13" fill="#545049">在 Claude app 對話中</text>
+  <text x="56" y="190" font-size="13" fill="#545049">用自然語言說明</text>
+  <text x="56" y="212" font-size="13" fill="#545049">要看什麼、長怎樣</text>
+
+  <line x1="240" y1="171" x2="262" y2="171" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Card 2 -->
+  <rect x="268" y="96" width="196" height="150" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="298" cy="126" r="14" fill="#C96442"/>
+  <text x="298" y="131" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="320" y="131" font-size="15" font-weight="700" fill="#1B1917">授權資料來源</text>
+  <text x="284" y="168" font-size="13" fill="#545049">Claude 會先徵求權限</text>
+  <text x="284" y="190" font-size="13" fill="#545049">每個小工具只能用</text>
+  <text x="284" y="212" font-size="13" fill="#545049">一個 app 或核准網站</text>
+
+  <line x1="468" y1="171" x2="490" y2="171" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Card 3 -->
+  <rect x="496" y="96" width="196" height="150" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="526" cy="126" r="14" fill="#C96442"/>
+  <text x="526" y="131" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="548" y="131" font-size="15" font-weight="700" fill="#1B1917">加到桌面</text>
+  <text x="512" y="168" font-size="13" fill="#545049">iPhone：長按桌面</text>
+  <text x="512" y="190" font-size="13" fill="#545049">Edit → Add Widget</text>
+  <text x="512" y="212" font-size="13" fill="#545049">→ Claude → Choose</text>
+
+  <line x1="696" y1="171" x2="718" y2="171" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Card 4 -->
+  <rect x="724" y="96" width="196" height="150" rx="12" fill="#FAEAE2" stroke="#C96442"/>
+  <circle cx="754" cy="126" r="14" fill="#C96442"/>
+  <text x="754" y="131" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="776" y="131" font-size="15" font-weight="700" fill="#1B1917">隨時調整</text>
+  <text x="740" y="168" font-size="13" fill="#545049">不滿意就直接請</text>
+  <text x="740" y="190" font-size="13" fill="#545049">Claude 修改；小工具</text>
+  <text x="740" y="212" font-size="13" fill="#545049">也能呼叫 Claude 摘要</text>
+
+  <!-- Row 2: Mechanism cards -->
+  <!-- Card A: Update -->
+  <rect x="40" y="262" width="280" height="194" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="40" y="262" width="6" height="194" rx="3" fill="#0F6B58"/>
+  <text x="60" y="292" font-size="16" font-weight="700" fill="#0F6B58">更新機制</text>
+  <text x="60" y="320" font-size="13" fill="#1B1917">app 關閉時仍會持續更新</text>
+  <text x="60" y="342" font-size="13" fill="#1B1917">約每 15～60 分鐘刷新一次</text>
+  <rect x="60" y="360" width="244" height="64" rx="8" fill="#E6F6F1"/>
+  <text x="76" y="386" font-size="13" font-weight="700" fill="#0F6B58">注意：7 天沒開 Claude app</text>
+  <text x="76" y="410" font-size="13" fill="#0F6B58">→ 更新暫停，重新開啟才恢復</text>
+
+  <!-- Card B: Usage -->
+  <rect x="340" y="262" width="280" height="194" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="340" y="262" width="6" height="194" rx="3" fill="#C96442"/>
+  <text x="360" y="292" font-size="16" font-weight="700" fill="#C96442">用量計費</text>
+  <text x="360" y="320" font-size="13" fill="#1B1917">建立小工具 → 計入用量上限</text>
+  <text x="360" y="342" font-size="13" fill="#1B1917">小工具呼叫 Claude 也計入</text>
+  <text x="360" y="364" font-size="13" fill="#545049">（app 關閉時照樣計算）</text>
+  <rect x="360" y="378" width="244" height="58" rx="8" fill="#FAEAE2"/>
+  <text x="376" y="402" font-size="13" font-weight="700" fill="#C96442">超過上限後，若已開啟</text>
+  <text x="376" y="424" font-size="13" fill="#C96442">改從 usage credits 扣抵</text>
+
+  <!-- Card C: Platform & Beta -->
+  <rect x="640" y="262" width="280" height="194" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="640" y="262" width="6" height="194" rx="3" fill="#3730A3"/>
+  <text x="660" y="292" font-size="16" font-weight="700" fill="#3730A3">平台差異與 Beta 限制</text>
+  <text x="660" y="320" font-size="13" font-weight="700" fill="#3730A3">Android 專屬</text>
+  <text x="660" y="342" font-size="13" fill="#1B1917">捲動清單・直接輸入提問</text>
+  <text x="660" y="364" font-size="13" fill="#1B1917">小工具可配合桌布顏色</text>
+  <text x="660" y="390" font-size="13" font-weight="700" fill="#3730A3">Beta 限制</text>
+  <text x="660" y="412" font-size="13" fill="#1B1917">不一定一次做對・尚不能分享</text>
+  <text x="660" y="434" font-size="13" fill="#1B1917">健康／財務 connectors 多未支援</text>
+
+  <!-- Bottom banner -->
+  <rect x="40" y="470" width="880" height="52" rx="12" fill="#C96442"/>
+  <text x="480" y="502" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話：用說的就能做出專屬桌面小工具，但每 7 天要開一次 app，背景請求也會吃用量</text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0F6B58"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <rect x="40" y="22" width="124" height="26" rx="13" fill="#FAEAE2"/>
+  <text x="102" y="40" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">WEBINAR 活動預告</text>
+  <text x="40" y="78" font-size="25" font-weight="800" fill="#1B1917">Scheduled tasks：把每週重複的工作交給 Claude</text>
+  <text x="40" y="100" font-size="14" fill="#545049">Anthropic × Andela 60 分鐘線上直播｜這是活動預告，不是功能異動，不需要調整任何設定</text>
+
+  <!-- Left card: pain -> solution -->
+  <rect x="40" y="114" width="260" height="326" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="60" y="142" font-size="16" font-weight="700" fill="#1B1917">痛點 → 解法</text>
+
+  <rect x="56" y="156" width="228" height="106" rx="10" fill="#FAEAE2"/>
+  <text x="72" y="182" font-size="15" font-weight="700" fill="#C96442">✕ 仰賴人記得</text>
+  <text x="72" y="210" font-size="14" fill="#1B1917">每週進度更新被跳過</text>
+  <text x="72" y="236" font-size="14" fill="#1B1917">緊急郵件被遺漏</text>
+
+  <line x1="170" y1="266" x2="170" y2="288" stroke="#0F6B58" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="56" y="294" width="228" height="130" rx="10" fill="#E6F6F1"/>
+  <text x="72" y="320" font-size="15" font-weight="700" fill="#0F6B58">✓ Scheduled tasks</text>
+  <text x="72" y="348" font-size="14" fill="#1B1917">依排程自動執行</text>
+  <text x="72" y="374" font-size="14" fill="#1B1917">你不在場也照常進行</text>
+  <text x="72" y="400" font-size="14" fill="#1B1917">例：週報、郵件追蹤</text>
+
+  <!-- Middle card: agenda -->
+  <rect x="320" y="114" width="330" height="326" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="340" y="142" font-size="16" font-weight="700" fill="#1B1917">議程：60 分鐘怎麼進行</text>
+
+  <rect x="336" y="156" width="298" height="56" rx="10" fill="#EEF2FF"/>
+  <circle cx="362" cy="184" r="14" fill="#C96442"/>
+  <text x="362" y="189" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="388" y="180" font-size="15" font-weight="700" fill="#3730A3">概念：排程代辦固定工作</text>
+  <text x="388" y="200" font-size="13" fill="#545049">你不在場時，Claude 照排程執行</text>
+
+  <rect x="336" y="222" width="298" height="56" rx="10" fill="#EEF2FF"/>
+  <circle cx="362" cy="250" r="14" fill="#C96442"/>
+  <text x="362" y="255" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="388" y="246" font-size="15" font-weight="700" fill="#3730A3">示範：現場建立任務</text>
+  <text x="388" y="266" font-size="13" fill="#545049">Tasks built live</text>
+
+  <rect x="336" y="288" width="298" height="56" rx="10" fill="#EEF2FF"/>
+  <circle cx="362" cy="316" r="14" fill="#C96442"/>
+  <text x="362" y="321" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="388" y="312" font-size="15" font-weight="700" fill="#3730A3">實作：寫出第一個任務</text>
+  <text x="388" y="332" font-size="13" fill="#545049">學會撰寫自己的 scheduled task</text>
+
+  <rect x="336" y="354" width="298" height="56" rx="10" fill="#E6F6F1"/>
+  <circle cx="362" cy="382" r="14" fill="#0F6B58"/>
+  <text x="362" y="387" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Q</text>
+  <text x="388" y="378" font-size="15" font-weight="700" fill="#0F6B58">現場 Q&amp;A</text>
+  <text x="388" y="398" font-size="13" fill="#545049">直接向講者提問</text>
+
+  <!-- Right card: event info -->
+  <rect x="670" y="114" width="250" height="326" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="690" y="142" font-size="16" font-weight="700" fill="#1B1917">活動資訊</text>
+
+  <text x="690" y="172" font-size="13" font-weight="700" fill="#C96442">時間</text>
+  <text x="690" y="193" font-size="14" fill="#1B1917">12/22 10:00–11:00 AM PT</text>
+  <text x="690" y="213" font-size="13" fill="#545049">台灣 12/23 02:00–03:00</text>
+
+  <text x="690" y="243" font-size="13" font-weight="700" fill="#C96442">講者</text>
+  <text x="690" y="264" font-size="14" fill="#1B1917">Cory Hymel｜Andela</text>
+  <text x="690" y="284" font-size="14" fill="#1B1917">Ethan Abrams｜Anthropic</text>
+
+  <text x="690" y="314" font-size="13" font-weight="700" fill="#C96442">行前準備</text>
+  <text x="690" y="335" font-size="14" fill="#1B1917">盤點團隊每週固定工作</text>
+  <text x="690" y="355" font-size="13" fill="#545049">例：週報、信件分類追蹤</text>
+
+  <rect x="686" y="372" width="218" height="54" rx="8" fill="#EEF2FF"/>
+  <text x="698" y="394" font-size="12" fill="#3730A3">原文未說明：觸發頻率上限、</text>
+  <text x="698" y="414" font-size="12" fill="#3730A3">執行環境、可串接的連接器</text>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="40" y="458" width="880" height="58" rx="14" fill="#C96442"/>
+  <text x="480" y="493" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">把「靠人記得」的每週工作交給 Scheduled tasks：先報名，再備好第一個候選任務</text>
+</svg>

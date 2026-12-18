@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <text x="32" y="48" font-size="26" font-weight="700" fill="#1B1917">一張圖看懂：政府機關擴大導入 Claude</text>
+  <text x="32" y="76" font-size="14" fill="#545049">Best Practices for Government 線上研討會｜從第一次測試到受控推廣部署</text>
+  <rect x="712" y="28" width="216" height="30" rx="15" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="820" y="48" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">Webinar｜不影響既有服務</text>
+
+  <rect x="32" y="100" width="280" height="352" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="100" width="280" height="40" rx="14" fill="#C96442"/>
+  <rect x="32" y="126" width="280" height="14" fill="#C96442"/>
+  <text x="52" y="126" font-size="16" font-weight="700" fill="#FFFFFF">活動資訊</text>
+
+  <text x="52" y="164" font-size="12" fill="#545049">時間（GMT，長度 1 小時）</text>
+  <text x="52" y="186" font-size="15" font-weight="700" fill="#1B1917">2027/1/20 15:00–16:00</text>
+  <text x="52" y="212" font-size="12" fill="#545049">台灣時間</text>
+  <text x="52" y="234" font-size="15" font-weight="700" fill="#C96442">1/20 23:00 – 1/21 00:00</text>
+  <line x1="52" y1="252" x2="292" y2="252" stroke="#E6DFD3"/>
+
+  <text x="52" y="276" font-size="12" fill="#545049">主講人</text>
+  <text x="52" y="298" font-size="14" font-weight="700" fill="#1B1917">James Lowe</text>
+  <text x="52" y="315" font-size="12" fill="#545049">Member of Technical Staff</text>
+  <text x="52" y="340" font-size="14" font-weight="700" fill="#1B1917">Aidan Patrick</text>
+  <text x="52" y="357" font-size="12" fill="#545049">Member of Technical Staff</text>
+  <text x="52" y="382" font-size="14" font-weight="700" fill="#1B1917">Nini Mishra</text>
+  <text x="52" y="399" font-size="12" fill="#545049">Public Sector Customer Success</text>
+  <rect x="52" y="414" width="240" height="26" rx="6" fill="#FAEAE2"/>
+  <text x="172" y="432" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">至 claude.com 官方頁面報名</text>
+
+  <text x="332" y="108" font-size="15" font-weight="700" fill="#C96442">推廣路徑：從測試到受控部署</text>
+
+  <rect x="332" y="120" width="176" height="96" rx="12" fill="#EEF2FF" stroke="#3730A3"/>
+  <text x="420" y="146" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">① 起點</text>
+  <text x="420" y="172" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">已透過雲端</text>
+  <text x="420" y="194" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">存取 Claude</text>
+
+  <line x1="510" y1="168" x2="538" y2="168" stroke="#C96442" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="542" y="120" width="176" height="96" rx="12" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="630" y="146" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">② 第一次測試</text>
+  <text x="630" y="172" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">初步試用</text>
+  <text x="630" y="194" font-size="13" fill="#545049" text-anchor="middle">First test</text>
+
+  <line x1="720" y1="168" x2="748" y2="168" stroke="#C96442" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="752" y="120" width="176" height="96" rx="12" fill="#E6F6F1" stroke="#0F6B58"/>
+  <text x="840" y="146" font-size="12" font-weight="700" fill="#0F6B58" text-anchor="middle">③ 受控推廣部署</text>
+  <text x="840" y="172" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">擴大到整個部門</text>
+  <text x="840" y="194" font-size="13" fill="#545049" text-anchor="middle">Managed rollout</text>
+
+  <rect x="332" y="232" width="230" height="124" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="348" y="258" font-size="14" font-weight="700" fill="#1B1917">推廣的工具</text>
+  <rect x="348" y="272" width="198" height="30" rx="8" fill="#FAEAE2"/>
+  <text x="447" y="292" font-size="14" font-weight="700" fill="#C96442" text-anchor="middle">Claude Code</text>
+  <rect x="348" y="310" width="198" height="30" rx="8" fill="#FAEAE2"/>
+  <text x="447" y="330" font-size="14" font-weight="700" fill="#C96442" text-anchor="middle">Claude Desktop</text>
+
+  <rect x="578" y="232" width="350" height="124" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="594" y="258" font-size="14" font-weight="700" fill="#1B1917">部署環境（三大雲端平台）</text>
+  <rect x="594" y="268" width="318" height="24" rx="6" fill="#EEF2FF"/>
+  <text x="753" y="285" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">Amazon Bedrock</text>
+  <rect x="594" y="296" width="318" height="24" rx="6" fill="#EEF2FF"/>
+  <text x="753" y="313" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">Google Cloud's Agent Platform</text>
+  <rect x="594" y="324" width="318" height="24" rx="6" fill="#EEF2FF"/>
+  <text x="753" y="341" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">Microsoft Foundry</text>
+
+  <rect x="332" y="370" width="596" height="82" rx="12" fill="#E6F6F1" stroke="#0F6B58"/>
+  <text x="348" y="394" font-size="14" font-weight="700" fill="#0F6B58">參加前建議準備（IT／架構團隊）</text>
+  <text x="348" y="420" font-size="13" fill="#1B1917">① 確認目前使用哪家雲端</text>
+  <text x="548" y="420" font-size="13" fill="#1B1917">② 盤點要推廣的團隊</text>
+  <text x="732" y="420" font-size="13" fill="#1B1917">③ 對照講者推廣步驟</text>
+  <text x="348" y="442" font-size="12" fill="#545049">註：原文未公開具體設定步驟、權限模型與合規認證細節</text>
+
+  <rect x="32" y="468" width="896" height="52" rx="12" fill="#C96442"/>
+  <text x="480" y="500" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心 Takeaway：在既有雲端合約與治理架構下，把 Claude 從第一次測試穩步推廣到全部門</text>
+</svg>

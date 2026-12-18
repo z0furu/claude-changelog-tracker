@@ -1,6 +1,6 @@
 # Claude Changelog Tracker（Claude 更新日誌繁體中文追蹤站）
 
-自動化靜態網站與同步管線：每日定時透過 Anthropic 官方 RSS（`https://claude.com/changelog/rss.xml`）與官方清單頁（`https://claude.com/changelog`）抓取最新更新，產出繁體中文深度摘要並寫入 `data.json`，自動部署至 **GitHub Pages**；若有新更新，主動透過 **Telegram Bot** 發送通知。
+自動化靜態網站與同步管線：每日定時整合五大官方來源——主站更新日誌（`https://claude.com/changelog` 與 RSS）、Claude Code 版本更新、Claude Code Docs 新文件、`claude.dev` 實戰教學與 `https://claude.com/resources` 官方資源（Articles / Guides / Webinars），產出繁體中文深度摘要、完整繁中翻譯與「一張圖看懂」SVG 圖解並寫入 `data.json`，自動部署至 **GitHub Pages**；若有新更新，主動透過 **Telegram Bot** 發送通知。
 
 - **線上網站**：https://z0furu.github.io/claude-changelog-tracker/
 

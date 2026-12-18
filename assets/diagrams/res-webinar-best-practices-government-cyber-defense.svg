@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <text x="32" y="46" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂：政府機關用 Claude 做資安防禦與事件應變</text>
+  <text x="32" y="76" font-size="14" fill="#545049">Anthropic Public Sector 線上研討會｜45 分鐘直播｜屬活動資訊，非產品功能異動</text>
+
+  <rect x="32" y="100" width="250" height="324" rx="14" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="32" y="100" width="250" height="44" rx="14" fill="#FAEAE2"/>
+  <rect x="32" y="130" width="250" height="14" fill="#FAEAE2"/>
+  <text x="52" y="128" font-size="16" font-weight="700" fill="#C96442">背景挑戰</text>
+
+  <circle cx="58" cy="176" r="5" fill="#C96442"/>
+  <text x="72" y="181" font-size="15" fill="#1B1917">資安事件持續增加</text>
+  <circle cx="58" cy="216" r="5" fill="#C96442"/>
+  <text x="72" y="221" font-size="15" fill="#1B1917">資安人力本來就吃緊</text>
+  <circle cx="58" cy="256" r="5" fill="#C96442"/>
+  <text x="72" y="261" font-size="15" fill="#1B1917">malware analysis</text>
+  <text x="72" y="283" font-size="15" fill="#1B1917">等專業工作很耗時</text>
+
+  <line x1="52" y1="310" x2="262" y2="310" stroke="#E6DFD3" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="48" y="326" width="218" height="80" rx="10" fill="#FAEAE2"/>
+  <text x="64" y="356" font-size="14" font-weight="700" fill="#C96442">研討會目標</text>
+  <text x="64" y="382" font-size="14" fill="#1B1917">用 Claude 延伸分析師專業</text>
+
+  <line x1="284" y1="262" x2="306" y2="262" stroke="#C96442" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="310" y="100" width="340" height="30" rx="15" fill="#1B1917"/>
+  <text x="480" y="120" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">研討會三大內容方向</text>
+
+  <rect x="310" y="140" width="340" height="86" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="310" y="140" width="6" height="86" rx="3" fill="#C96442"/>
+  <circle cx="346" cy="183" r="16" fill="#FAEAE2"/>
+  <text x="346" y="189" font-size="16" font-weight="700" fill="#C96442" text-anchor="middle">1</text>
+  <text x="376" y="174" font-size="16" font-weight="700" fill="#1B1917">加速專業分析</text>
+  <text x="376" y="202" font-size="14" fill="#545049">Claude 輔助加快 malware analysis</text>
+
+  <rect x="310" y="239" width="340" height="86" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="310" y="239" width="6" height="86" rx="3" fill="#3730A3"/>
+  <circle cx="346" cy="282" r="16" fill="#EEF2FF"/>
+  <text x="346" y="288" font-size="16" font-weight="700" fill="#3730A3" text-anchor="middle">2</text>
+  <text x="376" y="273" font-size="16" font-weight="700" fill="#1B1917">調查一開始就有脈絡</text>
+  <text x="376" y="301" font-size="14" fill="#545049">更完整 context，縮短初步研判</text>
+
+  <rect x="310" y="338" width="340" height="86" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="310" y="338" width="6" height="86" rx="3" fill="#0F6B58"/>
+  <circle cx="346" cy="381" r="16" fill="#E6F6F1"/>
+  <text x="346" y="387" font-size="16" font-weight="700" fill="#0F6B58" text-anchor="middle">3</text>
+  <text x="376" y="372" font-size="16" font-weight="700" fill="#1B1917">專注需要判斷的決策</text>
+  <text x="376" y="400" font-size="14" fill="#545049">重複工作交給 Claude，人做決策</text>
+
+  <line x1="652" y1="262" x2="674" y2="262" stroke="#C96442" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="678" y="100" width="250" height="150" rx="14" fill="#EEF2FF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="696" y="128" font-size="16" font-weight="700" fill="#3730A3">活動資訊</text>
+  <text x="696" y="156" font-size="14" fill="#1B1917">2027/1/27 09:00–09:45 PT</text>
+  <text x="696" y="180" font-size="14" fill="#1B1917">台灣 1/28 01:00–01:45</text>
+  <text x="696" y="204" font-size="14" fill="#1B1917">45 分鐘線上直播・需報名</text>
+  <text x="696" y="228" font-size="14" fill="#545049">免設定，不影響現有功能</text>
+
+  <rect x="678" y="262" width="250" height="162" rx="14" fill="#E6F6F1" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="696" y="288" font-size="16" font-weight="700" fill="#0F6B58">講者與團隊行動</text>
+  <text x="696" y="312" font-size="13" fill="#1B1917">Michael Caracciolo</text>
+  <text x="696" y="331" font-size="13" fill="#1B1917">Omkhar Arasaratnam</text>
+  <text x="696" y="350" font-size="13" fill="#1B1917">Lizzie Alvarado Ford</text>
+  <line x1="696" y1="362" x2="910" y2="362" stroke="#0F6B58" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="696" y="384" font-size="13" fill="#1B1917">會前：盤點 IR 流程與負擔</text>
+  <text x="696" y="406" font-size="13" fill="#1B1917">會後：依資料分級評估試行</text>
+
+  <rect x="32" y="440" width="896" height="66" rx="12" fill="#C96442"/>
+  <text x="56" y="466" font-size="12" font-weight="700" fill="#FAEAE2" letter-spacing="1">核心 TAKEAWAY</text>
+  <text x="56" y="492" font-size="17" font-weight="700" fill="#FFFFFF">讓 Claude 承擔脈絡蒐集與重複分析，資安分析師把時間留給關鍵決策</text>
+
+  <text x="32" y="528" font-size="11" fill="#545049">註：原文沒有說明會示範哪些產品功能、整合方式或資料處理規範，以研討會當天內容為準。</text>
+</svg>

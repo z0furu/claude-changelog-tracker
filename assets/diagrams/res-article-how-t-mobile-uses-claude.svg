@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <text x="24" y="42" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂｜T-Mobile 如何用 Claude 重塑客戶體驗</text>
+  <text x="24" y="68" font-size="14" fill="#545049">服務 1.4 億名客戶，讓 Claude 參與整個軟體開發生命週期（SDLC）</text>
+  <rect x="806" y="22" width="134" height="28" rx="14" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="873" y="41" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">Enterprise 客戶案例</text>
+
+  <!-- 基礎：知識圖譜 -->
+  <rect x="20" y="86" width="920" height="62" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="34" y="99" width="152" height="36" rx="18" fill="#C96442"/>
+  <text x="110" y="122" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">基礎：知識圖譜先行</text>
+  <text x="204" y="112" font-size="15" font-weight="700" fill="#1B1917">改程式前，先在 Claude Code 中畫出系統地圖與相依性</text>
+  <text x="204" y="135" font-size="13" fill="#545049">評估變更的影響範圍｜案例：一個週末完成最複雜系統的對照圖並提出修正</text>
+  <g stroke="#C96442" stroke-width="1.5" fill="none">
+    <line x1="850" y1="117" x2="882" y2="102"/>
+    <line x1="850" y1="117" x2="882" y2="132"/>
+    <line x1="882" y1="102" x2="916" y2="117"/>
+    <line x1="882" y1="132" x2="916" y2="117"/>
+  </g>
+  <circle cx="850" cy="117" r="7" fill="#C96442"/>
+  <circle cx="882" cy="102" r="6" fill="#3730A3"/>
+  <circle cx="882" cy="132" r="6" fill="#0F6B58"/>
+  <circle cx="916" cy="117" r="6" fill="#FAEAE2" stroke="#C96442" stroke-width="1.5"/>
+
+  <!-- 往下的箭頭 -->
+  <line x1="166" y1="149" x2="166" y2="160" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="480" y1="149" x2="480" y2="160" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="794" y1="149" x2="794" y2="160" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- 卡片 1：T-Mix -->
+  <rect x="20" y="164" width="292" height="240" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="32" y="176" width="268" height="38" rx="8" fill="#FAEAE2"/>
+  <circle cx="52" cy="195" r="12" fill="#C96442"/>
+  <text x="52" y="200" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="72" y="201" font-size="16" font-weight="700" fill="#1B1917">T-Mix 個人化資費方案</text>
+  <text x="36" y="236" font-size="13.5" fill="#545049">產品/設計：審閱需求、規劃體驗</text>
+  <text x="36" y="258" font-size="13.5" fill="#545049">工程：撰寫、修改、測試程式碼</text>
+  <text x="36" y="280" font-size="13.5" fill="#545049">重設資費、訂單與門市系統協作</text>
+  <line x1="36" y1="296" x2="296" y2="296" stroke="#E6DFD3" stroke-width="1"/>
+  <text x="166" y="350" font-size="36" font-weight="700" fill="#C96442" text-anchor="middle">數個月</text>
+  <text x="166" y="380" font-size="13" fill="#545049" text-anchor="middle">完成上線・11/5 全美推出</text>
+
+  <!-- 卡片 2：NexCode -->
+  <rect x="334" y="164" width="292" height="240" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="346" y="176" width="268" height="38" rx="8" fill="#EEF2FF"/>
+  <circle cx="366" cy="195" r="12" fill="#3730A3"/>
+  <text x="366" y="200" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="386" y="201" font-size="16" font-weight="700" fill="#1B1917">NexCode 內部 AI 開發平台</text>
+  <text x="350" y="236" font-size="13.5" fill="#545049">需求＋設計稿 → 合規程式碼</text>
+  <text x="350" y="258" font-size="13.5" fill="#545049">同步產出 unit tests</text>
+  <text x="350" y="280" font-size="13.5" fill="#545049">撰寫期間即時審查程式碼</text>
+  <line x1="350" y1="296" x2="610" y2="296" stroke="#E6DFD3" stroke-width="1"/>
+  <rect x="348" y="304" width="128" height="44" rx="6" fill="#EEF2FF"/>
+  <text x="358" y="334" font-size="20" font-weight="700" fill="#3730A3">3×</text>
+  <text x="406" y="331" font-size="12" fill="#1B1917">畫面/分析</text>
+  <rect x="482" y="304" width="128" height="44" rx="6" fill="#EEF2FF"/>
+  <text x="492" y="334" font-size="20" font-weight="700" fill="#3730A3">2×</text>
+  <text x="540" y="331" font-size="12" fill="#1B1917">功能交付</text>
+  <rect x="348" y="352" width="128" height="44" rx="6" fill="#EEF2FF"/>
+  <text x="358" y="382" font-size="20" font-weight="700" fill="#3730A3">70%</text>
+  <text x="412" y="379" font-size="12" fill="#1B1917">首審攔截</text>
+  <rect x="482" y="352" width="128" height="44" rx="6" fill="#EEF2FF"/>
+  <text x="492" y="382" font-size="20" font-weight="700" fill="#3730A3">2×</text>
+  <text x="540" y="379" font-size="12" fill="#1B1917">發版頻率</text>
+
+  <!-- 卡片 3：MIRA -->
+  <rect x="648" y="164" width="292" height="240" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <rect x="660" y="176" width="268" height="38" rx="8" fill="#E6F6F1"/>
+  <circle cx="680" cy="195" r="12" fill="#0F6B58"/>
+  <text x="680" y="200" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="700" y="201" font-size="16" font-weight="700" fill="#1B1917">MIRA AI 問題調查系統</text>
+  <text x="664" y="236" font-size="13.5" fill="#545049">Agents 搜尋日誌與程式碼</text>
+  <text x="664" y="258" font-size="13.5" fill="#545049">追查根因 → 撰寫修正提案</text>
+  <text x="664" y="280" font-size="13.5" fill="#545049">負責人審核核准後才部署</text>
+  <line x1="664" y1="296" x2="924" y2="296" stroke="#E6DFD3" stroke-width="1"/>
+  <text x="794" y="336" font-size="24" font-weight="700" fill="#0F6B58" text-anchor="middle">數天 → 數分鐘</text>
+  <text x="794" y="358" font-size="12" fill="#545049" text-anchor="middle">跨系統人工追查大幅縮短</text>
+  <rect x="680" y="368" width="228" height="28" rx="14" fill="#E6F6F1" stroke="#0F6B58" stroke-width="1"/>
+  <text x="794" y="387" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="middle">API 失敗根因定位時間 −50%+</text>
+
+  <!-- 治理原則 -->
+  <rect x="20" y="416" width="920" height="46" rx="12" fill="#FFFFFF" stroke="#0F6B58" stroke-width="1.5"/>
+  <rect x="34" y="425" width="104" height="28" rx="14" fill="#0F6B58"/>
+  <text x="86" y="444" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">治理原則</text>
+  <text x="154" y="444" font-size="13.5" fill="#1B1917">工程師審查驗證 AI 程式碼、評估修正並決定上線內容；擴大導入前先完成資安與治理審查</text>
+
+  <!-- 底部總結橫幅 -->
+  <rect x="20" y="474" width="920" height="52" rx="12" fill="#C96442"/>
+  <text x="480" y="506" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心 takeaway：先畫知識圖譜看懂系統，讓 Claude 貫穿開發與除錯，上線由人把關</text>
+</svg>

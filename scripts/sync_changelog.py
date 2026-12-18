@@ -11,6 +11,14 @@ Sources:
 3. Claude Code Docs Diff (`claude-code-docs`):
    - Official documentation index: https://code.claude.com/docs/llms.txt
    - Diffed against state/known_docs_urls.json to track newly added documentation pages
+4. claude.dev Blog (`claude-dev-blog`):
+   - Official RSS feed: https://claude.dev/rss.xml
+   - Diffed against state/known_claude_dev_urls.json with full zh-TW translation + SVG diagram
+5. Claude Resources (`claude-resources`):
+   - Articles: https://claude.com/resources/articles/rss.xml + https://claude.com/resources/articles
+   - Guides: https://claude.com/resources/guides (Sanity RSC full chapters + publishedDate)
+   - Webinars: https://claude.com/resources/webinars/rss.xml + https://claude.com/resources/webinars
+   - Diffed against state/known_claude_resources_urls.json with full zh-TW translation + SVG diagram
 
 Summarization:
 - Local Claude Code CLI (Claude Pro/Max subscription, $0 API cost) via JSON Schema
@@ -23,6 +31,7 @@ Notification:
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import html
 import json
 import os
@@ -30,6 +39,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
@@ -49,9 +59,16 @@ CLAUDE_CODE_LLMS_TXT_URL = "https://code.claude.com/docs/llms.txt"
 DEFAULT_CLAUDE_CODE_CHANGELOG_MD_URL = "https://code.claude.com/docs/en/changelog.md"
 CLAUDE_CODE_CHANGELOG_WEB_URL = "https://code.claude.com/docs/en/changelog"
 CLAUDE_DEV_RSS_URL = "https://claude.dev/rss.xml"
+CLAUDE_RESOURCES_URL = "https://claude.com/resources"
+CLAUDE_RESOURCES_ARTICLES_URL = "https://claude.com/resources/articles"
+CLAUDE_RESOURCES_ARTICLES_RSS_URL = "https://claude.com/resources/articles/rss.xml"
+CLAUDE_RESOURCES_GUIDES_URL = "https://claude.com/resources/guides"
+CLAUDE_RESOURCES_WEBINARS_URL = "https://claude.com/resources/webinars"
+CLAUDE_RESOURCES_WEBINARS_RSS_URL = "https://claude.com/resources/webinars/rss.xml"
 INITIAL_SEED_DOC_URL = "https://code.claude.com/docs/en/eval-builder"
 DEFAULT_CLAUDE_CODE_LIMIT = 5
 DEFAULT_CLAUDE_DEV_LIMIT = 5
+DEFAULT_CLAUDE_RESOURCES_LIMIT = 30
 DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5"
 DEFAULT_CLAUDE_CLI_MODEL = "sonnet"
 VALID_STATUSES = ["GA", "Beta", "整合上線", "退役", "改版", "政策更新", "教學指南"]
@@ -61,12 +78,14 @@ SOURCE_CLAUDE_CHANGELOG = "claude-changelog"
 SOURCE_CLAUDE_CODE_CHANGELOG = "claude-code-changelog"
 SOURCE_CLAUDE_CODE_DOCS = "claude-code-docs"
 SOURCE_CLAUDE_DEV_BLOG = "claude-dev-blog"
+SOURCE_CLAUDE_RESOURCES = "claude-resources"
 
 SOURCE_NOTIFY_LABELS = {
     SOURCE_CLAUDE_CHANGELOG: "主站日誌",
     SOURCE_CLAUDE_CODE_CHANGELOG: "Claude Code",
     SOURCE_CLAUDE_CODE_DOCS: "Claude Code Docs",
     SOURCE_CLAUDE_DEV_BLOG: "Claude 實戰教學",
+    SOURCE_CLAUDE_RESOURCES: "Claude 官方資源",
 }
 
 REQUEST_HEADERS = {
@@ -90,7 +109,7 @@ SUMMARY_TOOL = {
                     "發佈狀態枚舉值：GA（正式全面開放）、Beta（測試版／公開預覽）、"
                     "整合上線（新功能上線或產品整併）、退役（功能停用／下線）、"
                     "改版（介面或指標／架構調整）、政策更新（安全、合規或使用政策調整）、"
-                    "教學指南（claude.dev 等官方實戰指南、Playbook 或工程教學文章）。"
+                    "教學指南（claude.dev 或 claude.com/resources 等官方實戰指南、Playbook、案例解析、研討會或工程教學文章）。"
                 ),
             },
             "tags": {
@@ -691,6 +710,778 @@ def fetch_claude_dev_details(
     return new_details, updated_known
 
 
+def _clean_inline_ws(text: str) -> str:
+    return re.sub(r"[ \t\r\f\v]+", " ", text)
+
+
+def _html_inline_to_markdown(node: Any, base_url: str) -> str:
+    """Convert inline HTML children into clean Markdown text."""
+    from bs4 import NavigableString, Tag
+
+    parts: list[str] = []
+    for child in node.children:
+        if isinstance(child, NavigableString):
+            txt = str(child)
+            if txt:
+                parts.append(txt)
+            continue
+        if not isinstance(child, Tag):
+            continue
+        name = child.name.lower()
+        cls_str = " ".join(child.get("class") or []).lower()
+        if name in ("script", "style", "noscript", "svg", "button", "form", "input", "select", "textarea"):
+            continue
+        if "sr-only" in cls_str or "visually-hidden" in cls_str:
+            continue
+        raw_txt = child.get_text(" ", strip=True)
+        if raw_txt.lower() in ("(opens in new tab)", "opens in new tab", "copy link"):
+            continue
+        if name == "br":
+            parts.append("  \n")
+        elif name == "code":
+            code_txt = child.get_text("", strip=False).strip()
+            if code_txt:
+                parts.append(f"`{code_txt}`")
+        elif name in ("strong", "b"):
+            inner = _clean_inline_ws(_html_inline_to_markdown(child, base_url)).strip()
+            if inner:
+                parts.append(f"**{inner}**")
+        elif name in ("em", "i"):
+            inner = _clean_inline_ws(_html_inline_to_markdown(child, base_url)).strip()
+            if inner:
+                parts.append(f"*{inner}*")
+        elif name == "a":
+            href = (child.get("href") or "").strip()
+            inner = _clean_inline_ws(_html_inline_to_markdown(child, base_url)).strip()
+            inner = re.sub(r"\s*\(opens in new tab\)\s*", "", inner, flags=re.I).strip()
+            if not inner:
+                continue
+            if href and not href.startswith("#") and not href.lower().startswith("javascript:"):
+                abs_href = urljoin(base_url, href)
+                parts.append(f"[{inner}]({abs_href})")
+            else:
+                parts.append(inner)
+        elif name == "img":
+            src = (child.get("src") or "").strip()
+            alt = re.sub(r"\s+", " ", (child.get("alt") or "").strip())
+            if src:
+                parts.append(f"\n\n![{alt}]({urljoin(base_url, src)})\n\n")
+        else:
+            parts.append(_html_inline_to_markdown(child, base_url))
+    joined = "".join(parts)
+    joined = re.sub(r"\s*\(opens in new tab\)\s*", " ", joined, flags=re.I)
+    return joined
+
+
+def html_fragment_to_markdown(container: Any, base_url: str) -> str:
+    """Convert an HTML article/webinar rich-text container into clean GitHub-flavored Markdown."""
+    from bs4 import Tag
+
+    blocks: list[str] = []
+
+    def _convert_table(table: Tag) -> str:
+        rows: list[list[str]] = []
+        for tr in table.find_all("tr"):
+            cells = [
+                _clean_inline_ws(_html_inline_to_markdown(td, base_url)).strip().replace("|", "\\|").replace("\n", " ")
+                for td in tr.find_all(["th", "td"])
+            ]
+            if any(cells):
+                rows.append(cells)
+        if not rows:
+            return ""
+        col_count = max(len(r) for r in rows)
+        norm_rows = [r + [""] * (col_count - len(r)) for r in rows]
+        lines = [
+            "| " + " | ".join(norm_rows[0]) + " |",
+            "| " + " | ".join(["---"] * col_count) + " |",
+        ]
+        for r in norm_rows[1:]:
+            lines.append("| " + " | ".join(r) + " |")
+        return "\n".join(lines)
+
+    def _convert_list(list_el: Tag, indent: int = 0) -> str:
+        ordered = list_el.name.lower() == "ol"
+        out_lines: list[str] = []
+        idx = 1
+        for li in list_el.find_all("li", recursive=False):
+            prefix = f"{'  ' * indent}{idx}. " if ordered else f"{'  ' * indent}- "
+            idx += 1
+            nested_lists = li.find_all(["ul", "ol"], recursive=False)
+            # Extract text excluding direct nested lists
+            li_parts: list[str] = []
+            for ch in li.children:
+                if isinstance(ch, Tag) and ch.name.lower() in ("ul", "ol"):
+                    continue
+                if isinstance(ch, Tag) and ch.name.lower() == "p":
+                    txt = _clean_inline_ws(_html_inline_to_markdown(ch, base_url)).strip()
+                    if txt:
+                        li_parts.append(txt)
+                else:
+                    if isinstance(ch, Tag):
+                        txt = _clean_inline_ws(_html_inline_to_markdown(ch, base_url)).strip()
+                    else:
+                        txt = _clean_inline_ws(str(ch)).strip()
+                    if txt:
+                        li_parts.append(txt)
+            line_txt = " ".join(p for p in li_parts if p).strip()
+            if line_txt:
+                out_lines.append(f"{prefix}{line_txt}")
+            for sub in nested_lists:
+                sub_md = _convert_list(sub, indent + 1)
+                if sub_md:
+                    out_lines.append(sub_md)
+        return "\n".join(out_lines)
+
+    def _walk(node: Tag) -> None:
+        for child in node.children:
+            if not isinstance(child, Tag):
+                continue
+            name = child.name.lower()
+            cls_str = " ".join(child.get("class") or []).lower()
+            if name in ("script", "style", "noscript", "nav", "form", "button", "svg"):
+                continue
+            if any(skip in cls_str for skip in ("relatedposts", "newsletter", "share", "toc", "chapternav", "marginalia")):
+                continue
+            if name in ("h1", "h2", "h3", "h4"):
+                level = int(name[1])
+                txt = _clean_inline_ws(_html_inline_to_markdown(child, base_url)).strip()
+                if txt:
+                    blocks.append(f"{'#' * level} {txt}")
+            elif name == "p":
+                txt = _clean_inline_ws(_html_inline_to_markdown(child, base_url)).strip()
+                if txt:
+                    blocks.append(txt)
+            elif name in ("ul", "ol"):
+                md_list = _convert_list(child)
+                if md_list:
+                    blocks.append(md_list)
+            elif name == "blockquote":
+                inner_md = html_fragment_to_markdown(child, base_url)
+                if inner_md:
+                    quoted = "\n".join(f"> {ln}" if ln.strip() else ">" for ln in inner_md.splitlines())
+                    blocks.append(quoted)
+            elif name == "pre":
+                code_el = child.find("code")
+                lang = ""
+                if code_el:
+                    for c in code_el.get("class") or []:
+                        if c.startswith("language-"):
+                            lang = c.removeprefix("language-")
+                            break
+                    code_txt = code_el.get_text("", strip=False).strip("\n")
+                else:
+                    code_txt = child.get_text("", strip=False).strip("\n")
+                if code_txt:
+                    blocks.append(f"```{lang}\n{code_txt}\n```")
+            elif name == "table":
+                tbl = _convert_table(child)
+                if tbl:
+                    blocks.append(tbl)
+            elif name == "figure":
+                img = child.find("img")
+                if img and img.get("src"):
+                    src = urljoin(base_url, img["src"].strip())
+                    alt = re.sub(r"\s+", " ", (img.get("alt") or "").strip())
+                    blocks.append(f"![{alt}]({src})")
+                cap = child.find("figcaption")
+                if cap:
+                    cap_txt = _clean_inline_ws(_html_inline_to_markdown(cap, base_url)).strip()
+                    if cap_txt:
+                        blocks.append(f"*{cap_txt}*")
+            elif name == "img":
+                src = (child.get("src") or "").strip()
+                if src:
+                    alt = re.sub(r"\s+", " ", (child.get("alt") or "").strip())
+                    blocks.append(f"![{alt}]({urljoin(base_url, src)})")
+            elif name == "hr":
+                blocks.append("---")
+            else:
+                _walk(child)
+
+    _walk(container)
+    return re.sub(r"\n{3,}", "\n\n", "\n\n".join(b for b in blocks if b.strip())).strip()
+
+
+def extract_rsc_joined_payload(html_text: str) -> str:
+    """Concatenate Next.js RSC self.__next_f.push([1, "..."]) chunks into a single string."""
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)', html_text, re.S)
+    parts: list[str] = []
+    for ch in chunks:
+        try:
+            parts.append(json.loads(f'"{ch}"'))
+        except Exception:
+            continue
+    return "".join(parts)
+
+
+def sanity_portable_text_to_markdown(blocks: list[Any], base_url: str = CLAUDE_RESOURCES_URL) -> str:
+    """Convert Sanity Portable Text block arrays (used in Claude Guides) into Markdown."""
+    out_lines: list[str] = []
+    list_counters: dict[int, int] = {}
+
+    for blk in blocks or []:
+        if not isinstance(blk, dict):
+            continue
+        btype = blk.get("_type")
+        if btype == "block":
+            mark_defs = {
+                md.get("_key"): md
+                for md in (blk.get("markDefs") or [])
+                if isinstance(md, dict) and md.get("_key")
+            }
+            span_parts: list[str] = []
+            for ch in blk.get("children") or []:
+                if not isinstance(ch, dict):
+                    continue
+                txt = str(ch.get("text") or "")
+                if not txt:
+                    continue
+                marks = ch.get("marks") or []
+                for mk in marks:
+                    if mk == "code":
+                        txt = f"`{txt}`"
+                    elif mk == "strong":
+                        txt = f"**{txt}**"
+                    elif mk == "em":
+                        txt = f"*{txt}*"
+                    elif mk in mark_defs:
+                        mdef = mark_defs[mk]
+                        href = mdef.get("href") or mdef.get("url") or ""
+                        if href:
+                            txt = f"[{txt}]({urljoin(base_url, str(href))})"
+                span_parts.append(txt)
+            line = re.sub(r"[ \t]+", " ", "".join(span_parts)).strip()
+            if not line:
+                continue
+
+            style = str(blk.get("style") or "normal")
+            list_item = blk.get("listItem")
+            level = max(1, int(blk.get("level") or 1))
+            if list_item:
+                indent = "  " * (level - 1)
+                if list_item == "number":
+                    list_counters[level] = list_counters.get(level, 0) + 1
+                    out_lines.append(f"{indent}{list_counters[level]}. {line}")
+                else:
+                    out_lines.append(f"{indent}- {line}")
+            else:
+                list_counters.clear()
+                if style == "h1":
+                    out_lines.append(f"\n## {line}\n")
+                elif style == "h2":
+                    out_lines.append(f"\n### {line}\n")
+                elif style == "h3":
+                    out_lines.append(f"\n#### {line}\n")
+                elif style == "h4":
+                    out_lines.append(f"\n##### {line}\n")
+                elif style == "blockquote":
+                    out_lines.append(f"\n> {line}\n")
+                else:
+                    out_lines.append(f"\n{line}\n")
+        elif btype in ("callout", "tip", "note") and isinstance(blk.get("body"), list):
+            inner = sanity_portable_text_to_markdown(blk["body"], base_url)
+            if inner:
+                quoted = "\n".join(f"> {ln}" if ln.strip() else ">" for ln in inner.splitlines())
+                out_lines.append(f"\n{quoted}\n")
+        elif btype == "code" and blk.get("code"):
+            lang = str(blk.get("language") or "")
+            out_lines.append(f"\n```{lang}\n{str(blk['code']).strip()}\n```\n")
+        elif btype == "table" and isinstance(blk.get("rows"), list):
+            rows = []
+            for r in blk["rows"]:
+                cells = [str(c).replace("|", "\\|").replace("\n", " ").strip() for c in (r.get("cells") or [])]
+                if any(cells):
+                    rows.append(cells)
+            if rows:
+                cols = max(len(r) for r in rows)
+                norm = [r + [""] * (cols - len(r)) for r in rows]
+                tbl_lines = [
+                    "| " + " | ".join(norm[0]) + " |",
+                    "| " + " | ".join(["---"] * cols) + " |",
+                ] + ["| " + " | ".join(r) + " |" for r in norm[1:]]
+                out_lines.append("\n" + "\n".join(tbl_lines) + "\n")
+
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out_lines)).strip()
+
+
+def _parse_embedded_human_date(text: str) -> str | None:
+    m = re.search(
+        r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},\s+20\d{2}\b",
+        text or "",
+    )
+    if not m:
+        return None
+    return parse_human_date(m.group(0))
+
+
+def discover_claude_resources_candidates(
+    session: requests.Session,
+    since_date: date | None,
+    max_article_pages: int = 5,
+) -> tuple[list[dict[str, Any]], set[str]]:
+    """Discover Articles, Guides, and Webinars from https://claude.com/resources."""
+    by_url: dict[str, dict[str, Any]] = {}
+    ordered_urls: list[str] = []
+
+    def _register(url: str, resource_type: str, title: str, hint_date: str | None) -> None:
+        canon = normalize_url(url)
+        if not canon:
+            return
+        if canon not in by_url:
+            by_url[canon] = {
+                "url": canon,
+                "slug": extract_slug(canon),
+                "resource_type": resource_type,
+                "title": (title or "").strip(),
+                "hint_date": hint_date,
+            }
+            ordered_urls.append(canon)
+        else:
+            existing = by_url[canon]
+            if not existing["hint_date"] and hint_date:
+                existing["hint_date"] = hint_date
+            if not existing["title"] and title:
+                existing["title"] = title.strip()
+
+    # 1. Articles: HTML index (captures same-day items ahead of cached RSS) + RSS feed
+    for page in range(1, max_article_pages + 1):
+        page_url = CLAUDE_RESOURCES_ARTICLES_URL if page == 1 else f"{CLAUDE_RESOURCES_ARTICLES_URL}?page={page}"
+        try:
+            resp = session.get(page_url, timeout=30)
+            if resp.status_code == 404:
+                break
+            resp.raise_for_status()
+        except Exception as exc:
+            print(f"  [WARN] Failed to fetch {page_url}: {exc}", file=sys.stderr)
+            break
+        soup = BeautifulSoup(resp.text, "html.parser")
+        main_el = soup.find("main") or soup
+        page_dates: list[date] = []
+        found_on_page = 0
+        for a in main_el.find_all("a", href=True):
+            href = (a.get("href") or "").strip()
+            if not href.startswith("/resources/articles/"):
+                continue
+            full_url = normalize_url(urljoin(CLAUDE_RESOURCES_URL, href))
+            if urlparse(full_url).path.count("/") != 3:
+                continue
+            card_text = a.get_text(" ", strip=True)
+            hint_d = _parse_embedded_human_date(card_text)
+            if hint_d:
+                try:
+                    page_dates.append(date.fromisoformat(hint_d))
+                except ValueError:
+                    pass
+            h_el = a.find(["h2", "h3", "h4"])
+            title = h_el.get_text(" ", strip=True) if h_el else ""
+            _register(full_url, "article", title, hint_d)
+            found_on_page += 1
+
+        if since_date is None or found_on_page == 0:
+            break
+        # Check the last grid ("All articles") dates to decide whether to continue paginating
+        grids = main_el.select('[class*="ResourcesIndex"][class*="grid"]')
+        all_grid = grids[-1] if grids else main_el
+        all_grid_dates: list[date] = []
+        for a in all_grid.find_all("a", href=True):
+            if (a.get("href") or "").startswith("/resources/articles/"):
+                hd = _parse_embedded_human_date(a.get_text(" ", strip=True))
+                if hd:
+                    try:
+                        all_grid_dates.append(date.fromisoformat(hd))
+                    except ValueError:
+                        pass
+        if all_grid_dates and min(all_grid_dates) < since_date:
+            break
+        if not soup.select_one(f'a[href*="page={page + 1}"]'):
+            break
+
+    try:
+        rss_resp = session.get(CLAUDE_RESOURCES_ARTICLES_RSS_URL, timeout=30)
+        rss_resp.raise_for_status()
+        art_feed = feedparser.parse(rss_resp.content)
+        for entry in art_feed.entries:
+            link = normalize_url(entry.get("link") or entry.get("id") or "")
+            if "/resources/articles/" not in link:
+                continue
+            _register(link, "article", entry.get("title") or "", parse_rss_date(entry))
+    except Exception as exc:
+        print(f"  [WARN] Failed to fetch {CLAUDE_RESOURCES_ARTICLES_RSS_URL}: {exc}", file=sys.stderr)
+
+    # 2. Webinars: RSS feed (accurate publish dates) + page 1 HTML index
+    try:
+        wrss_resp = session.get(CLAUDE_RESOURCES_WEBINARS_RSS_URL, timeout=30)
+        wrss_resp.raise_for_status()
+        web_feed = feedparser.parse(wrss_resp.content)
+        for entry in web_feed.entries:
+            link = normalize_url(entry.get("link") or entry.get("id") or "")
+            if "/resources/webinars/" not in link or urlparse(link).netloc != "claude.com":
+                continue
+            _register(link, "webinar", entry.get("title") or "", parse_rss_date(entry))
+    except Exception as exc:
+        print(f"  [WARN] Failed to fetch {CLAUDE_RESOURCES_WEBINARS_RSS_URL}: {exc}", file=sys.stderr)
+
+    try:
+        whtml_resp = session.get(CLAUDE_RESOURCES_WEBINARS_URL, timeout=30)
+        whtml_resp.raise_for_status()
+        wsoup = BeautifulSoup(whtml_resp.text, "html.parser")
+        wmain = wsoup.find("main") or wsoup
+        for a in wmain.find_all("a", href=True):
+            href = (a.get("href") or "").strip()
+            if not (href.startswith("/resources/webinars/") or href.startswith("https://claude.com/resources/webinars/")):
+                continue
+            full_url = normalize_url(urljoin(CLAUDE_RESOURCES_URL, href))
+            if urlparse(full_url).path.count("/") != 3 or full_url.endswith(".xml"):
+                continue
+            h_el = a.find(["h2", "h3", "h4"])
+            title = h_el.get_text(" ", strip=True) if h_el else ""
+            # Only set hint_date from HTML if not already known from RSS (HTML shows future event dates)
+            _register(full_url, "webinar", title, None)
+    except Exception as exc:
+        print(f"  [WARN] Failed to fetch {CLAUDE_RESOURCES_WEBINARS_URL}: {exc}", file=sys.stderr)
+
+    # 3. Guides: paginated /resources/guides (top-level guide cover URLs only)
+    for page in range(1, 5):
+        g_url = CLAUDE_RESOURCES_GUIDES_URL if page == 1 else f"{CLAUDE_RESOURCES_GUIDES_URL}?page={page}"
+        try:
+            gresp = session.get(g_url, timeout=30)
+            if gresp.status_code == 404:
+                break
+            gresp.raise_for_status()
+        except Exception as exc:
+            print(f"  [WARN] Failed to fetch {g_url}: {exc}", file=sys.stderr)
+            break
+        gsoup = BeautifulSoup(gresp.text, "html.parser")
+        gmain = gsoup.find("main") or gsoup
+        found_guides = 0
+        for a in gmain.find_all("a", href=True):
+            href = (a.get("href") or "").strip()
+            if not href.startswith("/resources/guides/"):
+                continue
+            full_url = normalize_url(urljoin(CLAUDE_RESOURCES_URL, href))
+            if urlparse(full_url).path.count("/") != 3:
+                continue
+            h_el = a.find(["h2", "h3", "h4"])
+            title = h_el.get_text(" ", strip=True) if h_el else ""
+            _register(full_url, "guide", title, None)
+            found_guides += 1
+        if found_guides == 0 or not gsoup.select_one(f'a[href*="page={page + 1}"]'):
+            break
+
+    candidates = [by_url[u] for u in ordered_urls]
+    return candidates, set(by_url.keys())
+
+
+def fetch_claude_resource_detail(
+    session: requests.Session,
+    candidate: dict[str, Any],
+    today_str: str,
+) -> dict[str, Any]:
+    """Fetch and parse a single Claude Resources article, guide, or webinar page."""
+    url = candidate["url"]
+    slug = candidate["slug"]
+    rtype = candidate["resource_type"]
+    resp = session.get(url, timeout=30)
+    resp.raise_for_status()
+    raw_html = resp.text
+    soup = BeautifulSoup(raw_html, "html.parser")
+    main = soup.find("main") or soup
+
+    h1 = main.find("h1")
+    title = (h1.get_text(" ", strip=True) if h1 else "") or candidate.get("title") or slug
+    meta_desc_el = soup.find("meta", attrs={"name": "description"}) or soup.find("meta", attrs={"property": "og:description"})
+    lead = (meta_desc_el.get("content") or "").strip() if meta_desc_el else ""
+
+    author = ""
+    category = ""
+    products: list[str] = []
+    pub_date = candidate.get("hint_date")
+    reading_time = ""
+    event_schedule = ""
+    body_md = ""
+
+    # Parse JSON-LD BlogPosting / Article if present
+    for sc in soup.find_all("script", type="application/ld+json"):
+        try:
+            ld = json.loads(sc.get_text() or "{}")
+        except Exception:
+            continue
+        if isinstance(ld, dict) and ld.get("@type") in ("BlogPosting", "Article", "NewsArticle"):
+            if ld.get("headline"):
+                title = str(ld["headline"]).strip()
+            if ld.get("description") and not lead:
+                lead = str(ld["description"]).strip()
+            if ld.get("datePublished"):
+                dp = str(ld["datePublished"]).strip()[:10]
+                if re.match(r"^\d{4}-\d{2}-\d{2}$", dp):
+                    pub_date = dp
+            raw_auth = ld.get("author")
+            if isinstance(raw_auth, list):
+                names = [str(a.get("name", "")).strip() for a in raw_auth if isinstance(a, dict) and a.get("name")]
+                author = ", ".join(names)
+            elif isinstance(raw_auth, dict) and raw_auth.get("name"):
+                author = str(raw_auth["name"]).strip()
+
+    if rtype == "article":
+        # Extract DetailHero metadata (Category, Product, Author, Date, Reading time)
+        hero = main.select_one('[class*="DetailHero"]')
+        if hero:
+            sub = hero.select_one('[class*="subheading"]')
+            if sub and sub.get_text(" ", strip=True):
+                lead = sub.get_text(" ", strip=True)
+            hero_pairs = hero.select("dl > div, [class*='metaItem'], [class*='metaRow']")
+            for pair in hero_pairs:
+                txt = pair.get_text(" | ", strip=True)
+                if " | " in txt:
+                    k, v = txt.split(" | ", 1)
+                    kl = k.strip().lower()
+                    if kl == "category" and not category:
+                        category = v.strip()
+                    elif kl == "product":
+                        products.extend([p.strip() for p in v.split(",") if p.strip()])
+                    elif kl == "author" and not author:
+                        author = v.strip()
+                    elif kl == "date" and not pub_date:
+                        pub_date = parse_human_date(v.strip()) or pub_date
+                    elif kl == "reading time":
+                        reading_time = v.strip()
+            if not category:
+                cat_link = hero.select_one('a[href^="/resources/"]')
+                if cat_link and cat_link.get_text(strip=True):
+                    category = cat_link.get_text(" ", strip=True)
+
+        if not pub_date:
+            meta_pub = soup.find("meta", attrs={"property": "article:published_time"})
+            if meta_pub and meta_pub.get("content"):
+                m_d = re.match(r"^(\d{4}-\d{2}-\d{2})", meta_pub["content"].strip())
+                if m_d:
+                    pub_date = m_d.group(1)
+
+        content_el = (
+            main.select_one('[class*="ArticleLayout"][class*="content"]')
+            or main.select_one(".text-rich-text--article")
+            or main.find("article")
+            or main
+        )
+        body_md = html_fragment_to_markdown(content_el, url)
+        category = category or "Articles"
+
+    elif rtype == "guide":
+        category = "Guide"
+        joined_rsc = extract_rsc_joined_payload(raw_html)
+        m_pub = re.search(r'"publishedDate":"(\d{4}-\d{2}-\d{2})"', joined_rsc)
+        if m_pub:
+            pub_date = m_pub.group(1)
+        chapters: list[dict[str, Any]] = []
+        ch_idx = joined_rsc.find('"chapters":[')
+        if ch_idx != -1:
+            try:
+                chapters, _ = json.JSONDecoder().raw_decode(joined_rsc, ch_idx + len('"chapters":'))
+            except Exception:
+                chapters = []
+
+        md_sections: list[str] = []
+        cover_desc = main.select_one('[class*="coverDescription"]')
+        if cover_desc:
+            cover_md = html_fragment_to_markdown(cover_desc, url)
+            if cover_md:
+                md_sections.append(cover_md)
+        if chapters:
+            toc_lines = ["## 章節目錄"]
+            for i, ch in enumerate(chapters, 1):
+                ctitle = str(ch.get("title") or f"Chapter {i}").strip()
+                rt = ch.get("readTime")
+                suffix = f"（約 {rt} 分鐘）" if rt else ""
+                toc_lines.append(f"{i}. {ctitle}{suffix}")
+            md_sections.append("\n".join(toc_lines))
+            for i, ch in enumerate(chapters, 1):
+                ctitle = str(ch.get("title") or f"Chapter {i}").strip()
+                cbody = sanity_portable_text_to_markdown(ch.get("body") or [], url)
+                if cbody:
+                    md_sections.append(f"## Chapter {i:02d}: {ctitle}\n\n{cbody}")
+        body_md = "\n\n".join(s for s in md_sections if s.strip()).strip()
+        if not body_md:
+            body_md = html_fragment_to_markdown(main, url)
+
+    elif rtype == "webinar":
+        category = "Webinar"
+        hero_copy = main.select_one('[class*="WebinarPage"][class*="heroCopy"]') or main.select_one('[class*="Hero"]')
+        if hero_copy:
+            first_line = hero_copy.get_text("\n", strip=True).splitlines()[0] if hero_copy.get_text(strip=True) else ""
+            if first_line and first_line != title:
+                event_schedule = first_line
+        desc_el = main.select_one('[class*="WebinarPage"][class*="description"]')
+        split_els = main.select('[class*="WebinarPage"][class*="split"]')
+
+        webinar_sections: list[str] = []
+        if desc_el:
+            desc_md = html_fragment_to_markdown(desc_el, url)
+            if desc_md:
+                webinar_sections.append(f"## 研討會簡介\n\n{desc_md}")
+                if not lead:
+                    lead = desc_el.get_text(" ", strip=True)[:280]
+        if split_els:
+            for split_el in split_els:
+                sec_md = html_fragment_to_markdown(split_el, url)
+                if sec_md:
+                    webinar_sections.append(sec_md)
+        else:
+            learn_el = main.select_one('[class*="learnBody"]')
+            if learn_el:
+                learn_md = html_fragment_to_markdown(learn_el, url)
+                if learn_md:
+                    webinar_sections.append(learn_md)
+        body_md = "\n\n".join(webinar_sections).strip()
+        if not body_md:
+            body_md = lead or title
+
+    final_date = pub_date or today_str
+
+    header_lines = [f"# {title}", ""]
+    if lead:
+        header_lines.extend([lead, ""])
+    meta_bullets = [f"- 類型：{category}"]
+    if author:
+        meta_bullets.append(f"- 作者：{author}")
+    if products:
+        meta_bullets.append(f"- 相關產品：{', '.join(dict.fromkeys(products))}")
+    if event_schedule:
+        meta_bullets.append(f"- 活動時間／狀態：{event_schedule}")
+    if reading_time:
+        meta_bullets.append(f"- 閱讀時間：{reading_time}")
+    meta_bullets.append(f"- 發布日期：{final_date}")
+    meta_bullets.append(f"- 原文網址：<{url}>")
+    header_lines.extend(meta_bullets)
+    header_lines.extend(["", "---", ""])
+    raw_markdown = "\n".join(header_lines) + (body_md or lead or title)
+
+    req_tags = ["Claude 官方資源"]
+    if category and category not in req_tags:
+        req_tags.append(category)
+    for prod in products:
+        if prod and prod not in req_tags:
+            req_tags.append(prod)
+
+    meta_dict: dict[str, list[str]] = {
+        "Source": ["claude.com/resources"],
+        "Category": [category],
+    }
+    if products:
+        meta_dict["Product"] = list(dict.fromkeys(products))
+    if author:
+        meta_dict["Author"] = [author]
+    if event_schedule:
+        meta_dict["Schedule"] = [event_schedule]
+
+    force_status = "教學指南" if rtype in ("guide", "webinar") else None
+    default_status = "教學指南" if (rtype in ("guide", "webinar") or category in ("Best practices", "Perspectives", "Insights")) else "整合上線"
+
+    return {
+        "id": f"claude-resources-{rtype}-{slug}",
+        "slug": f"res-{rtype}-{slug}",
+        "resource_type": rtype,
+        "source": SOURCE_CLAUDE_RESOURCES,
+        "url": url,
+        "guid": url,
+        "date": final_date,
+        "title": title,
+        "lead": lead,
+        "author": author,
+        "category": category,
+        "meta": meta_dict,
+        "body": raw_markdown[:28000],
+        "raw_markdown": raw_markdown,
+        "required_tags": req_tags,
+        "default_status": default_status,
+        "force_status": force_status,
+    }
+
+
+def fetch_claude_resources_details(
+    session: requests.Session,
+    existing_keys: set[str],
+    existing_ids: set[str],
+    known_resources_urls: set[str] | None,
+    effective_floor: date | None,
+    limit: int = DEFAULT_CLAUDE_RESOURCES_LIMIT,
+    backfill: bool = False,
+    delay: float = 0.25,
+) -> tuple[list[dict[str, Any]], set[str]]:
+    """Fetch Articles, Guides, and Webinars from https://claude.com/resources via full-set URL diffing."""
+    scan_since = effective_floor if (known_resources_urls is None or backfill) else None
+    candidates, all_current_urls = discover_claude_resources_candidates(
+        session,
+        since_date=scan_since,
+        max_article_pages=6 if scan_since else 1,
+    )
+
+    today_str = datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
+    selected_candidates: list[dict[str, Any]] = []
+
+    if backfill:
+        for cand in candidates:
+            item_id = f"claude-resources-{cand['resource_type']}-{cand['slug']}"
+            if cand["url"] in existing_keys or item_id in existing_ids:
+                continue
+            if effective_floor and cand["hint_date"]:
+                try:
+                    if date.fromisoformat(cand["hint_date"]) < effective_floor:
+                        continue
+                except ValueError:
+                    pass
+            selected_candidates.append(cand)
+            if len(selected_candidates) >= limit:
+                break
+        updated_known = (known_resources_urls or set()) | all_current_urls
+    elif known_resources_urls is None:
+        # Initial baseline: record all discovered URLs and ingest items on/after effective_floor
+        for cand in candidates:
+            item_id = f"claude-resources-{cand['resource_type']}-{cand['slug']}"
+            if cand["url"] in existing_keys or item_id in existing_ids:
+                continue
+            if effective_floor and cand["hint_date"]:
+                try:
+                    if date.fromisoformat(cand["hint_date"]) < effective_floor:
+                        continue
+                except ValueError:
+                    pass
+            # Skip webinars without RSS date on initial seed (old/recurring ones not in recent RSS)
+            if cand["resource_type"] == "webinar" and not cand["hint_date"] and effective_floor:
+                continue
+            selected_candidates.append(cand)
+        updated_known = set(all_current_urls)
+    else:
+        # Order-independent full-set diff: ingest EVERY newly discovered URL
+        for cand in candidates:
+            item_id = f"claude-resources-{cand['resource_type']}-{cand['slug']}"
+            if cand["url"] in known_resources_urls or cand["url"] in existing_keys or item_id in existing_ids:
+                continue
+            selected_candidates.append(cand)
+        updated_known = known_resources_urls | all_current_urls
+
+    new_details: list[dict[str, Any]] = []
+    for idx, cand in enumerate(selected_candidates):
+        if idx > 0 and delay > 0:
+            time.sleep(delay)
+        try:
+            detail = fetch_claude_resource_detail(session, cand, today_str)
+        except Exception as exc:
+            print(f"  [WARN] Failed to fetch Claude resource {cand['url']}: {exc}", file=sys.stderr)
+            continue
+
+        # On initial baseline or backfill, enforce effective_floor against actual detail date
+        if (known_resources_urls is None or backfill) and effective_floor:
+            try:
+                if date.fromisoformat(detail["date"]) < effective_floor:
+                    continue
+            except ValueError:
+                pass
+        new_details.append(detail)
+
+    return new_details, updated_known
+
+
 def fetch_detail_page(session: requests.Session, candidate: CandidateEntry) -> dict[str, Any]:
     """Fetch and parse a single changelog detail page."""
     resp = session.get(candidate.url, timeout=30)
@@ -799,7 +1590,9 @@ def find_claude_cli() -> str | None:
 
 def build_summary_record(detail: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
     status = result.get("status", detail.get("default_status", "整合上線"))
-    if detail.get("default_status") == "教學指南":
+    if detail.get("force_status"):
+        status = detail["force_status"]
+    elif detail.get("source") == SOURCE_CLAUDE_DEV_BLOG and detail.get("default_status") == "教學指南":
         status = "教學指南"
     if status not in VALID_STATUSES:
         status = "整合上線"
@@ -1172,6 +1965,24 @@ def embed_claude_dev_inline_svgs(
     return "\n".join(lines) + ("\n" if md_text.endswith("\n") else "")
 
 
+def _split_markdown_chunks(md_text: str, max_chars: int = 16000) -> list[str]:
+    """Split very long Markdown (e.g. multi-chapter guides) on ## headings for faithful chunked translation."""
+    if len(md_text) <= max_chars:
+        return [md_text]
+    sections = re.split(r"(?=\n##\s+)", md_text)
+    chunks: list[str] = []
+    current = ""
+    for sec in sections:
+        if current and len(current) + len(sec) > max_chars:
+            chunks.append(current.strip())
+            current = sec
+        else:
+            current += sec
+    if current.strip():
+        chunks.append(current.strip())
+    return chunks or [md_text]
+
+
 def translate_guide_markdown(
     backend: str,
     cli_path: str | None,
@@ -1179,7 +1990,7 @@ def translate_guide_markdown(
     model: str,
     detail: dict[str, Any],
 ) -> str:
-    """Translate a full claude.dev Markdown article faithfully into Traditional Chinese."""
+    """Translate a full Markdown article/guide/webinar faithfully into Traditional Chinese."""
     sys_prompt = (
         "你是一位專精 AI 工程與軟體開發的台灣繁體中文技術譯者。"
         "請將整篇英文技術文章『完整、逐段、忠實地』翻譯成流暢自然的台灣繁體中文 Markdown。\n"
@@ -1190,26 +2001,32 @@ def translate_guide_markdown(
         "4. 保留英文專有名詞、產品名稱、指令、模型名稱與程式碼原文（如 Claude Code、Agent Harness、CLAUDE.md、REVIEW.md、/ship、/eval-builder、Opus 5.5、Fable 5.2、Prompt Caching、Subagent 等）。\n"
         "5. 直接輸出翻譯後的完整 Markdown 本文，不要加任何開場白、結語或外層 ```markdown 圍欄。"
     )
-    user_prompt = (
-        f"請完整翻譯以下文章為繁體中文 Markdown：\n\n"
-        f"{detail.get('raw_markdown') or detail.get('body')}"
-    )
-    translated = run_llm_text(
-        backend=backend,
-        cli_path=cli_path,
-        api_client=api_client,
-        model=model,
-        prompt=user_prompt,
-        system_prompt=sys_prompt,
-        timeout=420,
-        max_tokens=16000,
-    )
-    # Strip accidental outer ```markdown fences if any
-    if translated.startswith("```"):
-        lines = translated.splitlines()
-        if len(lines) >= 2 and lines[-1].strip() == "```":
-            translated = "\n".join(lines[1:-1]).strip()
-    return translated + "\n"
+    source_md = str(detail.get("raw_markdown") or detail.get("body") or "")
+    chunks = _split_markdown_chunks(source_md, max_chars=16000)
+    translated_parts: list[str] = []
+    for c_idx, chunk in enumerate(chunks, 1):
+        chunk_note = (
+            f"（本篇為長文第 {c_idx}/{len(chunks)} 段，請維持語氣一致並直接銜接翻譯）\n\n"
+            if len(chunks) > 1
+            else ""
+        )
+        user_prompt = f"請完整翻譯以下文章為繁體中文 Markdown：{chunk_note}\n\n{chunk}"
+        part = run_llm_text(
+            backend=backend,
+            cli_path=cli_path,
+            api_client=api_client,
+            model=model,
+            prompt=user_prompt,
+            system_prompt=sys_prompt,
+            timeout=420,
+            max_tokens=16000,
+        )
+        if part.startswith("```"):
+            lines = part.splitlines()
+            if len(lines) >= 2 and lines[-1].strip() == "```":
+                part = "\n".join(lines[1:-1]).strip()
+        translated_parts.append(part.strip())
+    return "\n\n".join(p for p in translated_parts if p) + "\n"
 
 
 def build_fallback_svg(title: str, summary: str, mechanism: str, setup: str) -> str:
@@ -1594,6 +2411,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Path to known claude.dev URLs state file (default: state/known_claude_dev_urls.json).",
     )
     parser.add_argument(
+        "--claude-resources-state",
+        type=Path,
+        default=Path(__file__).resolve().parent.parent / "state" / "known_claude_resources_urls.json",
+        help="Path to known claude.com/resources URLs state file (default: state/known_claude_resources_urls.json).",
+    )
+    parser.add_argument(
         "--claude-code-limit",
         type=int,
         default=DEFAULT_CLAUDE_CODE_LIMIT,
@@ -1606,9 +2429,20 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help=f"Number of latest claude.dev guides to seed on initial sync (default: {DEFAULT_CLAUDE_DEV_LIMIT}).",
     )
     parser.add_argument(
+        "--claude-resources-limit",
+        type=int,
+        default=DEFAULT_CLAUDE_RESOURCES_LIMIT,
+        help=f"Max claude.com/resources items to ingest during --backfill-claude-resources (default: {DEFAULT_CLAUDE_RESOURCES_LIMIT}).",
+    )
+    parser.add_argument(
         "--backfill-claude-dev",
         action="store_true",
         help="Scan up to --claude-dev-limit older claude.dev articles even after initial sync.",
+    )
+    parser.add_argument(
+        "--backfill-claude-resources",
+        action="store_true",
+        help="Scan up to --claude-resources-limit older claude.com/resources items even after initial sync.",
     )
     parser.add_argument(
         "--no-notify",
@@ -1644,6 +2478,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=float,
         default=0.25,
         help="Delay in seconds between detail page requests (default: 0.25).",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="Number of parallel LLM summarization/translation workers (default: 1).",
     )
     return parser.parse_args(argv)
 
@@ -1866,6 +2706,35 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:
         print(f"  [WARN] Failed to fetch claude.dev RSS: {exc}", file=sys.stderr)
 
+    # ------------------------------------------------------------------
+    # Source 5: claude.com/resources (Articles + Guides + Webinars, full zh-TW translation + SVG diagram)
+    # ------------------------------------------------------------------
+    known_resources_to_save: set[str] | None = None
+    print(f"Fetching Claude Resources (Articles + Guides + Webinars): {CLAUDE_RESOURCES_URL}")
+    try:
+        known_resources_urls = load_url_state(args.claude_resources_state)
+        res_details, updated_res_urls = fetch_claude_resources_details(
+            session,
+            existing_keys=existing_keys,
+            existing_ids=existing_ids,
+            known_resources_urls=known_resources_urls,
+            effective_floor=effective_floor,
+            limit=args.claude_resources_limit,
+            backfill=args.backfill_claude_resources,
+            delay=args.delay,
+        )
+        if known_resources_urls is None or updated_res_urls != known_resources_urls:
+            known_resources_to_save = updated_res_urls
+        print(
+            f"  -> {len(res_details)} new Claude Resources item(s) "
+            f"(total tracked URLs: {len(updated_res_urls)})"
+        )
+        for offset, d in enumerate(res_details):
+            source_order[normalize_url(d["url"])] = 8000 + offset
+            new_details.append(d)
+    except Exception as exc:
+        print(f"  [WARN] Failed to fetch Claude Resources: {exc}", file=sys.stderr)
+
     now_iso = datetime.now(TAIPEI_TZ).isoformat(timespec="seconds")
 
     if not new_details:
@@ -1880,6 +2749,8 @@ def main(argv: list[str] | None = None) -> int:
                 save_known_docs_state(args.docs_state, known_docs_to_save, CLAUDE_CODE_LLMS_TXT_URL, now_iso)
             if known_dev_to_save is not None:
                 save_url_state(args.claude_dev_state, known_dev_to_save, CLAUDE_DEV_RSS_URL, now_iso)
+            if known_resources_to_save is not None:
+                save_url_state(args.claude_resources_state, known_resources_to_save, CLAUDE_RESOURCES_URL, now_iso)
         return 0
 
     if args.dry_run:
@@ -1937,20 +2808,24 @@ def main(argv: list[str] | None = None) -> int:
         api_client = Anthropic(api_key=api_key)
         print(f"Summarizing {len(new_details)} new update(s) with Anthropic API model '{model}'...")
 
-    for idx, detail in enumerate(new_details, 1):
-        print(f"  [{idx}/{len(new_details)}] [{detail['date']}] {detail['title']}")
+    save_lock = threading.Lock()
+    workers = max(1, int(args.workers or 1))
+
+    def _process_one(idx_and_detail: tuple[int, dict[str, Any]]) -> dict[str, Any]:
+        idx, detail = idx_and_detail
+        print(f"  [{idx}/{len(new_details)}] [{detail['date']}] {detail['title']}", flush=True)
         if backend == "claude-cli":
             summarized = summarize_with_claude_cli(cli_path, model, detail)
         else:
             summarized = summarize_with_claude(api_client, model, detail)
 
-        # For claude.dev guides, also generate full zh-TW Markdown translation + editorial SVG diagram
-        if detail.get("source") == SOURCE_CLAUDE_DEV_BLOG:
+        # For claude.dev & claude.com/resources items, also generate full zh-TW Markdown translation + editorial SVG diagram
+        if detail.get("source") in (SOURCE_CLAUDE_DEV_BLOG, SOURCE_CLAUDE_RESOURCES):
             slug = detail.get("slug") or extract_slug(detail["url"])
             guides_dir.mkdir(parents=True, exist_ok=True)
             diagrams_dir.mkdir(parents=True, exist_ok=True)
 
-            print(f"    -> Generating editorial SVG diagram ({slug}.svg)...")
+            print(f"    [{idx}/{len(new_details)}] Generating editorial SVG diagram ({slug}.svg)...", flush=True)
             svg_code = generate_guide_diagram_svg(
                 backend=backend,
                 cli_path=cli_path,
@@ -1963,7 +2838,7 @@ def main(argv: list[str] | None = None) -> int:
             svg_path.write_text(svg_code, encoding="utf-8")
             summarized["diagram"] = f"./assets/diagrams/{slug}.svg"
 
-            print(f"    -> Translating full article to Traditional Chinese ({slug}.md)...")
+            print(f"    [{idx}/{len(new_details)}] Translating full article to Traditional Chinese ({slug}.md)...", flush=True)
             translated_md = translate_guide_markdown(
                 backend=backend,
                 cli_path=cli_path,
@@ -1971,39 +2846,56 @@ def main(argv: list[str] | None = None) -> int:
                 model=model,
                 detail=detail,
             )
-            translated_md = localize_guide_media(session, translated_md, media_dir)
-            translated_md = embed_claude_dev_inline_svgs(
-                session=session,
-                article_url=detail["url"],
-                slug=slug,
-                md_text=translated_md,
-                media_dir=media_dir,
-            )
+            if detail.get("source") == SOURCE_CLAUDE_DEV_BLOG:
+                local_session = requests.Session()
+                local_session.headers.update(REQUEST_HEADERS)
+                translated_md = localize_guide_media(local_session, translated_md, media_dir)
+                translated_md = embed_claude_dev_inline_svgs(
+                    session=local_session,
+                    article_url=detail["url"],
+                    slug=slug,
+                    md_text=translated_md,
+                    media_dir=media_dir,
+                )
             guide_path = guides_dir / f"{slug}.md"
             guide_path.write_text(translated_md, encoding="utf-8")
             summarized["translation_path"] = f"./guides/{slug}.md"
 
-        new_items.append(summarized)
-        existing_keys.add(item_dedup_key(summarized))
+        with save_lock:
+            new_items.append(summarized)
+            existing_keys.add(item_dedup_key(summarized))
 
-        # Incremental checkpoint save after each item so long backfills can resume seamlessly
-        checkpoint_combined = existing_items + new_items
-        checkpoint_deduped: list[dict[str, Any]] = []
-        checkpoint_seen: set[str] = set()
-        for item in checkpoint_combined:
-            key = item_dedup_key(item)
-            if key in checkpoint_seen:
-                continue
-            checkpoint_seen.add(key)
-            checkpoint_deduped.append(item)
-        data["last_synced_at"] = datetime.now(TAIPEI_TZ).isoformat(timespec="seconds")
-        data["rss_url"] = args.rss_url
-        if explicit_since and since_date:
-            existing_tracked = data.get("tracked_since")
-            if not existing_tracked or since_date.isoformat() < str(existing_tracked):
-                data["tracked_since"] = since_date.isoformat()
-        data["items"] = sort_items(checkpoint_deduped, source_order)
-        save_data(args.data, data)
+            # Incremental checkpoint save after each item so long backfills can resume seamlessly
+            checkpoint_combined = existing_items + new_items
+            checkpoint_deduped: list[dict[str, Any]] = []
+            checkpoint_seen: set[str] = set()
+            for item in checkpoint_combined:
+                key = item_dedup_key(item)
+                if key in checkpoint_seen:
+                    continue
+                checkpoint_seen.add(key)
+                checkpoint_deduped.append(item)
+            data["last_synced_at"] = datetime.now(TAIPEI_TZ).isoformat(timespec="seconds")
+            data["rss_url"] = args.rss_url
+            if explicit_since and since_date:
+                existing_tracked = data.get("tracked_since")
+                if not existing_tracked or since_date.isoformat() < str(existing_tracked):
+                    data["tracked_since"] = since_date.isoformat()
+            data["items"] = sort_items(checkpoint_deduped, source_order)
+            save_data(args.data, data)
+            print(f"    [{idx}/{len(new_details)}] Saved checkpoint ({len(new_items)}/{len(new_details)} done).", flush=True)
+        return summarized
+
+    indexed_details = list(enumerate(new_details, 1))
+    if workers == 1:
+        for pair in indexed_details:
+            _process_one(pair)
+    else:
+        print(f"Running with {workers} parallel workers...", flush=True)
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(_process_one, pair) for pair in indexed_details]
+            for fut in as_completed(futures):
+                fut.result()
 
     combined_items = existing_items + new_items
     # Final dedup pass by source-aware unique key
@@ -2028,6 +2920,8 @@ def main(argv: list[str] | None = None) -> int:
         save_known_docs_state(args.docs_state, known_docs_to_save, CLAUDE_CODE_LLMS_TXT_URL, now_iso)
     if known_dev_to_save is not None:
         save_url_state(args.claude_dev_state, known_dev_to_save, CLAUDE_DEV_RSS_URL, now_iso)
+    if known_resources_to_save is not None:
+        save_url_state(args.claude_resources_state, known_resources_to_save, CLAUDE_RESOURCES_URL, now_iso)
     print(f"Saved {len(new_items)} new update(s) to {args.data} (total: {len(data['items'])}).")
 
     if not args.no_notify:

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#545049"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <text x="480" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂：Claude Code 團隊怎麼用 Artifacts</text>
+  <text x="480" y="68" text-anchor="middle" font-size="13" fill="#545049">Claude Code 團隊 Best practices｜依 artifact 的壽命決定投入多少維護心力</text>
+
+  <rect x="300" y="84" width="360" height="34" rx="17" fill="#FAEAE2" stroke="#C96442" stroke-width="1.5"/>
+  <text x="480" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#C96442">關鍵提問：這個 artifact 會有用多久？</text>
+  <path d="M300 101 H170 V132" fill="none" stroke="#C96442" stroke-width="1.5" marker-end="url(#arrT)"/>
+  <path d="M660 101 H700 V132" fill="none" stroke="#C96442" stroke-width="1.5" marker-end="url(#arrT)"/>
+
+  <rect x="30" y="136" width="280" height="256" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <path d="M42 136 H298 A12 12 0 0 1 310 148 V172 H30 V148 A12 12 0 0 1 42 136 Z" fill="#EEF2FF"/>
+  <text x="48" y="160" font-size="17" font-weight="700" fill="#3730A3">短期 Ephemeral</text>
+  <text x="294" y="159" text-anchor="end" font-size="12" fill="#545049">不需維護</text>
+  <text x="48" y="198" font-size="14" fill="#1B1917">• 只服務單一時刻（會議、審查）</text>
+  <text x="48" y="222" font-size="14" fill="#1B1917">• 資料是快照，不需要維護</text>
+  <text x="48" y="246" font-size="14" fill="#1B1917">• 有人依內容行動後即結束</text>
+  <text x="48" y="272" font-size="13" fill="#545049">例：會議簡報、上線時程圖、</text>
+  <text x="48" y="292" font-size="13" fill="#545049">review brief、mockup、白板</text>
+  <rect x="44" y="306" width="252" height="74" rx="8" fill="#E6F6F1" stroke="#0F6B58" stroke-width="1"/>
+  <text x="58" y="328" font-size="13" font-weight="700" fill="#0F6B58">丟棄前先保留</text>
+  <text x="58" y="348" font-size="12.5" fill="#1B1917">好用的 prompt／版面 → skill</text>
+  <text x="58" y="368" font-size="12.5" fill="#1B1917">或移入團隊常設工具</text>
+
+  <text x="340" y="232" text-anchor="middle" font-size="12" fill="#545049">互相</text>
+  <line x1="318" y1="250" x2="362" y2="250" stroke="#545049" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="340" y="276" text-anchor="middle" font-size="12" fill="#545049">轉換</text>
+
+  <rect x="370" y="136" width="560" height="256" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <path d="M382 136 H918 A12 12 0 0 1 930 148 V172 H370 V148 A12 12 0 0 1 382 136 Z" fill="#FAEAE2"/>
+  <text x="388" y="160" font-size="17" font-weight="700" fill="#C96442">長期 Living</text>
+  <text x="914" y="159" text-anchor="end" font-size="12" fill="#545049">需要負責人與維護</text>
+  <text x="388" y="198" font-size="14" fill="#1B1917">• 支援持續中的專案、上線</text>
+  <text x="388" y="222" font-size="14" fill="#1B1917">• 有人反覆回來查看</text>
+  <text x="388" y="246" font-size="14" fill="#1B1917">• 即時資料＋顯示更新時間</text>
+  <text x="388" y="270" font-size="14" fill="#1B1917">• 需負責人或 routine 維護</text>
+  <text x="388" y="294" font-size="14" fill="#1B1917">• 計畫結束才跟著結束</text>
+  <text x="388" y="322" font-size="13" fill="#545049">例：Project Tracker、</text>
+  <text x="388" y="342" font-size="13" fill="#545049">KPI 儀表板、參考頁面、</text>
+  <text x="388" y="362" font-size="13" fill="#545049">個人 review queue</text>
+
+  <line x1="628" y1="184" x2="628" y2="382" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="640" y="192" font-size="13" font-weight="700" fill="#C96442">保持最新的 4 個機制</text>
+
+  <rect x="640" y="200" width="274" height="42" rx="7" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="652" y="218" font-size="13" font-weight="700" fill="#1B1917">① 單一連結</text>
+  <text x="652" y="235" font-size="12" fill="#545049">每次更新＝同一個 URL 的新版本</text>
+
+  <rect x="640" y="246" width="274" height="42" rx="7" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="652" y="264" font-size="13" font-weight="700" fill="#1B1917">② 即時資料 Connectors</text>
+  <text x="652" y="281" font-size="12" fill="#545049">預設用「檢視者」的權限，需留意</text>
+
+  <rect x="640" y="292" width="274" height="42" rx="7" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="652" y="310" font-size="13" font-weight="700" fill="#1B1917">③ 儲存資料（上限 100MB）</text>
+  <text x="652" y="327" font-size="12" fill="#545049">超過就改接獨立 backend</text>
+
+  <rect x="640" y="338" width="274" height="42" rx="7" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="652" y="356" font-size="13" font-weight="700" fill="#1B1917">④ Scheduled task（原 routine）</text>
+  <text x="652" y="373" font-size="12" fill="#545049">依排程更新，建議在雲端執行</text>
+
+  <rect x="30" y="404" width="280" height="56" rx="10" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="46" y="426" font-size="13" font-weight="700" fill="#3730A3">STEP 1　判斷壽命</text>
+  <text x="46" y="446" font-size="12" fill="#545049">先問會有用多久：短期或長期？</text>
+
+  <line x1="314" y1="432" x2="334" y2="432" stroke="#545049" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="340" y="404" width="280" height="56" rx="10" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="356" y="426" font-size="13" font-weight="700" fill="#3730A3">STEP 2　用 prompt 建立</text>
+  <text x="356" y="446" font-size="12" fill="#545049">Living 加上 live data＋更新時間</text>
+
+  <line x1="624" y1="432" x2="644" y2="432" stroke="#545049" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="650" y="404" width="280" height="56" rx="10" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="666" y="426" font-size="13" font-weight="700" fill="#3730A3">STEP 3　安排去留</text>
+  <text x="666" y="446" font-size="12" fill="#545049">Living 排維護；Ephemeral 先存 skill</text>
+
+  <rect x="30" y="474" width="900" height="50" rx="10" fill="#C96442"/>
+  <rect x="46" y="487" width="70" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="81" y="504" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">一句話</text>
+  <text x="132" y="505" font-size="15" font-weight="700" fill="#FFFFFF">先問「會有用多久」：短期用完即丟、先存好 prompt；長期要有負責人，靠 Connectors＋排程保持最新</text>
+</svg>
