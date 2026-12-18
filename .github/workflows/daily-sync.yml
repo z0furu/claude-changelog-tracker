@@ -7,6 +7,7 @@ on:
     paths:
       - "index.html"
       - "data.json"
+      - "site.webmanifest"
       - "assets/**"
       - "guides/**"
       - ".github/workflows/daily-sync.yml"
@@ -97,7 +98,7 @@ jobs:
       - name: Prepare static site bundle
         run: |
           mkdir -p _site
-          cp index.html data.json _site/
+          cp index.html data.json site.webmanifest _site/
           if [ -d assets ]; then
             cp -R assets _site/assets
           fi
