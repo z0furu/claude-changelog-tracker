@@ -1,8 +1,165 @@
 {
-  "last_synced_at": "2026-12-17T08:45:21+08:00",
+  "last_synced_at": "2026-12-18T08:45:17+08:00",
   "rss_url": "https://claude.com/changelog/rss.xml",
   "tracked_since": "2026-12-04",
   "items": [
+    {
+      "id": "2026-12-17-claude-sheets-is-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-17",
+      "title": "Claude Sheets is now generally available",
+      "status": "GA",
+      "tags": [
+        "Claude Sheets",
+        "Artifacts",
+        "Connectors",
+        "Claude Data",
+        "Enterprise"
+      ],
+      "summary": "Claude Sheets 從 Beta 轉為正式版（GA），陸續開放給所有方案，Free 也包含在內。使用者在任何對話中請 Claude 建立追蹤表、預算表或財務模型，就會得到一份含多個分頁與公式的試算表，之後可以和團隊成員、Claude 一起持續編輯。這次 GA 另外加入 Connected sheets、Dynamic sheets、Custom visuals、Walkthroughs 等功能，並開放 Claude Data 讀取 Sheets 裡的資料。",
+      "mechanism": "【核心行為】Claude Sheets 屬於 Artifacts 功能。使用者在對話中用自然語言描述需求，Claude 會產生一份可以運作的試算表，包含分頁（tabs）與公式（formulas），使用者、團隊成員和 Claude 都能共同編輯。\n\n【GA 新增功能】\n• Connected sheets：分頁資料可以直接從 connector 帶入，之後按一下就能重新整理，不必再重新匯出資料。\n• Dynamic sheets：在模型中拖動滑桿（sliders）測試不同情境，也能把任何數字追溯回它的公式。\n• Custom visuals：用文字描述想要的圖表，圖表會直接畫在網格（grid）上。\n• Walkthroughs：遇到大型試算表時，Claude 會一步一步帶使用者瀏覽內容。\n\n【跨產品整合】Claude Data 現在可以讀取 Claude Sheets 中的資料，方便直接用試算表做後續的資料分析。\n\n【基礎能力提升】新增樞紐分析表（pivot tables）、篩選檢視（filter views），支援更多函式，試算表可容納的資料量也更大。\n\n【影響範圍】此功能採逐步推出（rolling out），不同帳號開放的時間可能不一樣。在 Enterprise 方案中，符合資格、且尚未自行設定的組織，會在 1 月 6 日預設啟用。",
+      "plans": "所有方案都可使用，原文明確寫到包含 Free。依中繼資料，Account type 涵蓋 Individual（Free / Pro / Max）、Team 與 Enterprise。Enterprise 方案只有「符合資格的組織」才能使用，資格名單請見 Help Center（https://support.claude.com/en/articles/18324300）。原文沒有提到 API 是否支援。",
+      "setup": "• 個人與 Team 使用者：功能陸續推出，開放後在任何對話中直接請 Claude 建立 tracker、budget 或 model，就會產生試算表，不需要另外設定。\n• Connected sheets：需要先連接對應的 connector，才能把資料填入分頁並一鍵重新整理。\n• Enterprise 管理員：符合資格、且尚未自行設定的組織，會在 1 月 6 日預設啟用 Claude Sheets。若要提早開啟或維持關閉，請在這個日期前於組織設定中明確選擇；可用資格與操作細節請參考 Help Center（https://support.claude.com/en/articles/18324300）。\n• 先前的 Beta 說明請見：https://claude.com/changelog/claude-sheets-beta",
+      "url": "https://claude.com/changelog/claude-sheets-is-generally-available"
+    },
+    {
+      "id": "2026-12-17-claude-whiteboards-is-now-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-17",
+      "title": "Claude Whiteboards is now generally available",
+      "status": "GA",
+      "tags": [
+        "Claude Whiteboards",
+        "Artifacts",
+        "GA",
+        "Team",
+        "Enterprise",
+        "Admin controls"
+      ],
+      "summary": "Claude Whiteboards 已結束 11 月開始的 Beta，正式進入 GA。團隊成員可以和 Claude 在同一塊共享白板上腦力激盪：Claude 能規劃計畫、把每個人的筆記依主題分組，也能把白板內容轉成文件（doc）或簡報（deck），讓發想到產出不用切換工具。",
+      "mechanism": "1. 協作模式：多位成員和 Claude 共用同一塊白板，Claude 是協作者，可以直接在白板上操作。\n2. 三項核心能力：(a) 規劃計畫，把想法整理成結構化的計畫；(b) 把所有參與者的筆記依主題分組；(c) 把整塊白板轉成文件或簡報，作為後續產出。\n3. 產品歸屬：官方分類為 Claude 產品的 Artifacts 功能，屬於 Claude 應用程式內的協作產出形式。官方的 Beta 文章把它和 Sheets、資料功能一起介紹（見 Related links）。\n4. 分享限制：Free 方案的白板不能用連結或邀請分享，所以實際上無法跨帳號協作。付費方案沒有這項限制。\n5. 推出方式：分階段推出（rolling out），各帳號開放的時間可能不同。",
+      "plans": "Free、Pro、Max、Ultra、Team、Enterprise 都會陸續開放（官方中繼資料的 Account type 為 Individual、Team、Enterprise）。\n- Free：可以使用，但白板不能用連結或邀請分享。\n- Pro / Max / Ultra：個人方案，可以使用。原文沒有提到其他限制。\n- Team：預設開啟。\n- Enterprise：符合資格、而且還沒選擇設定的組織，會在 1 月 6 日自動預設開啟。\n原文沒有提到 API 或雲端平台（如 AWS GovCloud）可以使用。",
+      "setup": "- 個人方案（Free / Pro / Max / Ultra）：推出到帳號後就能使用。原文沒有提到要手動開啟。\n- Team：預設開啟，不用另外設定。管理員如果不想讓成員使用，要自己到組織設定調整（原文沒有寫具體路徑）。\n- Enterprise：符合資格、而且還沒選擇設定的組織，會在 1 月 6 日自動開啟。管理員要在這天之前確認組織政策：想提前使用的可以自己先開，不打算開放的要在這天之前明確關閉，避免被預設開啟。\n- 操作方式請參考官方 Help Center 的入門說明。Beta 背景可以看官方文章：https://claude.com/resources/articles/sheets-whiteboards-data\n- 遷移：原文沒有提到 Beta 期間建立的白板要怎麼處理，也沒有提到要做什麼遷移。",
+      "url": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available"
+    },
+    {
+      "id": "2026-12-17-claude-motion-is-now-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-17",
+      "title": "Claude Motion is now generally available",
+      "status": "GA",
+      "tags": [
+        "Claude Motion",
+        "Artifacts",
+        "Team",
+        "Enterprise",
+        "Admin controls"
+      ],
+      "summary": "Claude Motion 已結束 Beta，在 Team 與 Enterprise 方案正式 GA。使用者可以把自己的圖表、文字、形狀與圖片做成動畫，由 Claude 以程式碼產生，所以每個文字、數字與時間點事後都能精準修改，不必從頭重做。",
+      "mechanism": "1) 動畫以程式碼產生：Claude 把使用者提供的圖表、文字、形狀與圖片寫成動畫程式碼，不是輸出固定的影片檔，因此任何文字、數字或時間點（timing）都能直接修改。\n2) 所屬功能：官方中繼資料把它歸在 Claude 產品的 Artifacts 功能下，代表動畫是在 Artifacts 裡產生、預覽與修改。\n3) 從 Beta 到 GA：Claude Motion 之前和 Claude Dashboards 一起以 Beta 推出，這次轉為正式版。\n4) 預設啟用：Enterprise 方案中，符合資格且尚未自行設定的組織，Claude Motion 會在 1 月 6 日自動開啟。原文沒有說明「符合資格」的條件，也沒有說明支援的匯出格式或動畫長度限制。",
+      "plans": "Team、Enterprise（依官方 Account type 中繼資料與原文）。原文沒有提到 Free、Pro、Max 或 API 是否可以使用。",
+      "setup": "1) 入門方式請看 Help Center 文章：https://support.claude.com/en/articles/17454997 。\n2) Enterprise 管理員：符合資格且還沒做出選擇的組織，會在 1 月 6 日自動開啟此功能。如果要停用，或想自己決定何時上線，請在這天之前到組織設定中明確設定這個功能。原文沒有寫出設定的具體位置，請以 Help Center 的說明為準。\n3) Team 方案：原文沒有提到預設啟用時程，實際的開啟方式請查閱 Help Center。\n4) 想了解 Beta 階段的背景，可以看先前的公告：https://claude.com/changelog/claude-dashboards-and-motion-beta 。",
+      "url": "https://claude.com/changelog/claude-motion-is-now-generally-available"
+    },
+    {
+      "id": "2026-12-17-claude-data-certified-queries-live-sharing-ga",
+      "source": "claude-changelog",
+      "date": "2026-12-17",
+      "title": "Claude Data certified queries and live sharing now generally available",
+      "status": "GA",
+      "tags": [
+        "Claude Data",
+        "Artifacts",
+        "Certified queries",
+        "Live sharing",
+        "Team",
+        "Enterprise"
+      ],
+      "summary": "Claude Data 的 Certified queries（認證查詢）與 Live sharing（即時分享）正式結束 Beta，轉為 GA。資料團隊可以把審核過的官方查詢標記為認證查詢，讓新的儀表板直接沿用，建立在這些查詢上的圖表也會加上認證徽章。開啟 Live sharing 後，就算組織成員沒有底層資料來源的存取權，也能在共用的儀表板上看到即時結果，有助於統一資料口徑並推廣使用。",
+      "mechanism": "1. Certified queries：資料團隊認證的官方查詢可以讓新儀表板重複使用。任何以認證查詢建立的圖表都會顯示徽章（badge），方便使用者分辨哪些是可信的官方數據來源，減少各自撰寫查詢造成的指標落差。\n2. Live sharing：組織成員打開你共用的儀表板時，看到的是透過「分享者的連線（connections）」查詢出來的結果，所以即使檢視者本身沒有底層資料來源的存取權，也看得到資料。授權範圍只限於該儀表板需要的查詢，不會開放整個資料來源。\n3. 前提條件：必須搭配資料連接器（data connector），例如資料倉儲（warehouse）或 CRM。\n4. 支援平台：web、desktop、mobile。\n5. 治理提醒：Live sharing 等於讓分享者的資料存取權延伸到檢視者身上，Enterprise 管理員開啟前應先評估資料權限與合規影響。",
+      "plans": "只適用於 Team 與 Enterprise 方案（Claude Data 功能，歸在 Artifacts 底下）。預設值依方案而不同：\n- Team：Certified queries 與 Live sharing 都預設開啟。\n- Enterprise：多數組織的 Certified queries 會在 2027 年 1 月 6 日自動改為預設開啟；Live sharing 在 Enterprise 維持預設關閉，但 Beta 期間已自行開啟的組織會繼續保持開啟。\n原文未提到 Free / Pro / Max 方案。",
+      "setup": "管理員可以隨時在 Organization settings > Artifacts（https://claude.ai/admin-settings/artifacts）開啟或關閉 Claude Data，Live sharing 也可以在同一個頁面單獨開關。\n- Team 方案：GA 後預設就是開啟，不需要額外操作；若不想讓沒有權限的成員看到資料，請手動關閉 Live sharing。\n- Enterprise 方案：在 2027 年 1 月 6 日前確認是否接受 Certified queries 自動開啟；若需要 Live sharing，請自行開啟。Beta 期間已經開啟的組織設定不變。\n- 使用前要先設定好資料連接器（例如資料倉儲或 CRM）。入門說明請見 Help Center：https://support.claude.com/en/articles/17454700-get-started-with-claude-data",
+      "url": "https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga"
+    },
+    {
+      "id": "2026-12-17-smart-reports-mcp",
+      "source": "claude-changelog",
+      "date": "2026-12-17",
+      "title": "Smart Reports MCP is now available in beta",
+      "status": "Beta",
+      "tags": [
+        "Smart Reports MCP",
+        "Enterprise",
+        "Admin controls",
+        "Analytics",
+        "Security and compliance",
+        "MCP"
+      ],
+      "summary": "Smart Reports MCP 已推出 Beta 版。Claude Enterprise 管理員可以直接在一般對話中，用自然語言詢問 Claude「組織如何使用 Claude」，不必另外匯出報表或切換到專用儀表板。管理員也能把查到的使用資料，和自家 connectors（例如 CRM）中的資料放在一起交叉比對，讓採用情況分析更貼近實際業務成效。",
+      "mechanism": "Smart Reports MCP 以 MCP（Model Context Protocol）形式，把組織的 Claude 使用資料（Analytics）提供給一般 chat 中的 Claude 查詢。互動流程：有權限的使用者啟用後，可在對話中直接提問，例如組織的使用狀況。Claude 會透過這個 MCP 取得組織的使用資料並回答，也能在同一段對話中，搭配其他已連接的 connectors（例如 CRM）一起分析比對。\n限制與注意事項：\n1. 採「組織層級 + 個人層級」兩段式啟用，預設關閉（off by default）。\n2. 啟用後，組織的使用資料可能需要「數天」才會出現，剛開啟時查不到資料屬於正常現象。\n3. 存取權限只開放給 Owner、admin，以及具備 Analytics 存取權的 custom roles，一般成員無法使用。原文雖未明說，但依此設計推斷，一般成員應無法透過這個功能查看組織的使用資料，具體權限邊界請參考 Help Center。\n4. 目前為 Beta，僅開放給符合資格（eligible）的 Enterprise 組織。原文未說明資格條件或具體可查詢的指標範圍，請以 Help Center 文章為準。",
+      "plans": "僅限 Claude Enterprise，且只開放給符合資格（eligible）的組織，屬 Beta 階段。可使用的角色：Owner、admin，以及具備 Analytics 存取權的 custom roles。原文未提及 Free / Pro / Max / Team / API 方案，依中繼資料（Account type: Enterprise）判斷，這些方案目前不適用。",
+      "setup": "預設關閉，需要手動以兩個步驟啟用：\n1. 組織層級：由 Owner 到 Organization settings > Organization > Capabilities > Analytics，開啟 Smart Reports MCP。\n2. 個人層級：每位想使用的人（需為 Owner、admin，或具 Analytics 存取權的 custom role）到自己的 Settings > Capabilities 開啟。\n3. 開啟後，組織的使用資料可能需要數天才會出現，建議先通知相關管理員。之後即可在一般 chat 中直接提問，並可搭配 CRM 等 connectors 交叉比對。\n詳細說明請參考 Help Center：https://support.claude.com/en/articles/19100238",
+      "url": "https://claude.com/changelog/smart-reports-mcp"
+    },
+    {
+      "id": "2026-12-17-enterprise-frontier-safeguards-for-platforms-beta",
+      "source": "claude-changelog",
+      "date": "2026-12-17",
+      "title": "Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers",
+      "status": "Beta",
+      "tags": [
+        "Enterprise Frontier Safeguards",
+        "Zero Data Retention",
+        "Claude Platform",
+        "Amazon Bedrock",
+        "Safeguards",
+        "API"
+      ],
+      "summary": "以 Claude 打造產品的公司，現在可以透過 Enterprise Frontier Safeguards（EFS，目前為 Beta），向符合資格的終端客戶提供 zero data retention（ZDR）。這讓平台業者能在自家產品中，以 ZDR 搭配自動化安全監控，提供 Anthropic 能力最強的模型，同時兼顧資料不留存的合規需求，以及對進階濫用行為的偵測。",
+      "mechanism": "EFS 結合兩項機制：(1) zero data retention（ZDR）：資料不會被留存，適合對資料保存有嚴格要求的客戶；(2) 自動化安全監控（automated safety monitoring）：用來偵測複雜的濫用行為（sophisticated misuse）。兩者搭配，讓最先進的模型能在 ZDR 環境下開放使用。這項機制適用於「平台／ISV 轉售情境」：在 Claude 上打造產品的公司，可以把 EFS ZDR 延伸給旗下符合資格的客戶。支援的部署管道（Beta）有 Claude Platform、Claude Platform on AWS、Amazon Bedrock、Claude on Google Cloud；Microsoft Foundry 即將支援（coming soon）。原文沒有說明「最強模型」具體指哪些模型、資格審核條件，也沒有說明監控的技術細節，詳見官方文件。",
+      "plans": "API（Claude Platform）客戶，主要是以 Claude 打造產品、對外提供服務的公司（平台業者／ISV），透過 Claude Platform、Claude Platform on AWS、Amazon Bedrock、Claude on Google Cloud 存取；Microsoft Foundry 尚未支援。僅限經 Anthropic 認定「符合資格」的公司可以提供這項功能，原文沒有列出具體資格條件。",
+      "setup": "不是自動生效，也沒有自助開啟的開關：符合資格、可以提供 EFS ZDR 的公司會收到 Anthropic 的通知，通知中附有開始使用的說明。設定方式請參考開發者文件：https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview 。若透過 Microsoft Foundry 部署，需要等官方公布支援。",
+      "url": "https://claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta"
+    },
+    {
+      "id": "2026-12-17-dictate-with-quick-write",
+      "source": "claude-changelog",
+      "date": "2026-12-17",
+      "title": "Dictate with quick write",
+      "status": "Beta",
+      "tags": [
+        "Quick write",
+        "Voice",
+        "Claude Desktop",
+        "Dictate anywhere",
+        "macOS / Windows / Linux"
+      ],
+      "summary": "Claude Desktop 推出 Quick write（Beta，逐步開放中），可在 macOS、Windows 與 Linux（X11）上透過 Claude 語音聽寫，直接輸入到其他應用程式中。只要按住快捷鍵、像平常說話一樣口述，文字就會打在目前游標的位置，適合在信件草稿等任何輸入欄位中快速撰寫長篇內容，不必在不同應用程式間切換或複製貼上。",
+      "mechanism": "• 觸發方式：按住快捷鍵口述（push-to-talk），macOS 為 Right Command，Windows 與 Linux 為 Right Ctrl。\n• 輸出位置：轉寫後的文字會直接打在目前游標的位置，可用在任何其他應用程式的輸入欄位（例如在郵件草稿中口述一整封長信）。\n• 聽寫整理：預設啟用 Clean up dictation，會整理口語內容，你可以邊說邊更正，系統會清理成通順的文字；若想保留逐字原文，可關閉 Clean up dictation。\n• 平台支援：Claude Desktop for macOS、Windows，以及 Linux（僅限 X11，原文未提及 Wayland）。\n• 系統權限：macOS 須授予 Accessibility（用於在其他應用程式中輸入文字）與 Microphone 權限。\n• 企業管控：電腦若套用了 Claude device policy，Quick write 會維持關閉，直到管理員啟用為止。",
+      "plans": "Free、Pro、Max、Ultra（個人方案，Account type：Individual），以 Beta 形式逐步開放。原文未提及 Team / Enterprise；套用 Claude device policy 的受管理裝置預設關閉，須由管理員開啟。",
+      "setup": "1. 在 Claude Desktop 開啟 Settings > Desktop app，在 Quick write 區塊中開啟 Dictate anywhere。\n2. macOS 使用者在系統提示時，允許 Accessibility 與 Microphone 存取權限。\n3. 使用時把游標放在目標應用程式的輸入位置，按住 Right Command（macOS）或 Right Ctrl（Windows / Linux）後開始口述，放開後文字即會輸入。\n4. 若需要逐字聽寫，請關閉 Clean up dictation。\n5. 受 Claude device policy 管理的電腦：須由管理員啟用 Quick write 後才能使用。\n詳細說明請參考 Help Center：https://support.claude.com/en/articles/18981055",
+      "url": "https://claude.com/changelog/dictate-with-quick-write"
+    },
+    {
+      "id": "claude-code-v2.1.352",
+      "source": "claude-code-changelog",
+      "date": "2026-12-17",
+      "title": "Claude Code v2.1.352",
+      "status": "GA",
+      "tags": [
+        "Claude Code",
+        "CLI",
+        "MCP",
+        "Managed settings",
+        "Code Review",
+        "Claude Tag"
+      ],
+      "summary": "Claude Code v2.1.352 是一次大型累積更新，涵蓋 CLI、IDE、Desktop 與 Web。新增功能包括：`/code-review --stack` 可一次審查整串堆疊分支；MCP 工具可針對單一參數設定 deny／ask 權限規則；企業可透過 `pluginRedirects` 把外掛導向自管 marketplace 的審核版本；Google Cloud（Anthropic managed）也支援 fast mode。本版還包含多項會影響部署的變更（Proxy 路徑、Self-hosted runner 的破壞性變更、移除 XAA 登入），並修正 73 個錯誤。",
+      "mechanism": "【新增】\n• `/code-review --stack`：一次審查目前分支以及它所堆疊的上游分支，審查結果依分支分組；加上 `--comment` 時，每則結果會留言到所屬分支的 pull request。\n• MCP 權限細粒度控制：settings 檔可以針對 MCP 工具的單一參數設定 deny／ask 規則，例如 `mcp__github__create_pull_request(repo:acme*)`。\n• `pluginRedirects` managed setting：組織可以把使用者從某個外掛導向自己管理的 marketplace 中經過審核的副本，同時保留原本的啟用狀態與非機密選項。\n• `/diff`：為 session 中的多個儲存庫（例如透過 `/add-dir` 加入的）提供分頁；在含有多個儲存庫的資料夾中啟動的 session 也能使用。\n• `sandbox.network.allowLocalPorts`：讓 macOS 沙箱中的指令可以連線到指定的 localhost 連接埠。\n• fast mode（`/fast`）支援 Claude Models on Google Cloud（Anthropic managed），適用 Opus 5.5 與最新的 Fable；Claude Desktop 除外。請求被拒時會退回標準速度。\n• `OTEL_LOG_TOOL_NAMES`：在 OpenTelemetry 的 tool、`skill_activated`、`plugin_loaded` 事件中記錄 MCP、skill 與 plugin 名稱，不記錄工具輸入內容。\n• `/claude-api` skill 支援 Rust：在 Rust 專案中會改用 Anthropic SDK for Rust，而不是建議使用 cURL。\n• 啟動時若 `CLAUDE_CONFIG_DIR` 以 `~` 開頭會顯示警告（`~` 不會被展開，導致每個專案各自產生一個設定資料夾）。`/doctor` 也新增兩項警告：macOS 檔案監看服務佔用過多記憶體，以及 shell 啟動過慢。\n• Self-hosted runner：以下情況會在日誌中警告：`managed-mcp.json` 損毀、managed settings 無效、`settings.json` 中出現 `mcpServers`（在該處會被忽略）、主機的 MCP server 啟動失敗或需要登入。\n• VS Code：登入到期前 3 天顯示警告，並附上重新登入的連結。\n• Claude Code on the web：所選 GitHub 儲存庫可能無法存取或推送時會顯示警告；部分 Team／Enterprise 成員在 GitHub 設定步驟新增「Skip for now」按鈕。\n• Claude Tag：在 Slack 中可用 `!effort` 加上等級（例如 `!effort xhigh`）設定該討論串的 effort；access bundle 的允許網域支援路徑樣式，管理員可以只開放網域下的部分路徑。\n\n【變更（含破壞性）】\n• Proxy 路徑：設有自訂憑證或 TLS 的 Pro／Max／Ultra session，部分模型請求現在會走 `/v1/messages/` 底下的子路徑。2027 年 1 月 5 日起（或之後），所有在 proxy 或自訂 CA 後方的付費訂閱都會如此。Proxy 規則應改為比對 `/v1/messages` 前綴。\n• 移除實驗性的 `CLAUDE_CODE_ENABLE_XAA` MCP 登入方式（`claude mcp xaa`、`--xaa`、`oauth.xaa`、`xaaIdp`），相關 server 改在 `/mcp` 中使用一般 OAuth 登入。\n• Self-hosted runner（破壞性）：日誌文字變更，`may be severed` 與 `NOT reaching the child` 已移除，改為含 `NOT delivered` 或 `never acked` 的 `WARNING` 行。另外，在 workspace trust 下，`EnterWorktree` 會拒絕 submodule 或 session 啟動時不包含的儲存庫。\n• `/code-review` 在 `claude -p` 與 VS Code 中（Opus 5.5 與 Fable，effort 低於 max 時）改為專注找出遺漏的 bug 並隱藏次要結果；可用 `--include-nits`、`--include-pre-existing` 顯示。\n• auto mode：安全檢查標記的遞迴刪除，即使有 ask rule 涵蓋也會被封鎖。\n• 長時間執行的指令移到背景：在 Bedrock／Vertex／Foundry 上或關閉遙測時，若 subagent 有訊息，執行超過一分鐘的指令會移到背景（不適用 `claude -p` 與 self-hosted runner）。這類指令的 `PostToolUse` hook 會收到沒有輸出的空成功結果。\n• Claude apps gateway 預設改用 gateway 提供的最新 Opus／Sonnet。\n• Artifact 工具的上限從 23 MiB 提高到 32 MiB。\n• Claude Desktop 在第三方供應商上，Sonnet 5.5／Haiku 5.5 的 auto-compact 視窗改為 500K（原為 1M）。\n• 在 Remote Control、VS Code、Claude Desktop 中，MCP 事件訂閱不再於 30 分鐘後中斷。\n• Terminal.app、Ghostty、Rex 的全螢幕滾動加速預設關閉。\n• `claude remote-control` 與 `claude ultrareview` 的資料夾信任詢問改為預設停在 No 的選單。\n• Claude Code on the web：排程任務所用的模型被組織停用時，通常會改用同系列中最新的允許模型（例如 Sonnet 任務改用最新的允許 Sonnet），而不是改用 Opus。\n\n【改進與修正】\n• 改進：macOS 貼上文字可能導致 session 被系統結束的問題；gateway 下的 `/model` 會顯示 gateway 提供的版本；`/mcp` 會列出待核准或已拒絕的 `.mcp.json` server 及處理方式；Windows 的 Grep／Glob 共用同一個搜尋程序以加速。\n• 73 項修正，重點包括：npm 更新下載中斷後導致無法啟動；resume 時遺失對話；`claude -p` 結果被截斷；移除 worktree 時誤刪其中掛載的磁碟或資料夾內容；`claude purge` 誤刪路徑相似之其他專案的 session；Claude Desktop 覆寫 `~/.claude.json` 中的登入帳號；gateway 預設落到舊模型；subagent／背景任務恢復異常；以及多項 VS Code、Windows、Web 雲端 session 的穩定性問題。",
+      "plans": "適用所有能使用 Claude Code 的方案：Pro、Max、Ultra、Team、Enterprise 與 API（含 Bedrock、Vertex、Foundry、Claude apps gateway）。以下項目僅適用特定對象：\n• `/v1/messages/` 路徑變更：先套用在設有自訂憑證或 TLS 的 Pro／Max／Ultra，2027 年 1 月 5 日起擴及所有在 proxy 或自訂 CA 後方的付費訂閱。\n• `pluginRedirects`、`autoCompactWindow`、Claude Tag access bundle：面向 Team／Enterprise 組織管理員。\n• Web 雲端 session 的「Skip for now」按鈕：僅部分 Team／Enterprise 成員。\n• fast mode：Claude Models on Google Cloud（Anthropic managed），限 Opus 5.5 與最新的 Fable，Claude Desktop 除外。\n• Self-hosted runner 相關變更：只影響自架 runner 的部署。",
+      "setup": "更新到 v2.1.352 後，大多數改進與修正會自動生效。需要留意的行動項目：\n1. 網路／Proxy 管理員：請在 2027 年 1 月 5 日前，把 proxy 允許規則改為比對 `/v1/messages` 前綴，而不是完整路徑 `/v1/messages`。\n2. Self-hosted runner 維運：更新告警規則，改為監看含 `NOT delivered` 或 `never acked` 的 `WARNING` 行。若流程需要進入 submodule 或其他儲存庫，請改用 `cd`，或在 wrapper 中加上 `--add-dir <path>`。\n3. 有使用 XAA 的 MCP server：移除 `CLAUDE_CODE_ENABLE_XAA`、`--xaa`、`oauth.xaa`、`xaaIdp` 等設定，改在 `/mcp` 中重新以 OAuth 登入。\n4. 透過 Claude apps gateway 且想留在舊版模型：設定 `ANTHROPIC_DEFAULT_OPUS_MODEL` 或 `ANTHROPIC_DEFAULT_SONNET_MODEL`。\n5. 依需求啟用的設定：\n   • 在 settings 檔加入 `mcp__<server>__<tool>(<param>:<pattern>)` 形式的 deny／ask 規則。\n   • 在 managed settings 設定 `pluginRedirects`。\n   • 用 `sandbox.network.allowLocalPorts` 開放 macOS 沙箱連線到指定 localhost 連接埠。\n   • 設定環境變數 `OTEL_LOG_TOOL_NAMES`，在 OpenTelemetry 事件中記錄工具名稱。\n   • 以 `wheelScrollAccelerationEnabled: true` 恢復滾動加速。\n   • 以 `autoCompactWindow` 調整 auto-compact 視窗大小。\n   • 以 `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` 避免指令被移到背景（但會關閉所有背景任務）。\n   • Windows 若不想共用搜尋程序，設定 `USE_BUILTIN_RIPGREP=0`，並確保 `rg` 在 `PATH` 中。\n6. `CLAUDE_CONFIG_DIR` 若以 `~` 開頭，請改為絕對路徑。",
+      "url": "https://code.claude.com/docs/en/changelog#2-1-352"
+    },
     {
       "id": "2026-12-16-sign-in-with-claude-is-now-available",
       "source": "claude-changelog",
@@ -41,6 +198,25 @@
       "plans": "適用於 Claude Platform(API)客戶,包含 Claude Platform on AWS 與 Claude Models on Google Cloud(Anthropic managed);中繼資料標示的產品為 Claude Platform 與 Claude Managed Agents,主要對象為 Engineering 團隊。原文未提及 Free / Pro / Max / Team / Enterprise 等訂閱方案,也未說明是否有特定帳號層級限制。",
       "setup": "原文未列出具體啟用步驟,也未說明是否預設開啟。建議先參閱官方文件(https://platform.claude.com/docs/en/manage-claude/opentelemetry),再依所用可觀測性平台參考合作夥伴提供的設定指南。原文未提及從先前版本遷移的注意事項。",
       "url": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available"
+    },
+    {
+      "id": "2026-12-16-connect-multiple-google-accounts",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "Connect multiple Google accounts",
+      "status": "Beta",
+      "tags": [
+        "Connectors",
+        "Gmail",
+        "Google Calendar",
+        "Google Drive",
+        "Multiple accounts"
+      ],
+      "summary": "Claude 現在可以同時連接多個 Gmail、Google Calendar 或 Google Drive 帳號，不再限於單一 Google 帳號。使用者能在同一段對話中搜尋所有收件匣，或比對多個行事曆找出都有空的時段，適合同時有個人與工作 Google 帳號的人。",
+      "mechanism": "這次更新擴充了 Google 系列連接器（Gmail、Google Calendar、Google Drive）的帳號綁定方式：同一種連接器底下可以加入多個 Google 帳號。Claude 在單一對話中可以跨帳號查詢資料，例如一次搜尋多個收件匣的郵件，或合併多個行事曆的空閒時段來排會議。支援的平台包括 claude.ai 網頁版、桌面應用程式，以及 iOS 和 Android 應用程式。原文沒有提到帳號數量上限，也沒有說明 Claude 如何區分或標示資料來自哪個帳號。",
+      "plans": "適用 Free、Pro、Max 方案，目前為 Beta。官方中繼資料的 Account type 標示為 Individual（個人帳號）；原文沒有提到 Team 或 Enterprise 方案是否支援。",
+      "setup": "到 Customize 的連接器頁面（https://claude.ai/customize/connectors），開啟 Gmail、Google Calendar 或 Google Drive，選擇「Add another account」，再完成另一個 Google 帳號的授權。每種服務需要分別加入。設定完成後，claude.ai、桌面應用程式和 iOS／Android 應用程式都可以使用。",
+      "url": "https://claude.com/changelog/connect-multiple-google-accounts"
     },
     {
       "id": "2026-12-16-rust-sdk-for-claude-api",
@@ -479,6 +655,25 @@
       "url": "https://code.claude.com/docs/en/eval-builder"
     },
     {
+      "id": "2026-12-14-claude-docs-links-open-without-an-account",
+      "source": "claude-changelog",
+      "date": "2026-12-14",
+      "title": "Claude Docs links can now open without an account",
+      "status": "整合上線",
+      "tags": [
+        "Artifacts",
+        "Claude Docs",
+        "Anyone with the link",
+        "External sharing",
+        "Admin controls"
+      ],
+      "summary": "大部分新建立的 Claude Docs 若以「Anyone with the link」方式分享，現在沒有 Claude 帳號的人也能直接開啟。組織外部的協作者、客戶或合作夥伴不必先註冊帳號就能閱讀文件，對外分享的門檻因此降低。",
+      "mechanism": "• 適用範圍：原文寫的是「Most new Claude Docs」，也就是多數「新」建立的 Docs 才支援免帳號開啟。舊文件或部分文件可能不適用，原文沒有列出例外條件。\n• 權限模型：透過「Anyone with the link」連結開啟文件的人只能檢視（view-only），不能編輯。\n• 分享流程：開啟文件 → 點選 Share → 選擇 Anyone with the link → 取得連結後分享出去。\n• 治理控管：Team 與 Enterprise 方案的組織 Owner 可以在 Organization settings > Artifacts 的 External sharing 設定中，決定成員能不能使用「Anyone with the link」分享。\n• 影響：持有連結的人不需要登入就能閱讀內容，等於讓文件對組織外部可見。企業應注意敏感資訊外流的風險，並把這項功能納入資料分享政策。",
+      "plans": "「Anyone with the link」分享功能開放給 Free、Pro、Max、Ultra 方案，以及符合資格（eligible）的 Team 與 Enterprise 方案。哪些 Team／Enterprise 方案符合資格，原文沒有說明，詳情請參考 Help Center。Team／Enterprise 是否開放這項功能，由組織 Owner 決定。中繼資料標示的帳號類型為 Enterprise、Individual、Team。",
+      "setup": "• 個人使用者（Free／Pro／Max／Ultra）：功能已自動生效。開啟 Doc → 點選 Share → 選擇 Anyone with the link，即可產生免帳號、唯讀的分享連結。\n• Team／Enterprise 管理員：組織 Owner 可前往 Organization settings > Artifacts > External sharing，決定是否允許成員以「Anyone with the link」分享。建議先依公司資料外流政策評估要開放還是限制，再通知成員。\n• 參考文件：Help Center（https://support.claude.com/en/articles/16923645）。",
+      "url": "https://claude.com/changelog/claude-docs-links-open-without-an-account"
+    },
+    {
       "id": "2026-12-14-claude-design-built-into-claude",
       "date": "2026-12-14",
       "title": "Claude Design is now built into Claude",
@@ -547,22 +742,6 @@
       "url": "https://claude.com/changelog/move-chats-into-projects"
     },
     {
-      "id": "2026-12-14-home-screen-widgets-from-claude",
-      "date": "2026-12-14",
-      "title": "Ask Claude for a Home Screen widget",
-      "status": "Beta",
-      "tags": [
-        "Mobile",
-        "Claude",
-        "Widgets"
-      ],
-      "summary": "行動版 Claude App 新增個人化主畫面小工具（Home Screen widget）功能，使用者可以直接在對話中請 Claude 為自己建立專屬小工具，無須開啟 App 即可掌握即時資訊。",
-      "mechanism": "經過使用者授權後，小工具即使在 Claude App 關閉狀態下，仍可透過已連結的 connector 或網站擷取資訊並呼叫 Claude 處理。由小工具觸發的 Claude 呼叫會計入方案的使用額度，超出後則依設定扣除 credits。",
-      "plans": "Pro / Max / Ultra 方案使用者，支援 iOS 26.4 以上（iPhone / iPad）與 Android 12 以上裝置（Beta）。",
-      "setup": "將 iOS 或 Android 版 Claude App 更新至最新版本，接著於任一對話中請 Claude 建立主畫面小工具並依提示授予存取權限即可。",
-      "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
-    },
-    {
       "id": "2026-12-14-auto-model-router-beta",
       "date": "2026-12-14",
       "title": "Model router now available in beta",
@@ -578,6 +757,22 @@
       "plans": "符合資格的 Claude Enterprise 組織（非所有組織皆具資格，Beta 階段）。",
       "setup": "由企業管理員前往 Organization settings > Models 開啟 Auto 模型路由器，可套用至整個組織或指定的自訂角色（custom roles）。",
       "url": "https://claude.com/changelog/auto-model-router-beta"
+    },
+    {
+      "id": "2026-12-14-home-screen-widgets-from-claude",
+      "date": "2026-12-14",
+      "title": "Ask Claude for a Home Screen widget",
+      "status": "Beta",
+      "tags": [
+        "Mobile",
+        "Claude",
+        "Widgets"
+      ],
+      "summary": "行動版 Claude App 新增個人化主畫面小工具（Home Screen widget）功能，使用者可以直接在對話中請 Claude 為自己建立專屬小工具，無須開啟 App 即可掌握即時資訊。",
+      "mechanism": "經過使用者授權後，小工具即使在 Claude App 關閉狀態下，仍可透過已連結的 connector 或網站擷取資訊並呼叫 Claude 處理。由小工具觸發的 Claude 呼叫會計入方案的使用額度，超出後則依設定扣除 credits。",
+      "plans": "Pro / Max / Ultra 方案使用者，支援 iOS 26.4 以上（iPhone / iPad）與 Android 12 以上裝置（Beta）。",
+      "setup": "將 iOS 或 Android 版 Claude App 更新至最新版本，接著於任一對話中請 Claude 建立主畫面小工具並依提示授予存取權限即可。",
+      "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
     },
     {
       "id": "claude-code-v2.1.347",
