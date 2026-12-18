@@ -1,0 +1,122 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Firebase Project: claude-changelog-tracker
+// Database: (default) — Cloud Firestore Standard Edition
+// Authentication: Firebase Auth (GoogleAuthProvider)
+//
+// Collection Path: users/{userId}/sync
+// Document ID: favorites (singleton document per authenticated user)
+// Note: The client never creates or reads a parent `users/{userId}` document,
+//       so these rules intentionally do not require parent document existence.
+// Fields:
+//   - ids: list<string> (required)
+//       * User's favorited changelog item IDs (may be empty `[]`).
+//       * Capped at 5,000 elements to prevent unbounded list growth.
+//       * Every element must be a non-empty string (enforced via `join('')`
+//         string-list check and `!('' in ids)`).
+//       * Total combined character length capped at <= 512,000 chars and
+//         <= ids.size() * 256 chars to prevent payload bloat / DoS.
+//   - updatedAt: timestamp (required)
+//       * Server-assigned timestamp written via `serverTimestamp()`.
+//       * Must equal `request.time` on every create and update.
+//
+// Client Operations (verified from index.html):
+//   - get:    `getDoc` on sign-in and single-document `onSnapshot` listener (owner only)
+//   - list:   Denied (no collection queries used)
+//   - create: `setDoc(..., { merge: true })` on first sync (owner only, validated)
+//   - update: `setDoc(..., { merge: true })` on favorite toggle / merge (owner only, validated)
+//   - delete: Denied (clearing all favorites writes `ids: []`)
+//
+// All other collections, documents, and operations are denied by default.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request comes from an authenticated Firebase Auth user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the path-scoped user resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify all required fields are present in the written document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Verify no extraneous/undefined fields are present in the written document
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate a list of non-empty string IDs with count and payload size bounds.
+    // In Firestore Rules CEL, `list.join('')` fails evaluation (denying the write)
+    // if any element is not a string, preventing array type-juggling attacks.
+    function isValidStringIdList(items, maxItems, maxAvgCharsPerItem, maxTotalChars) {
+      return items is list &&
+             items.size() <= maxItems &&
+             !('' in items) &&
+             (
+               items.size() == 0 ||
+               (
+                 items.join('').size() <= maxTotalChars &&
+                 items.join('').size() <= items.size() * maxAvgCharsPerItem
+               )
+             );
+    }
+
+    // Verify timestamp was generated server-side via serverTimestamp()
+    function isServerTimestamp(ts) {
+      return ts is timestamp && ts == request.time;
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update)
+    // ===============================================================
+
+    function isValidFavoritesDoc(data) {
+      return hasRequiredFields(['ids', 'updatedAt']) &&
+             hasOnlyAllowedFields(['ids', 'updatedAt']) &&
+             isValidStringIdList(data.ids, 5000, 256, 512000) &&
+             isServerTimestamp(data.updatedAt);
+    }
+
+    // ===============================================================
+    // Document Rules
+    // ===============================================================
+
+    // Singleton per-user favorites sync document
+    match /users/{userId}/sync/favorites {
+      // Single-document reads (`getDoc` and single-doc `onSnapshot`) for owner only
+      allow get: if isOwner(userId);
+
+      // Explicitly deny collection listing
+      allow list: if false;
+
+      // Owner may create/update via `setDoc(..., { merge: true })` with strict validation
+      allow create: if isOwner(userId) && isValidFavoritesDoc(request.resource.data);
+      allow update: if isOwner(userId) && isValidFavoritesDoc(request.resource.data);
+
+      // Client never deletes the document; removing all favorites writes `ids: []`
+      allow delete: if false;
+    }
+
+    // Default deny all other paths and operations
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

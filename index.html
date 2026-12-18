@@ -371,6 +371,201 @@
       flex-shrink: 0;
     }
 
+    /* Cloud Favorites Sync (Google Sign-In) */
+    .cloud-auth-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cloud-auth-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-xs);
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+    }
+
+    .cloud-auth-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .cloud-auth-btn.signed-in {
+      padding: 0 10px 0 4px;
+      color: var(--text-primary);
+    }
+
+    .cloud-avatar-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .cloud-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .cloud-avatar-fallback {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .cloud-status-dot {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid var(--bg-surface);
+      background: #22c55e;
+    }
+
+    .cloud-status-dot.syncing {
+      background: #f59e0b;
+      animation: cloudPulse 1s ease-in-out infinite;
+    }
+
+    .cloud-status-dot.error {
+      background: #ef4444;
+    }
+
+    @keyframes cloudPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .cloud-auth-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 256px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      z-index: 80;
+      display: none;
+    }
+
+    .cloud-auth-menu.open {
+      display: block;
+      animation: fadeUp 0.16s ease both;
+    }
+
+    .cloud-menu-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cloud-menu-user img,
+    .cloud-menu-user .cloud-avatar-fallback {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .cloud-menu-identity {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cloud-menu-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cloud-menu-email {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cloud-menu-status {
+      margin: 10px 0;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .cloud-menu-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cloud-menu-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .cloud-menu-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .cloud-menu-btn.danger {
+      color: #dc2626;
+    }
+
+    html[data-theme="dark"] .cloud-menu-btn.danger {
+      color: #f87171;
+    }
+
     .icon-btn {
       display: inline-flex;
       align-items: center;
@@ -2713,6 +2908,9 @@
       .brand-title { font-size: 0.96rem; }
       .topbar-right { gap: 6px; }
       .sync-badge { font-size: 0.68rem; padding: 3px 7px; gap: 4px; }
+      .cloud-auth-btn { height: 28px; padding: 0 8px; font-size: 0.72rem; }
+      .cloud-auth-btn.signed-in { padding: 0 4px; }
+      .cloud-auth-btn .cloud-auth-label { display: none; }
       .theme-capsule { width: 48px; height: 28px; }
       .theme-thumb { width: 20px; height: 20px; }
       [data-theme="dark"] .theme-thumb { transform: translateX(20px); }
@@ -2810,6 +3008,32 @@
           <span class="sync-dot" aria-hidden="true"></span>
           <span class="sync-label">最近同步</span>
           <span id="lastSyncedText">載入中...</span>
+        </div>
+        <div class="cloud-auth-wrap" id="cloudAuthWrap">
+          <button
+            class="cloud-auth-btn"
+            id="cloudAuthBtn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            title="使用 Google 登入，跨裝置自動同步我的收藏"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.29A7.21 7.21 0 0 1 4.9 12c0-.79.14-1.56.38-2.29v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.1z"/>
+              <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1c.95-2.84 3.6-4.96 6.72-4.96z"/>
+            </svg>
+            <span class="cloud-auth-label">雲端同步</span>
+          </button>
+          <div class="cloud-auth-menu" id="cloudAuthMenu" role="menu" aria-label="雲端同步帳號選單">
+            <div class="cloud-menu-user" id="cloudMenuUser"></div>
+            <div class="cloud-menu-status" id="cloudMenuStatus">雲端即時同步已啟用</div>
+            <div class="cloud-menu-actions">
+              <button type="button" class="cloud-menu-btn" id="cloudSyncNowBtn">立即重新同步</button>
+              <button type="button" class="cloud-menu-btn danger" id="cloudSignOutBtn">登出 Google 帳號</button>
+            </div>
+          </div>
         </div>
         <button class="theme-capsule" id="themeToggleBtn" type="button" aria-label="切換深淺色模式" aria-pressed="false" title="切換暖白 / 深炭黑模式">
           <span class="theme-capsule-sky" aria-hidden="true">
@@ -3497,6 +3721,17 @@
       const VIEW_MODE_STORAGE_KEY = "claude-changelog-view-mode";
       const INITIAL_TAG_LIMIT = 12;
 
+      // Firebase Web App config (public client config; access is protected by Firestore Auth Rules)
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyAKAZxHZ2bja1GpYaMANCxuyEFHK0R8ZpE",
+        authDomain: "claude-changelog-tracker.firebaseapp.com",
+        projectId: "claude-changelog-tracker",
+        storageBucket: "claude-changelog-tracker.firebasestorage.app",
+        messagingSenderId: "735603412400",
+        appId: "1:735603412400:web:42013e5690449e85d45a75"
+      };
+      const FIREBASE_SDK_VERSION = "11.6.0";
+
       const state = {
         rawData: null,
         items: [],
@@ -3527,6 +3762,13 @@
         lastSyncedText: document.getElementById("lastSyncedText"),
         heroTotalCount: document.getElementById("heroTotalCount"),
         rssFooterLink: document.getElementById("rssFooterLink"),
+        cloudAuthWrap: document.getElementById("cloudAuthWrap"),
+        cloudAuthBtn: document.getElementById("cloudAuthBtn"),
+        cloudAuthMenu: document.getElementById("cloudAuthMenu"),
+        cloudMenuUser: document.getElementById("cloudMenuUser"),
+        cloudMenuStatus: document.getElementById("cloudMenuStatus"),
+        cloudSyncNowBtn: document.getElementById("cloudSyncNowBtn"),
+        cloudSignOutBtn: document.getElementById("cloudSignOutBtn"),
         themeToggleBtn: document.getElementById("themeToggleBtn"),
         themeIcon: document.getElementById("themeIcon"),
         sidebar: document.getElementById("sidebar"),
@@ -3718,6 +3960,344 @@
         showToast(added ? "已加入我的收藏 ♥" : "已從收藏移除");
         if (state.onlyFavorites) {
           renderAll();
+        }
+        pushFavoritesToCloud();
+      }
+
+      /* ---------- Cloud Favorites Sync (Firebase Auth + Firestore) ---------- */
+      const cloud = {
+        ready: false,
+        loadingPromise: null,
+        auth: null,
+        db: null,
+        sdk: null,
+        user: null,
+        unsubscribe: null,
+        syncState: "idle", // idle | syncing | synced | error
+        menuOpen: false,
+      };
+
+      const GOOGLE_G_SVG =
+        '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>' +
+        '<path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/>' +
+        '<path fill="#FBBC05" d="M5.28 14.29A7.21 7.21 0 0 1 4.9 12c0-.79.14-1.56.38-2.29v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.1z"/>' +
+        '<path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1c.95-2.84 3.6-4.96 6.72-4.96z"/>' +
+        "</svg>";
+
+      function isFirebaseConfigured() {
+        return Boolean(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+      }
+
+      function refreshVisibleFavoriteButtons() {
+        if (!el.feedContainer) return;
+        el.feedContainer.querySelectorAll("button[data-fav-item]").forEach((btn) => {
+          const id = btn.getAttribute("data-fav-item");
+          const isFav = Boolean(id && state.favorites.has(id));
+          btn.classList.toggle("favorited", isFav);
+          btn.setAttribute("aria-pressed", String(isFav));
+          btn.setAttribute("title", isFav ? "取消收藏" : "加入我的收藏");
+          const svg = btn.querySelector("svg");
+          if (svg) svg.setAttribute("fill", isFav ? "currentColor" : "none");
+        });
+      }
+
+      function buildAvatarHtml(user) {
+        if (user && user.photoURL) {
+          return `<img class="cloud-avatar" src="${escapeHtml(user.photoURL)}" alt="" referrerpolicy="no-referrer" />`;
+        }
+        const initial = ((user && (user.displayName || user.email)) || "U").trim().charAt(0).toUpperCase();
+        return `<span class="cloud-avatar-fallback">${escapeHtml(initial)}</span>`;
+      }
+
+      function toggleCloudMenu(open) {
+        cloud.menuOpen = Boolean(open);
+        if (el.cloudAuthMenu) el.cloudAuthMenu.classList.toggle("open", cloud.menuOpen);
+        if (el.cloudAuthBtn) el.cloudAuthBtn.setAttribute("aria-expanded", String(cloud.menuOpen));
+      }
+
+      function renderCloudAuthUI() {
+        if (!el.cloudAuthBtn) return;
+        if (!cloud.user) {
+          el.cloudAuthBtn.classList.remove("signed-in");
+          el.cloudAuthBtn.setAttribute("title", "使用 Google 登入，跨裝置自動同步我的收藏");
+          el.cloudAuthBtn.innerHTML = `${GOOGLE_G_SVG}<span class="cloud-auth-label">雲端同步</span>`;
+          toggleCloudMenu(false);
+          return;
+        }
+
+        const dotClass =
+          cloud.syncState === "syncing"
+            ? "cloud-status-dot syncing"
+            : cloud.syncState === "error"
+            ? "cloud-status-dot error"
+            : "cloud-status-dot";
+        const labelText =
+          cloud.syncState === "syncing"
+            ? "同步中…"
+            : cloud.syncState === "error"
+            ? "同步異常"
+            : "已同步";
+
+        el.cloudAuthBtn.classList.add("signed-in");
+        el.cloudAuthBtn.setAttribute(
+          "title",
+          `${cloud.user.displayName || cloud.user.email || "Google 帳號"}（${labelText}）`
+        );
+        el.cloudAuthBtn.innerHTML =
+          `<span class="cloud-avatar-wrap">${buildAvatarHtml(cloud.user)}<span class="${dotClass}" aria-hidden="true"></span></span>` +
+          `<span class="cloud-auth-label">${labelText}</span>`;
+
+        if (el.cloudMenuUser) {
+          const name = cloud.user.displayName || "Google 使用者";
+          const email = cloud.user.email || "";
+          el.cloudMenuUser.innerHTML =
+            `${buildAvatarHtml(cloud.user)}` +
+            `<div class="cloud-menu-identity"><div class="cloud-menu-name">${escapeHtml(name)}</div><div class="cloud-menu-email">${escapeHtml(email)}</div></div>`;
+        }
+        if (el.cloudMenuStatus) {
+          const statusMsg =
+            cloud.syncState === "syncing"
+              ? "正在與雲端同步收藏清單…"
+              : cloud.syncState === "error"
+              ? "雲端連線失敗，已先保留於本機（可按下方重試）"
+              : `✓ 雲端即時同步中・共 ${state.favorites.size} 則收藏`;
+          el.cloudMenuStatus.textContent = statusMsg;
+        }
+      }
+
+      function getCloudFavoritesRef() {
+        if (!cloud.ready || !cloud.user || !cloud.db || !cloud.sdk) return null;
+        return cloud.sdk.doc(cloud.db, "users", cloud.user.uid, "sync", "favorites");
+      }
+
+      async function pushFavoritesToCloud() {
+        const ref = getCloudFavoritesRef();
+        if (!ref) return;
+        cloud.syncState = "syncing";
+        renderCloudAuthUI();
+        try {
+          await cloud.sdk.setDoc(
+            ref,
+            {
+              ids: Array.from(state.favorites),
+              updatedAt: cloud.sdk.serverTimestamp(),
+            },
+            { merge: true }
+          );
+          cloud.syncState = "synced";
+          renderCloudAuthUI();
+        } catch (err) {
+          console.error("Cloud favorites write failed:", err);
+          cloud.syncState = "error";
+          renderCloudAuthUI();
+        }
+      }
+
+      function applyCloudFavoritesSet(nextSet) {
+        const prevArr = Array.from(state.favorites).sort();
+        const nextArr = Array.from(nextSet).sort();
+        const changed =
+          prevArr.length !== nextArr.length || prevArr.some((val, idx) => val !== nextArr[idx]);
+        if (!changed) return false;
+        state.favorites = new Set(nextSet);
+        saveFavorites();
+        updateFavoritesUI();
+        refreshVisibleFavoriteButtons();
+        if (state.onlyFavorites) {
+          renderAll();
+        }
+        return true;
+      }
+
+      async function attachCloudFavoritesListener(user, manualForce = false) {
+        if (cloud.unsubscribe) {
+          cloud.unsubscribe();
+          cloud.unsubscribe = null;
+        }
+        const ref = getCloudFavoritesRef();
+        if (!ref) return;
+
+        cloud.syncState = "syncing";
+        renderCloudAuthUI();
+        try {
+          // 1. Initial merge: union local + remote so pre-login local favorites are never lost
+          const initialSnap = await cloud.sdk.getDoc(ref);
+          const remoteIds =
+            initialSnap.exists() && Array.isArray(initialSnap.data().ids)
+              ? initialSnap.data().ids.filter((x) => typeof x === "string")
+              : [];
+          const remoteSet = new Set(remoteIds);
+          const mergedSet = new Set([...remoteSet, ...state.favorites]);
+
+          const needsCloudWrite = !initialSnap.exists() || mergedSet.size > remoteSet.size;
+          if (needsCloudWrite) {
+            await cloud.sdk.setDoc(
+              ref,
+              {
+                ids: Array.from(mergedSet),
+                updatedAt: cloud.sdk.serverTimestamp(),
+              },
+              { merge: true }
+            );
+          }
+
+          const localChanged = applyCloudFavoritesSet(mergedSet);
+          cloud.syncState = "synced";
+          renderCloudAuthUI();
+          if (manualForce) {
+            showToast(`已與雲端同步完成（共 ${state.favorites.size} 則收藏）`);
+          } else if (localChanged && mergedSet.size > 0) {
+            showToast(`已同步雲端收藏（共 ${state.favorites.size} 則）`);
+          }
+
+          // 2. Real-time listener for instant updates from other devices/tabs
+          cloud.unsubscribe = cloud.sdk.onSnapshot(
+            ref,
+            (snap) => {
+              if (snap.metadata && snap.metadata.hasPendingWrites) return;
+              const ids =
+                snap.exists() && Array.isArray(snap.data().ids)
+                  ? snap.data().ids.filter((x) => typeof x === "string")
+                  : [];
+              applyCloudFavoritesSet(new Set(ids));
+              cloud.syncState = "synced";
+              renderCloudAuthUI();
+            },
+            (err) => {
+              console.error("Cloud favorites snapshot error:", err);
+              cloud.syncState = "error";
+              renderCloudAuthUI();
+            }
+          );
+        } catch (err) {
+          console.error("Cloud favorites initial sync failed:", err);
+          cloud.syncState = "error";
+          renderCloudAuthUI();
+        }
+      }
+
+      async function ensureFirebaseInitialized() {
+        if (!isFirebaseConfigured()) return false;
+        if (cloud.ready) return true;
+        if (cloud.loadingPromise) return cloud.loadingPromise;
+
+        cloud.loadingPromise = (async () => {
+          try {
+            const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+            const [appMod, authMod, fsMod] = await Promise.all([
+              import(`${base}/firebase-app.js`),
+              import(`${base}/firebase-auth.js`),
+              import(`${base}/firebase-firestore.js`),
+            ]);
+            const app = appMod.initializeApp(FIREBASE_CONFIG);
+            cloud.auth = authMod.getAuth(app);
+            cloud.db = fsMod.getFirestore(app);
+            cloud.sdk = { ...authMod, ...fsMod };
+            cloud.ready = true;
+
+            // Complete any redirect-based sign-in (mobile/Safari fallback)
+            authMod.getRedirectResult(cloud.auth).catch(() => {});
+
+            authMod.onAuthStateChanged(cloud.auth, (user) => {
+              cloud.user = user || null;
+              if (user) {
+                attachCloudFavoritesListener(user, false);
+              } else {
+                if (cloud.unsubscribe) {
+                  cloud.unsubscribe();
+                  cloud.unsubscribe = null;
+                }
+                cloud.syncState = "idle";
+                renderCloudAuthUI();
+              }
+            });
+            return true;
+          } catch (err) {
+            console.error("Firebase SDK load failed:", err);
+            cloud.loadingPromise = null;
+            return false;
+          }
+        })();
+
+        return cloud.loadingPromise;
+      }
+
+      async function handleCloudSignIn() {
+        if (!isFirebaseConfigured()) {
+          showToast("雲端同步尚未填入 Firebase 設定");
+          return;
+        }
+        const ok = await ensureFirebaseInitialized();
+        if (!ok || !cloud.auth || !cloud.sdk) {
+          showToast("無法連線至登入服務，請稍後再試");
+          return;
+        }
+        const provider = new cloud.sdk.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        try {
+          await cloud.sdk.signInWithPopup(cloud.auth, provider);
+        } catch (err) {
+          const code = err && err.code ? String(err.code) : "";
+          if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+            await cloud.sdk.signInWithRedirect(cloud.auth, provider);
+          } else if (code !== "auth/popup-closed-by-user" && code !== "auth/cancelled-popup-request") {
+            console.error("Google sign-in failed:", err);
+            showToast(`登入失敗：${code || "請稍後再試"}`);
+          }
+        }
+      }
+
+      async function handleCloudSignOut() {
+        toggleCloudMenu(false);
+        if (!cloud.ready || !cloud.auth || !cloud.sdk) return;
+        try {
+          await cloud.sdk.signOut(cloud.auth);
+          showToast("已登出雲端同步（本機收藏仍會保留）");
+        } catch (err) {
+          console.error("Sign out failed:", err);
+          showToast("登出失敗，請稍後再試");
+        }
+      }
+
+      function initCloudSync() {
+        renderCloudAuthUI();
+        if (el.cloudAuthBtn) {
+          el.cloudAuthBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (!cloud.user) {
+              handleCloudSignIn();
+            } else {
+              toggleCloudMenu(!cloud.menuOpen);
+            }
+          });
+        }
+        if (el.cloudSyncNowBtn) {
+          el.cloudSyncNowBtn.addEventListener("click", () => {
+            toggleCloudMenu(false);
+            if (cloud.user) {
+              attachCloudFavoritesListener(cloud.user, true);
+            }
+          });
+        }
+        if (el.cloudSignOutBtn) {
+          el.cloudSignOutBtn.addEventListener("click", () => {
+            handleCloudSignOut();
+          });
+        }
+        document.addEventListener("click", (e) => {
+          if (cloud.menuOpen && el.cloudAuthWrap && !el.cloudAuthWrap.contains(e.target)) {
+            toggleCloudMenu(false);
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && cloud.menuOpen) {
+            toggleCloudMenu(false);
+          }
+        });
+
+        if (isFirebaseConfigured()) {
+          ensureFirebaseInitialized();
         }
       }
 
@@ -5214,6 +5794,7 @@
       initHeroMotion();
       loadFavorites();
       updateFavoritesUI();
+      initCloudSync();
       initDesktopSidebar();
       initViewMode();
       bindEvents();
