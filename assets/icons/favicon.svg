@@ -1,30 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2c2621"/>
-      <stop offset="100%" stop-color="#171412"/>
+      <stop offset="0%" stop-color="#111522"/>
+      <stop offset="100%" stop-color="#05060a"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="50%" r="48%">
-      <stop offset="0%" stop-color="#d97757" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#171412" stop-opacity="0"/>
+    <radialGradient id="glow" cx="72%" cy="24%" r="62%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#22d3ee" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#05060a" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="sig" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4d8dff"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
   </defs>
   <rect width="64" height="64" rx="14.5" fill="url(#bg)"/>
   <rect width="64" height="64" rx="14.5" fill="url(#glow)"/>
-  <!-- Layered second sheet peeking underneath -->
-  <rect x="14" y="42" width="36" height="8.5" rx="3.2" fill="#e8dfd2"/>
-  <!-- Main warm ivory changelog card -->
-  <rect x="11.5" y="14.5" width="41" height="33" rx="4.5" fill="#fbf6ee"/>
-  <!-- Left terracotta bookmark ribbon -->
-  <path d="M16 14.5h4.2v27.5l-2.1-2-2.1 2z" fill="#cf6440"/>
-  <!-- Top-right sage-teal live pulse dot -->
-  <circle cx="47.2" cy="20.2" r="3" fill="#639c8e" fill-opacity="0.22"/>
-  <circle cx="47.2" cy="20.2" r="1.8" fill="#528e7f"/>
-  <!-- Three changelog rows -->
-  <circle cx="25.2" cy="25.5" r="2.1" fill="#d46743"/>
-  <rect x="29.4" y="23.6" width="17.5" height="3.8" rx="1.9" fill="#efb9a7"/>
-  <circle cx="25.2" cy="32.8" r="2.1" fill="#6c635b"/>
-  <rect x="29.4" y="30.9" width="14.8" height="3.8" rx="1.9" fill="#756b62"/>
-  <circle cx="25.2" cy="40.1" r="2.1" fill="#827870"/>
-  <rect x="29.4" y="38.2" width="11.6" height="3.8" rx="1.9" fill="#aca298"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.8" fill="none" stroke="#4d8dff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Changelog card -->
+  <rect x="11.5" y="14.5" width="41" height="35" rx="5" fill="#0f1420" stroke="#2a3550" stroke-width="1.2"/>
+  <!-- Signal bookmark ribbon -->
+  <path d="M16 14.5h4.2v27.5l-2.1-2-2.1 2z" fill="url(#sig)"/>
+  <!-- Live pulse dot -->
+  <circle cx="47.2" cy="20.2" r="3.4" fill="#22d3ee" fill-opacity="0.25"/>
+  <circle cx="47.2" cy="20.2" r="1.9" fill="#22d3ee"/>
+  <!-- Rows -->
+  <circle cx="25.2" cy="25.5" r="2.1" fill="#4d8dff"/>
+  <rect x="29.4" y="23.6" width="15.5" height="3.8" rx="1.9" fill="url(#sig)"/>
+  <circle cx="25.2" cy="32.8" r="2.1" fill="#64748b"/>
+  <rect x="29.4" y="30.9" width="14.8" height="3.8" rx="1.9" fill="#475569"/>
+  <circle cx="25.2" cy="40.1" r="2.1" fill="#475569"/>
+  <rect x="29.4" y="38.2" width="11.6" height="3.8" rx="1.9" fill="#334155"/>
 </svg>
