@@ -3067,6 +3067,8 @@
         font-size: 0.8rem;
         font-weight: 600;
         text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
@@ -5570,7 +5572,7 @@
                     <span>分享</span>
                   </button>
                   <a
-                    class="mobile-card-btn ext-icon-link"
+                    class="mobile-card-btn"
                     href="${escapeHtml(item.url)}"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -5911,7 +5913,7 @@
             renderAll();
             return;
           }
-          if (e.target.closest("a.ext-icon-link, a.read-original-btn")) return;
+          if (e.target.closest("a.ext-icon-link, a.read-original-btn, a.mobile-card-btn")) return;
 
           const favBtn = e.target.closest("button[data-fav-item]");
           if (favBtn) {
