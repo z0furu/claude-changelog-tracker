@@ -162,6 +162,31 @@ def test_favorites_toggle_filter_and_persistence(desktop_page: Page, base_url: s
     expect(desktop_page.locator("#favCountBadge")).to_have_text("0")
 
 
+def test_show_empty_days_toggle_persists(desktop_page: Page, base_url: str) -> None:
+    _goto_home(desktop_page, base_url)
+
+    toggle = desktop_page.locator("#showEmptyDaysToggle")
+    expect(toggle).to_be_checked()
+
+    # Turn off and verify empty-day rows disappear
+    desktop_page.locator('label[for="showEmptyDaysToggle"]').click()
+    expect(toggle).not_to_be_checked()
+    expect(desktop_page.locator("#timelineContainer .day-btn.empty-day")).to_have_count(0)
+
+    # Reload: state should be restored from localStorage
+    desktop_page.reload(wait_until="domcontentloaded")
+    expect(desktop_page.locator("article.card").first).to_be_visible(timeout=10_000)
+    expect(toggle).not_to_be_checked()
+    expect(desktop_page.locator("#timelineContainer .day-btn.empty-day")).to_have_count(0)
+
+    # Turn back on and verify persistence again
+    desktop_page.locator('label[for="showEmptyDaysToggle"]').click()
+    expect(toggle).to_be_checked()
+    desktop_page.reload(wait_until="domcontentloaded")
+    expect(desktop_page.locator("article.card").first).to_be_visible(timeout=10_000)
+    expect(toggle).to_be_checked()
+
+
 def test_translation_reader_opens_and_loads_markdown(desktop_page: Page, base_url: str) -> None:
     _goto_home(desktop_page, base_url)
 

@@ -4008,6 +4008,7 @@
       const FAVORITES_STORAGE_KEY = "claude-changelog-favorites";
       const SIDEBAR_STORAGE_KEY = "claude-changelog-sidebar-collapsed";
       const VIEW_MODE_STORAGE_KEY = "claude-changelog-view-mode";
+      const SHOW_EMPTY_DAYS_STORAGE_KEY = "claude-changelog-show-empty-days";
       const INITIAL_TAG_LIMIT = 12;
 
       // Firebase Web App config (public client config; access is protected by Firestore Auth Rules)
@@ -4187,6 +4188,15 @@
             setViewMode(saved);
           }
         } catch (_) {}
+      }
+
+      /* ---------- Show Empty Days Toggle (persisted) ---------- */
+      function initShowEmptyDays() {
+        try {
+          const saved = localStorage.getItem(SHOW_EMPTY_DAYS_STORAGE_KEY);
+          if (saved === "0" || saved === "1") state.showEmptyDays = saved === "1";
+        } catch (_) {}
+        if (el.showEmptyDaysToggle) el.showEmptyDaysToggle.checked = state.showEmptyDays;
       }
 
       /* ---------- Favorites / Bookmarks ---------- */
@@ -5713,6 +5723,9 @@
 
         el.showEmptyDaysToggle.addEventListener("change", (e) => {
           state.showEmptyDays = e.target.checked;
+          try {
+            localStorage.setItem(SHOW_EMPTY_DAYS_STORAGE_KEY, state.showEmptyDays ? "1" : "0");
+          } catch (_) {}
           renderTimeline();
         });
 
@@ -6259,6 +6272,7 @@
       initCloudSync();
       initDesktopSidebar();
       initViewMode();
+      initShowEmptyDays();
       bindEvents();
       loadData();
     })();
