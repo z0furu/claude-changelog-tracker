@@ -8,5 +8,7 @@ gemini-code-*.md
 .firebase/
 firebase-debug.log
 firestore-debug.log
+.pytest_cache/
+_site/
 
 

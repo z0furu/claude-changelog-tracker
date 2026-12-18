@@ -15,6 +15,7 @@ description: 本專案的 UI 原型溝通規範與驗證、自動 Commit、部�
 
 ## 1. 先驗證，確認無誤再提交
 - 不可跳過驗證直接 commit。
+- 凡涉及網站前端（`index.html`、`data.json`、`site.webmanifest`、`assets/`、`guides/`）或測試變更，必須先於本機執行 `.venv/bin/pytest` 通過完整資料完整性與 Playwright E2E 測試（桌機＋手機 RWD）。
 - 依變更類型執行對應檢查（例如：HTML／JSON／YAML 語法與引用路徑驗證、圖片尺寸與視覺確認、Python 腳本語法檢查或 `--dry-run`、檢查 `git diff` 與 `git status`）。
 - 確認沒有錯誤、缺檔或意外改動後，才進入提交階段。
 

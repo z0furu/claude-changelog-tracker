@@ -1,0 +1,257 @@
+from __future__ import annotations
+
+import re
+from playwright.sync_api import Page, expect
+
+
+def _goto_home(page: Page, base_url: str) -> None:
+    page.goto(base_url, wait_until="domcontentloaded")
+    expect(page.locator("article.card").first).to_be_visible(timeout=10_000)
+
+
+def test_initial_render_and_hero_metrics(desktop_page: Page, base_url: str, site_data: dict) -> None:
+    _goto_home(desktop_page, base_url)
+
+    total = len(site_data["items"])
+    expect(desktop_page.locator("#heroTotalCount")).to_have_text(str(total))
+    expect(desktop_page.locator("article.card")).to_have_count(total)
+    expect(desktop_page.locator("#timelineContainer .timeline-item, #timelineContainer button").first).to_be_visible()
+    expect(desktop_page.locator("#cloudAuthBtn")).to_be_visible()
+    expect(desktop_page.locator("#lastSyncedText")).not_to_be_empty()
+
+
+def test_source_tabs_filtering(desktop_page: Page, base_url: str) -> None:
+    _goto_home(desktop_page, base_url)
+    initial_count = desktop_page.locator("article.card").count()
+    assert initial_count > 0
+
+    source_buttons = desktop_page.locator("#sourceBar button[data-source]")
+    btn_count = source_buttons.count()
+    assert btn_count >= 2
+
+    tested_non_all = 0
+    for i in range(btn_count):
+        btn = source_buttons.nth(i)
+        src = btn.get_attribute("data-source")
+        if not src or src == "all":
+            continue
+        btn.click()
+        expect(btn).to_have_attribute("aria-selected", "true")
+        cards = desktop_page.locator("article.card")
+        count = cards.count()
+        if count > 0:
+            tested_non_all += 1
+            sample_count = min(count, 5)
+            for j in range(sample_count):
+                expect(cards.nth(j)).to_have_attribute("data-card-source", src)
+
+    assert tested_non_all >= 2, "Expected at least 2 non-empty source tabs"
+
+    # Switch back to all
+    desktop_page.locator('#sourceBar button[data-source="all"]').click()
+    expect(desktop_page.locator("article.card")).to_have_count(initial_count)
+
+
+def test_search_and_empty_state_reset(desktop_page: Page, base_url: str, site_data: dict) -> None:
+    _goto_home(desktop_page, base_url)
+    total = len(site_data["items"])
+
+    # Pick a distinctive keyword from the first item's title
+    first_title = site_data["items"][0]["title"]
+    keyword = first_title[:8].strip()
+    search_input = desktop_page.locator("#searchInput")
+    search_input.fill(keyword)
+
+    expect(desktop_page.locator("#searchClearBtn")).to_be_visible()
+    filtered_count = desktop_page.locator("article.card").count()
+    assert 1 <= filtered_count <= total
+
+    # Clear search restores full list
+    desktop_page.locator("#searchClearBtn").click()
+    expect(search_input).to_have_value("")
+    expect(desktop_page.locator("article.card")).to_have_count(total)
+
+    # Non-matching query shows empty state and reset button recovers
+    search_input.fill("__no_such_changelog_entry_xyz_999__")
+    expect(desktop_page.locator("article.card")).to_have_count(0)
+    expect(desktop_page.locator("#emptyResetBtn")).to_be_visible()
+    desktop_page.locator("#emptyResetBtn").click()
+    expect(desktop_page.locator("article.card")).to_have_count(total)
+
+
+def test_filter_panel_apply_and_reset(desktop_page: Page, base_url: str, site_data: dict) -> None:
+    _goto_home(desktop_page, base_url)
+    total = len(site_data["items"])
+
+    desktop_page.locator("#filterToggleBtn").click()
+    expect(desktop_page.locator("#filterPanel")).to_have_class(re.compile(r"\bopen\b"))
+
+    # Select first available status chip
+    first_status_chip = desktop_page.locator("#statusChipWrap button").first
+    expect(first_status_chip).to_be_visible()
+    first_status_chip.click()
+    desktop_page.locator("#applyFilterBtn").click()
+
+    expect(desktop_page.locator("#filterBadgeCount")).to_be_visible()
+    expect(desktop_page.locator("#activePillsRow")).to_be_visible()
+    assert desktop_page.locator("article.card").count() <= total
+
+    # Clear filters via pill bar or panel reset
+    clear_btn = desktop_page.locator("#clearFiltersBtn")
+    if clear_btn.is_visible():
+        clear_btn.click()
+    else:
+        desktop_page.locator("#filterToggleBtn").click()
+        desktop_page.locator("#resetPanelFiltersBtn").click()
+        desktop_page.locator("#applyFilterBtn").click()
+
+    expect(desktop_page.locator("article.card")).to_have_count(total)
+
+
+def test_view_mode_and_card_expand_collapse(desktop_page: Page, base_url: str) -> None:
+    _goto_home(desktop_page, base_url)
+
+    # Toggle view mode buttons
+    mode_buttons = desktop_page.locator("#viewModeSwitch button[data-view-mode]")
+    assert mode_buttons.count() >= 2
+    for i in range(mode_buttons.count()):
+        btn = mode_buttons.nth(i)
+        btn.click()
+        expect(btn).to_have_class(re.compile(r"\bactive\b"))
+
+    # Single card header click toggles expanded state
+    first_card = desktop_page.locator("article.card").first
+    first_header = first_card.locator(".card-header")
+    was_expanded = first_header.get_attribute("aria-expanded") == "true"
+    first_header.click()
+    expect(first_header).to_have_attribute("aria-expanded", "false" if was_expanded else "true")
+    first_header.click()
+    expect(first_header).to_have_attribute("aria-expanded", "true" if was_expanded else "false")
+
+    # Expand all / collapse all toggle
+    expand_all_btn = desktop_page.locator("#toggleExpandAllBtn")
+    expand_all_btn.click()
+    first_state_after = first_header.get_attribute("aria-expanded")
+    expand_all_btn.click()
+    expect(first_header).not_to_have_attribute("aria-expanded", first_state_after)
+
+
+def test_favorites_toggle_filter_and_persistence(desktop_page: Page, base_url: str) -> None:
+    _goto_home(desktop_page, base_url)
+
+    first_card = desktop_page.locator("article.card").first
+    fav_btn = first_card.locator(".fav-icon-btn")
+    expect(fav_btn).to_have_attribute("aria-pressed", "false")
+
+    # Add favorite
+    fav_btn.click()
+    expect(fav_btn).to_have_attribute("aria-pressed", "true")
+    expect(desktop_page.locator("#favCountBadge")).to_have_text("1")
+
+    # Filter to favorites only
+    desktop_page.locator("#favoritesToggleBtn").click()
+    expect(desktop_page.locator("article.card")).to_have_count(1)
+
+    # Reload and verify persistence in localStorage
+    desktop_page.reload(wait_until="domcontentloaded")
+    expect(desktop_page.locator("article.card").first).to_be_visible(timeout=10_000)
+    expect(desktop_page.locator("#favCountBadge")).to_have_text("1")
+
+    # Remove favorite and confirm badge resets
+    desktop_page.locator("article.card .fav-icon-btn.favorited").first.click()
+    expect(desktop_page.locator("#favCountBadge")).to_have_text("0")
+
+
+def test_translation_reader_opens_and_loads_markdown(desktop_page: Page, base_url: str) -> None:
+    _goto_home(desktop_page, base_url)
+
+    # Find first card with a translation reader button
+    reader_card = desktop_page.locator("article.card:has([data-open-reader])").first
+    expect(reader_card).to_be_attached()
+    # Expand card so desktop CTA button is visible
+    header = reader_card.locator(".card-header")
+    if header.get_attribute("aria-expanded") != "true":
+        header.click()
+
+    open_btn = reader_card.locator(".open-reader-btn").first
+    expect(open_btn).to_be_visible()
+    open_btn.click()
+
+    overlay = desktop_page.locator("#readerOverlay")
+    expect(overlay).to_have_class(re.compile(r"\bopen\b"))
+    expect(desktop_page.locator("#readerTitle")).not_to_be_empty()
+    # Wait for markdown to render into #readerBody
+    expect(desktop_page.locator("#readerBody")).not_to_have_text(re.compile(r"^\s*$"), timeout=10_000)
+    body_text = desktop_page.locator("#readerBody").inner_text()
+    assert len(body_text.strip()) > 80, "Reader body should contain full translated content"
+    assert "載入失敗" not in body_text
+
+    # Close via close button
+    desktop_page.locator("#closeReaderBtn").click()
+    expect(overlay).not_to_have_class(re.compile(r"\bopen\b"))
+
+
+def test_diagram_lightbox_opens_and_zooms(desktop_page: Page, base_url: str) -> None:
+    _goto_home(desktop_page, base_url)
+
+    diagram_card = desktop_page.locator("article.card:has(.diagram-img-btn)").first
+    expect(diagram_card).to_be_attached()
+    header = diagram_card.locator(".card-header")
+    if header.get_attribute("aria-expanded") != "true":
+        header.click()
+
+    zoom_btn = diagram_card.locator(".diagram-img-btn").first
+    expect(zoom_btn).to_be_visible()
+    zoom_btn.click()
+
+    lightbox = desktop_page.locator("#lightboxOverlay")
+    expect(lightbox).to_have_class(re.compile(r"\bopen\b"))
+    img = desktop_page.locator("#lightboxImg")
+    expect(img).to_be_visible()
+    # Verify SVG/image actually loaded
+    desktop_page.wait_for_function(
+        "() => { const i = document.getElementById('lightboxImg'); return i && i.complete && i.naturalWidth > 0; }",
+        timeout=10_000,
+    )
+
+    desktop_page.locator("#lightboxZoomInBtn").click()
+    desktop_page.locator("#lightboxZoomResetBtn").click()
+    desktop_page.locator("#closeLightboxBtn").click()
+    expect(lightbox).not_to_have_class(re.compile(r"\bopen\b"))
+
+
+def test_theme_toggle_and_persistence(desktop_page: Page, base_url: str) -> None:
+    _goto_home(desktop_page, base_url)
+    html = desktop_page.locator("html")
+    initial_theme = html.get_attribute("data-theme") or "light"
+
+    desktop_page.locator("#themeToggleBtn").click()
+    toggled_theme = html.get_attribute("data-theme")
+    assert toggled_theme != initial_theme
+
+    desktop_page.reload(wait_until="domcontentloaded")
+    expect(desktop_page.locator("article.card").first).to_be_visible(timeout=10_000)
+    assert desktop_page.locator("html").get_attribute("data-theme") == toggled_theme
+
+
+def test_shared_item_deep_link(desktop_page: Page, base_url: str, site_data: dict) -> None:
+    target_id = site_data["items"][0]["id"]
+    total = len(site_data["items"])
+
+    desktop_page.goto(f"{base_url}/?item={target_id}", wait_until="domcontentloaded")
+    expect(desktop_page.locator("#exitSharedViewBtn")).to_be_visible(timeout=10_000)
+    expect(desktop_page.locator("article.card")).to_have_count(1)
+    expect(desktop_page.locator("article.card").first).to_have_attribute("data-card-id", target_id)
+
+    desktop_page.locator("#exitSharedViewBtn").click()
+    expect(desktop_page.locator("article.card")).to_have_count(total)
+
+
+def test_desktop_sidebar_collapse_and_expand(desktop_page: Page, base_url: str) -> None:
+    _goto_home(desktop_page, base_url)
+
+    desktop_page.locator("#collapseDesktopSidebarBtn").click()
+    expect(desktop_page.locator("#expandDesktopSidebarBtn")).to_be_visible()
+
+    desktop_page.locator("#expandDesktopSidebarBtn").click()
+    expect(desktop_page.locator("#sidebar")).to_be_visible()
