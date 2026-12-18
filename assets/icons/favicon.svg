@@ -1,26 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e38562"/>
-      <stop offset="52%" stop-color="#cf6a48"/>
-      <stop offset="100%" stop-color="#ad4b2b"/>
+      <stop offset="0%" stop-color="#2c2621"/>
+      <stop offset="100%" stop-color="#171412"/>
     </linearGradient>
-    <radialGradient id="glow" cx="28%" cy="24%" r="72%">
-      <stop offset="0%" stop-color="#ffecd6" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#ffe0c2" stop-opacity="0"/>
+    <radialGradient id="glow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#d97757" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#171412" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="15.36" fill="url(#bg)"/>
-  <rect width="64" height="64" rx="15.36" fill="url(#glow)"/>
-  <g stroke="#fffbf5" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <line x1="32" y1="22.8" x2="32" y2="10.4"/>
-    <line x1="32" y1="41.2" x2="32" y2="53.6"/>
-    <line x1="22.8" y1="32" x2="10.4" y2="32"/>
-    <line x1="41.2" y1="32" x2="53.6" y2="32"/>
-    <line x1="25.5" y1="25.5" x2="17.6" y2="17.6"/>
-    <line x1="38.5" y1="38.5" x2="46.4" y2="46.4"/>
-    <line x1="25.5" y1="38.5" x2="17.6" y2="46.4"/>
-    <line x1="38.5" y1="25.5" x2="46.4" y2="17.6"/>
-  </g>
-  <circle cx="32" cy="32" r="2.6" fill="#fff6e8" fill-opacity="0.95"/>
+  <rect width="64" height="64" rx="14.5" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="14.5" fill="url(#glow)"/>
+  <!-- Layered second sheet peeking underneath -->
+  <rect x="14" y="42" width="36" height="8.5" rx="3.2" fill="#e8dfd2"/>
+  <!-- Main warm ivory changelog card -->
+  <rect x="11.5" y="14.5" width="41" height="33" rx="4.5" fill="#fbf6ee"/>
+  <!-- Left terracotta bookmark ribbon -->
+  <path d="M16 14.5h4.2v27.5l-2.1-2-2.1 2z" fill="#cf6440"/>
+  <!-- Top-right sage-teal live pulse dot -->
+  <circle cx="47.2" cy="20.2" r="3" fill="#639c8e" fill-opacity="0.22"/>
+  <circle cx="47.2" cy="20.2" r="1.8" fill="#528e7f"/>
+  <!-- Three changelog rows -->
+  <circle cx="25.2" cy="25.5" r="2.1" fill="#d46743"/>
+  <rect x="29.4" y="23.6" width="17.5" height="3.8" rx="1.9" fill="#efb9a7"/>
+  <circle cx="25.2" cy="32.8" r="2.1" fill="#6c635b"/>
+  <rect x="29.4" y="30.9" width="14.8" height="3.8" rx="1.9" fill="#756b62"/>
+  <circle cx="25.2" cy="40.1" r="2.1" fill="#827870"/>
+  <rect x="29.4" y="38.2" width="11.6" height="3.8" rx="1.9" fill="#aca298"/>
 </svg>
