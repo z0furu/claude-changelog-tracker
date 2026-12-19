@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0F6B58"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <text x="480" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#1B1917">一張圖看懂：安全防護要寫進架構，不靠事後補政策</text>
+  <text x="480" y="78" text-anchor="middle" font-size="14" fill="#545049">Salesforce Meir Amiel 專訪 × Claude Enterprise Frontier Safeguards</text>
+
+  <rect x="32" y="100" width="284" height="340" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="100" width="284" height="44" rx="14" fill="#C96442"/>
+  <rect x="32" y="130" width="284" height="14" fill="#C96442"/>
+  <text x="174" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">① 為何要寫進架構</text>
+
+  <rect x="48" y="158" width="252" height="118" rx="10" fill="#FAF6F0" stroke="#E6DFD3"/>
+  <text x="64" y="184" font-size="15" font-weight="700" fill="#545049">✗ 只停在政策層</text>
+  <text x="64" y="210" font-size="14" fill="#545049">安全控管事後才補上</text>
+  <text x="64" y="234" font-size="14" fill="#545049">使用者自找替代方案</text>
+  <text x="64" y="258" font-size="14" fill="#C96442" font-weight="700">→ 資安／隱私／合規風險</text>
+
+  <line x1="174" y1="280" x2="174" y2="294" stroke="#0F6B58" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="48" y="300" width="252" height="124" rx="10" fill="#E6F6F1" stroke="#0F6B58"/>
+  <text x="64" y="326" font-size="15" font-weight="700" fill="#0F6B58">✓ 一開始就從架構內建</text>
+  <text x="64" y="352" font-size="14" fill="#1B1917">安全、隱私、控管並重</text>
+  <text x="64" y="376" font-size="14" fill="#1B1917">防範前沿模型最嚴重風險</text>
+  <text x="64" y="400" font-size="14" fill="#1B1917">保有稽核與證明控管能力</text>
+
+  <rect x="338" y="100" width="284" height="340" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="338" y="100" width="284" height="44" rx="14" fill="#3730A3"/>
+  <rect x="338" y="130" width="284" height="14" fill="#3730A3"/>
+  <text x="480" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">② 自動化審查的三個設計</text>
+
+  <rect x="354" y="158" width="252" height="70" rx="10" fill="#EEF2FF"/>
+  <circle cx="380" cy="193" r="13" fill="#3730A3"/>
+  <text x="380" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="404" y="186" font-size="15" font-weight="700" fill="#3730A3">只由機器處理</text>
+  <text x="404" y="210" font-size="13" fill="#545049">設計上不經人工檢視</text>
+
+  <rect x="354" y="238" width="252" height="70" rx="10" fill="#EEF2FF"/>
+  <circle cx="380" cy="273" r="13" fill="#3730A3"/>
+  <text x="380" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="404" y="266" font-size="15" font-weight="700" fill="#3730A3">短暫存在</text>
+  <text x="404" y="290" font-size="13" fill="#545049">僅於記憶體分析、不留存</text>
+
+  <rect x="354" y="318" width="252" height="88" rx="10" fill="#EEF2FF"/>
+  <circle cx="380" cy="361" r="13" fill="#3730A3"/>
+  <text x="380" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="404" y="346" font-size="15" font-weight="700" fill="#3730A3">輸出受限</text>
+  <text x="404" y="370" font-size="13" fill="#545049">只產出 findings 與訊號</text>
+  <text x="404" y="392" font-size="13" fill="#545049">不含任何客戶內容</text>
+
+  <text x="480" y="428" text-anchor="middle" font-size="12" fill="#545049">Salesforce × Anthropic 架構層共同開發</text>
+
+  <rect x="644" y="100" width="284" height="340" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="644" y="100" width="284" height="44" rx="14" fill="#C96442"/>
+  <rect x="644" y="130" width="284" height="14" fill="#C96442"/>
+  <text x="786" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">③ 導入前必問的 5 題</text>
+
+  <rect x="660" y="158" width="252" height="246" rx="10" fill="#FAEAE2"/>
+
+  <circle cx="680" cy="181" r="11" fill="#C96442"/>
+  <text x="680" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="700" y="186" font-size="14" fill="#1B1917">誰持有金鑰？</text>
+  <line x1="676" y1="204" x2="896" y2="204" stroke="#E6DFD3"/>
+
+  <circle cx="680" cy="227" r="11" fill="#C96442"/>
+  <text x="680" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="700" y="232" font-size="14" fill="#1B1917">資料實際存放在哪裡？</text>
+  <line x1="676" y1="250" x2="896" y2="250" stroke="#E6DFD3"/>
+
+  <circle cx="680" cy="273" r="11" fill="#C96442"/>
+  <text x="680" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="700" y="278" font-size="14" fill="#1B1917">營運人員能否偷偷進入？</text>
+  <line x1="676" y1="296" x2="896" y2="296" stroke="#E6DFD3"/>
+
+  <circle cx="680" cy="319" r="11" fill="#C96442"/>
+  <text x="680" y="324" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="700" y="324" font-size="14" fill="#1B1917">故障或遭入侵時會怎樣？</text>
+  <line x1="676" y1="342" x2="896" y2="342" stroke="#E6DFD3"/>
+
+  <circle cx="680" cy="365" r="11" fill="#C96442"/>
+  <text x="680" y="370" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="700" y="370" font-size="14" fill="#1B1917">監控分析哪些資料？</text>
+  <text x="700" y="392" font-size="13" fill="#545049">誰能存取／留存／輸出到哪</text>
+
+  <text x="786" y="428" text-anchor="middle" font-size="12" fill="#545049">納入 AI 供應商評估與內部審查</text>
+
+  <rect x="32" y="456" width="896" height="64" rx="12" fill="#C96442"/>
+  <text x="480" y="485" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">一句話：別停在政策層，要深入架構追問金鑰、資料、存取與監控</text>
+  <text x="480" y="508" text-anchor="middle" font-size="13" fill="#FAEAE2">提供可信任、受治理的 AI 途徑，敏感與受監管的工作負載才能安心使用前沿 AI</text>
+
+  <text x="928" y="534" text-anchor="end" font-size="10" fill="#545049">揭露：Salesforce Ventures 為 Anthropic 投資方</text>
+</svg>

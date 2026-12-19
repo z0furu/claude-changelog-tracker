@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T08:03:54+08:00",
-  "llms_txt_url": "https://code.claude.com/docs/llms.txt",
+  "updated_at": "2026-12-19T08:45:24+08:00",
+  "source_url": "https://code.claude.com/docs/llms.txt",
   "urls": [
     "https://code.claude.com/docs/_llms/de.txt",
     "https://code.claude.com/docs/_llms/es.txt",
@@ -209,6 +209,14 @@
     "https://code.claude.com/docs/en/scheduled-tasks",
     "https://code.claude.com/docs/en/security",
     "https://code.claude.com/docs/en/security-guidance",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-credentials",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-data",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-hooks",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-reference",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-setup",
+    "https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting",
     "https://code.claude.com/docs/en/self-hosted-environments",
     "https://code.claude.com/docs/en/self-hosted-environments-configuration",
     "https://code.claude.com/docs/en/self-hosted-environments-deploy",

@@ -1,8 +1,377 @@
 {
-  "last_synced_at": "2026-12-18T09:07:27+08:00",
+  "last_synced_at": "2026-12-19T08:45:24+08:00",
   "rss_url": "https://claude.com/changelog/rss.xml",
   "tracked_since": "2026-12-04",
   "items": [
+    {
+      "id": "2026-12-19-docs-self-hosted-agent-proxy",
+      "source": "claude-code-docs",
+      "date": "2026-12-19",
+      "title": "Self-hosted Agent Proxy",
+      "status": "Beta",
+      "tags": [
+        "Claude Code Docs",
+        "Claude Code",
+        "Self-hosted Agent Proxy",
+        "Claude Tag",
+        "Self-hosted environments",
+        "Bundles"
+      ],
+      "summary": "Self-hosted Agent Proxy 是部署在企業自有網路中的代理伺服器，位於 self-hosted environment 的 Claude Code sessions 與它們呼叫的服務之間，讓自架 runners 上的 sessions 也能使用 claude.ai 上 Claude Tag 的 bundles（connectors、allowed domains 等存取組合）。Proxy 轉送每個請求前會先向 Anthropic 確認，獲准後才注入組織預先儲存的憑證，因此 sessions 不需要直接持有服務憑證，就能存取內部 API 與工具。此功能目前為 public beta，與 Anthropic 為 Anthropic-hosted environments 代管的 Agent Proxy 是兩套不同的產品。",
+      "mechanism": "【架構】在 self-hosted environment 原本的 environment、runners、sessions 三個元件之外，再加入第四個元件。預設情況下，runner 會透過 proxy 註冊與 polling，runner 上的 Claude Code 也會把 session 的所有請求（包括 Anthropic API 呼叫）送往 proxy。Proxy 必須跑在獨立的機器或 Kubernetes pod 上，不可與任何 runner 共用；runner 的 egress rule 應限縮為只能連到 proxy。另有選用的 orchestrator，負責啟動 on-demand runners，且會直接向 Anthropic polling。\n\n【請求流程】① proxy 以 sessions 信任的 interception CA 解密 HTTPS；② 若有安裝 request hook，hook 可先攔截或直接回應；③ proxy 把描述請求內容的 check 送給 Anthropic，由 Anthropic 決定處理方式；④ 獲准的請求會加上對應 host 的憑證（若有設定），再從企業網路轉送出去。除了預設允許的 Anthropic hosts 之外，沒有被任何 bundle 或直接加入的 connector／domain 允許的 host 一律拒絕，HTTPS git clone 也包含在內（使用 Anthropic-managed git 的除外）。Anthropic API 連線與 Anthropic-managed git 的 GitHub 流量會略過部分步驟。注意：proxy 雖然跑在自有網路中，請求的部分資料仍會送到 Anthropic。\n\n【憑證來源】(1) proxy 機器上的 YAML secrets file，claude.ai 中的憑證以 secret reference 指向其中的項目；(2) proxy 本身的 AWS／Google Cloud 身分，用來簽署請求或取得 token；(3) 儲存在 Organization settings > Claude Tag 某個 bundle 中的憑證。直接儲存 secret 或透過 OAuth 登入時，secret 由 Anthropic 保管。Sessions 能存取已儲存憑證可觸及的所有資源；若服務在回應中回傳憑證，session 也讀得到。因此應使用範圍窄、效期短的 token；secret store 等高風險 host 不可放進 cloud identity 的項目；GitHub 請使用沒有 administration 權限的 fine-grained 或 GitHub App token，classic token 則應來自非 admin 的 bot 帳號。不可把 api.anthropic.com（包括 *.anthropic.com 這類萬用字元）放進 bundle 的 allowed domains 或憑證，否則可能反覆出現 401。\n\n【Bundle 套用範圍】在 Bundles 分頁的「Where it applies」設定：Slack／workspace／channel（預設不需要 Claude 帳號即可使用）、Everywhere（也涵蓋 claude.ai/code 等其他 cloud sessions，包括 Anthropic-hosted 環境）、PR Steward（需另外開啟開關）。直接加到某個 scope 的 connector／domain，以及 Assign access 設為 Everywhere 的 connector，也要算進 sessions 可存取的範圍。\n\n【主要限制】\n• 繞過 proxy 的路徑：只要 egress rule 允許，session 仍可直接連到 Anthropic API，也能讀取 runner 啟動時帶的 secret。\n• 資料外流：session 可以把讀到的任何內容送往任何可連線的 host，應只允許必要的 hosts、methods 與 paths；若要依內容封鎖，可使用 request hook。\n• 合規：啟用 HIPAA、CMEK 或 FERPA（Claude for Teachers）的組織無法使用；ZDR、BAA 與 CMEK 協議不涵蓋此 proxy；被封鎖時會回傳 403 或 503。\n• Bundle：開啟 Everywhere 的 bundle 無法只限定給單一 self-hosted environment。\n• 憑證類型：不支援 federated connections 與 Body parameter 憑證。\n• Git／GitHub：git over SSH 與 GitHub GraphQL API 無法使用，其餘 git 存取需要另外設定。\n• 直連與憑證驗證：不走 proxy 的程式（例如資料庫用戶端）會被 egress rule 擋下；使用自有 trust store 的工具必須加入 proxy 的 CA。\n• gRPC／WebSockets：連往 Anthropic API 以外 host 的 WebSockets 會失敗，gRPC 也會失敗（包括部分 Google Cloud 函式庫與 Claude Code 的 grpc telemetry），請改用 REST transport。\n• API tracing：Claude API 的 OpenTelemetry traces 可能漏掉這些 sessions 的模型呼叫，請改用 Claude Code monitoring。\n• 網路：轉送流量與 OAuth 2.0 token 請求會忽略 HTTPS_PROXY，proxy 機器必須能直接連到目的 host（包括 Anthropic API）；在 IPv6-only 網路中無法透過 NAT64 連到 IPv4-only hosts。\n• 跨環境：會把工作送到其他環境的部分內建工具呼叫（例如在 Anthropic-hosted environment 啟動 session）會被拒絕。",
+      "plans": "原文沒有列出具體方案名稱。依據前置條件推斷：需要已設定 Claude Tag（Organization settings）並使用 Claude Code self-hosted environments，主要適用於 Team／Enterprise 等組織層級帳號，且受 self-hosted environments 本身的可用性限制約束。啟用 HIPAA（BAA）、CMEK 或 FERPA（Claude for Teachers）的組織無法使用；ZDR、BAA 與 CMEK 協議也不涵蓋此 proxy。這類組織如有需求，請聯絡 Anthropic account team。",
+      "setup": "此功能不會自動生效，需要自行部署（public beta）：\n1. 確認組織已完成 Claude Tag 設定，且沒有啟用 HIPAA、CMEK 或 FERPA。\n2. 依照「Set up the self-hosted Agent Proxy」文件，在企業網路中用獨立的機器或 Kubernetes pod 部署 proxy，並讓 runners 改走 proxy（預設會透過 proxy 註冊與 polling）。\n3. 套用 runner egress rule，只允許連到 proxy；並讓 sessions 與使用自有 trust store 的工具信任 proxy 的 interception CA。\n4. 設定憑證：在 proxy 的 YAML secrets file 中建立項目，並在 claude.ai 以 secret reference 指向它；或使用 proxy 的 AWS／GCP cloud identity；或在 Organization settings > Claude Tag 的 bundle 中儲存憑證。\n5. 在 Organization settings > Claude Tag > Claude's access > Bundles 開啟 bundle，於「Where it applies」設定套用範圍（Slack／workspace／channel、Everywhere、PR Steward）。\n6. 視需要安裝 request hook，依內容封鎖請求。\n7. 遷移前的注意事項：把 telemetry 改成 OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf，並把 OTEL_EXPORTER_OTLP_ENDPOINT 指向 collector 的 HTTP endpoint，同時在 bundle 中允許對該 host:port 發送 POST；gRPC 函式庫改用 REST transport；不要把 api.anthropic.com 放進 bundle；GitHub 改用不具 admin 權限的 token。",
+      "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy"
+    },
+    {
+      "id": "2026-12-19-docs-self-hosted-agent-proxy-credentials",
+      "source": "claude-code-docs",
+      "date": "2026-12-19",
+      "title": "Credentials for the self-hosted Agent Proxy",
+      "status": "整合上線",
+      "tags": [
+        "Claude Code Docs",
+        "Claude Code",
+        "Self-hosted Agent Proxy",
+        "Secret references",
+        "Claude Tag",
+        "AWS Secrets Manager"
+      ],
+      "summary": "self-hosted Agent Proxy 新增 secret references 機制：claude.ai 上的憑證只存 `secret:<id>`，真正的值留在 proxy 端的 secrets file，或由 proxy 從 AWS Secrets Manager、Google Cloud Secret Manager 讀取，而且只會送往該項目 `allowed_hosts` 列出的主機。proxy 也能使用自己的 AWS 或 Google Cloud 身分替 session 的請求簽章或取得 token；搭配 `SELF_HOSTED_AGENT_PROXY_ACCEPT_INLINE_SECRETS=false` 可完全拒收存在組織設定中的秘密，降低憑證外洩風險。",
+      "mechanism": "【Secret reference 流程】在 Claude Tag bundle 的 custom connector 中填入 secret id，表單會存成 `secret:<id>`。proxy 依 `SELF_HOSTED_AGENT_PROXY_SECRETS_FILE` 指向的 YAML secrets file 找到對應項目，從 `material` 指定的來源讀取值，只附加到前往 `allowed_hosts` 的請求，其他需要這個值的請求一律拒絕。主機必須同時列在 connector 的 Allowed websites 和項目的 `allowed_hosts`。\n\n【可用欄位】Bearer header 值、Basic 密碼、OAuth 2.0 client credentials 的 client secret 或 private key、OAuth 2.0 JWT bearer private key、AWS SigV4 secret access key、Google Cloud service account key（含一併儲存的額外 header 值）。其他欄位或 `file:<path>` 等其他形式的 reference，儲存時會被 Anthropic 拒絕。client credentials 若同時有 additional headers 無法儲存；帶 resource 或 additional parameters 雖可儲存，但每個使用它的請求都會被拒。Secret reference 只對經過 self-hosted Agent Proxy 的 session 有效。\n\n【Secrets file 規則】項目 id 最長 256 字元，只能用英數字及 `.`、`_`、`-`。`material` 支援 `file:<path>`（每次請求都讀取，免重啟即生效）、`env:<NAME>`（啟動時讀取）、`aws-secretsmanager:<arn-or-name>`（可加 `#<key>` 取 JSON 欄位）、`gcp-secretmanager:projects/<p>/secrets/<s>/versions/<v>`（一定要寫版本，否則 proxy 無法啟動）。不要使用 `inline:`。`allowed_hosts` 為必填，每一項必須是含點的精確主機，或 `*.` 加上至少兩層、由你掌控的網域；拒絕裸 `*` 及部分共用網域的萬用字元。只允許 TLS，用純 HTTP 送出憑證會回 403，且 `allowed_hosts` 不限制連接埠。proxy 只在啟動時讀取 secrets file，解析失敗就無法啟動；讀不到值、值為空或含控制字元時回 HTTP 502。雲端 secret manager 的值快取 5 分鐘，因此輪替或撤銷最多延遲 5 分鐘才生效。\n\n【值格式】Bearer 存完整 header 值（含 `Bearer ` 前綴）；Basic 只存密碼；private key 存未加密 PEM 的單行 base64（RSA 2048–4096 位元，client credentials 也接受 P-256/384/521 的 EC key）；AWS SigV4 存單行 JSON（`access_key_id`、`secret_access_key`，以及選填的 `session_token`）；GCP service account key 的 `allowed_hosts` 必須包含 `oauth2.googleapis.com`。proxy 會移除結尾換行。\n\n【雲端身分】在 secrets file 項目中以 `identity: aws_credentials` 取代 `material`，proxy 就會用自己的 AWS 身分替請求簽 SigV4。這種項目整個檔案只能有一個，而且 `allowed_hosts` 只能是精確主機。proxy 依 AWS SDK 的方式尋找身分（EKS Pod Identity、IRSA、ECS task role、EC2 instance profile、`AWS_*` 變數），拒絕 IAM Identity Center、`aws login`、`credential_process`。Google Cloud 端則使用 attached service account 或 Workload Identity（對應項目為 `identity: gcp_access_token`）。\n\n【安全風險】任何能編輯組織憑證的人，都能讓任一 reference 指向任一項目，並把該秘密送到它的所有 `allowed_hosts`。因此 `allowed_hosts` 要盡量收窄，並避開共用網域（例如 `storage.googleapis.com`、涵蓋所有 AWS 的萬用字元）和 Anthropic 的主機。雲端身分不要授予 Owner、Editor、管理員或 IAM 管理權限，也不要授予修改 VM、部署或執行程式碼的權限。可設定 `SELF_HOSTED_AGENT_PROXY_BLOCK_DANGEROUS_CLOUD_CALLS=all`（或指定類型，例如 `storage`）做 best-effort 阻擋，此功能預設關閉。\n\n【拒收組織設定中的秘密】設定 `SELF_HOSTED_AGENT_PROXY_ACCEPT_INLINE_SECRETS=false` 後，Anthropic 會拒絕經這個 proxy、且需要以下任一項的請求：組織設定中存的秘密、bundle 規則加上的 header、OAuth 登入 token、由已存 private key 或 service account key 產生的 token。Runner、session token 及 secret reference 不受影響。不過 Anthropic 仍會保存你在組織設定中存的內容。",
+      "plans": "原文未明列方案名稱。從中繼資料推斷，此功能適用於使用 Claude Code self-hosted environments（自架 runner 與 Agent Proxy），並透過 Claude Tag（Slack integration）bundle 設定憑證的組織，應主要是 Team／Enterprise 等組織方案（屬推斷）。\n\n儲存 secret reference 需要組織層級管理 Claude Tag 的權限，單一 Slack 頻道的權限不夠。要看到表單上的勾選框則需要「管理整個組織」的權限，這個權限範圍比前者更大。\n\n雲端整合支援 AWS（EC2、EKS、ECS）與 Google Cloud（VM、GKE Workload Identity），部署方式可為 Linux VM 或 Kubernetes。",
+      "setup": "此功能不會自動生效，屬選用設定，需要管理員手動完成以下步驟：\n\n1. **在 proxy 端儲存秘密**\n   - VM：以 root 安裝官方提供的 `/usr/local/sbin/save-agent-proxy-secret` 腳本（mode 755），再用 `sudo` 執行並貼上 token。若 `sudo -l` 列出 `log_input`／`log_ttyin`，改為直接以 root 登入執行，避免 token 被記錄。\n   - Kubernetes：用 `kubectl create secret generic ... --from-file=<id>=/dev/stdin` 建立 Secret。\n\n2. **撰寫 `secrets.yaml`**（內容包含 `material` 與 `allowed_hosts`）\n   - VM：`sudo install -m 640 -o root -g agent-proxy secrets.yaml /etc/agent-proxy/secrets.yaml`。\n   - Kubernetes：放進 ConfigMap `agent-proxy-secrets-file`。\n\n3. **讓 proxy 讀取 secrets file 並重啟**\n   - VM：執行 `sudo systemctl edit agent-proxy`，加入 `Environment=SELF_HOSTED_AGENT_PROXY_SECRETS_FILE=/etc/agent-proxy/secrets.yaml`，再 `sudo systemctl restart agent-proxy`。\n   - Kubernetes：在 pod spec 設定 `fsGroup`、env，以及唯讀的 configMap volume 和 projected Secret volume（`defaultMode: 0440`，不要用 `subPath`），然後 rollout。\n\n4. **確認 proxy 已啟動**：檢查 `/readyz` 回傳 200。若啟動失敗，到 log 中找 `secret config:` 這一行。\n\n5. **在 claude.ai 設定 connector**：前往 Organization settings > Claude Tag，開啟適用的 bundle，依序點選 Add > Connector > Custom connector。勾選「Use secret references from your self-hosted agent proxy」，在 Secret reference 欄填入 id，並在 Allowed websites 填入主機。\n   - 注意：若看不到這個勾選框，不要在值欄位手動輸入 `secret:<id>`，否則這段文字會被當成秘密本身儲存。\n\n6. **測試**：在 runner session 中用 curl 測試。回 200 代表成功；回 401 檢查儲存的值、`Bearer ` 前綴與 Allowed websites；回 403 或 502 請參考疑難排解文件。\n\n7. **輪替 token**：存入新值、測試、撤銷舊 token，再測試一次。\n   - `file:` 值免重啟，但 pod 內的檔案可能延遲超過 1 分鐘才更新。\n   - `env:` 值或 secrets file 有變動時，需要重啟 proxy。\n   - 雲端 secret manager 的值需等待 5 分鐘。\n\n8. **使用雲端身分**：先限縮 IAM 權限，並設定 `SELF_HOSTED_AGENT_PROXY_BLOCK_DANGEROUS_CLOUD_CALLS`。接著新增 `identity: aws_credentials` 項目並重啟 proxy，然後在 connector 的 Credential type 選擇「AWS attached IAM role」（位於 Self-hosted agent proxy 群組）。\n\n9. **完全拒收組織設定中的秘密**（選用）：在 proxy 環境中設定 `SELF_HOSTED_AGENT_PROXY_ACCEPT_INLINE_SECRETS=false`。",
+      "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-credentials"
+    },
+    {
+      "id": "2026-12-19-docs-self-hosted-agent-proxy-data",
+      "source": "claude-code-docs",
+      "date": "2026-12-19",
+      "title": "What the self-hosted Agent Proxy sends to Anthropic",
+      "status": "政策更新",
+      "tags": [
+        "Claude Code Docs",
+        "Claude Code",
+        "Agent Proxy",
+        "Self-hosted environments",
+        "Claude Tag",
+        "Anthropic-managed git"
+      ],
+      "summary": "Anthropic 公開一份資料流揭露文件，說明部署在客戶內網的 self-hosted Agent Proxy 會把哪些資料送到 Anthropic。內容涵蓋三類：API calls（模型呼叫、claude.ai connector、token 兌換、session transcript）、轉送前的請求 Checks，以及使用 Anthropic-managed git 時中繼的 GitHub 流量。文件也列出 redact／strip、request hook、secret reference 等方法，讓企業安全與合規團隊評估並減少資料外流範圍。",
+      "mechanism": "【資料流 A–H】Runner／session 的所有請求先送到 Proxy（A）。Proxy 轉送任何請求前，會先送一筆 Check 給 Anthropic（B），內容包括 method、scheme、host、port、path、content length、隨機 request ID。預設也會帶上完整 query string，以及沒被移除的 header 值（含 cookies 和 `Authorization` 以外的 API key）；`Authorization` 只會送出名稱。session 用 `Proxy-Authorization` 帶來的憑證會被 Proxy 拿掉，改放在獨立欄位傳送。如果這組憑證只能透過 Proxy 使用，該欄位帶的是 Proxy 保管的 Anthropic token。目前 Checks 不含 request／response body。Anthropic 的回應（C）可能帶有組織設定裡儲存的 secrets 與 tokens。\n【API 連線】Proxy 會解密 Anthropic API 連線（D），一筆 check 可涵蓋一個 session 的多條連線，而且不含 headers。在模型呼叫等部分路由上，Proxy 會把 session token 兌換成 Anthropic token（E），這時可能送出未遮蔽的 path（不含 query string）。runner 註冊時，也會把啟動用的 secret 送給 Anthropic 驗證。如果 runner 是直接向 Anthropic 註冊，token 不經 Proxy 也能用，Proxy 可以不解密直接 pass through。\n【Proxy 自身呼叫（F）】只有四類：用 Agent Proxy key 取得短效 token、兌換憑證、約每 30 秒送一次 heartbeat（隨機 ID、版本）、取得 GitHub relay 的 CA 憑證。Proxy 執行時不送任何 telemetry。在 VM／Kubernetes 上，Proxy 內建的 Claude Code 會從 Anthropic API 下載 Proxy binary；`doctor` 指令會檢查能否連到 `downloads.claude.ai`。\n【GitHub 中繼（G）】runner 用 `--use-anthropic-git-proxy` 或 `CLAUDE_RUNNER_USE_GIT_PROXY=1` 啟動時，Proxy 會把送往 github.com 及 GitHub API、upload、archive 主機的請求解密，整包轉給 Anthropic（可能包含已向 Claude 註冊的 GitHub Enterprise 主機），由 Anthropic 以 session 的 GitHub 身分發出請求。這段流量包含 cookies、query string 裡的 token、body 和 GitHub 的回應，只會移除 `Authorization`、`Proxy-Authorization` 和你設定 strip 的 header。redaction 對這段流量無效。\n【其他主機（H）】允許的請求由 Proxy 直接轉送到目標主機，body 不經過 Anthropic。但目標是 Anthropic 自家主機時，body 會送到 Anthropic 或代管該站的第三方供應商（例如 `code.claude.com/docs`）。\n【Authorization 處理】session 自己的 `Authorization` 只會轉送到請求的原始 host。以下情況會被移除：送往 anthropic.com／claude.ai／claude.com 及子網域（`api.anthropic.com` 除外）、github.com 與 GitHub 內容／container registry 主機、純 HTTP、預設情況下已注入 saved credential 的請求，以及你設定 strip `Authorization` 時（這時 runner 必須改為直接註冊）。\n【憑證來源】Proxy 可從三處取得憑證：secrets file、Proxy 自身的 AWS／Google Cloud 身分、組織設定（Claude Tag bundle）。secrets file 裡的 secret 和 Proxy 產生的 Google Cloud ID token 預設不會送到 Anthropic，例外有三種：`allowed_hosts` 含 Anthropic 主機、服務在回應中回傳該值、雲端身分呼叫把它回傳給 session。組織設定裡的 private key 和 GCP service account key 由 Anthropic 保管，Proxy 只拿到由它產生的 token。session 讀到的內容仍可能透過 transcript 送到 Anthropic。\n【留存】在 Claude Tag session 和 routines 中，Anthropic 會盡力（best-effort）保留 network events。GitHub 中繼流量的 event 會包含 request 和 response body 的前 4 KB。組織資料匯出可能不含 Agent Proxy key 細節和 network events，包括曾經使用 Proxy、現在改用 CMEK 的組織。",
+      "plans": "原文未明列方案。依中繼資料推斷，適用於使用 Claude Code self-hosted environments 搭配 self-hosted Agent Proxy 的組織，並涉及 Organization settings > Claude Tag 與 CMEK 等組織層級功能，應以 Team／Enterprise 組織管理員、平台工程與資安合規團隊為主要對象（推斷）。",
+      "setup": "這份文件是資料流揭露，不需要額外啟用。要減少送到 Anthropic 的資料，可以這樣做：\n1. Header 或 query 值：在 Proxy hooks 設定 redact 或 strip。query 只能盡力遮蔽，path 和 GitHub 中繼流量無法遮蔽。另外，redact 不會改變實際轉送出去的值，被 redact 的值也會讓比對它的 Claude Tag bundle rules 失效。\n2. 整筆請求：設定 request hook（適用 `api.anthropic.com` 以外的主機）。被 hook 阻擋或由 hook 直接回應的請求不會送到 Anthropic，但 hook 的回傳內容可能出現在 transcript 中。\n3. Secrets：使用 secret reference，把 secret 留在 Proxy 端，來源可以是 file、環境變數、AWS Secrets Manager、Google Cloud Secret Manager。也可以設定拒收組織設定中的 secrets，但 Anthropic 仍會儲存已存入的值。\n4. secrets file 項目的 `allowed_hosts` 不要包含 Anthropic 主機；Proxy 的雲端身分只給 session 需要的最小權限。\n5. 不想讓 GitHub 流量整包經過 Anthropic 的話，就不要用 `--use-anthropic-git-proxy` 或 `CLAUDE_RUNNER_USE_GIT_PROXY=1` 啟動 runner。\n6. 用 Proxy 的 `doctor` 指令檢查連線健康狀態。使用 CMEK 的組織要注意，資料匯出可能不含 Proxy key 和 network events。",
+      "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-data"
+    },
+    {
+      "id": "2026-12-19-docs-self-hosted-agent-proxy-deploy",
+      "source": "claude-code-docs",
+      "date": "2026-12-19",
+      "title": "Deploy the self-hosted Agent Proxy to production",
+      "status": "Beta",
+      "tags": [
+        "Claude Code Docs",
+        "Claude Code",
+        "self-hosted Agent Proxy",
+        "Kubernetes",
+        "Self-hosted runners",
+        "GitHub"
+      ],
+      "summary": "這份 Claude Code 官方部署指南說明如何把仍在 public beta 的 self-hosted Agent Proxy 放進正式環境。內容包含 runner 透過 proxy 註冊的方式與故障影響，以及 proxy 擋不住、仍會被 session 用到的連線路徑。也說明 git／GitHub 在 proxy 後方的使用限制，並示範在 Kubernetes pod 中執行 proxy 的條件和步驟。重點是幫企業同時顧到憑證隔離、egress 管控與可用性，避免以為「有了 proxy 就安全」。",
+      "mechanism": "【Runner 註冊與 token】預設情況下，取得 proxy 位址的 runner 會透過 Agent Proxy 註冊。runner 和 session 拿到的 token 只能透過該環境的 proxy 使用，Anthropic API 可直接接受的 runner／session token 只存放在 proxy 的記憶體中，由 proxy 在模型呼叫等請求上代為附加。\n• 故障影響：proxy 停擺時，這類 runner 無法啟動，API 呼叫也會失敗。若停擺時間超過 runner 的 lease，runner 可能被移除並結束，上面的 session 會中斷。session 改到其他 runner 繼續時，尚未 push 的成果會遺失。\n• 直接註冊（--no-agent-proxy-session-tokens 或 SELF_HOSTED_RUNNER_NO_AGENT_PROXY_SESSION_TOKENS=1）：runner 自己的註冊與呼叫會略過 proxy，但 session 仍經過 proxy，只是拿到的 token 不經 proxy 也能用。官方只建議在以下情況使用：\n  - 剝除了 Authorization header。\n  - runner 本身連不到 proxy，或只有 wrapper script 信任 proxy 的 CA。\n  - hook 需要驗證、解碼或交換 session token。\n  - session 會自行啟動 runner。\n• SELF_HOSTED_RUNNER_SKIP_AGENT_PROXY_CHECK=1：適用於 runner 連不到 proxy 或不信任其 listener certificate 的情況，可跳過 proxy 檢查並改為直接註冊。\n\n【略過 proxy 的流量】套用 runner egress rule 時要預先規劃以下流量：\n• orchestrator 與 spawn-runner hook：放在沒有 session 的機器上，或 K8s 中沒有 runner 的 namespace，並給予直接存取 Anthropic API 的權限。\n• 直接註冊的 runner：需開放 Anthropic API 的 inbound IP 443 埠，並設定 api.anthropic.com 的 hosts entry。K8s 中可套用 claude-runner-direct-api policy 並加上 direct-api label。\n• lifecycle hook 的網路呼叫、SSH clone、用自有 git 憑證 push：這些都以 runner 的使用者身分執行，會被 egress rule 擋下。為它們開放的 host，session 同樣能連線。\n\n【常見錯誤對照】\n• decode-token error：屬於預期行為，因為該 token 只能透過 proxy 使用。\n• HTTP 407：更新所有 proxy 副本，並確認 runner 啟動用的 secret 是最新的、Agent Proxy key 屬於同一個環境。\n• HTTP 403：檢查 proxy 前方是否有設備拒絕連線，或組織的合規設定是否不允許使用 proxy。\n• HTTP 503：參照 proxy unavailable 的排查項目。\n• getaddrinfo EAI_AGAIN：runner 正在直接註冊，或使用了較舊的 claude。\n• 401：程式讀到的是 session token 更新前的舊 token，請讓 session 重新啟動該程式。\n\n【proxy 不會關閉的路徑】\n• 被允許直連的 Anthropic API。\n• runner 的 secret、環境變數與檔案（session 以 runner 使用者身分執行，讀得到這些內容）。\n• DNS、雲端 metadata server，以及 pod 所在的 node。\n• hook 交給 git 的任何憑證，都應視為 session 可以取得。\n\n【Git／GitHub 限制】\n• git over SSH 與 GitHub GraphQL API 都無法通過 proxy，因此 gh pr 會失敗。\n• --push-outcome-on-release 或 lifecycle hook 的 push 會被 egress rule 擋下，應改由 session 自行 push。\n• session 內的 GH_TOKEN 不會生效，因為 proxy 會移除送往 github.com 的 Authorization header。\n• 使用已儲存的 GitHub 憑證時，proxy 會在 REST API 上拒絕已知的危險請求，例如取得 token／secret、刪除 repo 或組織、新增 key 或成員、轉移 repo。其他請求（例如修改設定、branch protection、webhook）仍會放行，因此 token 應採最小權限，或另外以 request hook 加上政策。\n• 用 Claude Tag bundle 規則或 request hook 封鎖 GitHub host，並不能完全阻斷 session 經由 Anthropic 存取 GitHub，例如 mcp__github__ 開頭的內建工具。若要真正限制，環境內所有 runner 都必須透過 proxy 註冊，且不使用 Anthropic-managed git。\n\n【Kubernetes pod】\n• 前提：必須同時確認兩件事：沒有其他工作負載或身分能讀取 proxy 的 key 和 Secrets；除了叢集本身的 controller 與管理員，沒有其他人能修改它（映像檔以 digest 固定）。無法確認時，應改用 VM。\n• 映像檔要求：\n  - 使用 latest channel 的 Claude Code，啟動時會下載 binary 到 $XDG_DATA_HOME。\n  - 映像檔中要有對應的使用者帳號，否則 doctor 的登入檢查會失敗。\n  - 關閉自動更新（DISABLE_AUTOUPDATER）。\n• Secrets：key、interception CA、TLS 分成三個獨立的 Secret。key 不可掛載在 /etc/agent-proxy/agent-proxy-key，並以 SELF_HOSTED_AGENT_PROXY_KEY_FILE 指定路徑。\n• 多副本：可以共用同一把 key，但 CA、憑證、設定、secrets file 與 request hook 必須一致。\n• 健康檢查：/readyz 只用作 readiness probe，不要當 liveness probe。單一副本時，Service 要設 publishNotReadyAddresses: true；多副本時則移除此設定，並改用 RollingUpdate。\n• 雲端身分：session 會取得 pod 雲端身分的權限，須先套用雲端身分限制，並開啟危險雲端呼叫的 best-effort 封鎖。",
+      "plans": "原文沒有明列適用方案。依中繼資料推斷，適用對象是使用 Claude Code self-hosted environments（自架 runner／orchestrator）的組織，通常是 Enterprise 等級的企業客戶，主要讀者為平台工程、資安與 DevOps 團隊。self-hosted Agent Proxy 目前為 public beta；部分錯誤（例如合規設定不允許使用 proxy）需聯絡 Anthropic account team 處理。",
+      "setup": "【Runner 註冊方式】\n• 預設：runner 取得 proxy 位址後，自動透過 proxy 註冊。\n• 改為直接註冊：先重新開放 runner 直接存取 Anthropic API 的權限，再以 --no-agent-proxy-session-tokens 啟動，或設定 SELF_HOSTED_RUNNER_NO_AGENT_PROXY_SESSION_TOKENS=1。使用 orchestrator 時，flag 設在 orchestrator 上，並由 spawn-runner hook 對每個 runner 設定該環境變數。\n• 切回透過 proxy 註冊：移除上述設定並更換 runner。舊 runner 結束前，仍會持有不經 proxy 也能用的 token。\n\n【讓 Claude 開 PR（未使用 Anthropic-managed git 時）】\n在適用於 session 的 bundle 中，用沒有 admin 權限的 GitHub token 加入兩組憑證：\n• api.github.com：Bearer 憑證。\n• github.com：Basic 憑證，username 為 x-access-token，password 為該 token。\n若限制了憑證可用的 method，需保留 GET 與 POST。若要使用 gh api，需在 runner 映像檔中安裝 GitHub CLI，並把 GH_TOKEN 設為佔位值（例如 unused）。\n\n【K8s 部署步驟】\n1. 建立 agent-proxy namespace、ServiceAccount（automountServiceAccountToken: false）與 ClusterIP Service（埠 8443），並記下 cluster IP。若 runner 在叢集外，需改用 internal load balancer。\n2. 確認兩項 pod 前提條件後，在可信任的機器上執行 CA script，以 kubectl create secret 建立 agent-proxy-ca 與 agent-proxy-tls 兩個 Secret，接著刪除本機的 interception-ca.pem 與 tls.key。\n3. 依官方 Dockerfile 建置映像檔：以 debian:bookworm-slim 為基底，使用 UID 10001 的 agent-proxy 使用者，設定 DISABLE_AUTOUPDATER=1，ENTRYPOINT 為 claude self-hosted-agent-proxy run。Arm 節點要改用 linux-arm64 與 linux/arm64。\n4. 以 latest channel 的版本號執行 docker build，push 後記下 sha256 digest。\n5. 套用 Deployment manifest，重點包括：\n  - 以 digest 固定映像檔。\n  - 專用 node pool 的 nodeSelector 與 toleration。\n  - runAsNonRoot、drop ALL capabilities、seccomp RuntimeDefault。\n  - Secret 檔案權限 0440。\n  - SELF_HOSTED_AGENT_PROXY_* 環境變數（監聽埠 :8443，健康檢查埠 :8081）。\n  - readinessProbe 使用 /readyz。\n6. 調整與套用：若有 request hook，且其 timeout 加 15 秒超過 30 秒，就把 terminationGracePeriodSeconds 提高到該總和。要擴充副本時，同時調整 replicas 與更新策略。在 key 的 Secret 建立前，pod 會停在 ContainerCreating。\n7. 先用 network policy 限制 pod 的網路存取，再放入 Agent Proxy key。\n\n【其他注意事項】\n• 若 runner 與 proxy 在同一個叢集，需以 admission policy 拒絕 runner namespace 中排程到 proxy 節點的 pod。\n• 封鎖 runner 帳號或 pod 的 DNS 與 metadata 存取，並用一次性 runner 測試 egress rule。",
+      "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy"
+    },
+    {
+      "id": "2026-12-19-docs-self-hosted-agent-proxy-hooks",
+      "source": "claude-code-docs",
+      "date": "2026-12-19",
+      "title": "Request hooks and redaction for the self-hosted Agent Proxy",
+      "status": "整合上線",
+      "tags": [
+        "Claude Code Docs",
+        "Claude Code",
+        "self-hosted Agent Proxy",
+        "Request hooks",
+        "Redaction",
+        "Claude Tag"
+      ],
+      "summary": "Claude Code 的 self-hosted Agent Proxy 新增 request hook 機制：可在 Anthropic 檢查請求之前，由自訂執行檔放行、封鎖或直接回應對外請求，讓企業在自家環境套用存取規則。另外也新增 header 與 query 值的 redaction 和 header strip 設定，避免把敏感值（例如 Cookie、API key）送進 Anthropic 的檢查流程。",
+      "mechanism": "【Request hook 執行範圍】hook 是 `SELF_HOSTED_AGENT_PROXY_HOOKS_DIR` 指定資料夾中的單一執行檔 `request`。proxy 只在啟動時尋找一次，之後每個請求都會執行；適用於 `api.anthropic.com` 以外的所有主機，包含任何 port、IPv4 位址與純 HTTP 請求，並會解密 hook 涵蓋的所有連線。在 443 以外的 port 上，若 client 未以 TLS handshake 開啟 tunnel，就視為純 HTTP。所有規則應寫在同一個 hook 中，再依 host 分流。\n\n【輸入】hook 以 proxy 的帳號執行，不帶參數、不經 shell，工作目錄為 `/`，從 stdin 讀取 HTTP/1.1 格式的請求：\n• 請求列使用 absolute form，host 為小寫、無結尾句點，國際化網域以 punycode 表示，query 保留真實值（包含已 redact 的參數）。\n• header 會排除 `Proxy-Authorization` 與被 strip 的 header；`Authorization` 與已 redact 的 header 仍是真實值；重複的 header 會合併成一行。\n• body 上限為 `SELF_HOSTED_AGENT_PROXY_HOOK_MAX_BODY_BYTES`，超過的部分只對 hook 截斷，proxy 仍轉送完整 body；chunked body 會合併成一個 chunk；body 傳送過慢時，proxy 不執行 hook，直接回 503。\n• 環境變數只有 `PATH`、`CLAUDE_AGENT_PROXY_REQUEST_ID`、`CLAUDE_AGENT_PROXY_BODY_TRUNCATED`（值為 1 或 0），hook 拿不到 session 的 credential。\n\n【Exit code 的意義】\n• 0：放行，交給 Anthropic 照常檢查。\n• 2：封鎖，回 403，body 為 hook 寫到 stderr 的內容。\n• 3：hook 寫到 stdout 的內容會原封不動作為完整回應送出，然後關閉連線，因此必須自行寫出完整的 HTTP/1.1 回應。\n• 其他 exit code、被 signal 終止、exit 3 但沒有輸出，或逾時：一律回 503，不會退回 Anthropic 的檢查；逾時時 proxy 會 kill 整個 process group。\nhook 不能為請求加上 credential、修改 header，也不能改變轉送目的地。\n\n【撰寫規則】\n• 只安裝可信任的 hook，因為它看得到 `Authorization`、請求 body 與 proxy 的金鑰檔，且不得記錄或儲存這些內容。\n• 採 fail closed：每個指令都加上 `|| exit 1`，避免使用 pipeline；`grep` 只把 exit 1 當作「沒有符合」。\n• 以位元組讀取輸入，只在 CRLF 切行、只在 ASCII 空白切開請求列；Go 程式應使用 `url.ParseQuery`，出錯就封鎖。讀完請求列後，要用一個指令一次讀完 header 與 body。\n• 若規則檢查 query，應封鎖含有 raw `#`、`;`、大於 0x7F 的位元組、錯誤的百分比編碼，或重複參數的 query。\n• 若規則依 method 或 path 判斷，需要 strip `X-HTTP-Method*`、`X-Method-Override`、`X-Original-*`、`X-Rewrite-URL` 等 override header，並留意 `_method` 參數。\n• host 是依 client 送出的名稱比對，若要確實擋下某台伺服器，建議採 allowlist（只放行列出的主機）。path 可能仍是百分比編碼形式，需依伺服器實際路由的形式比對。\n• `CLAUDE_AGENT_PROXY_BODY_TRUNCATED=1` 且規則需要讀 body 時，應封鎖該請求。\n• 封鎖或回應發生在 session 驗證之前，內容只能放任何 client 都可以看到的資訊，並要跳脫其中的請求文字。\n• 同時執行數超過 `SELF_HOSTED_AGENT_PROXY_HOOK_MAX_PROCESSES` 時請求會排隊，逾時則回 503。\n• body 與 hook 輸出會暫存在 `TMPDIR`（預設 `/tmp`），需放在可信任且空間足夠的磁碟上。\n\n【Redact／Strip 設定】\n• `SELF_HOSTED_AGENT_PROXY_REDACT_HEADERS`：Anthropic 檢查時，列出的 header 值會被換成 `redacted-by-agent-proxy`；目標主機與 hook 仍收到真實值。\n• `SELF_HOSTED_AGENT_PROXY_REDACT_QUERY_KEYS`：query 參數做同樣的替換，但只是 best effort。\n• `SELF_HOSTED_AGENT_PROXY_STRIP_HEADERS`：Anthropic 的檢查只看到 header 名稱；proxy 解密的每個請求都會移除 session 送出的該 header，但已儲存 credential 所設定的 header 仍會送到目標主機。此設定支援以 `*` 結尾的前綴；redact 設定不支援 `*`，必須寫完整名稱。\n• 名稱比對不分大小寫，以逗號分隔。\n\n【限制】\n• redaction 不適用於 path，也不適用於 proxy 轉送的 GitHub 流量，也不會改變實際轉送出去的值；送往 Anthropic 自家主機的請求，真實值仍會送達 Anthropic 或提供該服務的供應商。\n• 密鑰若藏在 path、其他參數的值裡，或使用不同拼法的參數名稱，仍會進入 Anthropic 的檢查，因此應盡量避免把密鑰放進 URL。\n• 啟用 query redaction 後，列出的參數旁若有 raw `;` 或 `#`，或參數名稱、列出參數的值中有錯誤的百分比編碼，proxy 會回 400。\n• 以下名稱會導致 proxy 拒絕啟動：redact 設定中列出 `Content-Type`、`Content-Length`、`User-Agent`、`Origin`、method／path override header、`Authorization` 或含 `*` 的 header 名稱；或列出 `x-id`、`uploadType`、`alt`、`predefinedAcl` 等 query 參數。\n• strip 也會套用到 Anthropic API 呼叫；若 strip `Authorization`，runner 必須改為直接向 Anthropic 註冊。\n\n【對 Claude Tag bundle 規則的影響】\n• 比對值的規則會失效，原本封鎖的請求將不再被擋下。\n• 使用 `!=` 等否定條件的規則，會匹配所有帶有該 header 或參數的請求。\n• 只檢查 header 或參數是否存在的規則，行為不變。",
+      "plans": "原文沒有列出適用方案，只標示 Product 為 Claude Code。從內容推斷，對象是自行部署 self-hosted Agent Proxy（與經由 proxy 註冊的 runner）的組織，主要是需要網路出口管控與資料外送治理的企業團隊（推測以 Enterprise 等組織方案為主），以及使用 Claude Tag bundle 規則的管理員。實際可用方案請以官方文件為準。",
+      "setup": "兩項功能都需要手動設定，預設不會啟用；未設定 `SELF_HOSTED_AGENT_PROXY_HOOKS_DIR` 時，proxy 不會執行任何 hook。\n\n【安裝 Request hook】\n1. 放置位置：\n   • VM：在 systemd service 檔中加入 `SELF_HOSTED_AGENT_PROXY_HOOKS_DIR`。hook 檔以 755 `root:root` 權限放在同樣是 755 `root:root` 的資料夾中，例如 `/etc/agent-proxy/hooks`。\n   • Kubernetes：在 pod spec 的 `env` 中加入這個變數，並在 image 中先建立資料夾；再從標記 `immutable: true` 的 ConfigMap 掛載 `request`，設定 `subPath: request` 與 `defaultMode: 0755`。\n   若 `request` 不是具有執行權限的一般檔案，或資料夾、`request` 及任一上層目錄可被 group／world 寫入，或擁有者不是 root 或 proxy 帳號，proxy 會拒絕啟動。若檔案不存在，proxy 會照常啟動，並記錄 `agent_proxy_hook_missing`。\n2. 新版或修改過的 hook 要裝在新的資料夾或新的 ConfigMap 中，不要直接覆蓋執行中的 hook。\n3. 首次執行前，先逐行閱讀 hook 及它呼叫的所有檔案，對照撰寫規則檢查。接著以 proxy 帳號測試：`printf '%s\\r\\n' 'GET https://git.example.com:443/ HTTP/1.1' 'Host: git.example.com' '' | env -i PATH=/usr/local/bin:/usr/bin:/bin CLAUDE_AGENT_PROXY_REQUEST_ID=0 CLAUDE_AGENT_PROXY_BODY_TRUNCATED=0 <hooks folder>/request`，再用 `echo $?` 確認在逾時前回傳 0、2 或 3；若為 3，必須輸出完整的 HTTP 回應。\n4. 把環境變數或 pod 的掛載改指向新資料夾或新 ConfigMap，然後重新啟動 proxy；Kubernetes 環境需 roll out pod spec 並等待完成。注意：proxy 停機時間若超過 runner 的 lease，runner 可能結束並中斷 session。\n5. 檢查本次啟動到 `agent_proxy_listening` 之間的 log，確認沒有 `agent_proxy_hook_missing`。\n6. 從 session 送出一個會被封鎖或回應的安全請求（例如不存在的 path），確認 `agent_proxy_hook_answered` 這行 log 的 `reason` 是 `block` 或 `respond`。單看 403 無法判斷，因為也可能來自 Anthropic 的檢查。\n\n【設定 Redact／Strip】\n1. 先檢查 Claude Tag bundle 中有沒有規則會比對要 redact 的值，有的話不要 redact。\n2. 在 systemd service 檔或 pod spec 中設定 `SELF_HOSTED_AGENT_PROXY_REDACT_HEADERS`、`SELF_HOSTED_AGENT_PROXY_REDACT_QUERY_KEYS` 或 `SELF_HOSTED_AGENT_PROXY_STRIP_HEADERS`（以逗號分隔，例如 `Cookie,X-Api-Key`）。query 參數要列出工具實際送出的每種拼法，例如 `api_key` 與 `api-key`。\n3. 重新啟動 proxy。\n4. 若 hook 依 method 或 path 判斷，建議在 strip 設定中加入 `X-HTTP-Method*`、`X-Method-Override`、`X-Original-*`、`X-Rewrite-URL`。",
+      "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-hooks"
+    },
+    {
+      "id": "2026-12-19-docs-self-hosted-agent-proxy-reference",
+      "source": "claude-code-docs",
+      "date": "2026-12-19",
+      "title": "Self-hosted Agent Proxy reference",
+      "status": "Beta",
+      "tags": [
+        "Claude Code Docs",
+        "Claude Code",
+        "Self-hosted Agent Proxy",
+        "Claude Tag",
+        "TLS",
+        "Request hooks"
+      ],
+      "summary": "Anthropic 發布 Claude Code 自架 Agent Proxy 的完整參考文件，集中列出它啟動時讀取的環境變數、需要的檔案與憑證、以 systemd 或 Kubernetes 當作服務執行的方式、雙 listener 的連接埠與健康檢查，以及網路規劃原則。這份文件讓企業管理員在自己的網路邊界內部署 Agent Proxy，用來統一控管 runner 與 session 的對外流量、憑證注入、敏感資訊遮蔽，以及哪些主機可以連線。",
+      "mechanism": "【設定（環境變數）】\n• 必填：`SELF_HOSTED_AGENT_PROXY_CA_FILE`，指向攔截用 CA 的 PEM 檔。\n• 金鑰檔：`SELF_HOSTED_AGENT_PROXY_KEY_FILE` 預設為 `/etc/agent-proxy/agent-proxy-key`。\n• Listener 預設 `:8080`，health listener 預設 `:8081`，兩者必須使用不同連接埠。\n• 機密：`SECRETS_FILE`；`ACCEPT_INLINE_SECRETS` 預設為 `true`，設為 `false` 時拒收從 claude.ai 組織設定送來的 secrets。\n• `BLOCK_DANGEROUS_CLOUD_CALLS`：可設 `all`，或 `secrets`/`credentials`/`compute`/`storage`/`read-only` 的組合，盡力阻擋 session 以 proxy 的雲端身分發出的危險呼叫。\n• Header 與 query 處理：`STRIP_HEADERS` 在轉送前移除指定 header；`REDACT_HEADERS` 與 `REDACT_QUERY_KEYS` 讓 Anthropic 檢查時看到的值變成 `redacted-by-agent-proxy`。\n• `EXTRA_ALLOWED_ORG_IDS`：允許使用其他 Anthropic 組織的 API key（Console 的 key 也算其他組織）。\n• Request hook：`HOOKS_DIR`；`HOOK_TIMEOUT_SEC` 預設 30 秒，範圍 1–240；`HOOK_MAX_PROCESSES` 預設 64；`HOOK_MAX_BODY_BYTES` 預設 64 MiB。\n• 其他：`LOG_LEVEL`、`LOG_FILE`、`GOMEMLIMIT`，以及 AWS／GCP metadata 端點設定（只接受 IP，不接受主機名稱）。\n\n【TLS】\n• Listener 不在 loopback 時一定要有 TLS。只用預設值時 proxy 無法啟動。\n• 二選一：在 listener 設定 `TLS_CERT_FILE` 與 `TLS_KEY_FILE`，或在前方放 TLS terminator 並設 `TLS_TERMINATED_IN_FRONT=true`。\n• 走 terminator 時，從 terminator 到 proxy 這段是明文 HTTP，會帶著憑證與 runner 的 secret，必須留在 loopback 或只有 terminator 能連到的私有網路。\n• `DISABLE_STRONG_TLS` 可改回舊版 proxy 的 TLS 金鑰交換方式。\n\n【啟動失敗的結束碼】\n• 2：設定缺漏或無效。\n• 78：重啟也無法解決的拒絕，例如缺少金鑰、`run` 指令打錯、金鑰過期、版本已不再支援。\n• 1：其他失敗，例如下載失敗、無法載入 CA。\n\n【檔案與憑證要求】\n• 攔截 CA：未加密的 RSA 私鑰，至少 2048 bits，且需要 `basicConstraints=critical,CA:TRUE`、允許簽發憑證、帶有 subject key identifier。\n• Listener 憑證：需允許 `serverAuth`，SAN 要涵蓋 runner 連線用的每個位址。\n• 私有 CA：加入 proxy 所在機器的系統 trust store 後重啟。也支援 `SSL_CERT_FILE` 與 `SSL_CERT_DIR`。\n\n【服務運作】\n• 同時最多 1024 條連線；設定 `GOMEMLIMIT` 後，每 4 MiB 記憶體上限才服務 1 條連線。\n• Log 檔不會自動輪替，需自行用 logrotate 搭配 `copytruncate`。\n• Health listener 走純 HTTP：`/healthz` 在程序執行中就回 200；`/readyz` 要等 Anthropic 接受心跳後才回 200。多份 proxy 放在負載平衡器後方時，應把 `/readyz` 回 503 的那份移出。\n• 收到 SIGTERM、SIGINT 或 SIGHUP 時，最多等進行中的請求 15 秒，約 25 秒內結束；有 request hook 時改等 hook timeout 再加 5 秒（取較長者）。\n\n【網路】\n• Inbound：只允許 runner 連入。\n• Outbound：保持開放，由 Claude Tag bundles 決定 session 能連到哪些主機。\n• Proxy 會連私有網段，但拒絕本機 loopback、link-local、雲端 metadata 位址、`198.18.0.0/15`，以及 NAT64、6to4、Teredo 等內嵌 IPv4 的 IPv6 網段。管理員應另外封鎖 control plane、管理網段、正式環境網段與 runner 網段。\n• 轉送流量與 OAuth token 請求會直接連線，忽略 `HTTPS_PROXY` 與 `NO_PROXY`。proxy 自己呼叫 Anthropic API、AWS 與 GCP（雲端身分與 Secret Manager），以及它轉送的 GitHub 流量，則會遵循這兩個變數。\n\n【預設允許的 Anthropic 主機】\n• `*.frame.claudeusercontent.com`（Artifact 主機）、`code.claude.com`：方法不限，可帶 body。\n• `claude.com/docs`、`claude.com/blog`、`claude.com/resources/articles`：只允許 HTTPS 的 GET 與 HEAD。\n• 可用 bundle 的封鎖網域或 request hook 擋掉這些主機。封鎖 Artifact 主機不會關閉 Artifact 工具，要關閉需在 runner 設定 `CLAUDE_CODE_DISABLE_ARTIFACT=1`。\n\n【WebFetch 注意事項】\n• 只把主機列在 sandbox 的 `deniedDomains`，擋不住 WebFetch，因為那份清單只作用於沙箱內的 shell 指令。\n• 要真正擋住某主機，需在 proxy 層封鎖；要完全停用 WebFetch，需在 managed settings 的 `permissions.deny` 加入 `WebFetch`。",
+      "plans": "原文沒有直接寫出適用方案。依中繼資料推斷，這是 Claude Code 自架環境（self-hosted environments）的功能：它搭配 claude.ai 組織設定、Claude Tag bundles 與 managed settings 使用，主要對象應是 Team／Enterprise 組織的管理員與平台工程團隊。Agent Proxy 下載時會附 beta 聲明，因此目前屬於 Beta。若要讓 session 使用 Claude Console（API）組織的 API key，必須另外把該組織加入允許清單。",
+      "setup": "這不是會自動生效的功能，需要自行部署與設定。\n\n1. 依《Set up the self-hosted Agent Proxy》完成安裝，以 `claude self-hosted-agent-proxy run` 啟動。\n\n2. 至少設定 `SELF_HOSTED_AGENT_PROXY_CA_FILE`，並擇一完成 TLS 設定：\n   • 在 listener 設定 `TLS_CERT_FILE` 與 `TLS_KEY_FILE`；或\n   • 設定 `TLS_TERMINATED_IN_FRONT=true`，且不要再設 cert／key，否則 proxy 會拒絕啟動。\n\n3. 修改設定的方式：\n   • VM：執行 `sudo systemctl edit agent-proxy`，在 `[Service]` 下加 `Environment=` 後重啟。如果變數是由 `EnvironmentFile=` 設定的，要改那個檔案，因為它會覆蓋所有 `Environment=`。直接修改 service 檔本身時，重啟前要先執行 `sudo systemctl daemon-reload`。\n   • Kubernetes：修改 pod spec 的 `env`，rollout 後等待完成。\n   • 停機時間超過 runner 的 lease 時，可能中斷 session。\n\n4. Request hook：加上 `Environment=SELF_HOSTED_AGENT_PROXY_HOOKS_DIR=/etc/agent-proxy/hooks`。如果 hook timeout 加 15 秒超過 30 秒，要把 `TimeoutStopSec` 調高到這個總和。\n\n5. 使用 1024 以下的連接埠：加上 `AmbientCapabilities=CAP_NET_BIND_SERVICE`，不需要 root。\n\n6. 允許其他組織的 API key：在每一份 proxy 的 `SELF_HOSTED_AGENT_PROXY_EXTRA_ALLOWED_ORG_IDS` 加入該組織的完整 UUID（Console 組織的 ID 在 platform.claude.com/settings/organization）後重啟。只列自己控制的組織，因為 proxy 後方的每個 session 都能把資料送到清單中的組織。\n\n7. 安全建議：\n   • 企業 egress proxy 的 URL 若含密碼，放進只有 root 能讀的 `EnvironmentFile=`，或用 Kubernetes Secret 的 `secretKeyRef` 讀取。\n   • 前端登入代理或負載平衡器加入的身分 header（例如 `X-Forwarded-User`），列進 `STRIP_HEADERS`。\n   • Health listener 綁在 `127.0.0.1`，或只開放給監控與負載平衡器。\n   • 用 logrotate 搭配 `copytruncate` 輪替 log。",
+      "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-reference"
+    },
+    {
+      "id": "2026-12-19-docs-self-hosted-agent-proxy-setup",
+      "source": "claude-code-docs",
+      "date": "2026-12-19",
+      "title": "Set up the self-hosted Agent Proxy",
+      "status": "教學指南",
+      "tags": [
+        "Claude Code Docs",
+        "Claude Code",
+        "Agent Proxy",
+        "Self-hosted runners",
+        "Claude Tag",
+        "Beta"
+      ],
+      "summary": "這是 Claude Code 官方文件的部署教學，說明如何在獨立的 Linux VM 上架設 self-hosted Agent Proxy（目前為 public beta），放置 Agent Proxy key，並讓 self-hosted runners 改經由它對外連線。目的是集中管控 runner 的對外流量：runner 只能連到 proxy，再由 proxy 代為存取 Anthropic API 與 sessions 需要的主機，並在 proxy 這一層處理憑證、Claude Tag bundles 與 CA 信任。",
+      "mechanism": "【架構與網路】Proxy 單獨跑在自己的 VM（x86-64 或 64-bit Arm）或 Kubernetes pod 上，使用非 root 帳號執行。Runner 的對外流量只允許連到 proxy 的 listener（範例使用 8443），其他一律封鎖，包括網際網路、內部主機、DNS、cloud metadata，以及 Anthropic API；唯一例外是採 register directly 的 runner 或 proxy 回滾期間。Proxy 的 inbound 只開放給 runners 網段或前端的 TLS terminator，health listener（8081）只開放給監控系統。Proxy 的 outbound 預設全開，只擋 sessions 用不到的內部網段；若改用 allowlist，至少要保留以下路徑：sessions 會呼叫的主機、DNS、作業系統更新來源、claude.ai／downloads.claude.ai，以及 Anthropic API 443 port。啟用 IP allowlisting 的組織要把 proxy 的對外 IP 加進 allowlist。從 proxy 到 Anthropic API 的路徑上，不可有任何設備移除 headers 或 query parameters。\n【帳號與安裝】建立系統帳號 agent-proxy：不給 sudo、使用專屬群組、home 資料夾權限 700。以原生安裝程式和 latest channel 為這個帳號安裝專用的 Claude Code，並在 ~/.claude/settings.json 設定 DISABLE_AUTOUPDATER=1 關閉自動更新。\n【CA 與憑證】用官方提供的 openssl 腳本產生 proxy 專用的 interception CA、serving CA 與 listener 憑證，有效期五年，不可沿用企業既有的 root 或 intermediate CA。interception-ca.pem 和 tls.key 只能留在 VM 上；從 VM 複製出去的檔案都不可包含 PRIVATE KEY。\n【服務】撰寫 systemd unit（agent-proxy.service），以 claude self-hosted-agent-proxy run 啟動，並透過 SELF_HOSTED_AGENT_PROXY_KEY_FILE、_CA_FILE、_TLS_CERT_FILE、_TLS_KEY_FILE、_LISTEN_ADDR、_HEALTH_ADDR 等環境變數指定設定，同時啟用 NoNewPrivileges 等防護。\n【資安】嚴格限制 sessions 能使用的身分權限，包括 runner 身分、proxy 的 cloud identity，以及 bundles 或 secrets file 裡的憑證。這些身分不可有以下能力：建立、修改或刪除 VM，讀取磁碟、快照或 VM image，讀取 Kubernetes Secrets 或 exec 進 pod，讀取 proxy、其他 runner 或 orchestrator 使用的 secrets，冒用或授權相關身分。建議開啟 SELF_HOSTED_AGENT_PROXY_BLOCK_DANGEROUS_CLOUD_CALLS，盡力攔截危險的雲端呼叫。\n【完成狀態】Sessions 透過 proxy 存取允許的主機。Proxy 停止時 sessions 不會啟動，除非 runner 設定 SELF_HOSTED_RUNNER_SKIP_AGENT_PROXY_CHECK=1。\n【重大影響】環境核發第一把 key 之前，所有 runner（包括不走 proxy 的 runner）都要先更新到 latest 版 Claude Code，並逐一替換。否則使用舊版的 runner 可能出現 Required update to continue，新的與執行中的 sessions 都可能失敗。已在執行的 runner 總共要替換兩次：核發 key 前一次，切換到 egress rule 時一次。替換會中斷 session，可能遺失尚未 push 的工作。",
+      "plans": "原文沒有直接寫出適用方案。依前置需求推斷，主要適用於能使用 self-hosted environments（Cloud environments）與 Claude Tag 的組織方案，應以 Team／Enterprise 為主。操作者需具備管理整個組織的權限，才能在 Organization settings > Cloud environments 核發 Agent Proxy key；儲存 Claude Tag bundles 則需要 Owner 或 Claude Tag admin。功能目前為 public beta。",
+      "setup": "此功能不會自動生效，需要手動部署。建議順序如下：\n1) 事前準備：開好各機器的網路規則（proxy 的 inbound 與 outbound、runner 只能連 proxy、orchestrator 只連 443 與 DNS）；啟用 Claude Tag，確認出現 Bundles 分頁；準備好 proxy 的位址與 port、runner 網段，以及 sessions 會呼叫的主機與 private CA。\n2) 在 VM 上執行 `sudo useradd --system --user-group --create-home --home-dir /var/lib/agent-proxy --shell /usr/sbin/nologin agent-proxy`，再以 `chmod 700` 收緊 home 資料夾；接著用 `sudo -u agent-proxy -H bash -c 'curl -fsSL https://claude.ai/install.sh | bash'` 安裝 Claude Code，並設定 DISABLE_AUTOUPDATER=1。執行 sudo 指令前，確認 `sudo -l` 有列出 use_pty。\n3) 以 root 執行 CA 腳本（先設定 PROXY_SAN），在 /etc/agent-proxy 產生兩個 CA 與 listener 憑證。\n4) 建立 /etc/systemd/system/agent-proxy.service。\n5) 放置 key：先把所有 runner 更新到 latest 並完成替換。接著用 `install -m 600` 建立空白 key 檔，並儲存 /usr/local/sbin/save-agent-proxy-key 腳本。以 `sudo -u agent-proxy bash /usr/local/sbin/save-agent-proxy-key` 啟動腳本並等待提示，然後到 Organization settings > Cloud environments > 你的環境 > Configuration > Agent proxy keys 點選 Issue agent proxy key，設定 label 與有效期限。Key 只會顯示一次，請立即在腳本提示處輸入，不可貼在指令列或聊天中，也不可開啟 set -x。若 sudo 會記錄輸入內容，請改用 runuser --pty。\n6) 執行 `claude self-hosted-agent-proxy download --key-file /etc/agent-proxy/agent-proxy-key` 下載 proxy。\n7) 啟用並啟動服務後進行檢查：`curl http://127.0.0.1:8081/readyz` 應在約 30 秒內回傳 200；`doctor` 檢查通過；從 runner 網段用 openssl s_client 驗證憑證應顯示 Verification: OK，從 runner 網段以外連線則應失敗；各主機可正常回應，沒有 TLS 錯誤。\n8) 讓 runner 改走 proxy：準備信任 proxy CA 的 runner image，依 egress rule 替換 runner，再確認 sessions 確實透過 proxy 連線。\n最後記下 key 與憑證的到期日，並在到期前更換。Kubernetes 部署、進階設定與更換 key 的做法請參考對應的 deploy、reference 與 troubleshooting 頁面。",
+      "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-setup"
+    },
+    {
+      "id": "2026-12-19-docs-self-hosted-agent-proxy-troubleshooting",
+      "source": "claude-code-docs",
+      "date": "2026-12-19",
+      "title": "Update and troubleshoot the self-hosted Agent Proxy",
+      "status": "教學指南",
+      "tags": [
+        "Claude Code Docs",
+        "Claude Code",
+        "self-hosted Agent Proxy",
+        "Agent Proxy key",
+        "Kubernetes",
+        "Claude Tag"
+      ],
+      "summary": "這份 Claude Code 官方維運文件說明如何管理 self-hosted Agent Proxy 的完整生命週期，涵蓋更新與回滾 Proxy 版本、輪替 Agent Proxy key 與 serving／interception CA。文件也提供金鑰外洩、Proxy 主機遭入侵時的應變流程，並整理健康檢查方式與常見錯誤訊息的對照修正方式，協助企業在自管環境中安全、可回復地營運 Agent Proxy。",
+      "mechanism": "【版本機制】每個 Claude Code 版本會固定（pin）一個 Proxy 版本及其 SHA-256。缺少該版本時會自動下載，雜湊值不符則拒絕使用。Proxy 只有在重新啟動時才會切換版本。\n\n【就地更新的前提】必須同時符合三個條件：\n- 只有 root 與 Proxy 專屬帳號能修改程式、設定與 request hooks。\n- Proxy 帳號為專用的非 root 帳號，沒有 sudo，也不在任何可取得 root 的群組中，包括 unit 的 `Group=`／`SupplementaryGroups=`。\n- systemd unit 與 drop-ins 不以 root 執行任何東西：不使用 `PermissionsStartOnly`，`Exec` 前綴也不含 `+` 或 `!`。\n\n不符合時，應在獨立機器上建立新的 Proxy。\n\n【安全警示】如果 secrets file 含有 `identity:` 項目，新版 Proxy 可能放行舊版原本會拒絕的雲端呼叫，包括 AWS 寫入與讀取 secret。更新前請先縮小該項目的 hosts 範圍與雲端身分的授權，並設定封鎖危險雲端呼叫的變數。\n\n【更新流程（VM）】\n1. 用 `claude --version` 記錄目前版本，並以 root 備份 unit、drop-ins、hooks 與 `EnvironmentFile=` 指向的檔案（不含 key 與 CA）。\n2. 執行 `claude update` 更新 Claude Code。\n3. 執行 `claude self-hosted-agent-proxy download --key-file ...` 預先下載新版 Proxy。\n4. 執行 `systemctl restart agent-proxy` 後，確認 `/readyz`（127.0.0.1:8081）約 30 秒內回傳 200，並確認 `doctor` 的 `pinned version:`、`API:`、`proxy on this machine` 三行都通過。\n\n請先更新所有 Proxy，再更新 runner。替換 runner 會中斷其上的 sessions；Proxy 停機時間若超過 runner 的 lease，runner 可能會退出。\n\n【Key 輪替】先放入新 key，確認 `doctor` 的 `API:` 行顯示 `answered and took the agent proxy key` 後，再撤銷舊 key。撤銷後 VM 上的 Proxy 通常會自動切換到新 key，不需重啟，期間 `/readyz` 可能短暫回傳 503。\n\n【CA 輪替】原則是「先信任、保留退路」：\n- 先在所有 runner 上並列加入新 CA 並核對 fingerprint。\n- 以 `cp -a --backup=simple --suffix=-old` 複製新檔案（只能執行一次），重啟後重做檢查。\n- 需要退回時，把 `-old` 檔改回原名再重啟。完成後刪除含私鑰的暫存資料夾。\n\n【事件應變】\n- Key 外洩：撤銷 key → 放入新 key → 輪替該環境 sessions 適用的 Claude Tag bundle 憑證，以及未透過 bundle 加入的 connector 的 secret 與 OAuth 登入。\n- 主機遭入侵：將 Proxy 擁有或接觸過的一切都視為已外洩。先依疑似入侵程序處理環境 secrets，再撤銷 key、關閉舊 Proxy、移除雲端身分權限，並輪替所有可讀取的憑證。接著以新的 key、CA 與雲端身分重建 Proxy，不重用舊檔案或備份。最後才啟動新的 runner，並移除舊 CA。\n\n【回滾限制】\n- 只能回到 Anthropic 仍提供下載的版本。\n- Key、`interception-ca.pem`、`tls.key` 必須由 Proxy 帳號擁有，權限為 600。\n- 若已啟用 redact setting，不可回滾到設定前的版本，因為舊版 Proxy 可能忽略設定而送出真實值。\n- 舊版可能忽略危險雲端呼叫的封鎖設定，需改以雲端身分權限作為限制，並在 log 中確認 `agent_proxy_dangerous_cloud_calls_blocked` 行。\n- 回滾前需重新開放 runner 直連 Anthropic API 的權限。\n\n【疑難排解】\n- `/readyz` 在 heartbeat 失敗後，最多仍可能持續回傳 200 達 90 秒。\n- Log 為 JSON lines 格式，以 `agent_proxy_forward_complete` 追蹤轉送。\n- Runner 每個 session 前會嘗試在 5 秒內連上 Proxy 並完成 TLS handshake，失敗時錯誤訊息含 `reach the self-hosted agent proxy at`。\n- 常見錯誤：key 錯誤或撤銷導致 503；heartbeat 被拒（401／403），可依 `doctor` 的 `API:` 行判斷是 key、環境 `allowed_source_cidrs`，還是組織 IP allowlist 的問題；`restricted compliance settings`（HIPAA、CMEK、FERPA）；版本 `is no longer supported`；`proxy unavailable`，可能是負載過高，例如陷入迴圈的 session。",
+      "plans": "原文沒有明確列出方案。依內容推斷，適用於在組織層級使用 Claude Code self-hosted environments，並自行部署 self-hosted Agent Proxy 的企業客戶（推測為 Enterprise／Team 等具 Organization settings 管理權限的組織）。主要對象是組織管理員、平台工程與資安維運團隊。啟用 HIPAA、CMEK 或 FERPA 等受限合規設定的組織無法使用此 Proxy，需聯繫 Anthropic account team。",
+      "setup": "此為維運指南，不會自動生效，需由管理員手動執行。\n\n- **更新**：在 Proxy 的 VM 上以 Proxy 帳號依序執行：\n  1. `claude --version`（記錄版本並備份設定）\n  2. `claude update`\n  3. `claude self-hosted-agent-proxy download --key-file /etc/agent-proxy/agent-proxy-key`\n  4. `sudo systemctl restart agent-proxy`\n  5. 以 `curl http://127.0.0.1:8081/readyz` 及 `claude self-hosted-agent-proxy doctor` 驗證\n  \n  若 unit 設定了 `XDG_DATA_HOME`，需在 `-H` 後加上 `env XDG_DATA_HOME=<path>`。Kubernetes 則改為推出新的 Proxy image，並等待 rollout 完成。\n\n- **輪替 key**：VM 上執行 `sudo -u agent-proxy bash /usr/local/sbin/save-agent-proxy-key` 寫入新 key（Kubernetes 改用新的 Secret），確認 `doctor` 通過後，到 claude.ai「Organization settings > Cloud environments」撤銷舊 key。\n\n- **回滾**：VM 上還原備份檔案、刪除新增的 drop-in，執行 `sudo systemctl daemon-reload`，再以 Proxy 帳號執行 `claude install <version>`，並重做更新流程的步驟 3、4。Kubernetes 則把 Deployment 改回先前的 image digest。\n\n- **企業 egress proxy 環境**：將 `HTTPS_PROXY`／`NO_PROXY` 寫入 Proxy 帳號的 `~/.claude/settings.json` 的 `env` 區塊，供 `doctor` 讀取。不要把這些值放在命令列上，以免外洩密碼。\n\n- **更新後追加驗證**：重新測試 request hook；若使用 Anthropic-managed git，從 session 推送到一個拋棄式分支；並檢查 log 中是否有新的 `agent_proxy_dangerous_cloud_calls_blocked` 行。",
+      "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting"
+    },
+    {
+      "id": "2026-12-18-proxy-for-self-hosted-claude-code",
+      "source": "claude-changelog",
+      "date": "2026-12-18",
+      "title": "The self-hosted Agent Proxy for Claude Code is now available in beta",
+      "status": "Beta",
+      "tags": [
+        "Claude Code",
+        "Agent Proxy",
+        "Self-hosted runners",
+        "Claude Tag",
+        "Admin controls",
+        "Enterprise"
+      ],
+      "summary": "Anthropic 推出 Claude Code 專用的自架 Agent Proxy（Beta）。這是一個 Linux 程式，部署在企業內部網路，介於 self-hosted runners 上的 Claude Code sessions 與它們要呼叫的內部 API／工具之間。這樣 session 不必直接拿到各服務的憑證，也能存取內部資源，降低憑證外洩與權限擴散的風險。",
+      "mechanism": "【運作流程】Agent Proxy 架在自家網路中，攔截 self-hosted Claude Code sessions 對外發出的請求。每筆請求都會先送回 Anthropic 伺服器檢查是否允許；通過後，Proxy 才把企業自己的服務憑證加到請求上再轉發給目標服務。所以憑證只放在 Proxy 這一端，不會交給 session 本身。\n【資料流向限制】Proxy 雖然跑在企業網路內，但部分 session 資料仍會傳到 Anthropic，其中包含可能帶有 cookies 或 API keys 的請求細節。導入前請先看官方文件中「what the proxy sends」一節，評估合規與資料外流風險。\n【網路邊界注意】Proxy 本身不會強制攔下所有連線。如果沒有另外設定網路規則、限制 runners 只能經由 Proxy 連出，session 仍然可以直接連到其他主機，等於繞過 Proxy 的檢查與憑證代管。\n【影響範圍】只適用於跑在 self-hosted runners 上的 Claude Code sessions，屬於 Admin controls 類的企業治理功能。",
+      "plans": "Team、Enterprise：原文說明只開放給「符合資格」的 Team 與 Enterprise 組織，且須在 self-hosted runners 上執行 Claude Code。原文沒有提到 Free / Pro / Max 或 API 方案可以使用。",
+      "setup": "1. 先決條件：組織須為符合資格的 Team 或 Enterprise，Claude Code 須跑在 self-hosted runners 上，且必須先設定好 Claude Tag。\n2. 部署：在內部網路的 Linux 主機上安裝並執行 Agent Proxy，步驟請照官方設定文件：https://code.claude.com/docs/en/self-hosted-agent-proxy\n3. 網路管控（強烈建議）：設定防火牆或出口網路規則，讓 runners 只能經由 Proxy 連線，避免 session 直接連到其他主機、繞過檢查。\n4. 合規評估：上線前請資安與法遵團隊檢視「what the proxy sends」，確認傳到 Anthropic 的請求內容（可能含 cookies、API keys）符合內部政策。\n此功能不會自動生效，須由管理員主動部署與設定。",
+      "url": "https://claude.com/changelog/proxy-for-self-hosted-claude-code"
+    },
+    {
+      "id": "2026-12-18-saved-logins-for-browser-tasks",
+      "source": "claude-changelog",
+      "date": "2026-12-18",
+      "title": "Saved logins for Claude's browser tasks",
+      "status": "Beta",
+      "tags": [
+        "Browser and computer use",
+        "Saved logins",
+        "Cloud browser",
+        "Passkey",
+        "Claude Duet",
+        "Beta"
+      ],
+      "summary": "Claude 的雲端瀏覽器任務新增 Saved logins（已儲存的登入資訊）：使用者只要儲存一次登入資訊，之後再造訪同一網站時，Claude 的 cloud browser 就能代為登入，不必每次都手動輸入帳號密碼。密碼由瀏覽器直接填入，而且密碼欄位不會讓 Claude 看到，同時顧及自動化的便利與憑證的隱私。",
+      "mechanism": "1. 填入方式：登入時由瀏覽器負責填入密碼，密碼欄位不會讓 Claude（模型）看到，所以模型讀不到明文憑證。\n2. 預設的保護模式：已儲存的密碼預設用使用者的 passkey 加密鎖定，每次登入都要使用者核准。\n3. Always allow 模式：可以把某組登入資訊設成 Always allow，大多數情況下 Claude 不必詢問就能登入。代價是這類登入資訊改由 Anthropic 持有加密金鑰，Anthropic 能夠解開密碼。這是方便性和信任邊界之間的取捨，使用者要依網站的敏感程度自行判斷。\n4. 限制：有些登入資訊無法儲存，包括許多銀行和 single sign-on（SSO）供應商。\n5. 適用範圍：只能在 cloud browser（Beta）中使用，支援 web、Mac 和 iOS 版的 Claude 與 Claude Duet。",
+      "plans": "Pro、Max、Ultra 方案（Account type：Individual 個人帳號），目前只限美國地區，以 Beta 形式逐步開放。原文沒有提到 Free、Team、Enterprise 或 API；從中繼資料來看，這次只針對個人方案，組織方案暫時不在範圍內。",
+      "setup": "不需要額外到設定頁開啟。在瀏覽器任務中登入網站時，選擇「Save for next time」就會儲存這組登入資訊。之後預設會用 passkey 鎖定，每次登入都要核准；如果想省去核准步驟，可以把個別登入資訊改成 Always allow（請注意，這樣 Anthropic 會持有加密金鑰）。功能正在逐步開放，帳號可能還看不到這個選項。銀行、SSO 等敏感帳號多半無法儲存，建議維持預設的 passkey 核准模式。詳細說明請參考 Help Center：https://support.claude.com/en/articles/19073289",
+      "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
+    },
+    {
+      "id": "2026-12-18-auto-mode-changes-february-16",
+      "source": "claude-changelog",
+      "date": "2026-12-18",
+      "title": "Auto mode changes on February 16, 2027",
+      "status": "改版",
+      "tags": [
+        "Claude Code",
+        "auto mode",
+        "LLM gateway",
+        "Agent SDK",
+        "GitHub Actions",
+        "Self-hosted runners"
+      ],
+      "summary": "從 2027 年 2 月 16 日起，Claude Code 的 auto mode 只接受 server-side safety checks，client-side checks 將停止運作。要繼續使用 auto mode，Claude Code、Claude Desktop、Agent SDK、GitHub Actions 與 self-hosted runners 都必須在期限前更新到指定版本，LLM gateway／proxy 也要確認相容。沒有完成更新的話，可能無法再使用 auto mode，腳本、CI 作業與 runner 也可能失敗，部分情況下不會顯示明確的錯誤訊息。",
+      "mechanism": "【架構調整】auto mode 的安全檢查會從用戶端改到伺服器端執行。2027-02-16 之後，client-side checks 失效，所有 auto mode 請求都要通過 server-side safety checks。\n\n【最低版本需求】\n- Claude Code 2.1.345 以上；Claude Desktop 19.9903.1 以上。\n- Agent SDK：TypeScript 0.3.345 以上、Python 0.2.192 以上。\n- GitHub Actions：使用 @v1，或 v1.0.298 以上。\n- Self-hosted runners：Claude Code 2.1.345 以上。\n\n【Gateway／Proxy 限制】如果中間有 LLM gateway 或 proxy，它必須原封不動地轉送 requests 與 responses，並把請求路由到 Claude 模型。如果 gateway 改寫內容，或把請求導向非 Claude 模型，server-side checks 就會失效，auto mode 也可能因此無法使用。\n\n【設定失效】2/16 起，在 Claude Code 2.1.345 以上的版本中，關閉 server-side checks 的設定（例如 CLAUDE_CODE_AUTO_MODE_SERVER=0）會被忽略。不過 self-hosted runners 上還是要手動移除這個設定，否則動作可能被阻擋。\n\n【影響範圍】所有使用 auto mode 的地方都受影響，包括互動式 Claude Code、Claude Desktop、用 claude -p 執行的腳本、CI 流程、Agent SDK 應用程式、GitHub Actions 與 self-hosted runners。失敗時可能沒有明確的錯誤訊息，排查起來會比較困難。",
+      "plans": "原文沒有限定方案，凡是使用 Claude Code auto mode 的帳號都適用。依中繼資料推斷，影響最大的是 Engineering、IT 與管理員：特別是透過 LLM gateway／proxy 存取 Claude 的組織（常見於 Team／Enterprise 或 API 整合），以及用 Agent SDK、GitHub Actions、self-hosted runners 建置自動化流程的團隊。",
+      "setup": "這項變更不會自動生效，必須在 2027-02-16 前手動完成：\n1. 終端使用者：把 Claude Code 更新到 2.1.345 以上，Claude Desktop 更新到 19.9903.1 以上。\n2. Gateway／Proxy 管理員：確認 gateway 會原樣轉送 requests／responses，並路由到 Claude 模型。可參考 Gateway guide 的「Debug auto mode checks」一節排查（https://code.claude.com/docs/en/llm-gateway-protocol#debug-auto-mode-checks）。\n3. 腳本與 CI：所有執行 claude -p 的環境都要更新 Claude Code。Agent SDK 升級到 TypeScript 0.3.345+／Python 0.2.192+。GitHub Actions 改用 @v1 或 v1.0.298+。\n4. Self-hosted runners：更新到 Claude Code 2.1.345 以上，並從環境設定中移除 CLAUDE_CODE_AUTO_MODE_SERVER=0。詳見 Runner guide（https://code.claude.com/docs/en/self-hosted-environments-deploy#update-runners-for-auto-mode）。\n建議在期限前盤點所有固定版本（pinned version）的 CI 設定、容器映像與 runner 環境變數，因為失敗時可能沒有明確的錯誤訊息。",
+      "url": "https://claude.com/changelog/auto-mode-changes-february-16"
+    },
+    {
+      "id": "2026-12-18-secure-form-pins-and-api-keys",
+      "source": "claude-changelog",
+      "date": "2026-12-18",
+      "title": "You can now enter PINs and API keys in a secure form",
+      "status": "整合上線",
+      "tags": [
+        "Claude Cowork",
+        "Claude in Chrome",
+        "Cloud browser",
+        "Browser and computer use",
+        "Secure form"
+      ],
+      "summary": "在 Claude Cowork 內建瀏覽器、Claude in Chrome 或 cloud browser 執行瀏覽器任務時，使用者現在可以在 secure form（安全表單）中輸入 PIN 與 API key，不必再貼到對話中。輸入後由瀏覽器直接幫你填入網頁欄位，避免敏感憑證留在對話紀錄裡。",
+      "mechanism": "1. 適用情境：Claude 透過 Claude Cowork 內建瀏覽器、Claude in Chrome 或 cloud browser 代為操作網頁，遇到需要 PIN 或 API key 的欄位時使用。\n2. 互動流程：使用者在 secure form 中輸入 PIN／API key，接著由瀏覽器自動填入目標網頁的對應欄位；原本把憑證貼進 chat 的做法可以改用這個流程取代。\n3. 安全效益：敏感資料不會以一般訊息的形式出現在對話內容裡，降低憑證外洩到對話紀錄的風險。依官方 Docs 章節標題（PINs, security answers, API keys, and passcodes），同一套機制的說明範圍也涵蓋安全提問答案與 passcode；不過本次 Changelog 正文只明確提到 PIN 與 API key。\n4. 限制：Team 與 Enterprise 方案不包含 cloud browser，因此這兩種方案只能在 Claude Cowork 內建瀏覽器與 Claude in Chrome 中使用此功能。",
+      "plans": "正在 Pro、Max、Ultra 方案，以及符合資格的 Team 與 Enterprise 方案逐步推出（中繼資料 Account type：Individual、Team、Enterprise）。注意：Team 與 Enterprise 方案不含 cloud browser。原文沒有提到 Free 方案。",
+      "setup": "功能分批推出、自動生效，原文沒有提到需要手動開啟的設定。在支援的瀏覽器（Claude Cowork 內建瀏覽器、Claude in Chrome、cloud browser）執行任務時，遇到 PIN 或 API key 欄位就改用 secure form 輸入，不要貼到對話中。Team／Enterprise 方案需「符合資格」才能使用，管理員可以確認組織是否已在推出範圍內。詳細說明請見 Help Center（https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork）與 Docs（https://claude.com/docs/cowork/built-in-browser#pins-security-answers-api-keys-and-passcodes）。",
+      "url": "https://claude.com/changelog/secure-form-pins-and-api-keys"
+    },
+    {
+      "id": "2026-12-18-claude-finds-verification-codes",
+      "source": "claude-changelog",
+      "date": "2026-12-18",
+      "title": "Have Claude find verification codes on Team plans",
+      "status": "GA",
+      "tags": [
+        "Claude Cowork",
+        "Claude in Chrome",
+        "Browser and computer use",
+        "Team",
+        "Admin controls",
+        "Two-step verification"
+      ],
+      "summary": "Claude 執行瀏覽器任務時，網站中途常會要求輸入兩步驟驗證碼，任務因此卡住。現在 Claude 可以到已連接的應用程式（例如電子郵件）找出驗證碼，經使用者同意後代為填入。此功能已在 Team 方案正式開放（GA），Pro、Max、Ultra 方案先前已提供。",
+      "mechanism": "・適用情境：在 Claude Cowork 的 built-in browser、Claude in Chrome 或 cloud browser 執行任務時，網站中途要求輸入兩步驟驗證碼。\n・運作流程：Claude 到已連接的應用程式（例如電子郵件）搜尋驗證碼，需經使用者同意（your OK）後才會填入網頁欄位。\n・可見性與人工替代：Claude 找到的驗證碼使用者也看得到，想自己輸入時可以隨時改為手動輸入，不必交給 Claude 填寫。\n・限制：Team 與 Enterprise 方案不含 cloud browser，這兩個方案只能在 Cowork 的 built-in browser 與 Claude in Chrome 使用本功能。\n・前提：Claude 必須能存取收到驗證碼的已連接應用程式（例如郵件連接器）。",
+      "plans": "・Team：本次正式開放（GA），預設開啟。\n・Pro / Max / Ultra：先前已提供。\n・Enterprise：預計 2027 年 1 月 19 日起預設開啟。\n・中繼資料的 Account type 標示為 Individual、Team。\n・Team 與 Enterprise 方案不含 cloud browser。",
+      "setup": "・Team 方案自動生效、預設開啟，使用者不需另外設定；瀏覽器任務遇到驗證碼時，Claude 會先徵求同意再填入。\n・管理員可到 Organization settings 關閉此功能。\n・Enterprise 管理員：此功能 2027 年 1 月 19 日起會預設開啟，若不想啟用，請在這天前評估並到 Organization settings 調整。\n・使用前請先連接收驗證碼的應用程式（例如電子郵件）。\n・詳細說明：Help Center（https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork）與 Docs（https://claude.com/docs/cowork/built-in-browser#sign-in-codes）。",
+      "url": "https://claude.com/changelog/claude-finds-verification-codes"
+    },
+    {
+      "id": "2026-12-18-project-tags-is-now-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-18",
+      "title": "Project tags is now generally available",
+      "status": "GA",
+      "tags": [
+        "Project tags",
+        "Enterprise",
+        "Admin controls",
+        "Usage and billing",
+        "Projects",
+        "API"
+      ],
+      "summary": "Project tags 已正式 GA，符合資格的 Claude Enterprise 組織可以用內部既有的代碼替 Projects、聊天（chats）與 sessions 加上標籤，例如成本代碼（charge code）或客戶案件編號（client-matter number）。財務與 IT 管理員可在 Organization settings 或透過 API 依標籤查看大部分支出，把 Claude 用量對應到成本中心、專案或客戶，方便分攤與計費。",
+      "mechanism": "標籤可以掛在三種對象上：Projects、聊天（chats）與 sessions。標籤由名稱和值組成，值可直接使用組織既有的編碼體系（如 charge code、client-matter number）。支出會依標籤彙整，可在組織設定中查看，也能透過 API 取得，方便串接內部財務或計費系統。原文說的是「大部分（most）」支出可依標籤檢視，並非全部，所以對帳時應預期會有部分支出無法歸到標籤。預設只能替 Projects 內的內容加標籤；Owner 可另外開放成員替 Projects 以外的聊天與 sessions 加標籤。注意：組織內所有成員都看得到標籤名稱與值，因此不要把敏感資訊（例如機密客戶名稱）直接寫進標籤。",
+      "plans": "僅適用於符合資格的 Claude Enterprise 組織（Account type: Enterprise）。原文沒有說明資格條件，也未提到 Free、Pro、Max、Team 方案。透過 API 查詢依標籤彙整的支出，屬於 Enterprise 組織的管理功能。",
+      "setup": "符合資格的組織會自動啟用這項功能，但 Owner 建立第一個標籤之前，現有行為都不會改變。設定方式：Owner 前往 Organization settings > Organization > Tags，點選 Create tag 建立標籤。如果希望成員也能替 Projects 以外的聊天與 sessions 加標籤，Owner 需要另外開啟這項權限。建立標籤後，可在組織設定或透過 API 依標籤查看支出。詳細操作請見官方支援文章：Track spend by project with tags（https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags）。",
+      "url": "https://claude.com/changelog/project-tags-is-now-generally-available"
+    },
+    {
+      "id": "claude-code-v2.1.353",
+      "source": "claude-code-changelog",
+      "date": "2026-12-18",
+      "title": "Claude Code v2.1.353",
+      "status": "改版",
+      "tags": [
+        "Claude Code",
+        "CLI",
+        "Auto mode",
+        "Sandbox",
+        "MCP",
+        "Self-hosted runner"
+      ],
+      "summary": "Claude Code v2.1.353 是一次大型累積更新，涵蓋 CLI、IDE、Desktop 與 Web。重點有四項：Skills from MCP servers 正式 GA；auto mode 與 sandbox 的權限互動改得更精簡也更安全；fullscreen 介面增加圖片縮圖、tooltip 與滑鼠指標；Self-hosted runner 開始支援 Claude Tag（public beta）。另外一次修正約 90 個錯誤，包括 sandbox 設定回歸、`/rewind` 誤覆寫檔案、`find -prune -delete` 誤刪檔案等高風險問題。",
+      "mechanism": "【新增】\n• Headless／SDK：`claude -p --output-format json` 新增 `earlier_results` 欄位。背景工作觸發新一輪時，前面幾輪的回答也會一併帶回。\n• 互動：按 `ctrl+x d` 可以拒絕被擋下的網站或指令，並直接跳到下一個提示。\n• Fullscreen（不支援第三方供應商）：Ghostty／kitty 的 transcript 會顯示圖片縮圖，點擊可放大，設 `CLAUDE_CODE_IMAGE_THUMBNAILS=0` 可關閉；滑鼠移到連結上會顯示網址 tooltip；Ghostty／kitty／foot 在按鈕與連結上會顯示手形指標。\n• 模型退役警告：Claude Opus 4.1 已於 2026-09-14 在 Vertex 退役，並將於 2027-01-08 在 Bedrock 退役。請用 `/model` 切換到其他模型。\n• `claude doctor`：新增 Claude in Chrome 區段，會顯示組織政策是否停用了它，並列出對應的 policy key。在 macOS／Linux 上，也會警告兩種情況：使用者設定裡出現 Windows 格式的 sandbox 路徑，以及受管設定的 `sandbox.enabled: false` 蓋掉了你自己的 sandbox 設定。\n• Mods：`$.mcp.call` 新增 `{ asApp: true }`，可以呼叫標記為 app-only（`_meta.ui.visibility: [\"app\"]`）的 MCP 工具。這類工具不會讓模型看到。\n• Self-hosted runner：可透過 `claude self-hosted-agent-proxy` 支援 Claude Tag 設定（public beta，僅限 Linux）。新增 `--hide-token-from-sandbox`（Windows 不支援），讓 Bash sandbox 裡的指令只拿到 session token 的替代值，而不是真正的 token。\n• VS Code：可用 `/plugin install <plugin>@<marketplace>` 或 `/plugin install <plugin> --marketplace <source>` 直接開啟該外掛的安裝步驟。\n• Claude Code on the web：雲端環境的 setup script 可以在指令前加上 `with-network-secrets`，讓該指令使用環境的 network secrets，例如存取公司內部的 registry。\n• Code Review：管理設定的成本 CSV 新增「Pull request」選項，每個 PR 一列，列出審查次數與成本。\n\n【變更（需留意相容性）】\n• Skills from MCP servers 正式 GA。\n• 驗證：使用 `ANTHROPIC_AUTH_TOKEN` 搭配自訂 `ANTHROPIC_BASE_URL` 時，不會再自動帶 `x-api-key`。現在只有 `ANTHROPIC_API_KEY`、`apiKeyHelper` 或自訂 header 會設定它。如果你的 proxy 回 401，請設定其中一項。\n• Auto mode：在所有供應商上，都會把 `permissions.deny`、`autoMode.soft_deny`、`autoMode.hard_deny` 規則提供給 Claude，減少它撞上這些規則的次數。第一次切換到 auto mode 時的長篇說明已移除。\n• 設定優先順序：使用者設定中的 `disableAllHooks`、`disableSkillShellExecution`、`\"skipWebFetchPreflight\": false` 現在會優先於專案的 `.claude/settings.json`，但不會蓋過 `settings.local.json`。\n• Hooks：`mcp_tool` hook 的伺服器連線或 session 中斷時，某些情況下會擋下它守護的動作。若要讓動作繼續，請在 hook 上設定 `\"onFailure\": \"continue\"`。\n• 安全：gateway 受管設定開啟 `sandbox.autoAllowBashIfSandboxed` 時，會先徵求使用者同意。MCP 透過 Claude 給的連結登入後，會再要求確認，預設選項是 No。\n• Sandbox 介面：被擋網站的提示改成在被擋的呼叫下方顯示兩行短訊息；在 foreground session 中，到 `/permissions` 刪除「always allow」規則後立即生效，不必重啟；`/background` 若會讓執行中的 sandbox 指令失去網路，會先詢問。\n• 啟動時的資料夾信任對話框簡化，只顯示要信任的資料夾或 repository、一則警告和文件連結。\n• 介面：web fetch 只顯示成單一工具呼叫；macOS 開啟 Reduce Motion 時，大部分動畫會靜止；fullscreen 下開啟 `/model` 等對話框時，背景會變暗（`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0` 可關閉）；不可見字元改以 `U+` 代碼顯示，複製時也會包含（`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0` 可關閉）；大多數 claude.ai 帳號的桌面通知會顯示 session 名稱和回覆開頭。\n• 外掛：`claude plugin disable --all` 不再停用預設開啟的內建外掛。\n• 安裝：從 2027-01-06 起，若 release channel 退回 2.1.353 之前的版本，native install 會停留在目前版本，不會跟著降版。\n• Self-hosted runner（breaking）：未取得 workspace trust 時，git 讀取遇到 split index 會失敗，可用 `git update-index --no-split-index` 復原；同時拒絕搜尋 submodule。\n• VS Code：「Anthropic Console」登入在大多數環境下不再建立 API key，需要時請改選「Anthropic Console (API key)」。列出已開啟分頁、讀取近期終端機指令的工具，在 telemetry 關閉時也能用；列出分頁的工具也支援 Bedrock、Vertex、Foundry。\n• Claude Code on the web：雲端 session 連到只支援 DSA 或原始 Diffie-Hellman 的伺服器，這類連線已列為 deprecated，2027-01-04 當天或之後會中止。\n• Code Review：不再找編譯器或型別檢查器就會抓到的錯誤，改為專注在執行時才會出現的 bug。\n\n【改善（8 項）】`rm -r` 搭配相對路徑時，權限提示會顯示指令執行的資料夾。auto mode 擋下指令後的提示會附上 Claude 對該指令的說明。在雲端與 Remote Control session 中，workflow 重啟後可自動繼續。Bedrock／Vertex／Foundry 與關閉 telemetry 時的 auto-compact 時機更準確。降低 CPU 使用量，權限規則多時改善最明顯。`/claude-api` skill 補上更多語言的 SDK 指南。Web 版排程任務在執行失敗時也會通知。\n\n【錯誤修正（約 90 項，摘要）】\n• 高風險：受管 `sandbox` 值無效（例如 `false`）時，在 macOS 上反而開啟 sandbox 並封鎖所有網站（2.1.352 回歸）。Bash 中同時使用 `-prune` 與 `-delete` 的 `find` 會刪掉被 prune 的資料夾內的檔案，這類指令現在一律拒絕。`/rewind` 在 resume 後覆寫或刪除檔案。`claude purge` 誤刪名稱相近專案共用的記憶與檔案。`pluginRedirects` 搬移外掛前，外掛的設定、secrets 與資料就先被刪除。\n• 其他：還修正了 MCP HTTP 連線中斷、工具重複執行、auto mode 在 Opus 5 上誤擋、hooks 不觸發、登入狀態遺失、CJK 文字處理、VoiceOver／NVDA 無障礙、VS Code diff 與權限提示、Remote Control 同步等問題。",
+      "plans": "Claude Code 適用於 Pro、Max、Team、Enterprise 方案與 API（Anthropic Console）使用者，CLI、IDE、Desktop、Web 都包含在內。部分項目只影響特定環境：\n• 第三方供應商（Amazon Bedrock、Google Vertex AI、Microsoft Foundry）：fullscreen 的縮圖、tooltip、背景變暗、`U+` 字元顯示不適用於第三方供應商。Opus 4.1 退役警告、auto-compact 與背景任務相關修正則主要針對這些供應商。\n• Code Review 成本 CSV 與管理設定：原文沒有標明方案，依「admin settings」推測是 Team／Enterprise 的組織管理員。\n• Self-hosted runner、Claude Tag（public beta，Linux）、受管設定／組織政策相關變更：原文沒有標明方案，推測主要影響 Enterprise 或有受管部署的組織。\n• Claude Code on the web 的 `with-network-secrets`、DSA／DH 連線淘汰：只影響使用雲端 session 的使用者。",
+      "setup": "• 升級：native install 通常會自動更新；也可以用 `claude install <version>` 指定版本。從 2027-01-06 起，release channel 退版時不會自動降版。\n• 檢查清單：\n1. 用 `ANTHROPIC_AUTH_TOKEN` 加自訂 `ANTHROPIC_BASE_URL` 走 proxy 的人：如果出現 401，請補設 `ANTHROPIC_API_KEY`、`apiKeyHelper` 或自訂 header。\n2. 還在用 Claude Opus 4.1（Bedrock／Vertex）的人：請用 `/model` 換到其他模型，Bedrock 會在 2027-01-08 退役。\n3. 用 `mcp_tool` hooks 的人：若希望連線中斷時動作照樣執行，請在 hook 加上 `\"onFailure\": \"continue\"`。\n4. 之前跑過 `claude plugin disable --all`、把內建外掛停掉的人：用 `claude plugin enable cc-plugin-<name>@builtin` 重新啟用。\n5. Self-hosted runner 管理員：注意 split index 的 breaking change，需要時執行 `git update-index --no-split-index`。可加上 `--hide-token-from-sandbox` 保護 session token。若要用 Claude Tag，請透過 `claude self-hosted-agent-proxy` 設定。\n6. Web 版雲端 session 會連到只支援 DSA 或原始 Diffie-Hellman 的伺服器：請在 2027-01-04 前更新這些伺服器。\n7. VS Code 透過 Console 登入、需要 API key 的人：請改選「Anthropic Console (API key)」。\n• 可關閉的新行為：`CLAUDE_CODE_IMAGE_THUMBNAILS=0`（縮圖）、`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0`（背景變暗）、`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0`（`U+` 字元顯示）。到 `/config` 可以關閉「Reduce motion」把動畫找回來，或關閉「Show previews in local notifications」隱藏通知內容。\n• 建議執行 `claude doctor`，檢查 sandbox 路徑、受管 sandbox 設定，以及 Claude in Chrome 的政策狀態。\n• Skills from MCP servers 已 GA，原文沒有提到需要另外開啟。",
+      "url": "https://code.claude.com/docs/en/changelog#2-1-353"
+    },
+    {
+      "id": "claude-resources-article-seven-security-projects-defenders-start-now",
+      "source": "claude-resources",
+      "date": "2026-12-18",
+      "title": "Seven security projects for defenders to start now",
+      "status": "教學指南",
+      "tags": [
+        "Claude 官方資源",
+        "Best practices",
+        "Security",
+        "Claude Security plugin",
+        "Cyber Verification Program",
+        "Post-quantum cryptography"
+      ],
+      "summary": "Anthropic Cybersecurity Lead Michael Moore 在《Giving defenders the advantage》系列第二篇提出七項需要較長時間與預算的資安專案，協助防守方因應 AI 加速的攻擊。Anthropic 在 9 月的威脅情報報告中記錄過一起案例：攻擊者從一組被竊的開發者 token 開始，大約 3 小時就取得雲端環境的完整管理權限。本文針對每項專案都提供「現在就能做的第一步」，並指出 AI agent 可以分擔哪些過去容易卡關的工作。",
+      "mechanism": "七項專案與重點：\n1. **讓 agent 也能使用的可觀測性**：把 VPN、路由器等通常缺少 EDR 遙測的邊界與核心網路設備，以及 hypervisor、SaaS、建置系統和自家 AI agent 的日誌，都收進同一條 pipeline。事件盡量正規化為 OCSF 等通用 schema，統一以 UTC 記錄，使用一致的識別碼，並為每個欄位撰寫文件。給 agent 唯讀的脈絡資料（原始碼、資產清冊、服務負責人、網路拓撲、變更紀錄、過往事件報告）；每個 agent 使用獨立身分，只開放必要的來源，並把日誌內容當作不可信的輸入。可觀測性基礎設施的防護等級至少要和最關鍵的系統相同。\n2. **持續更新的資產地圖（evergreen estate map）**：涵蓋網路與 OT 設備，記錄每項資產的用途、負責人、持有的資料與連線關係。由 agent 整合雲端帳號、IdP、EDR、網路掃描與程式碼儲存庫的資料，持續維護地圖。地圖可以存放在既有的 object store、git 或資料庫；在核心基礎設施之外保留一份有版本控管的備份，並限制讀取權限。\n3. **具韌性與彈性的基礎設施**：不可變（immutable）備份放在獨立的管理網域，憑證不依賴正式環境的目錄服務，並定期測試完整還原。每一個服務間請求都要做身分驗證與授權，用 workload identity 隔離服務，以網路分段作為後援，對外連線（egress）預設拒絕；自家 agent 適用同樣標準，包括獨立身分、最小權限與 sandbox。採用 IaC 與已知安全的映像檔，取得調查證據後直接替換可疑主機。使用短效憑證並自動輪替，另外為簽章金鑰、CA 根憑證和第三方持有的秘密資訊制定專屬計畫。預先建好並測試緊急開關，例如切斷廠商存取、停用功能或降級運作。無法重建的舊系統要隔離、加強監控，並訂出汰換日期；AI 可協助閱讀舊程式碼、補寫測試與遷移。\n4. **縮短漏洞修補時程**：根據 Verizon DBIR，2025 年 CISA KEV 漏洞的完整修補率從前一年的 38% 降到 26%，修補時間中位數從 32 天增加到 43 天。截至 2026-12-05，Claude 模型在開源軟體中找出 60,727 個候選漏洞，其中 5,279 個已回報給維護者，1,424 個已修補。建議對外系統的重大漏洞在修補程式釋出後 24 小時內完成修補，其他已遭利用或可觸及的漏洞在數天內處理。做法包括：每項資產與儲存庫都指定負責人，讓問題自動分派；用 EPSS、SSVC 依實際遭利用狀況與可觸及性排定優先順序，不只看 CVSS；預先核准 OS 更新、相依套件的資安修正、base image 重建等類型的變更；固定相依套件版本並設定觀察期，搭配 SCA 工具掃描；投資自動化測試、canary 部署與快速回滾；在實際運作的系統上驗證修補結果，工單關閉不代表漏洞已消失。根據 VulnCheck 統計，約 29% 的漏洞在 CVE 公布當天或之前就已遭利用，因此要預先規劃能在數小時內套用的緩解措施，並把廠商的修補時程寫進合約。\n5. **每次變更都做 AI 安全審查與威脅建模**：每個 PR（包含其他 agent 產生的 PR、IaC 與 pipeline 設定）都必須經過 agent 安全審查。先在少數儲存庫以 advisory mode 試行並調校，等開發者信任審查結果後，再改為必要檢查，並保留有紀錄的例外流程。每個儲存庫都維護一份威脅模型，影響模型的變更要在同一個 PR 內同步更新。若還沒有威脅模型，可以用 Claude Security plugin（beta）讀取程式碼並產出草稿。\n6. **因應更快、同時發生的多起事件**：Unit 42 統計中最快的四分之一案例，從入侵到資料外洩只花了 72 分鐘；CrowdStrike 指出橫向移動平均 29 分鐘，最快 27 秒。要預先界定哪些圍堵動作可以自動執行（例如撤銷 session、隔離筆電）、哪些由 on-call 人員自行處理、哪些需要升級處理。關閉營收系統屬於商業決策，應在事件發生前決定並記錄門檻。agent 負責蒐集證據、建立時間軸與撰寫更新草稿；重大圍堵、對外揭露與客戶溝通仍由人決定。準備頻外（out-of-band）通訊、break-glass 帳號和離線 runbook，與事件應變公司及外部法律顧問簽訂聘用協議，並掌握通報期限。如果應變流程會用到 AI，先確認它已獲准處理事件資料，並申請 Defense Access。演練可以模擬「同一週發生 5 起事件」以及供應商或 IdP 遭入侵的情境，參考 CISA tabletop 套件與 NIST SP 800-61 Rev. 3。\n7. **加速遷移至後量子密碼學（PQC）**：美國政府呼籲各組織盡快採用 NIST 後量子標準，Anthropic 表態支持，並計畫將自家遷移提前到 2027 年上半年完成，關鍵系統更早。以 NSA 指引為起點，先盤點應用程式、基礎設施與供應商使用密碼學的位置（金鑰交換與簽章都要涵蓋），再評估風險、排定優先順序並執行變更。agent 可以掃描程式碼與設定檔，找出密碼函式庫、演算法與憑證，並持續更新清冊。可參考 NIST crypto agility 文件，同時向廠商索取遷移時程。",
+      "plans": "本文是 claude.com/resources 的 Best practices 文章，不是產品功能更新，沒有方案限制，適用所有組織的資安、平台與 IT 團隊及管理層。文中提到的相關資源：Claude Security plugin 目前為 beta，可從 Claude Marketplace 取得，原文未說明適用方案；Defense Access 需另外向 Anthropic 的 Cyber Verification Program 申請。依中繼資料推斷，內容主要對象是 Team、Enterprise 與 API 企業客戶的資安團隊。",
+      "setup": "本文不需要啟用任何設定。建議先完成每項專案的第一步，並為每項專案指定負責人、編列預算項目、設定追蹤指標：\n1. 可觀測性：列出事件發生後第一小時必須回答的 10 個問題，測量目前各需多久才能回答（指標：回答時間）。\n2. 資產地圖：從上週的告警挑 10 項資產，檢查它們是否在清冊中、是否有現任負責人、是否記錄了用途與連線關係（指標：已驗證負責人且近期更新過的資產比例）。\n3. 韌性：選一個關鍵服務，在不使用正式環境 IdP 和任何可能已外洩憑證的前提下，測量從零重建所需時間（指標：重建時間）。\n4. 修補：分析最近 20 個重大漏洞從揭露到正式環境修補完成的時間，區分實際處理的時數與等待負責人、核准、測試環境或維護時段的天數（指標：揭露到驗證修補完成的時間中位數）。\n5. 安全審查：讓 agent 審查最近 10 個自家漏洞當初被引入的 PR，看能攔下幾個（指標：已設定必要 agent 審查且威脅模型為最新版本的儲存庫比例）。可安裝 Claude Security plugin（beta）產出威脅模型草稿。\n6. 事件應變：列出應變計畫中需要人員執行的步驟，逐一評估能否事先決定、授權給 on-call 人員，或由 agent 先準備好、讓人只需核准或否決（指標：最近一次實際事件或演練中，從首次告警到完成圍堵的時間）。如果應變流程會用到 AI，現在就申請 Cyber Verification Program 的 Defense Access。\n7. PQC：指定遷移負責人，開始盤點金鑰交換與簽章的使用情況（指標：納入密碼學清冊的系統比例）。\n建立基準數據後回報給管理層與董事會，作為爭取預算的依據。意見回饋可以聯絡 account team，或寄信至 cyber-defenders@anthropic.com。",
+      "url": "https://claude.com/resources/articles/seven-security-projects-defenders-start-now",
+      "author": "Michael Moore",
+      "category": "Best practices",
+      "diagram": "./assets/diagrams/res-article-seven-security-projects-defenders-start-now.svg",
+      "translation_path": "./guides/res-article-seven-security-projects-defenders-start-now.md"
+    },
+    {
+      "id": "claude-resources-article-salesforce-meir-amiel-on-why-safeguards-belong-in-architecture",
+      "source": "claude-resources",
+      "date": "2026-12-18",
+      "title": "Salesforce’s Meir Amiel on why safeguards belong in architecture",
+      "status": "教學指南",
+      "tags": [
+        "Claude 官方資源",
+        "Perspectives",
+        "Enterprise Frontier Safeguards",
+        "Salesforce",
+        "Enterprise",
+        "Security"
+      ],
+      "summary": "本文是 claude.com/resources 的 Perspectives 專訪。受訪者是 Salesforce President 暨 Chief Trust and Infrastructure Officer Meir Amiel，他從保護客戶二十多年信任的角度說明一個觀點：前沿模型的能力越強，安全、隱私與控管就越需要從一開始寫進架構，而不是事後靠政策補上。文中以 Salesforce 參與 Claude Enterprise Frontier Safeguards private beta 的經驗為例，並列出資安主管在導入前沿 AI 前應該追問的架構層問題。",
+      "mechanism": "一、Enterprise Frontier Safeguards 的自動化審查（automated review）\n• 只由機器處理：設計上不經人工檢視。\n• 短暫存在：客戶內容只在執行任務時於記憶體中分析，審查系統不會留存。\n• 輸出受限：產出的只有預先定義的 findings 與 operational signals，不含客戶內容。\n• Salesforce 與 Anthropic 的資安團隊在「架構層」而非只在「政策層」共同開發這些安全與隱私功能，目標是同時兼顧兩件事：防範前沿模型最嚴重的風險，以及保護企業的資料隱私、法規義務，與自行運作、稽核、證明（attest）自身控管的能力。Amiel 也坦言，要完全符合部分組織的信任期待，還有更多工作要做。\n\n二、Amiel 建議資安主管評估 AI 供應商時追問的問題\n• 誰持有金鑰？\n• 資料實際存放在哪裡？\n• 營運人員能否在你不知情的情況下進入正在運作的系統？\n• 軟體本身故障或遭入侵時會發生什麼事？\n• 安全監控會分析哪些資料？誰能存取？哪些資料會被留存？審查會輸出什麼？這些訊號最後存放在哪裡？\n\n三、背景觀點\n如果企業不提供一條可信任、受治理的 AI 使用途徑，使用者會自己找替代方案，進而帶來資安、隱私與合規風險。下一步要持續在安全、隱私、治理與客戶控制權上提高標準，讓高度敏感資料或受監管環境的工作負載，也能安心使用前沿 AI。\n\n（揭露：Salesforce Ventures 是 Anthropic 的投資方。）",
+      "plans": "原文沒有明列方案。依內容推斷，Enterprise Frontier Safeguards 的對象是企業客戶（Enterprise），特別是處理敏感資料或位於受監管產業的組織。Salesforce 參與的是 private beta 階段，文末說明這項功能目前已進入 public beta。",
+      "setup": "本文是觀點專訪，不是功能發佈公告，沒有需要啟用的設定，也沒有遷移步驟。原文沒有說明如何加入 Enterprise Frontier Safeguards public beta，相關細節請參考 Anthropic 官方公告（https://www.anthropic.com/news/enterprise-frontier-safeguards）或洽詢 Anthropic 業務窗口。建議資安與架構負責人把文中的問題清單（金鑰持有、資料位置、營運人員存取、故障或遭入侵時的應變、監控資料的留存與輸出）納入 AI 供應商評估與內部審查流程。",
+      "url": "https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture",
+      "category": "Perspectives",
+      "diagram": "./assets/diagrams/res-article-salesforce-meir-amiel-on-why-safeguards-belong-in-architecture.svg",
+      "translation_path": "./guides/res-article-salesforce-meir-amiel-on-why-safeguards-belong-in-architecture.md"
+    },
+    {
+      "id": "claude-resources-article-morgan-stanley-works-with-claude",
+      "source": "claude-resources",
+      "date": "2026-12-18",
+      "title": "Morgan Stanley works with Claude to investigate financial differences and help fund administration",
+      "status": "教學指南",
+      "tags": [
+        "Claude 官方資源",
+        "Enterprise",
+        "Claude agents",
+        "Claude Opus 5.5",
+        "Claude Sonnet 4.6",
+        "Financial Services"
+      ],
+      "summary": "這是 claude.com/resources 發布的企業客戶案例。Morgan Stanley 與 Anthropic 合作打造 Claude 驅動的 agents，處理兩類工作：一是在財務月結時追查各系統之間對不上的紀錄（finance 業界稱為 breaks），並調查原因；二是在 Morgan Stanley Fund Services（MSFS）的基金行政作業中，處理各客戶專屬的規則與例外狀況。這些 agents 接手大量追查與例外處理，讓 controllers 和基金專員能多花時間在需要專業判斷的分析與決策上。",
+      "mechanism": "【財務 breaks 調查 agent】\n- Morgan Stanley 與 Anthropic 合作，不到五個月就以 Claude Sonnet 4.6 開發出這個 agent，目前已上線到正式環境（production）。\n- 它運用 controllers 的專業知識，跨多個系統追查資料，找出 breaks 的原因，再提出建議動作，交給人員審核後才執行，屬於「人機協作、人類把關」的設計。\n- 上線第一個月，它就跨多個系統處理並調查了 18,000 筆 breaks。\n- 後續規劃：\n  - 換成能力更強的 Claude Opus 5.5。\n  - 把 controllers 的專業知識延伸到更多產品、流程和財務控制（financial controls）的 agents，同時維持嚴格監督（rigorous oversight）。\n\n【MSFS 基金行政 agents】\n- MSFS 為全球 350 家以上 hedge fund 客戶提供後台營運，管理資產（assets under administration）將近 1 兆美元。\n- 它正把以 Opus 5.5 驅動的 agents 導入以下流程：\n  - 每日對帳（daily reconciliations）\n  - 每月淨資產價值計算（NAV processes）\n  - 投資人服務（investor servicing）\n  - 財務報告（financial reporting）\n  - 稅務（tax）\n- 目標是打破「客戶越多、複雜度越高，手動工作就跟著增加」的關係。MSFS 執行長表示，目標是讓整個業務 agent 化（agentify the business），而不是只把個別任務自動化。\n\n【治理與架構】\n- 在兩個業務中，Morgan Stanley 的專業人員都仍要為監督、控制和結果負責。\n- 共用的技術、測試和監控機制，讓團隊能在既有 agents 的基礎上擴充，不必每次從頭開發。",
+      "plans": "原文主要說明企業的導入情況，沒有明確寫出使用哪個 Claude 方案或採購管道。根據分類中繼資料（Category: Enterprise）和案例性質（在正式環境部署自訂 agents），推斷適合以 API 或 Enterprise 等級導入 Claude 的大型企業，尤其是金融服務業。使用的模型是 Claude Sonnet 4.6，以及即將或已經採用的 Claude Opus 5.5。",
+      "setup": "這是客戶案例和實戰參考，不是產品功能更新，所以不需要啟用或設定任何東西。想參考的企業可以從原文歸納出以下做法：\n1. 先挑一個大量、規則明確、跨系統追查的流程來試行，例如月結對帳的 breaks 調查。\n2. 讓 agent 只提出建議動作，由人員審核後才執行，保留問責與控制。\n3. 先用 Sonnet 級模型做到上線，再視需求升級到 Opus 級模型。\n4. 建立共用的技術、測試與監控基礎，讓後續 agents 可以重複使用，擴展到 NAV、對帳、報告、稅務等更多流程。\n可以參考 claude.com/solutions/agents 了解 Claude agents 的解決方案。",
+      "url": "https://claude.com/resources/articles/morgan-stanley-works-with-claude",
+      "category": "Enterprise",
+      "diagram": "./assets/diagrams/res-article-morgan-stanley-works-with-claude.svg",
+      "translation_path": "./guides/res-article-morgan-stanley-works-with-claude.md"
+    },
     {
       "id": "2026-12-17-claude-sheets-is-generally-available",
       "source": "claude-changelog",
@@ -139,6 +508,65 @@
       "plans": "Free、Pro、Max、Ultra（個人方案，Account type：Individual），以 Beta 形式逐步開放。原文未提及 Team / Enterprise；套用 Claude device policy 的受管理裝置預設關閉，須由管理員開啟。",
       "setup": "1. 在 Claude Desktop 開啟 Settings > Desktop app，在 Quick write 區塊中開啟 Dictate anywhere。\n2. macOS 使用者在系統提示時，允許 Accessibility 與 Microphone 存取權限。\n3. 使用時把游標放在目標應用程式的輸入位置，按住 Right Command（macOS）或 Right Ctrl（Windows / Linux）後開始口述，放開後文字即會輸入。\n4. 若需要逐字聽寫，請關閉 Clean up dictation。\n5. 受 Claude device policy 管理的電腦：須由管理員啟用 Quick write 後才能使用。\n詳細說明請參考 Help Center：https://support.claude.com/en/articles/18981055",
       "url": "https://claude.com/changelog/dictate-with-quick-write"
+    },
+    {
+      "id": "2026-12-17-claude-translates-face-to-face-conversations",
+      "source": "claude-changelog",
+      "date": "2026-12-17",
+      "title": "Claude can now translate conversations out loud",
+      "status": "Beta",
+      "tags": [
+        "Voice",
+        "Live translation",
+        "iPhone",
+        "Android",
+        "Beta"
+      ],
+      "summary": "Claude 推出 live translation（即時口譯）Beta 版：你和說另一種語言的人可以共用同一支手機，由 Claude 用語音替雙方即時翻譯。這項功能建立在 voice mode 上，支援全部 50 種 voice mode 語言，適合旅行、服務現場這類面對面溝通的場合，對話時不必打字。",
+      "mechanism": "• 互動方式：在 Claude app 開一則對話，用自然語言告訴 Claude 需要翻譯（例如「Help me talk with someone who speaks French.」），Claude 就會在雙方之間擔任口譯，把每個人說的話翻成另一方的語言並唸出來。\n• 裝置模式：兩人共用一支手機，不需要對方另外安裝 app 或登入帳號。\n• 語言範圍：支援全部 50 種 voice mode 語言。\n• 平台限制：只有 iPhone 與 Android 的行動版 Claude app 可用；原文沒有提到網頁版或桌面版。\n• 使用限制：官方提醒 Claude 可能翻錯，重要內容（例如金額、醫療、法律或合約相關資訊）務必再次確認；也建議先告訴對方目前是由 Claude 翻譯。\n• 目前為 Beta，行為與支援範圍之後可能調整。",
+      "plans": "Pro、Max、Ultra 個人方案（中繼資料 Account type：Individual）。原文沒有提到 Free、Team、Enterprise 或 API，目前推定這些方案還不能用。",
+      "setup": "1. 把手機上的 Claude app（iPhone 或 Android）更新到最新版本。\n2. 開一則新對話，直接請 Claude 協助口譯，例如：「Help me talk with someone who speaks French.」\n3. 開始前先告訴對方是由 Claude 翻譯，然後兩人輪流對著同一支手機說話。\n4. 重要資訊請再次確認。\n不需要管理員設定，更新 app 後就能用。詳細說明見 Help Center：https://support.claude.com/en/articles/19080023-use-live-translation；背景介紹見 Blog：https://claude.com/resources/articles/talk-instead-of-type。",
+      "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations"
+    },
+    {
+      "id": "2026-12-17-government-usage-and-spend-views",
+      "source": "claude-changelog",
+      "date": "2026-12-17",
+      "title": "Usage and estimated spend views are now available in Claude for Government",
+      "status": "Beta",
+      "tags": [
+        "Claude for Government",
+        "Analytics API",
+        "Usage",
+        "Estimated spend",
+        "Admin controls",
+        "Tenant admin"
+      ],
+      "summary": "Claude for Government 的 Organization Owner 現在可以在新的 Breakdown 分頁查看使用量與預估支出，並依成員、產品與模型拆分，也能匯出 CSV。管理員另外可以啟用 Analytics API，把同一批使用量與成本數據接到自家工具。這讓政府客戶能用跟 Claude Enterprise 一樣的方式掌握用量和成本，以上功能目前都是 Beta。",
+      "mechanism": "變更分為三個層級：\n1. 組織層級（Breakdown 分頁）：只有 Organization Owner 可以看到。內容是使用量與預估支出，可依成員（member）、產品（product）、模型（model）拆分，並可下載 CSV。一般成員的使用體驗完全不變。Anthropic-managed seats 只會顯示使用量，不會顯示支出金額。\n2. 程式化存取（Analytics API）：提供與 Claude Enterprise 相同的使用量（usage）與成本（cost）endpoint，可把數據接到內部 BI、財務或成本分攤系統。\n3. 租戶層級（Tenant admin portal）：符合資格客戶的 Tenant admin 可以在 tenant admin portal 的 Analytics 頁面，跨旗下多個組織查看使用量與預估支出。也可以建立「一把」tenant usage key，用來讀取該租戶下所有組織的 analytics 數據。\n注意：支出數字為「預估」值，原文沒有說明它與實際帳單的對帳方式。以上功能全部是 Beta。",
+      "plans": "Claude for Government 專用。Breakdown 分頁只開放給 Organization Owner；啟用 Analytics API 需要管理員權限；跨組織的 Analytics 頁面與 tenant usage key 只限「符合資格客戶」的 Tenant admin，原文沒有說明資格條件。Analytics API 的功能與 Claude Enterprise 相同，但這則更新本身只針對 Government 環境。",
+      "setup": "- Breakdown 分頁：Organization Owner 不需要另外設定，直接在管理介面打開 Breakdown 分頁，就能查看並下載 CSV。\n- Analytics API：預設不會開啟，需要管理員到 Settings > Config 手動啟用。端點規格與驗證方式請見官方文件：https://claude.com/docs/government/org-admin/analytics-api\n- 租戶層級：符合資格的 Tenant admin 進入 tenant admin portal 的 Analytics 頁面即可查看，並可在那裡建立一把 tenant usage key，用來跨組織讀取數據。這把 key 能讀取整個租戶的資料，建議依內部規範控管權限並定期輪替。\n- 一般成員不受影響，不需要做任何事。",
+      "url": "https://claude.com/changelog/government-usage-and-spend-views"
+    },
+    {
+      "id": "2026-12-17-more-voice-and-dictation-languages",
+      "source": "claude-changelog",
+      "date": "2026-12-17",
+      "title": "More voice and dictation languages",
+      "status": "Beta",
+      "tags": [
+        "Voice mode",
+        "Dictation",
+        "多語系",
+        "Beta",
+        "Claude Desktop",
+        "iOS / Android"
+      ],
+      "summary": "Claude 的 Voice mode 與 Dictation（語音輸入）現在支援更多語言，使用者可以用自己慣用的語言和 Claude 語音對話，或直接口述 prompt。英文以外的語言目前在所有方案都以 Beta 形式開放，降低非英語使用者使用語音互動的門檻。",
+      "mechanism": "本次更新擴充了 Voice mode 與 Dictation 支援的語言範圍。英文以外的語言一律標示為 Beta，辨識與互動品質可能還會持續調整。兩項功能支援的平台不同：Voice mode 可在 Claude for iOS、Android、Claude Desktop 和網頁版使用；Dictation 只能在 Claude for iOS 與 Android 使用。Voice mode 和 Dictation 在行動 App 中可以分別設定語言。原文沒有列出新增語言的完整清單與數量，請以 Voice mode Help Center（https://support.claude.com/en/articles/11101966）及 Dictation Help Center（https://support.claude.com/en/articles/10065434）的說明為準。",
+      "plans": "所有方案都可以使用，包括 Free、Pro、Max、Ultra、Team 和 Enterprise。官方中繼資料標示的帳號類型為 Individual、Team 和 Enterprise。英文以外的語言在各方案都是 Beta 狀態。",
+      "setup": "網頁版與 Claude Desktop：到 Settings > Capabilities > Voice > Spoken language 選擇 Voice mode 的語言。部分版本的路徑是 Settings > General > Voice > Language。Claude for iOS／Android：到 Settings > Voice and dictation，再分別在 Voice mode 或 Dictation 底下的 Language 選擇語言。功能開放後不需要管理員另外設定，使用者自行選語言就能使用。原文沒有提到 Team／Enterprise 管理員的額外控管選項。",
+      "url": "https://claude.com/changelog/more-voice-and-dictation-languages"
     },
     {
       "id": "claude-resources-article-talk-instead-of-type",
@@ -375,26 +803,6 @@
       "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides"
     },
     {
-      "id": "2026-12-16-security-center-covers-microsoft-365",
-      "source": "claude-changelog",
-      "date": "2026-12-16",
-      "title": "Security center now covers Claude for Microsoft 365",
-      "status": "整合上線",
-      "tags": [
-        "Security center",
-        "Claude for Microsoft 365",
-        "Enterprise",
-        "Admin controls",
-        "Security and compliance",
-        "Microsoft Purview"
-      ],
-      "summary": "Claude Enterprise 的 Security center 現已納入 Claude for Microsoft 365，管理員可檢視 Claude in Excel、Word、PowerPoint 與 Outlook 的安全控制項。這些控制項會與組織的其他 Claude 設定並列呈現，並對照 Anthropic 的建議配置，方便 IT 與資安團隊在同一處檢視安全態勢。",
-      "mechanism": "Security center 會將組織目前的 Claude 設定與 Anthropic 建議的配置進行比對，這次更新把 Claude for Microsoft 365 的控制項加入檢視範圍。\n\n涵蓋的控制項包括：\n1. 存取權限：哪些人可以使用 Claude for Microsoft 365。\n2. 跨應用程式運作：Claude 是否可以跨 Office 應用程式作業。\n3. 程式碼執行（code execution）。\n4. Microsoft Purview 敏感度標籤（sensitivity labels）。\n\n適用的應用程式為 Excel、Word、PowerPoint 與 Outlook。原文描述的是檢視與比對功能，未說明能否在 Security center 內直接修改這些設定，也未列出各控制項的建議值。",
-      "plans": "Enterprise。主要對象為 Claude Enterprise 的組織管理員，以及 IT 與資安團隊。",
-      "setup": "前往 Organization settings > Security posture，即可查看 Claude for Microsoft 365 控制項；也可直接開啟 https://claude.ai/admin-settings/security-center。原文未提及需要另行啟用。\n\n建議管理員逐項檢視存取權限、跨 Office 應用程式運作、程式碼執行與 Microsoft Purview 敏感度標籤，確認與 Anthropic 建議配置的差異是否符合組織政策。詳細說明請參閱 Help Center：https://support.claude.com/en/articles/18246629",
-      "url": "https://claude.com/changelog/security-center-covers-microsoft-365"
-    },
-    {
       "id": "2026-12-16-mcp-tunnels-is-generally-available",
       "source": "claude-changelog",
       "date": "2026-12-16",
@@ -412,6 +820,26 @@
       "plans": "Claude Enterprise，須聯絡 Anthropic 客戶團隊取得使用權限；HIPAA-ready 組織不適用。官方分類的對象部門為 Engineering 與 Security。公告未提及其他方案是否提供。",
       "setup": "此功能並非自動啟用，步驟如下：\n1. 聯絡 Anthropic 客戶團隊（account team）申請開通。\n2. 由基礎架構團隊依官方文件，在私有網路內部署並執行 tunnel 軟體。\n3. 成員以 custom connectors 使用內部 MCP servers。\n\n遷移注意事項：research preview 的 tunnels 不會自動移轉，既有使用者應自行規劃轉換；公告未說明移轉步驟或 research preview 的終止日期，建議向客戶團隊確認。\n\n官方文件：https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/overview",
       "url": "https://claude.com/changelog/mcp-tunnels-is-generally-available"
+    },
+    {
+      "id": "2026-12-16-desktop-3p-mcp-file-transfers",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "You can now send and save files with managed MCP servers",
+      "status": "整合上線",
+      "tags": [
+        "Claude Desktop",
+        "third-party (3P)",
+        "MCP",
+        "managedMcpServers",
+        "Admin controls",
+        "檔案傳輸"
+      ],
+      "summary": "Claude Desktop on third-party (3P) 現在可讓 Claude 將 session 中的檔案傳送至受管理的 Model Context Protocol (MCP) HTTP 伺服器，並儲存伺服器回傳的檔案。傳送與儲存各由獨立設定控制且預設關閉，由管理員決定是否開放。",
+      "mechanism": "• 適用伺服器：僅限 managedMcpServers 中的 http 伺服器。\n• 雙向傳輸：Claude 可將 session 的檔案傳送給這些伺服器，也可儲存伺服器回傳的檔案；兩個方向分別由 mcpFileUploadsEnabled 與 mcpFileDownloadsEnabled 控制。\n• 套用範圍：每項設定都會同時套用至所有上述伺服器，因此只要其中有任何一台不受管理員信任，就不應開啟任一設定。\n• 限制：SSH 與 WSL session 不支援此功能。",
+      "plans": "適用於 Claude Desktop on third-party (3P) 部署環境，主要對象為 IT 與系統管理員（官方分類 Department: IT and admins）。原文未列出 Free / Pro / Max / Team / Enterprise 等特定方案限制。",
+      "setup": "1. 將 Claude Desktop 更新至 19.28495.1 或更新版本。\n2. 確認 managedMcpServers 中的每一台 http 伺服器都受管理員信任。\n3. 依需求開啟設定（兩者預設皆為關閉）：mcpFileUploadsEnabled 開啟傳送檔案，mcpFileDownloadsEnabled 開啟儲存回傳檔案。\n4. 詳細說明請參閱官方文件：https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers#exchange-files-with-managed-servers",
+      "url": "https://claude.com/changelog/desktop-3p-mcp-file-transfers"
     },
     {
       "id": "2026-12-16-claude-for-word-redlining",
@@ -433,24 +861,24 @@
       "url": "https://claude.com/changelog/claude-for-word-redlining"
     },
     {
-      "id": "2026-12-16-desktop-3p-mcp-file-transfers",
+      "id": "2026-12-16-security-center-covers-microsoft-365",
       "source": "claude-changelog",
       "date": "2026-12-16",
-      "title": "You can now send and save files with managed MCP servers",
+      "title": "Security center now covers Claude for Microsoft 365",
       "status": "整合上線",
       "tags": [
-        "Claude Desktop",
-        "third-party (3P)",
-        "MCP",
-        "managedMcpServers",
+        "Security center",
+        "Claude for Microsoft 365",
+        "Enterprise",
         "Admin controls",
-        "檔案傳輸"
+        "Security and compliance",
+        "Microsoft Purview"
       ],
-      "summary": "Claude Desktop on third-party (3P) 現在可讓 Claude 將 session 中的檔案傳送至受管理的 Model Context Protocol (MCP) HTTP 伺服器，並儲存伺服器回傳的檔案。傳送與儲存各由獨立設定控制且預設關閉，由管理員決定是否開放。",
-      "mechanism": "• 適用伺服器：僅限 managedMcpServers 中的 http 伺服器。\n• 雙向傳輸：Claude 可將 session 的檔案傳送給這些伺服器，也可儲存伺服器回傳的檔案；兩個方向分別由 mcpFileUploadsEnabled 與 mcpFileDownloadsEnabled 控制。\n• 套用範圍：每項設定都會同時套用至所有上述伺服器，因此只要其中有任何一台不受管理員信任，就不應開啟任一設定。\n• 限制：SSH 與 WSL session 不支援此功能。",
-      "plans": "適用於 Claude Desktop on third-party (3P) 部署環境，主要對象為 IT 與系統管理員（官方分類 Department: IT and admins）。原文未列出 Free / Pro / Max / Team / Enterprise 等特定方案限制。",
-      "setup": "1. 將 Claude Desktop 更新至 19.28495.1 或更新版本。\n2. 確認 managedMcpServers 中的每一台 http 伺服器都受管理員信任。\n3. 依需求開啟設定（兩者預設皆為關閉）：mcpFileUploadsEnabled 開啟傳送檔案，mcpFileDownloadsEnabled 開啟儲存回傳檔案。\n4. 詳細說明請參閱官方文件：https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers#exchange-files-with-managed-servers",
-      "url": "https://claude.com/changelog/desktop-3p-mcp-file-transfers"
+      "summary": "Claude Enterprise 的 Security center 現已納入 Claude for Microsoft 365，管理員可檢視 Claude in Excel、Word、PowerPoint 與 Outlook 的安全控制項。這些控制項會與組織的其他 Claude 設定並列呈現，並對照 Anthropic 的建議配置，方便 IT 與資安團隊在同一處檢視安全態勢。",
+      "mechanism": "Security center 會將組織目前的 Claude 設定與 Anthropic 建議的配置進行比對，這次更新把 Claude for Microsoft 365 的控制項加入檢視範圍。\n\n涵蓋的控制項包括：\n1. 存取權限：哪些人可以使用 Claude for Microsoft 365。\n2. 跨應用程式運作：Claude 是否可以跨 Office 應用程式作業。\n3. 程式碼執行（code execution）。\n4. Microsoft Purview 敏感度標籤（sensitivity labels）。\n\n適用的應用程式為 Excel、Word、PowerPoint 與 Outlook。原文描述的是檢視與比對功能，未說明能否在 Security center 內直接修改這些設定，也未列出各控制項的建議值。",
+      "plans": "Enterprise。主要對象為 Claude Enterprise 的組織管理員，以及 IT 與資安團隊。",
+      "setup": "前往 Organization settings > Security posture，即可查看 Claude for Microsoft 365 控制項；也可直接開啟 https://claude.ai/admin-settings/security-center。原文未提及需要另行啟用。\n\n建議管理員逐項檢視存取權限、跨 Office 應用程式運作、程式碼執行與 Microsoft Purview 敏感度標籤，確認與 Anthropic 建議配置的差異是否符合組織政策。詳細說明請參閱 Help Center：https://support.claude.com/en/articles/18246629",
+      "url": "https://claude.com/changelog/security-center-covers-microsoft-365"
     },
     {
       "id": "claude-resources-article-connect-plugins-with-claude-account",
@@ -665,46 +1093,6 @@
       "url": "https://code.claude.com/docs/en/desktop-ssh-troubleshooting"
     },
     {
-      "id": "2026-12-15-design-and-slides-desktop-3p-generally-available",
-      "source": "claude-changelog",
-      "date": "2026-12-15",
-      "title": "Design and Slides are now generally available in Claude Desktop on 3P",
-      "status": "GA",
-      "tags": [
-        "Design",
-        "Slides",
-        "Claude Desktop on 3P",
-        "Artifacts",
-        "Design systems",
-        "Admin controls"
-      ],
-      "summary": "Design 與 Slides 已在 Claude Desktop on third-party (3P) 正式全面開放（GA），使用者可直接請 Claude 產出簡報或 wireframe 等設計稿，並在 artifact 中編輯成果。組織也能為 Claude 提供 design system，讓設計稿與簡報遵循品牌規範。",
-      "mechanism": "• 互動流程：使用者向 Claude 提出簡報或設計需求，Claude 產出成果後，可直接在 artifact 內編輯。\n• 功能相依：管理員需先開啟 Artifacts，再開啟 Design、Slides 或兩者，因此可依需求只開放其中一項。\n• Design system：本質是一個資料夾，內含品牌的色彩、字體、標誌與規則，供 Claude 產出設計稿與簡報時遵循。\n• 共享方式：管理員可將 design system 以 plugin 形式分享給整個組織，使用者也可自行新增。\n• 影響範圍：本次公告針對 Claude Desktop 的 3P 環境；原文未說明用量限制、支援的匯出格式或支援的模型。",
-      "plans": "適用於使用 Claude Desktop on third-party (3P) 的組織，官方分類的對象部門為 IT and admins。原文未列出特定方案名稱；由於設定位於 Enterprise Admin Console，推斷主要對象為由管理員集中管理 3P 部署的企業組織，實際資格請以官方文件為準。",
-      "setup": "需由管理員手動開啟：\n1. 在 Enterprise Admin Console 前往 Organization settings > Desktop 3P > Capabilities。\n2. 先開啟 Artifacts。\n3. 再依需求開啟 Design、Slides 或兩者。\n\nDesign system 設定（選用）：管理員可將其以 plugin 形式分享給組織；使用者可在 Settings > Design systems 自行新增。\n\n官方文件：https://claude.com/docs/third-party/claude-desktop/design-and-slides",
-      "url": "https://claude.com/changelog/design-and-slides-desktop-3p-generally-available"
-    },
-    {
-      "id": "2026-12-15-voice-conversations-in-claude-code",
-      "source": "claude-changelog",
-      "date": "2026-12-15",
-      "title": "Voice conversations in Claude Code",
-      "status": "Beta",
-      "tags": [
-        "Claude Code",
-        "Voice",
-        "Talk to Claude",
-        "Web",
-        "Desktop",
-        "Beta"
-      ],
-      "summary": "Claude Code 的網頁版與桌面版現在支援與 Claude 進行語音對話，目前為 Beta。使用者可在 session 中直接口述需求，Claude Code 會持續對話、執行交辦的工作並回報結果，不必全程以打字互動。",
-      "mechanism": "語音對話在 Claude Code 的 session 內進行：選取 Talk to Claude 後即開始通話，Claude Code 會維持對話不中斷，一邊依指示執行工作，一邊回報。\n\n適用範圍：\n- 介面：Claude Code 網頁版與桌面版；原文未提及 CLI、IDE 擴充功能或行動裝置。\n- Session 類型：cloud session 與 local session 皆可使用。\n\n原文未說明支援語言、用量計算方式、通話時間上限或語音資料的處理方式，導入前建議先查閱官方文件。",
-      "plans": "Pro、Max、Ultra、Team 方案（Beta）。官方中繼資料的 Account type 標示為 Individual 與 Team。原文未列出 Free 與 Enterprise，依此推斷目前不在開放範圍內。",
-      "setup": "在 Claude Code 網頁版或桌面版開啟 session（cloud 或 local 皆可），選取「Talk to Claude」即可開始語音對話。原文未提及需要額外啟用步驟或管理員設定。\n\n詳細說明請見官方文件：https://code.claude.com/docs/en/desktop#talk-to-claude-in-a-voice-call",
-      "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
-    },
-    {
       "id": "2026-12-15-claude-profiles-on-max-plans",
       "source": "claude-changelog",
       "date": "2026-12-15",
@@ -742,6 +1130,46 @@
       "plans": "Pro、Max、Ultra 個人帳號（中繼資料的 Account type 為 Individual）。原文未將 Free、Team、Enterprise 或 API 列入適用範圍。",
       "setup": "在 Claude Code（Desktop、CLI 或 Web）中輸入 /buddy 即可開始，原文未提及其他設定步驟、管理員選項或最低版本需求。有意體驗者請於 1 月 3 日前使用。",
       "url": "https://claude.com/changelog/buddy-is-now-available-in-claude-code"
+    },
+    {
+      "id": "2026-12-15-voice-conversations-in-claude-code",
+      "source": "claude-changelog",
+      "date": "2026-12-15",
+      "title": "Voice conversations in Claude Code",
+      "status": "Beta",
+      "tags": [
+        "Claude Code",
+        "Voice",
+        "Talk to Claude",
+        "Web",
+        "Desktop",
+        "Beta"
+      ],
+      "summary": "Claude Code 的網頁版與桌面版現在支援與 Claude 進行語音對話，目前為 Beta。使用者可在 session 中直接口述需求，Claude Code 會持續對話、執行交辦的工作並回報結果，不必全程以打字互動。",
+      "mechanism": "語音對話在 Claude Code 的 session 內進行：選取 Talk to Claude 後即開始通話，Claude Code 會維持對話不中斷，一邊依指示執行工作，一邊回報。\n\n適用範圍：\n- 介面：Claude Code 網頁版與桌面版；原文未提及 CLI、IDE 擴充功能或行動裝置。\n- Session 類型：cloud session 與 local session 皆可使用。\n\n原文未說明支援語言、用量計算方式、通話時間上限或語音資料的處理方式，導入前建議先查閱官方文件。",
+      "plans": "Pro、Max、Ultra、Team 方案（Beta）。官方中繼資料的 Account type 標示為 Individual 與 Team。原文未列出 Free 與 Enterprise，依此推斷目前不在開放範圍內。",
+      "setup": "在 Claude Code 網頁版或桌面版開啟 session（cloud 或 local 皆可），選取「Talk to Claude」即可開始語音對話。原文未提及需要額外啟用步驟或管理員設定。\n\n詳細說明請見官方文件：https://code.claude.com/docs/en/desktop#talk-to-claude-in-a-voice-call",
+      "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
+    },
+    {
+      "id": "2026-12-15-design-and-slides-desktop-3p-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-15",
+      "title": "Design and Slides are now generally available in Claude Desktop on 3P",
+      "status": "GA",
+      "tags": [
+        "Design",
+        "Slides",
+        "Claude Desktop on 3P",
+        "Artifacts",
+        "Design systems",
+        "Admin controls"
+      ],
+      "summary": "Design 與 Slides 已在 Claude Desktop on third-party (3P) 正式全面開放（GA），使用者可直接請 Claude 產出簡報或 wireframe 等設計稿，並在 artifact 中編輯成果。組織也能為 Claude 提供 design system，讓設計稿與簡報遵循品牌規範。",
+      "mechanism": "• 互動流程：使用者向 Claude 提出簡報或設計需求，Claude 產出成果後，可直接在 artifact 內編輯。\n• 功能相依：管理員需先開啟 Artifacts，再開啟 Design、Slides 或兩者，因此可依需求只開放其中一項。\n• Design system：本質是一個資料夾，內含品牌的色彩、字體、標誌與規則，供 Claude 產出設計稿與簡報時遵循。\n• 共享方式：管理員可將 design system 以 plugin 形式分享給整個組織，使用者也可自行新增。\n• 影響範圍：本次公告針對 Claude Desktop 的 3P 環境；原文未說明用量限制、支援的匯出格式或支援的模型。",
+      "plans": "適用於使用 Claude Desktop on third-party (3P) 的組織，官方分類的對象部門為 IT and admins。原文未列出特定方案名稱；由於設定位於 Enterprise Admin Console，推斷主要對象為由管理員集中管理 3P 部署的企業組織，實際資格請以官方文件為準。",
+      "setup": "需由管理員手動開啟：\n1. 在 Enterprise Admin Console 前往 Organization settings > Desktop 3P > Capabilities。\n2. 先開啟 Artifacts。\n3. 再依需求開啟 Design、Slides 或兩者。\n\nDesign system 設定（選用）：管理員可將其以 plugin 形式分享給組織；使用者可在 Settings > Design systems 自行新增。\n\n官方文件：https://claude.com/docs/third-party/claude-desktop/design-and-slides",
+      "url": "https://claude.com/changelog/design-and-slides-desktop-3p-generally-available"
     },
     {
       "id": "2026-12-15-salesforce-in-claude-is-generally-available",
@@ -1562,6 +1990,26 @@
       "plans": "Team / Enterprise 方案管理員。",
       "setup": "無須任何額外操作，原已受限於 Claude mobile apps 的成員會自動套用擴大後的限制；如需調整請至 Organization settings > Capabilities > Claude mobile apps。",
       "url": "https://claude.com/changelog/mobile-restrictions-cover-browsers"
+    },
+    {
+      "id": "2026-12-09-mcp-tasks-on-claude-managed-agents",
+      "source": "claude-changelog",
+      "date": "2026-12-09",
+      "title": "MCP Tasks is now available in beta on Claude Managed Agents",
+      "status": "Beta",
+      "tags": [
+        "Claude Managed Agents",
+        "MCP Tasks",
+        "Async tools",
+        "Claude Platform",
+        "API",
+        "MCP"
+      ],
+      "summary": "Claude Managed Agents 新增 MCP Tasks（Beta）：MCP server 可以把耗時較長的呼叫改成 MCP Task 在背景執行，最長 24 小時。執行期間 agent 會繼續工作、照常回覆使用者訊息，不會因為等待長時間的工具呼叫而卡住整個 session。",
+      "mechanism": "• 運作方式：MCP server 把某次工具呼叫當成 MCP Task 執行，也就是一個背景工作，最長可跑 24 小時。Task 在背景執行時，agent 不需要停下來等結果，可以繼續處理其他工作並回應對話。\n• 結果回傳：MCP Task 完成後，結果會自動送回 agent，讓 agent 接著處理。\n• 相容性限制：MCP server 必須支援 MCP Tasks extension 與 MCP protocol version 2026-07-28，而且只適用於 eligible models（符合資格的模型）。\n• 計費影響：只要 MCP Task 還在執行，就會持續計算 session runtime 費用。最長 24 小時的背景工作可能累積可觀的費用，建議評估工作時長與成本。\n• 相關文件：Async tools 功能說明（platform.claude.com/docs/en/managed-agents/async-tools-features#mcp-tasks）。",
+      "plans": "以 Beta 形式提供給以下平台的 Claude Managed Agents 使用者：Claude API、Claude Platform on AWS、Claude Models on Google Cloud（Anthropic managed）。僅適用於 eligible models。原文沒有提到 Free / Pro / Max / Team / Enterprise 等 Claude 應用程式方案；依中繼資料（Product：Claude Managed Agents、Claude Platform；Department：Engineering）推斷，主要對象是用 API 開發 agent 的開發者與工程團隊。",
+      "setup": "不會自動生效，需要手動啟用：\n1. 建立 Claude Managed Agents session 時，把 `async_tools` 參數設為 `{\"type\": \"enabled\"}`，開啟 async tools。\n2. 確認串接的 MCP server 支援 MCP Tasks extension，而且採用 protocol version 2026-07-28。若不符合，需要先升級 server 實作。\n3. 確認使用的模型屬於 eligible models。\n4. 規劃成本控管：Task 執行期間會持續計算 session runtime，建議監控長時間任務的執行時間與用量。\n詳細設定請參考官方文件 Async tools features 的 MCP Tasks 章節。",
+      "url": "https://claude.com/changelog/mcp-tasks-on-claude-managed-agents"
     },
     {
       "id": "claude-resources-article-async-tools",

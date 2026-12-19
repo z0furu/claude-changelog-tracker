@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="24" y="44" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂：防守方現在就該啟動的 7 大資安專案</text>
+  <text x="24" y="70" font-size="13" fill="#545049">Anthropic《Giving defenders the advantage》系列第二篇 · Michael Moore</text>
+  <rect x="660" y="24" width="276" height="44" rx="22" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="798" y="51" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">⚠ 被竊 token → 約 3 小時接管雲端</text>
+
+  <!-- Card 1 -->
+  <g transform="translate(24,92)">
+    <rect width="219" height="180" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <circle cx="28" cy="28" r="14" fill="#C96442"/>
+    <text x="28" y="33" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="50" y="33" font-size="15" font-weight="700" fill="#1B1917">agent 可用的可觀測性</text>
+    <text x="16" y="62" font-size="12" fill="#545049">· 邊界設備/SaaS/agent 日誌</text>
+    <text x="16" y="80" font-size="12" fill="#545049">· OCSF 正規化，agent 唯讀</text>
+    <rect x="12" y="92" width="195" height="78" rx="8" fill="#FAEAE2"/>
+    <text x="24" y="111" font-size="12" font-weight="700" fill="#C96442">▶ 第一步</text>
+    <text x="24" y="130" font-size="12" fill="#1B1917">列出事故首小時必答的</text>
+    <text x="24" y="147" font-size="12" fill="#1B1917">10 個問題並逐一計時</text>
+    <text x="24" y="164" font-size="11" fill="#C96442">指標：回答所需時間</text>
+  </g>
+
+  <!-- Card 2 -->
+  <g transform="translate(255,92)">
+    <rect width="219" height="180" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <circle cx="28" cy="28" r="14" fill="#3730A3"/>
+    <text x="28" y="33" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="50" y="33" font-size="15" font-weight="700" fill="#1B1917">持續更新的資產地圖</text>
+    <text x="16" y="62" font-size="12" fill="#545049">· 記錄用途、負責人、連線</text>
+    <text x="16" y="80" font-size="12" fill="#545049">· 由 agent 多源整合常保新</text>
+    <rect x="12" y="92" width="195" height="78" rx="8" fill="#EEF2FF"/>
+    <text x="24" y="111" font-size="12" font-weight="700" fill="#3730A3">▶ 第一步</text>
+    <text x="24" y="130" font-size="12" fill="#1B1917">從上週告警挑 10 項資產</text>
+    <text x="24" y="147" font-size="12" fill="#1B1917">查清冊、負責人與用途</text>
+    <text x="24" y="164" font-size="11" fill="#3730A3">指標：負責人已驗證比例</text>
+  </g>
+
+  <!-- Card 3 -->
+  <g transform="translate(486,92)">
+    <rect width="219" height="180" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <circle cx="28" cy="28" r="14" fill="#0F6B58"/>
+    <text x="28" y="33" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="50" y="33" font-size="15" font-weight="700" fill="#1B1917">韌性與彈性基礎設施</text>
+    <text x="16" y="62" font-size="12" fill="#545049">· 不可變備份放獨立管理網域</text>
+    <text x="16" y="80" font-size="12" fill="#545049">· egress 預設拒絕＋短效憑證</text>
+    <rect x="12" y="92" width="195" height="78" rx="8" fill="#E6F6F1"/>
+    <text x="24" y="111" font-size="12" font-weight="700" fill="#0F6B58">▶ 第一步</text>
+    <text x="24" y="130" font-size="12" fill="#1B1917">選一個關鍵服務，不用</text>
+    <text x="24" y="147" font-size="12" fill="#1B1917">正式環境 IdP 從零重建</text>
+    <text x="24" y="164" font-size="11" fill="#0F6B58">指標：重建所需時間</text>
+  </g>
+
+  <!-- Card 4 -->
+  <g transform="translate(717,92)">
+    <rect width="219" height="180" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <circle cx="28" cy="28" r="14" fill="#C96442"/>
+    <text x="28" y="33" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="50" y="33" font-size="15" font-weight="700" fill="#1B1917">縮短漏洞修補時程</text>
+    <text x="16" y="62" font-size="12" fill="#545049">· KEV 修補率 38% → 26%</text>
+    <text x="16" y="80" font-size="12" fill="#545049">· 對外重大漏洞 24h 內修補</text>
+    <rect x="12" y="92" width="195" height="78" rx="8" fill="#FAEAE2"/>
+    <text x="24" y="111" font-size="12" font-weight="700" fill="#C96442">▶ 第一步</text>
+    <text x="24" y="130" font-size="12" fill="#1B1917">分析最近 20 個重大漏洞</text>
+    <text x="24" y="147" font-size="12" fill="#1B1917">實作時數 vs 等待天數</text>
+    <text x="24" y="164" font-size="11" fill="#C96442">指標：揭露到驗證修補中位數</text>
+  </g>
+
+  <!-- Card 5 -->
+  <g transform="translate(24,284)">
+    <rect width="219" height="180" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <circle cx="28" cy="28" r="14" fill="#3730A3"/>
+    <text x="28" y="33" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="50" y="33" font-size="15" font-weight="700" fill="#1B1917">每個 PR 都做 AI 審查</text>
+    <text x="16" y="62" font-size="12" fill="#545049">· 先 advisory 試行再強制</text>
+    <text x="16" y="80" font-size="12" fill="#545049">· 每個 repo 維護威脅模型</text>
+    <rect x="12" y="92" width="195" height="78" rx="8" fill="#EEF2FF"/>
+    <text x="24" y="111" font-size="12" font-weight="700" fill="#3730A3">▶ 第一步</text>
+    <text x="24" y="130" font-size="12" fill="#1B1917">讓 agent 審查引入最近</text>
+    <text x="24" y="147" font-size="12" fill="#1B1917">10 個漏洞的 PR</text>
+    <text x="24" y="164" font-size="11" fill="#3730A3">指標：必要審查 repo 比例</text>
+  </g>
+
+  <!-- Card 6 -->
+  <g transform="translate(255,284)">
+    <rect width="219" height="180" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <circle cx="28" cy="28" r="14" fill="#0F6B58"/>
+    <text x="28" y="33" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+    <text x="50" y="33" font-size="15" font-weight="700" fill="#1B1917">因應更快、並發的事件</text>
+    <text x="16" y="62" font-size="12" fill="#545049">· 入侵到外洩最快 72 分鐘</text>
+    <text x="16" y="80" font-size="12" fill="#545049">· 預授權圍堵，人做關鍵決策</text>
+    <rect x="12" y="92" width="195" height="78" rx="8" fill="#E6F6F1"/>
+    <text x="24" y="111" font-size="12" font-weight="700" fill="#0F6B58">▶ 第一步</text>
+    <text x="24" y="130" font-size="12" fill="#1B1917">逐一檢視需人執行步驟</text>
+    <text x="24" y="147" font-size="12" fill="#1B1917">能否預決、授權或代備</text>
+    <text x="24" y="164" font-size="11" fill="#0F6B58">指標：告警到圍堵時間</text>
+  </g>
+
+  <!-- Card 7 -->
+  <g transform="translate(486,284)">
+    <rect width="219" height="180" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <circle cx="28" cy="28" r="14" fill="#C96442"/>
+    <text x="28" y="33" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+    <text x="50" y="33" font-size="15" font-weight="700" fill="#1B1917">加速遷移後量子密碼</text>
+    <text x="16" y="62" font-size="12" fill="#545049">· Anthropic 目標 2027 上半年</text>
+    <text x="16" y="80" font-size="12" fill="#545049">· agent 掃描建立密碼清冊</text>
+    <rect x="12" y="92" width="195" height="78" rx="8" fill="#FAEAE2"/>
+    <text x="24" y="111" font-size="12" font-weight="700" fill="#C96442">▶ 第一步</text>
+    <text x="24" y="130" font-size="12" fill="#1B1917">指定遷移負責人，盤點</text>
+    <text x="24" y="147" font-size="12" fill="#1B1917">金鑰交換與簽章使用</text>
+    <text x="24" y="164" font-size="11" fill="#C96442">指標：納入清冊系統比例</text>
+  </g>
+
+  <!-- Card 8: common practice -->
+  <g transform="translate(717,284)">
+    <rect width="219" height="180" rx="12" fill="#3730A3"/>
+    <text x="16" y="33" font-size="15" font-weight="700" fill="#FFFFFF">每項專案都要做到</text>
+    <text x="16" y="60" font-size="13" fill="#FFFFFF">✓ 指定負責人</text>
+    <text x="16" y="82" font-size="13" fill="#FFFFFF">✓ 編列預算項目</text>
+    <text x="16" y="104" font-size="13" fill="#FFFFFF">✓ 設定追蹤指標</text>
+    <rect x="12" y="116" width="195" height="54" rx="8" fill="#EEF2FF"/>
+    <text x="24" y="138" font-size="12" font-weight="700" fill="#3730A3">→ 基準數據回報董事會</text>
+    <text x="24" y="157" font-size="12" fill="#3730A3">作為爭取預算的依據</text>
+  </g>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="24" y="476" width="912" height="48" rx="10" fill="#1B1917"/>
+  <text x="480" y="506" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心 takeaway：攻擊已從數天縮短到數小時，現在就為 7 項專案踏出第一步、量出基準</text>
+</svg>
