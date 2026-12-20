@@ -1,5 +1,5 @@
 {
-  "last_synced_at": "2026-12-19T08:45:24+08:00",
+  "last_synced_at": "2026-12-20T08:45:15+08:00",
   "rss_url": "https://claude.com/changelog/rss.xml",
   "tracked_since": "2026-12-04",
   "items": [
@@ -164,6 +164,65 @@
       "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting"
     },
     {
+      "id": "2026-12-18-personal-finance-privacy-mode",
+      "source": "claude-changelog",
+      "date": "2026-12-18",
+      "title": "Privacy mode for Personal Finance is now available",
+      "status": "整合上線",
+      "tags": [
+        "Personal Finance",
+        "Privacy mode",
+        "Beta",
+        "Claude",
+        "iPhone",
+        "Android"
+      ],
+      "summary": "Claude 的 Personal Finance（目前為 Beta）新增 Privacy mode。開啟後會隱藏帳戶餘額，在公共場所或旁邊有人時打開 Personal Finance，也不必擔心財務數字被別人看到。要注意的是，這個模式只隱藏餘額，聊天內容不會被隱藏。",
+      "mechanism": "Privacy mode 是 Personal Finance 底下的顯示保護功能，開啟後介面上的帳戶餘額會被遮蔽，但對話（chats）內容照常顯示，不在隱藏範圍內。行動裝置版另外整合了裝置的生物辨識：iPhone 開啟 Privacy mode 後，可以用 Face ID 或密碼解鎖，暫時顯示餘額；Android 則用指紋或密碼解鎖。支援平台：Web、桌面版、Android 13 以上，以及更新到最新版 App 的 iPhone。原文沒有提到 Privacy mode 對資料儲存或模型存取有任何影響，它只是前端畫面上的遮蔽。",
+      "plans": "適用於美國地區的 Pro、Max、Ultra 方案個人帳戶（中繼資料 Account type 為 Individual）。Privacy mode 屬於 Personal Finance 的一部分，Personal Finance 本身目前仍是 Beta，只在上述方案和美國地區提供。原文沒有提到 Free、Team、Enterprise 或 API。",
+      "setup": "需要使用者自己手動開啟，不會自動生效。Web／桌面版：進入 Personal Finance > 右上角三個點選單 > Turn on privacy mode。iPhone／Android：進入 Personal Finance > Settings > Privacy mode 開啟。開啟期間如果要查看餘額，iPhone 用 Face ID 或密碼解鎖，Android 用指紋或密碼解鎖。使用 iPhone 的話，要先把 Claude App 更新到最新版；Android 裝置需要 Android 13 以上。更多說明請見 Help Center（https://support.claude.com/en/articles/18185620）和介紹文章（https://claude.com/resources/articles/introducing-personal-finance-in-claude）。",
+      "url": "https://claude.com/changelog/personal-finance-privacy-mode"
+    },
+    {
+      "id": "2026-12-18-files-now-work-with-connectors",
+      "source": "claude-changelog",
+      "date": "2026-12-18",
+      "title": "Transfer files with connectors",
+      "status": "GA",
+      "tags": [
+        "Connectors",
+        "File transfer",
+        "Claude Code",
+        "Plugins",
+        "Admin controls",
+        "Enterprise"
+      ],
+      "summary": "Claude 現在可以把檔案傳送到已連接的應用程式，也能把這些應用程式提供的檔案存下來。例如把 Claude 製作的簡報直接放進雲端儲存空間。這項功能已正式全面開放（GA），使用者不必再手動下載後重新上傳，生成內容與外部工作流程之間的檔案往來更順暢。",
+      "mechanism": "• 雙向傳輸：Claude 可以把檔案「送出」到連接的應用程式，也可以把應用程式提供的檔案「存入」對話中。\n• 支援範圍：只適用於目錄（directory）中、且開發者已加入檔案支援的 connectors。沒有實作檔案支援的 connector 無法使用。\n• 安全確認：對每個應用程式第一次送出檔案前，Claude 會先詢問使用者並取得同意。\n• 支援平台：web、Claude Desktop、iOS、Android 與 Claude Code 都已 GA，唯一例外是 Claude Code on the web。\n• Free 方案的限制：只能在一般聊天（chats）中使用，而且仍在陸續開放中。",
+      "plans": "• Pro、Max、Ultra：預設開啟。\n• Free：只能在聊天中使用，仍在陸續開放中。\n• Team、Enterprise：預設關閉，要由 owner 手動開啟。\n（官方中繼資料標示 Account type 為 Individual、Team、Enterprise，適用產品為 Claude 與 Claude Code。）",
+      "setup": "• 個人方案（Pro／Max／Ultra）：自動生效。先連接一個支援檔案功能的目錄 connector，再直接請 Claude 傳送或儲存檔案即可。第一次傳檔到某個應用程式時，要在確認提示中同意。\n• Team／Enterprise：組織的 owner 要先在管理設定中開啟檔案傳輸，成員才能使用。原文沒有寫出具體的設定路徑，請參考 Help Center 文章〈Send files to connected apps and save files from them〉(https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them)。\n• Claude Code 使用者：桌面與 CLI 等環境可以使用，Claude Code on the web 目前不支援。\n• Connector 開發者：要在自家目錄 connector 中加入檔案支援，使用者才能用這項功能。",
+      "url": "https://claude.com/changelog/files-now-work-with-connectors"
+    },
+    {
+      "id": "2026-12-18-mcp-tool-images-on-the-messages-api",
+      "source": "claude-changelog",
+      "date": "2026-12-18",
+      "title": "Claude can now see images returned through the MCP connector",
+      "status": "Beta",
+      "tags": [
+        "MCP connector",
+        "Messages API",
+        "Claude Platform",
+        "Beta",
+        "Vision"
+      ],
+      "summary": "Messages API 的 MCP connector 現在支援把遠端 MCP server 工具回傳的圖片直接交給 Claude，Claude 可以實際看到圖片內容。在此之前，Claude 只會收到一行「工具已回傳圖片」的文字，無法讀取影像本身。這項改進讓需要截圖、圖表、文件掃描等視覺結果的工具鏈，可以在同一輪對話裡完成判讀與推理。",
+      "mechanism": "當遠端 Model Context Protocol（MCP）server 上的工具在結果（tool result）中回傳圖片時，MCP connector 會把該圖片原樣轉交給 Claude 當作可視輸入，不再用一行文字描述代替。變更範圍：僅限開發者直接從 Messages API 連接遠端 MCP server 的情境（也就是 MCP connector 功能），目前為 Beta。原文沒有提到支援的圖片格式、大小上限或計費細節，建議參考官方 MCP connector 文件確認。",
+      "plans": "API（Claude Platform 上使用 Messages API 的開發者）。依中繼資料 Account type: API 判斷，與 Claude.ai 的 Free / Pro / Max / Team / Enterprise 消費者方案無直接關係；原文沒有提到 Amazon Bedrock、Google Cloud Vertex AI 等第三方平台是否支援。",
+      "setup": "需要手動開啟：在 Messages API 請求中帶上 beta header `mcp-client-2026-11-21`，而且它必須是唯一的 MCP beta header（不要同時帶舊版 MCP client beta header）。原本已在用 MCP connector 的開發者，要把舊的 MCP beta header 換成這個新值；同時要確認下游流程能處理 Claude 根據圖片內容產生的回應。完整說明請見官方文件：https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+      "url": "https://claude.com/changelog/mcp-tool-images-on-the-messages-api"
+    },
+    {
       "id": "2026-12-18-proxy-for-self-hosted-claude-code",
       "source": "claude-changelog",
       "date": "2026-12-18",
@@ -281,6 +340,26 @@
       "plans": "僅適用於符合資格的 Claude Enterprise 組織（Account type: Enterprise）。原文沒有說明資格條件，也未提到 Free、Pro、Max、Team 方案。透過 API 查詢依標籤彙整的支出，屬於 Enterprise 組織的管理功能。",
       "setup": "符合資格的組織會自動啟用這項功能，但 Owner 建立第一個標籤之前，現有行為都不會改變。設定方式：Owner 前往 Organization settings > Organization > Tags，點選 Create tag 建立標籤。如果希望成員也能替 Projects 以外的聊天與 sessions 加標籤，Owner 需要另外開啟這項權限。建立標籤後，可在組織設定或透過 API 依標籤查看支出。詳細操作請見官方支援文章：Track spend by project with tags（https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags）。",
       "url": "https://claude.com/changelog/project-tags-is-now-generally-available"
+    },
+    {
+      "id": "2026-12-18-skills-from-mcp-servers-are-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-18",
+      "title": "Skills from MCP servers are now generally available",
+      "status": "GA",
+      "tags": [
+        "MCP",
+        "Skills",
+        "Claude Code",
+        "Plugins",
+        "Admin controls",
+        "Team / Enterprise"
+      ],
+      "summary": "Skills over MCP 已結束 Beta，正式進入 GA：連接 MCP server 後，伺服器除了提供工具（tools），也能一併提供 Skills，也就是「把任務做好的指示」，讓 Claude 不只拿到工具，也知道該怎麼用。Pro、Max、Ultra 方案預設開啟；Team 與 Enterprise 方案目前預設關閉，將於 2027-01-21 改為對符合資格的成員預設開啟。",
+      "mechanism": "・MCP server 可以把 Skills 跟它的工具一起傳給 Claude。Skills 是說明如何把某項任務做好的指示，等於把工具的用法與最佳實務直接附在連線內容中，使用者不必另外安裝或手動撰寫對應的 Skill。\n・適用產品：Claude 與 Claude Code（官方中繼資料的 Feature 分類為 Plugins）。\n・預設狀態依方案而定：個人方案（Pro / Max / Ultra）直接啟用，沒有開關可調；組織方案（Team / Enterprise）目前預設關閉，由組織自行決定是否開啟。\n・時程變更：2027 年 1 月 21 日起，此功能會對「符合資格」的 Team 與 Enterprise 成員改為預設開啟。管理員若要維持關閉，須在該日期前調整兩項設定（原文沒有寫出這兩項設定的名稱）。\n・影響範圍：組織成員連接的 MCP server 送來的 Skills 會影響 Claude 執行任務的方式。企業管理員應先盤點已核准的 MCP server，評估其內容是否可信與合規。",
+      "plans": "Pro、Max、Ultra：預設開啟，沒有開關可設定。Team、Enterprise：目前預設關閉，組織可自行開啟；2027-01-21 起對符合資格的成員預設開啟。官方中繼資料的 Account type 為 Individual、Team、Enterprise。原文沒有提到 Free 方案與 API。",
+      "setup": "・Pro / Max / Ultra 使用者：自動生效，不需任何設定。連接支援 Skills 的 MCP server 後即可使用它提供的 Skills。\n・Team / Enterprise 管理員：\n  1. 想現在就用：可由組織在管理設定中開啟。\n  2. 想維持關閉：必須在 2027-01-21 前修改兩項相關設定，否則屆時會對符合資格的成員自動開啟。原文沒有寫出這兩項設定的名稱，請以官方文件為準。\n・建議動作：在 2027-01-21 前完成評估，包括檢視組織允許的 MCP server 清單、決定開或關，並通知成員。\n・參考文件：https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers",
+      "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
     },
     {
       "id": "claude-code-v2.1.353",
@@ -706,43 +785,23 @@
       "url": "https://code.claude.com/docs/en/changelog#2-1-352"
     },
     {
-      "id": "2026-12-16-sign-in-with-claude-is-now-available",
+      "id": "2026-12-16-web-search-on-by-default",
       "source": "claude-changelog",
       "date": "2026-12-16",
-      "title": "Sign in to plugins with your Claude account",
-      "status": "Beta",
+      "title": "Web search turns on by default",
+      "status": "政策更新",
       "tags": [
-        "Plugins",
-        "Sign in with Claude",
-        "Claude Console",
-        "Claude Platform",
-        "Beta"
+        "Web search",
+        "Admin controls",
+        "Enterprise",
+        "Organization settings",
+        "Capabilities"
       ],
-      "summary": "使用者現在可以直接用 Claude 帳號註冊或登入支援的 Plugins，新增外掛時不必另外建立一組帳號密碼，少管理一組登入資訊。開發者也能將 Claude 加為自家外掛、App 或網站的登入選項。此功能目前為 Beta。",
-      "mechanism": "以 Claude 帳號作為第三方服務的登入身分，使用者可在支援的外掛中完成「註冊新帳號」或「登入既有帳號」。\n\n範圍與限制：\n- 用途僅限帳號建立與登入（account creation and login only），原文未提及其他用途。\n- 僅適用於已支援此登入方式的外掛，並非所有 Plugins 都能使用；原文未列出支援清單。\n- 開發者端的整合對象不限於外掛，也包含一般 App 與網站。\n- 原文未說明採用的驗證協定、會分享的帳號資料欄位，以及既有帳號的綁定方式，整合前請以官方文件為準。",
-      "plans": "Free、Pro、Max、Ultra、Team 方案（Beta）。原文未列出 Enterprise，官方中繼資料的帳號類型也僅標示 Individual 與 Team，因此推斷目前尚未涵蓋 Enterprise。開發者端透過 Claude Console（Claude Platform）進行整合，原文未另述方案限制。",
-      "setup": "一般使用者：新增支援的外掛時，選擇以 Claude 帳號註冊或登入即可；原文未提及需要事先開啟的設定，也未說明管理員控制項。\n\n開發者：\n1. 在 Claude Console 建立一個 app。\n2. 依照官方文件的步驟，將 Claude 加入外掛、App 或網站的登入選項。",
-      "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available"
-    },
-    {
-      "id": "2026-12-16-opentelemetry-for-claude-platform-is-generally-available",
-      "source": "claude-changelog",
-      "date": "2026-12-16",
-      "title": "OpenTelemetry for the Claude Platform is generally available",
-      "status": "GA",
-      "tags": [
-        "OpenTelemetry",
-        "Claude Platform",
-        "Claude Managed Agents",
-        "Message Batches API",
-        "MCP",
-        "Observability"
-      ],
-      "summary": "Claude Platform 的 OpenTelemetry tracing 正式 GA,團隊可直接在既有的可觀測性平台中追蹤 Claude 請求。除了一般請求追蹤,還能追蹤 Message Batches API 請求、跟進工具呼叫進入自家 MCP servers 的過程,並依終端使用者檢視 token 用量與錯誤,有助於除錯與用量歸因。",
-      "mechanism": "原文列出的可追蹤範圍如下:\n1. Message Batches API:可追蹤批次請求。\n2. 工具使用:可沿著 tool use 一路追蹤到您的 MCP servers。\n3. 終端使用者維度:可依 end user 追蹤 token 用量與錯誤。\n\n相容性方面,可搭配任何相容於 OpenTelemetry 的工具,合作夥伴也提供設定指南。支援環境包含 Claude Platform、Claude Platform on AWS,以及 Claude Models on Google Cloud(Anthropic managed)。原文未說明 span 欄位、取樣、資料保留或額外費用等細節,請以官方文件為準。",
-      "plans": "適用於 Claude Platform(API)客戶,包含 Claude Platform on AWS 與 Claude Models on Google Cloud(Anthropic managed);中繼資料標示的產品為 Claude Platform 與 Claude Managed Agents,主要對象為 Engineering 團隊。原文未提及 Free / Pro / Max / Team / Enterprise 等訂閱方案,也未說明是否有特定帳號層級限制。",
-      "setup": "原文未列出具體啟用步驟,也未說明是否預設開啟。建議先參閱官方文件(https://platform.claude.com/docs/en/manage-claude/opentelemetry),再依所用可觀測性平台參考合作夥伴提供的設定指南。原文未提及從先前版本遷移的注意事項。",
-      "url": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available"
+      "summary": "新建立的 Enterprise 組織已預設開啟 Web search。2027 年 1 月 15 日起，從未儲存過此設定的既有 Enterprise 組織也會自動開啟，Web search 並會加入可使用聊天的自訂角色。管理員若要維持關閉，須在期限前主動設定。",
+      "mechanism": "Web search 讓 Claude 在對話中搜尋網路並讀取連結頁面的內容。這次調整的是預設值，分兩個部分：（1）新的 Enterprise 組織一建立就預設開啟；（2）2027-01-15 起，只要既有 Enterprise 組織從未在設定中儲存過 Web search 的選項，就會自動改為開啟，同時加入所有可使用聊天（chat）的自訂角色（custom roles）。已明確儲存過設定的組織，會沿用原本的選擇。搜尋結果會計入用量（usage），開啟後可能增加用量。以下組織不受影響：啟用 HIPAA 或 CMEK 的組織、參加 K-12 方案的組織。",
+      "plans": "僅限 Enterprise 方案，包含新建立與既有的 Enterprise 組織。啟用 HIPAA 或 CMEK 的 Enterprise 組織，以及 K-12 方案的組織不在此次變更範圍內。原文沒有提到 Free / Pro / Max / Team 等其他方案。",
+      "setup": "不需任何操作就會自動生效：新組織已預設開啟，既有且未儲存設定的組織會在 2027-01-15 自動開啟。若要維持關閉，Enterprise 管理員須在 2027 年 1 月 15 日前到 Organization settings > Capabilities 選擇「Keep disabled」並儲存。建議管理員同時檢查自訂角色的權限，並評估搜尋用量對預算的影響。詳細說明請參考 Help Center：https://support.claude.com/en/articles/10684626",
+      "url": "https://claude.com/changelog/web-search-on-by-default"
     },
     {
       "id": "2026-12-16-connect-multiple-google-accounts",
@@ -764,24 +823,23 @@
       "url": "https://claude.com/changelog/connect-multiple-google-accounts"
     },
     {
-      "id": "2026-12-16-rust-sdk-for-claude-api",
+      "id": "2026-12-16-sign-in-with-claude-is-now-available",
       "source": "claude-changelog",
       "date": "2026-12-16",
-      "title": "Rust SDK for the Claude API is now available",
+      "title": "Sign in to plugins with your Claude account",
       "status": "Beta",
       "tags": [
-        "Rust SDK",
-        "Claude API",
+        "Plugins",
+        "Sign in with Claude",
+        "Claude Console",
         "Claude Platform",
-        "Amazon Bedrock",
-        "Microsoft Foundry",
-        "OpenTelemetry"
+        "Beta"
       ],
-      "summary": "Claude API 的官方 Rust SDK 已進入 public beta，開發者可直接在 Rust 專案中以具型別的請求與回應串接 Claude。SDK 同時支援 streaming、structured outputs、重試、分頁與 OpenTelemetry 追蹤，並可搭配多個雲端平台使用。",
-      "mechanism": "• 型別化介面：請求（requests）與回應（responses）皆具型別定義。\n• 內建能力：支援 streaming、structured outputs、重試（retries）、分頁（pagination），以及透過 OpenTelemetry 進行追蹤（tracing）。\n• 支援平台：Claude API、Amazon Bedrock、Claude Platform on AWS、Claude Models on Google Cloud（含 Anthropic managed 與 Google managed 兩種形式），以及 Microsoft Foundry。\n• 版本限制：在 1.0 版之前，minor 版本更新可能包含 breaking changes，升級前需留意相容性。",
-      "plans": "適用於 API 帳號類型（Claude Platform），主要對象為使用 Rust 的工程團隊。透過 Amazon Bedrock、Claude Platform on AWS、Claude Models on Google Cloud 或 Microsoft Foundry 使用 Claude 的開發者也可採用。原文未提及其他方案限制。",
-      "setup": "1. 在 Rust 專案中執行 `cargo add anthropic`，從 crates.io 安裝 SDK。\n2. 參考官方文件進行設定與串接：https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust\n3. 由於 1.0 版之前的 minor 版本可能有 breaking changes，建議在 Cargo.toml 限制版本範圍並提交 Cargo.lock，升級前先檢視變更內容並完成測試（此項為編輯建議，非原文說明）。",
-      "url": "https://claude.com/changelog/rust-sdk-for-claude-api"
+      "summary": "使用者現在可以直接用 Claude 帳號註冊或登入支援的 Plugins，新增外掛時不必另外建立一組帳號密碼，少管理一組登入資訊。開發者也能將 Claude 加為自家外掛、App 或網站的登入選項。此功能目前為 Beta。",
+      "mechanism": "以 Claude 帳號作為第三方服務的登入身分，使用者可在支援的外掛中完成「註冊新帳號」或「登入既有帳號」。\n\n範圍與限制：\n- 用途僅限帳號建立與登入（account creation and login only），原文未提及其他用途。\n- 僅適用於已支援此登入方式的外掛，並非所有 Plugins 都能使用；原文未列出支援清單。\n- 開發者端的整合對象不限於外掛，也包含一般 App 與網站。\n- 原文未說明採用的驗證協定、會分享的帳號資料欄位，以及既有帳號的綁定方式，整合前請以官方文件為準。",
+      "plans": "Free、Pro、Max、Ultra、Team 方案（Beta）。原文未列出 Enterprise，官方中繼資料的帳號類型也僅標示 Individual 與 Team，因此推斷目前尚未涵蓋 Enterprise。開發者端透過 Claude Console（Claude Platform）進行整合，原文未另述方案限制。",
+      "setup": "一般使用者：新增支援的外掛時，選擇以 Claude 帳號註冊或登入即可；原文未提及需要事先開啟的設定，也未說明管理員控制項。\n\n開發者：\n1. 在 Claude Console 建立一個 app。\n2. 依照官方文件的步驟，將 Claude 加入外掛、App 或網站的登入選項。",
+      "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available"
     },
     {
       "id": "2026-12-16-claude-for-powerpoint-parallel-slides",
@@ -859,6 +917,46 @@
       "plans": "Pro、Max、Team、Enterprise 方案（依正文）。中繼資料的 Account type 標示為 Individual、Team、Enterprise，其中 Individual 對應正文所列的 Pro 與 Max；正文未列出 Free 方案。",
       "setup": "需在 Word 中使用 Claude for Word 增益集，並在 tracked changes 模式下請 Claude 處理對方的修訂標記，再從集中清單逐筆接受或拒絕。原文未提及額外的啟用步驟、管理員設定或遷移需求；操作細節可參考官方文件「Use Claude for Word」：https://claude.com/docs/office-agents/word",
       "url": "https://claude.com/changelog/claude-for-word-redlining"
+    },
+    {
+      "id": "2026-12-16-opentelemetry-for-claude-platform-is-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "OpenTelemetry for the Claude Platform is generally available",
+      "status": "GA",
+      "tags": [
+        "OpenTelemetry",
+        "Claude Platform",
+        "Claude Managed Agents",
+        "Message Batches API",
+        "MCP",
+        "Observability"
+      ],
+      "summary": "Claude Platform 的 OpenTelemetry tracing 正式 GA,團隊可直接在既有的可觀測性平台中追蹤 Claude 請求。除了一般請求追蹤,還能追蹤 Message Batches API 請求、跟進工具呼叫進入自家 MCP servers 的過程,並依終端使用者檢視 token 用量與錯誤,有助於除錯與用量歸因。",
+      "mechanism": "原文列出的可追蹤範圍如下:\n1. Message Batches API:可追蹤批次請求。\n2. 工具使用:可沿著 tool use 一路追蹤到您的 MCP servers。\n3. 終端使用者維度:可依 end user 追蹤 token 用量與錯誤。\n\n相容性方面,可搭配任何相容於 OpenTelemetry 的工具,合作夥伴也提供設定指南。支援環境包含 Claude Platform、Claude Platform on AWS,以及 Claude Models on Google Cloud(Anthropic managed)。原文未說明 span 欄位、取樣、資料保留或額外費用等細節,請以官方文件為準。",
+      "plans": "適用於 Claude Platform(API)客戶,包含 Claude Platform on AWS 與 Claude Models on Google Cloud(Anthropic managed);中繼資料標示的產品為 Claude Platform 與 Claude Managed Agents,主要對象為 Engineering 團隊。原文未提及 Free / Pro / Max / Team / Enterprise 等訂閱方案,也未說明是否有特定帳號層級限制。",
+      "setup": "原文未列出具體啟用步驟,也未說明是否預設開啟。建議先參閱官方文件(https://platform.claude.com/docs/en/manage-claude/opentelemetry),再依所用可觀測性平台參考合作夥伴提供的設定指南。原文未提及從先前版本遷移的注意事項。",
+      "url": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available"
+    },
+    {
+      "id": "2026-12-16-rust-sdk-for-claude-api",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "Rust SDK for the Claude API is now available",
+      "status": "Beta",
+      "tags": [
+        "Rust SDK",
+        "Claude API",
+        "Claude Platform",
+        "Amazon Bedrock",
+        "Microsoft Foundry",
+        "OpenTelemetry"
+      ],
+      "summary": "Claude API 的官方 Rust SDK 已進入 public beta，開發者可直接在 Rust 專案中以具型別的請求與回應串接 Claude。SDK 同時支援 streaming、structured outputs、重試、分頁與 OpenTelemetry 追蹤，並可搭配多個雲端平台使用。",
+      "mechanism": "• 型別化介面：請求（requests）與回應（responses）皆具型別定義。\n• 內建能力：支援 streaming、structured outputs、重試（retries）、分頁（pagination），以及透過 OpenTelemetry 進行追蹤（tracing）。\n• 支援平台：Claude API、Amazon Bedrock、Claude Platform on AWS、Claude Models on Google Cloud（含 Anthropic managed 與 Google managed 兩種形式），以及 Microsoft Foundry。\n• 版本限制：在 1.0 版之前，minor 版本更新可能包含 breaking changes，升級前需留意相容性。",
+      "plans": "適用於 API 帳號類型（Claude Platform），主要對象為使用 Rust 的工程團隊。透過 Amazon Bedrock、Claude Platform on AWS、Claude Models on Google Cloud 或 Microsoft Foundry 使用 Claude 的開發者也可採用。原文未提及其他方案限制。",
+      "setup": "1. 在 Rust 專案中執行 `cargo add anthropic`，從 crates.io 安裝 SDK。\n2. 參考官方文件進行設定與串接：https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust\n3. 由於 1.0 版之前的 minor 版本可能有 breaking changes，建議在 Cargo.toml 限制版本範圍並提交 Cargo.lock，升級前先檢視變更內容並完成測試（此項為編輯建議，非原文說明）。",
+      "url": "https://claude.com/changelog/rust-sdk-for-claude-api"
     },
     {
       "id": "2026-12-16-security-center-covers-microsoft-365",
@@ -1316,6 +1414,26 @@
       "url": "https://code.claude.com/docs/en/eval-builder"
     },
     {
+      "id": "2026-12-14-your-library",
+      "source": "claude-changelog",
+      "date": "2026-12-14",
+      "title": "Your library is now available",
+      "status": "改版",
+      "tags": [
+        "Your library",
+        "Artifacts",
+        "Claude Desktop",
+        "Free",
+        "Pro",
+        "Max"
+      ],
+      "summary": "側邊欄原本的 Artifacts 項目改名為 Your library，把過去的對話（chats）和 Artifacts 收進同一個入口。使用者想回到較早的對話或找回自己建立的 Artifacts 時，不必再分頭去找。",
+      "mechanism": "這次屬於側邊欄導覽的介面改版：原本的「Artifacts」項目換成「Your library」，裡面同時列出較早的對話和使用者的 Artifacts。官方說明既有的對話與 Artifacts 都會保留，不需要搬移資料，也不會遺失內容。適用範圍限 Web 版與 Claude Desktop；行動 App（mobile apps）以及 Team、Enterprise 方案仍保留原本的 Artifacts 項目，所以不同方案或裝置之間的側邊欄會有差異，內部教學文件或支援說明可能需要分開寫。",
+      "plans": "適用 Free、Pro、Max、Ultra 方案（官方中繼資料的 Account type 標為 Individual，也就是個人方案），平台為 Web 與 Claude Desktop。不適用 Team、Enterprise 方案，也不適用行動 App，這些仍沿用原本的 Artifacts 項目。",
+      "setup": "自動生效，不必另外設定。在 Web 版或 Claude Desktop 打開側邊欄，點「Your library」就能看到既有的對話與 Artifacts。Team、Enterprise 管理員目前不用採取任何行動。使用多個方案或裝置的人要留意：行動 App 上的入口名稱仍是 Artifacts。Artifacts 的用法可參考 Help Center：https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "url": "https://claude.com/changelog/your-library"
+    },
+    {
       "id": "2026-12-14-claude-docs-links-open-without-an-account",
       "source": "claude-changelog",
       "date": "2026-12-14",
@@ -1580,6 +1698,25 @@
       "plans": "開發者（Claude Code / Claude Desktop）與企業管理員（含使用 Amazon Bedrock 等第三方供應商之 Claude Desktop 3P 組織）。",
       "setup": "更新至最新版 Claude Code 與 Claude Desktop 即可使用新功能。若為 3P 企業環境，請重新匯出 Setup 視窗中的防火牆 allowlist 並更新閘道規則，同時檢查需要自訂標頭的 connector 登入頁網址是否與 connector 同網域或已加入 gateway 例外。",
       "url": "https://claude.com/changelog/also-shipped-december-7-2026"
+    },
+    {
+      "id": "2026-12-11-request-work-in-voice-mode",
+      "source": "claude-changelog",
+      "date": "2026-12-11",
+      "title": "Give Claude tasks in voice mode",
+      "status": "Beta",
+      "tags": [
+        "Voice",
+        "voice mode",
+        "Claude Desktop",
+        "CarPlay",
+        "Beta"
+      ],
+      "summary": "Claude 的 voice mode 現在可以直接接任務。你可以用說的請 Claude 製作簡報、撰寫文件或更新試算表，它在背景處理時，對話可以照常進行。Claude 會在對話中口頭回報成果，完成的檔案也能在同一個聊天中直接開啟。語音互動因此不只限於問答，也能交辦實際工作。",
+      "mechanism": "• 互動流程：在聊天中啟動 voice mode，用口語說明需求，例如「做一份簡報」「寫一份文件」「更新這份試算表」。Claude 收到後開始處理，這段期間語音對話不會被打斷，可以繼續聊天或追加說明。\n• 結果交付：Claude 會在對話中口頭說明任務結果，完成的檔案留在同一個聊天中，直接開啟就能檢視，不必切換到別的介面。\n• 支援的任務類型：原文提到 documents（文件）、presentations（簡報）、spreadsheets（試算表）的建立與更新。\n• 支援平台：Claude for iOS、Claude for Android、Claude Desktop、網頁版（web）及 CarPlay。\n• 用量限制：用 voice mode 交辦的任務會計入帳號的使用額度（usage limits）。如果經常用語音產出大型檔案，要留意額度消耗。",
+      "plans": "目前為 Beta，開放 Pro、Max、Ultra、Team 方案使用。原文未列出 Free 與 Enterprise；中繼資料的 Account type 為 Individual、Team。",
+      "setup": "不需要另外設定，Beta 期間符合資格的方案可直接使用：在任一支援平台（iOS／Android App、Claude Desktop、網頁版、CarPlay）的聊天中啟動 voice mode，用說的提出任務即可。完成的檔案在同一個聊天中開啟。原文沒有提到 Team 管理員開關。詳細說明請見 Help Center：https://support.claude.com/en/articles/11101966",
+      "url": "https://claude.com/changelog/request-work-in-voice-mode"
     },
     {
       "id": "2026-12-11-tags-on-chats-and-sessions-beta",
