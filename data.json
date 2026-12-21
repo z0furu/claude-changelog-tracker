@@ -1,8 +1,28 @@
 {
-  "last_synced_at": "2026-12-20T08:45:15+08:00",
+  "last_synced_at": "2026-12-21T08:45:09+08:00",
   "rss_url": "https://claude.com/changelog/rss.xml",
   "tracked_since": "2026-12-04",
   "items": [
+    {
+      "id": "2026-12-19-also-shipped-december-14-2026",
+      "source": "claude-changelog",
+      "date": "2026-12-19",
+      "title": "Also shipped this week: December 14–18",
+      "status": "整合上線",
+      "tags": [
+        "Claude Code",
+        "Claude Desktop",
+        "VS Code",
+        "Claude Tag",
+        "LLM gateway",
+        "Admin controls"
+      ],
+      "summary": "12 月 14–18 日的每週更新彙整，以 Claude Code 為主，涵蓋終端機、VS Code、Claude Desktop 與 Slack 中的 Claude Tag。開發者可在 fullscreen mode 用鍵盤選取文字與開啟連結、在 VS Code 找回較早的訊息，並用 `/code-review --stack` 一次審查整組堆疊分支。管理員則可為自有 LLM gateway 設定公司登入、停用個人雲端環境，並將外掛使用者轉移至經審核的版本。",
+      "mechanism": "【開發者：Claude Code】\n• Fullscreen mode：在空白提示列按 Shift+Left 會出現可選取文字的游標，按 Ctrl+] 可開啟游標所在的連結。\n• Screen reader mode：回覆權限提示時，可先選取選項再按 Tab 附加備註。\n• `/desktop`：以 API key 或 Console 帳號登入者，現在也能將 session 複製到 Claude Desktop，複製任何內容前會先詢問。\n• `/code-review --stack`：一次審查目前分支及其堆疊所依據的分支，結果依分支分組；搭配 `--comment` 時，每項發現會留言到所屬分支的 pull request。\n• `/diff`：session 中的每個儲存庫各有一個分頁（例如以 `/add-dir` 加入者），也支援從包含多個儲存庫的資料夾啟動的 session。\n\n【開發者：VS Code、Claude Desktop 與 Slack】\n• VS Code：重新開啟已壓縮（compacted）的 session 或處理極長的 session 時，可用 Show older messages 載入較早的訊息。\n• Find missing sessions：找回這台電腦上從 Code session 清單中消失的 session。\n• 變更資料夾：SSH 或 WSL session 可移至其他資料夾，但僅限沒有 worktree 的 session。\n• Claude Tag：在 Slack 提及 Claude 並加上 `!effort` 與等級（如 `!effort xhigh`），可設定 Claude 在該討論串中的投入程度。\n\n【管理員】\n• 公司登入：透過自有 LLM gateway 執行 Claude Code 的組織，可經由裝置管理設定公司登入，成員透過組織的身分識別提供者登入，不需 `apiKeyHelper` 指令碼。\n• 共用雲端環境：關閉個人雲端環境後，成員在 Claude Code on the web 只能於組織共用的環境中啟動新 session。\n• `pluginRedirects`：將使用者從某外掛轉移到組織自管 marketplace 中經審核的副本，並保留啟用狀態與非機密選項；機密選項不在保留範圍內。\n• Claude Desktop on third-party (3P)：使用者透過作業系統的帳號代理程式（account broker）以 Microsoft Entra ID 登入 LLM gateway 或 Amazon Bedrock 的 proxy 時，若代理程式不存在或失敗，可改在瀏覽器中繼續登入。",
+      "plans": "• 停用個人雲端環境：Team 與 Enterprise 方案，由 Owners 操作。\n• 公司登入：透過自有 LLM gateway 執行 Claude Code 的組織。\n• `pluginRedirects`：使用 Claude Code managed settings 的組織，原文未標示方案。\n• 瀏覽器接續登入：採用 Claude Desktop on third-party (3P) 的組織，例如透過 Amazon Bedrock 等供應商執行 Claude。\n• `/desktop` 本次擴及的對象：以 API key 或 Console 帳號登入 Claude Code 的使用者。\n• `!effort`：在 Slack 使用 Claude Tag 的使用者。\n• 其餘開發者功能：原文未註明方案限制，推斷適用於可使用 Claude Code 或 Claude Desktop 的使用者。",
+      "setup": "【開發者】原文未提及需另行開啟，可直接以下列方式使用；若看不到功能，建議先更新至最新版本。\n• 選取文字／開啟連結：fullscreen mode 中按 Shift+Left／Ctrl+]。\n• 權限提示備註：screen reader mode 中選取選項後按 Tab。\n• 指令：`/desktop`、`/code-review --stack`（可加 `--comment`）、`/diff`。\n• VS Code：點選 Show older messages。\n• Claude Desktop：在列出所有 Code session 的頁面使用 Find missing sessions；以 Change folder… 或 `/cd` 變更 SSH／WSL session 的資料夾。\n• Slack：提及 Claude 並輸入 `!effort` 加等級。\n\n【管理員】以下項目需主動設定：\n• 公司登入：透過裝置管理部署設定；原本使用 `apiKeyHelper` 的組織可評估改用此方式。\n• 雲端環境：由 Owners 關閉 Claude Code on the web 的個人雲端環境，建議先備妥組織共用環境。\n• 外掛轉移：先在組織管理的 marketplace 提供經審核的副本，再設定 `pluginRedirects`；由於只保留非機密選項，建議預先通知使用者可能需重新輸入機密設定。\n• 3P 登入：可設定在帳號代理程式不存在或失敗時改由瀏覽器繼續登入。\n\n原文未列出管理員設定的詳細路徑與鍵值，細節請參閱 Claude Code release notes（https://code.claude.com/docs/en/changelog）與 Claude Desktop release notes（https://claude.com/docs/cowork/changelog）。",
+      "url": "https://claude.com/changelog/also-shipped-december-14-2026"
+    },
     {
       "id": "2026-12-19-docs-self-hosted-agent-proxy",
       "source": "claude-code-docs",
