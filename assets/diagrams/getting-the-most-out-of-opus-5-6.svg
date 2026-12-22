@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="32" y="44" font-size="25" font-weight="800" fill="#1B1917">一張圖看懂：Getting the most out of Opus 5.6</text>
+  <text x="32" y="68" font-size="13" fill="#545049">Addy Osmani 的 Opus 5.6 實戰 Playbook｜claude.dev Blog｜2026-12-21</text>
+  <rect x="744" y="22" width="184" height="30" rx="15" fill="#EEF2FF" stroke="#3730A3" stroke-width="1"/>
+  <text x="836" y="42" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">同 prompt 實測三模型</text>
+
+  <!-- Section labels -->
+  <rect x="32" y="83" width="6" height="14" rx="2" fill="#C96442"/>
+  <text x="46" y="95" font-size="14" font-weight="700" fill="#1B1917">四項能力提升｜官方實測（對照 Opus 5.5）</text>
+  <rect x="540" y="83" width="6" height="14" rx="2" fill="#3730A3"/>
+  <text x="554" y="95" font-size="14" font-weight="700" fill="#1B1917">Prompt 心法 6 招</text>
+
+  <!-- Card 1 -->
+  <rect x="32" y="104" width="236" height="140" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="104" width="6" height="140" rx="3" fill="#C96442"/>
+  <circle cx="244" cy="128" r="12" fill="#FAEAE2"/>
+  <text x="244" y="132" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">1</text>
+  <text x="52" y="134" font-size="15" font-weight="700" fill="#1B1917">視覺判讀更可靠</text>
+  <text x="52" y="168" font-size="21" font-weight="800" fill="#C96442">31 項 5/5 全對</text>
+  <text x="52" y="196" font-size="13" fill="#545049">12 張修繕圖 → 投標估價表</text>
+  <text x="52" y="218" font-size="13" fill="#545049">5.5 把簷口 25 呎讀成 15 呎</text>
+
+  <!-- Card 2 -->
+  <rect x="284" y="104" width="236" height="140" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="284" y="104" width="6" height="140" rx="3" fill="#3730A3"/>
+  <circle cx="496" cy="128" r="12" fill="#EEF2FF"/>
+  <text x="496" y="132" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">2</text>
+  <text x="304" y="134" font-size="15" font-weight="700" fill="#1B1917">會自己找新解法</text>
+  <text x="304" y="168" font-size="21" font-weight="800" fill="#3730A3">100 局贏 98 局</text>
+  <text x="304" y="196" font-size="13" fill="#545049">主動自我對弈訓練神經網路</text>
+  <text x="304" y="218" font-size="13" fill="#545049">對 Fable 5.2 也贏 93 局</text>
+
+  <!-- Card 3 -->
+  <rect x="32" y="256" width="236" height="140" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="256" width="6" height="140" rx="3" fill="#0F6B58"/>
+  <circle cx="244" cy="280" r="12" fill="#E6F6F1"/>
+  <text x="244" y="284" font-size="12" font-weight="700" fill="#0F6B58" text-anchor="middle">3</text>
+  <text x="52" y="286" font-size="15" font-weight="700" fill="#1B1917">中途改需求能跟上</text>
+  <text x="52" y="320" font-size="21" font-weight="800" fill="#0F6B58">70 項檢查 4/5</text>
+  <text x="52" y="348" font-size="13" fill="#545049">中心孔 12 → 22 mm 改版</text>
+  <text x="52" y="370" font-size="13" fill="#545049">Opus 5.5：兩輪皆 0/5</text>
+
+  <!-- Card 4 -->
+  <rect x="284" y="256" width="236" height="140" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="284" y="256" width="6" height="140" rx="3" fill="#C96442"/>
+  <circle cx="496" cy="280" r="12" fill="#FAEAE2"/>
+  <text x="496" y="284" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">4</text>
+  <text x="304" y="286" font-size="15" font-weight="700" fill="#1B1917">滑鼠操作更精準</text>
+  <text x="304" y="320" font-size="21" font-weight="800" fill="#C96442">144 片拼圖 5/5</text>
+  <text x="304" y="348" font-size="13" fill="#545049">300 片地球拼圖全放好</text>
+  <text x="304" y="370" font-size="13" fill="#545049">Opus 5.5：0 次／僅 28 片</text>
+
+  <!-- Other tests strip -->
+  <rect x="32" y="406" width="488" height="60" rx="10" fill="#FAEAE2" stroke="#E6DFD3"/>
+  <text x="48" y="428" font-size="12.5" font-weight="700" fill="#C96442">其他實測（Opus 5.6 vs 5.5）</text>
+  <text x="48" y="452" font-size="12.5" fill="#1B1917">貨櫃港 360 vs 89 櫃</text>
+  <text x="196" y="452" font-size="12.5" fill="#545049">｜</text>
+  <text x="214" y="452" font-size="12.5" fill="#1B1917">影像分類 50% vs 28%</text>
+  <text x="352" y="452" font-size="12.5" fill="#545049">｜</text>
+  <text x="370" y="452" font-size="12.5" fill="#1B1917">Markdown 3.96→0.03 s</text>
+
+  <!-- Prompt tips card -->
+  <rect x="540" y="104" width="388" height="362" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+
+  <circle cx="568" cy="139" r="12" fill="#C96442"/>
+  <text x="568" y="143" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="592" y="136" font-size="14.5" font-weight="700" fill="#1B1917">交付完整問題＋驗證方式</text>
+  <text x="592" y="155" font-size="12.5" fill="#545049">給分數／測試，步驟留給模型</text>
+
+  <circle cx="568" cy="189" r="12" fill="#3730A3"/>
+  <text x="568" y="193" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="592" y="186" font-size="14.5" font-weight="700" fill="#1B1917">直接附圖，不用文字描述</text>
+  <text x="592" y="205" font-size="12.5" fill="#545049">加問「資料哪裡對不上」</text>
+
+  <circle cx="568" cy="239" r="12" fill="#0F6B58"/>
+  <text x="568" y="243" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="592" y="236" font-size="14.5" font-weight="700" fill="#1B1917">改需求：標註圖＋別動其他</text>
+  <text x="592" y="255" font-size="12.5" fill="#545049">新資料夾存放，便於比對</text>
+
+  <circle cx="568" cy="289" r="12" fill="#C96442"/>
+  <text x="568" y="293" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="592" y="286" font-size="14.5" font-weight="700" fill="#1B1917">操作螢幕：寫清操作規則</text>
+  <text x="592" y="305" font-size="12.5" fill="#545049">如捲一格轉幾度、何時吸附</text>
+
+  <circle cx="568" cy="339" r="12" fill="#3730A3"/>
+  <text x="568" y="343" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="592" y="336" font-size="14.5" font-weight="700" fill="#1B1917">講明即時或離線渲染</text>
+  <text x="592" y="355" font-size="12.5" fill="#545049">寫程式渲染，如「60 fps」</text>
+
+  <circle cx="568" cy="389" r="12" fill="#0F6B58"/>
+  <text x="568" y="393" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="592" y="386" font-size="14.5" font-weight="700" fill="#1B1917">控制自我檢查的量</text>
+  <text x="592" y="405" font-size="12.5" fill="#545049">具體 follow-up＋告知何時停</text>
+
+  <line x1="556" y1="424" x2="912" y2="424" stroke="#E6DFD3" stroke-width="1"/>
+  <text x="556" y="450" font-size="12.5" font-weight="700" fill="#3730A3">上手：先挑 Opus 5.5 做不到的任務</text>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="32" y="480" width="896" height="46" rx="10" fill="#C96442"/>
+  <text x="480" y="509" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心 takeaway：給完整任務＋評分方式、直接附圖、預留 follow-up 並控制驗證量</text>
+</svg>

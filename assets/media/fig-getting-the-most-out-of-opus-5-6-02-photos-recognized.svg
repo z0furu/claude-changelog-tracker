@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="art-diagram-wide" aria-hidden="true" focusable="false" id="photos-recognized" width="683" height="122" viewBox="-16 -16 683 122" xmlns="http://www.w3.org/2000/svg">
+<style><![CDATA[
+:root, svg {
+  --bg: #faf9f5;
+  --bg-raised: #f1efe8;
+  --bg-panel: #ece9e0;
+  --ink: #141413;
+  --ink-2: #4c4b45;
+  --ink-3: #7b7a72;
+  --ink-4: #a8a69d;
+  --accent: #c15f3c;
+  --accent-deep: #a94e2f;
+  --paper: #141413;
+  --paper-2: #2a2927;
+  --line: #14141338;
+  --line-soft: #1414131c;
+  --panel: #f2f0ea;
+  --panel-2: #edeae2;
+  --fig-focal: #c15f3c;
+  --fig-mark: 1px;
+  --fig-num-variant: tabular-nums;
+  --viz-muted: #65645e;
+  --viz-wash: #f1efe8;
+  --viz-wash-2: #ece9e0;
+  --viz-b0: #788c5d;
+  --viz-b1: #b57da8;
+  --viz-b2: #955488;
+  --viz-b3: #763269;
+  --viz-b4: #501a47;
+  --viz-b5: #728eb7;
+  --viz-b6: #4f70a0;
+  --viz-b7: #31507e;
+  --viz-b8: #183053;
+  --viz-b9: #8e8c87;
+  --viz-m1: #3d3d3a;
+  --viz-g0: #b46d4f;
+  --viz-g1: #7a7973;
+  --viz-g2: #86847e;
+  --viz-g3: #9a9892;
+  --fig-series-1: #3d3d3a;
+  --fig-series-2: #65645e;
+  --fig-series-3: #8e8c87;
+  --fig-dash-1: none;
+  --fig-dash-2: 5 3;
+  --fig-dash-3: 1.5 3;
+  --fig-chart-ink: #65645e;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+.viz-t-ink { fill: var(--ink); }
+.viz-t-body { fill: var(--ink-2); }
+.viz-t-muted { fill: var(--fig-chart-ink); }
+.viz-num { font-variant-numeric: tabular-nums; }
+.viz-rule { stroke: var(--line); stroke-width: 1px; }
+.viz-grid { stroke: var(--line-soft); stroke-width: 1px; }
+.viz-sq.b0 { fill: var(--viz-b0); }
+.viz-sq.b1 { fill: var(--viz-b1); }
+.viz-sq.b2 { fill: var(--viz-b2); }
+.viz-sq.b3 { fill: var(--viz-b3); }
+.viz-sq.b4 { fill: var(--viz-b4); }
+.viz-sq.b5 { fill: var(--viz-b5); }
+.viz-sq.b6 { fill: var(--viz-b6); }
+.viz-sq.b7 { fill: var(--viz-b7); }
+.viz-sq.b8 { fill: var(--viz-b8); }
+.viz-sq.b9 { fill: var(--viz-b9); }
+.viz-sq.bx { fill: transparent; }
+.viz-hl { fill: none; stroke: var(--ink); stroke-width: 1px; }
+.viz-focus { fill: none; opacity: 0; }
+.m0 { --c: var(--fig-focal); }
+.m1 { --c: var(--fig-series-1); --dash: var(--fig-dash-1); }
+.m2 { --c: var(--fig-series-2); --dash: var(--fig-dash-2); }
+.m3 { --c: var(--fig-series-3); --dash: var(--fig-dash-3); }
+.ghost.m0 { --c: var(--viz-g0); }
+.ghost.m1 { --c: var(--viz-g1); }
+.ghost.m2 { --c: var(--viz-g2); }
+.ghost.m3 { --c: var(--viz-g3); }
+.viz-ring { fill: none; stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-dot { fill: var(--c); }
+.viz-bg, .viz-row { --under: var(--bg); }
+.viz-bg.band, .viz-row.band, .viz-bg.hot, .viz-row.hot { --under: var(--viz-wash); }
+.viz-bg.band.hot, .viz-row.band.hot { --under: var(--viz-wash-2); }
+.viz-bg { fill: var(--under); }
+.viz-mk line { stroke: var(--c); stroke-width: var(--fig-mark); stroke-dasharray: var(--dash, none); }
+.viz-mk .lo { fill: var(--under); stroke: var(--c); stroke-width: var(--fig-mark); }
+.viz-mk .hi { fill: var(--c); }
+.viz-halo { stroke: var(--under); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.viz-key-ring { fill: var(--bg); stroke: var(--viz-muted); stroke-width: var(--fig-mark); }
+.viz-key-dot { fill: var(--viz-muted); }
+]]></style>
+<rect x="-16" y="-16" width="683" height="122" fill="#faf9f5"/>
+<style>#photos-recognized text{font-family:'Anthropic Sans','Anthropic Sans Fallback','Anthropic Sans Fallback Roboto',system-ui,sans-serif}#photos-recognized .mono{font-family:'Anthropic Mono','Anthropic Mono Fallback',ui-monospace,'SF Mono',Menlo,monospace}</style>
+<text x="2" y="15" font-size="13" font-weight="500" style="fill:var(--ink)">Opus 5.6</text>
+<rect x="80" y="2" width="280.0" height="18" style="fill:var(--fig-focal)"/>
+<text x="368.0" y="15" font-size="13" font-weight="500" style="fill:var(--ink)">50%</text>
+<text x="2" y="49" font-size="13" font-weight="500" style="fill:var(--ink)">Opus 5.5</text>
+<rect x="80" y="36" width="156.8" height="18" style="fill:var(--viz-b9)"/>
+<text x="244.8" y="49" font-size="13" font-weight="400" style="fill:var(--ink-2)">28%</text>
+<path d="M80 70 L640 70" fill="none" stroke-width="1" style="stroke:var(--line-soft)"/>
+<text class="mono" x="80.0" y="86" font-size="11" text-anchor="start" style="fill:var(--ink-2)">0%</text>
+<text class="mono" x="220.0" y="86" font-size="11" text-anchor="middle" style="fill:var(--ink-2)">25%</text>
+<text class="mono" x="360.0" y="86" font-size="11" text-anchor="middle" style="fill:var(--ink-2)">50%</text>
+<text class="mono" x="500.0" y="86" font-size="11" text-anchor="middle" style="fill:var(--ink-2)">75%</text>
+<text class="mono" x="640.0" y="86" font-size="11" text-anchor="end" style="fill:var(--ink-2)">100%</text>
+
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題區 -->
+  <text x="40" y="46" font-size="26" font-weight="700" fill="#1B1917">一張圖看懂 Claude 3D Builds</text>
+  <text x="40" y="74" font-size="15" fill="#545049">從想法到實體：不需 CAD 經驗，對話就能設計、模擬、匯出 3D 物件</text>
+  <rect x="772" y="26" width="148" height="30" rx="15" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="846" y="46" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">Beta｜Pro・Max・Ultra</text>
+
+  <!-- 輸入列 -->
+  <rect x="40" y="92" width="880" height="44" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="58" y="119" font-size="14" font-weight="700" fill="#1B1917">輸入</text>
+  <text x="104" y="119" font-size="14" fill="#545049">文字描述・照片・草圖・CAD 檔　＋　關鍵尺寸、手邊工具材料、打算怎麼製作</text>
+
+  <!-- 三階段卡片 -->
+  <!-- 1 Design -->
+  <rect x="40" y="152" width="272" height="214" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="40" y="152" width="272" height="48" rx="14" fill="#FAEAE2"/>
+  <rect x="40" y="186" width="272" height="14" fill="#FAEAE2"/>
+  <circle cx="68" cy="176" r="14" fill="#C96442"/>
+  <text x="68" y="181" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="92" y="182" font-size="17" font-weight="700" fill="#C96442">Design it 設計</text>
+  <text x="58" y="228" font-size="14" fill="#1B1917">・Claude 先產出第一版模型</text>
+  <text x="58" y="254" font-size="14" fill="#1B1917">・對話中要求修改</text>
+  <text x="58" y="280" font-size="14" fill="#1B1917">・直接在模型上留言標記</text>
+  <text x="58" y="306" font-size="14" fill="#1B1917">・調整尺寸與規格</text>
+  <text x="58" y="332" font-size="14" fill="#1B1917">・版本全保留，可隨時回溯</text>
+
+  <!-- 2 Try -->
+  <rect x="344" y="152" width="272" height="214" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="344" y="152" width="272" height="48" rx="14" fill="#EEF2FF"/>
+  <rect x="344" y="186" width="272" height="14" fill="#EEF2FF"/>
+  <circle cx="372" cy="176" r="14" fill="#3730A3"/>
+  <text x="372" y="181" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="396" y="182" font-size="17" font-weight="700" fill="#3730A3">Try it 測試</text>
+  <text x="362" y="228" font-size="14" fill="#1B1917">・真實物理模擬中試用</text>
+  <text x="362" y="254" font-size="14" fill="#1B1917">・拆解檢視零件如何組合</text>
+  <text x="362" y="280" font-size="14" fill="#1B1917">・應力測試估計彎曲斷裂點</text>
+  <rect x="360" y="296" width="240" height="54" rx="8" fill="#FAEAE2"/>
+  <text x="374" y="318" font-size="13" font-weight="700" fill="#C96442">⚠ 承重／安全相關零件</text>
+  <text x="374" y="338" font-size="13" fill="#1B1917">仍須在現實中實際測試</text>
+
+  <!-- 3 Build -->
+  <rect x="648" y="152" width="272" height="214" rx="14" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="648" y="152" width="272" height="48" rx="14" fill="#E6F6F1"/>
+  <rect x="648" y="186" width="272" height="14" fill="#E6F6F1"/>
+  <circle cx="676" cy="176" r="14" fill="#0F6B58"/>
+  <text x="676" y="181" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="700" y="182" font-size="17" font-weight="700" fill="#0F6B58">Build it 製作</text>
+  <text x="666" y="228" font-size="14" fill="#1B1917">・列出零件、做法與組裝方式</text>
+  <text x="666" y="254" font-size="14" fill="#1B1917">・匯出至 3D 列印軟體</text>
+  <text x="666" y="280" font-size="14" fill="#1B1917">・帶到其他 CAD 繼續修改</text>
+  <text x="666" y="306" font-size="14" fill="#1B1917">・無印表機？改用可列印版型</text>
+  <text x="666" y="332" font-size="14" fill="#1B1917">　剪刀＋紙板也能做</text>
+
+  <!-- 箭頭 -->
+  <line x1="314" y1="259" x2="340" y2="259" stroke="#C96442" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="618" y1="259" x2="644" y2="259" stroke="#C96442" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- 下方資訊列 -->
+  <!-- 開始方式 -->
+  <rect x="40" y="382" width="430" height="88" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="58" y="406" font-size="14" font-weight="700" fill="#3730A3">▶ 兩種開始方式（免另外開啟）</text>
+  <text x="58" y="430" font-size="13" fill="#1B1917">① 對話中請 Claude「Use 3D Builds…」並描述需求</text>
+  <text x="58" y="454" font-size="13" fill="#1B1917">② Artifacts 選單新建（claude.ai/new/3d-builds）</text>
+
+  <!-- 限制 -->
+  <rect x="490" y="382" width="430" height="88" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="508" y="406" font-size="14" font-weight="700" fill="#C96442">! 限制與政策</text>
+  <text x="508" y="430" font-size="13" fill="#1B1917">・計入方案額度，每次設計耗用比一般對話多</text>
+  <text x="508" y="454" font-size="13" fill="#1B1917">・不允許設計武器或受版權保護的角色</text>
+
+  <!-- 底部總結橫幅 -->
+  <rect x="40" y="484" width="880" height="40" rx="10" fill="#C96442"/>
+  <text x="480" y="510" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心：寫清尺寸、工具與做法 → 設計 → 模擬驗證 → 匯出列印或手作，零 CAD 門檻</text>
+</svg>

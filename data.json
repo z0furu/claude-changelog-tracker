@@ -1,8 +1,249 @@
 {
-  "last_synced_at": "2026-12-21T08:45:09+08:00",
+  "last_synced_at": "2026-12-22T08:45:14+08:00",
   "rss_url": "https://claude.com/changelog/rss.xml",
   "tracked_since": "2026-12-04",
   "items": [
+    {
+      "id": "2026-12-21-choose-claude-duet-model-on-more-plans",
+      "source": "claude-changelog",
+      "date": "2026-12-21",
+      "title": "You can now choose a model and effort level in Claude Duet",
+      "status": "GA",
+      "tags": [
+        "Claude Duet",
+        "Model selection",
+        "Effort level",
+        "Team",
+        "Admin controls"
+      ],
+      "summary": "Claude Duet 開放使用者在 Settings 中自行選擇模型與 effort level（推理投入程度），選定後會套用到之後發起的對話（chat）與任務（tasks）。這項功能適用 Pro、Max、Ultra 方案；Team 方案則要組織設定允許才能使用，讓使用者依需求在回應品質、速度與用量之間自行取捨。",
+      "mechanism": "1. 設定位置：在 Settings 中選擇 Claude Duet 要使用的模型與 effort level。\n2. 套用範圍：選擇會套用到使用者在 Claude Duet 中發起的 chat 與 tasks。原文寫的是「you start」，代表設定跟著發起者，以使用者本人發起的工作階段為準。\n3. 可選模型會因方案而異：清單中出現哪些模型，取決於使用者的訂閱方案和所屬組織的設定，不同方案或組織看到的選項可能不同。\n4. Team 方案受組織政策控管：組織的設定允許時，Team 成員才能選擇模型與 effort level，組織也可能限制可用的模型範圍。\n5. 原文沒有列出具體模型名稱、effort level 有哪些層級或預設值，詳細內容請參考 Help Center 文章（support.claude.com/en/articles/17631495）。",
+      "plans": "個人方案：Pro、Max、Ultra 可直接使用。Team：組織設定允許時才能使用。原文沒有提到 Free 與 Enterprise；中繼資料的 Account type 只列出 Individual 和 Team，可以合理推斷 Free 方案目前不開放這項選擇，Enterprise 是否支援原文沒有說明。",
+      "setup": "個人使用者（Pro／Max／Ultra）：到 Settings 找到 Claude Duet 的模型與 effort level 選項，選好後，之後發起的 chat 與 tasks 會自動套用，不需要其他步驟。Team 成員：要組織設定允許才會看到這個選項；看不到或可選模型有限時，請聯絡組織管理員。Team 管理員：請檢查組織設定，決定是否開放成員自選模型，以及開放哪些模型（具體的管理員設定路徑原文沒有說明，請參考 Help Center 文章 17631495）。",
+      "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
+    },
+    {
+      "id": "2026-12-21-better-time-estimates",
+      "source": "claude-changelog",
+      "date": "2026-12-21",
+      "title": "Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6",
+      "status": "改版",
+      "tags": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "API",
+        "System prompt",
+        "Claude Platform"
+      ],
+      "summary": "Claude API 現在會自動在 system prompt 加上一段簡短說明，告訴 Claude Opus 5.6 與 Claude Sonnet 5.6 自己的寫作（輸出）速度大約多快。這樣模型在估計「自己完成工作要多久」時，給出的時間會更接近實際耗時，改善過去自我時間估算偏差的問題。",
+      "mechanism": "• 運作方式：由 API 端在請求的 system prompt 中自動加入一段簡短提示，內容是模型本身的輸出速度資訊，讓模型據此推算任務所需時間。\n• 適用模型：僅限 Claude Opus 5.6 與 Claude Sonnet 5.6，原文未提到其他模型。\n• 影響範圍：主要影響模型對「自身工作時長」的估算，例如回覆中提到「這大約需要 X 分鐘」，或代理式（agentic）工作流程中的進度與時程預估。建議依賴模型時間預估做排程、使用者提示或 UX 顯示的開發者，重新檢查相關輸出。\n• 注意事項：這段提示由平台注入，會和開發者自訂的 system prompt 一起存在。原文沒有提到提示的確切內容、長度，以及是否會影響 token 計費或快取，也沒有說明能否關閉。",
+      "plans": "API（Claude API），以及原文所說的雲端平台（cloud platforms，原文未逐一列出，推測指提供 Claude 模型的第三方雲端服務）。中繼資料的 Account type 只標示 API，原文沒有提到 Free／Pro／Max／Team／Enterprise 等 claude.ai 方案。",
+      "setup": "自動生效，不需要任何設定。只要透過 Claude API 或雲端平台呼叫 Claude Opus 5.6 或 Claude Sonnet 5.6，API 就會自動在 system prompt 加入這段速度說明。原文沒有提供關閉選項或參數。如果你的應用程式會解析或顯示模型給的時間預估，建議重新驗證輸出是否符合預期。",
+      "url": "https://claude.com/changelog/better-time-estimates"
+    },
+    {
+      "id": "2026-12-21-claude-opus-5-6-data-retention",
+      "source": "claude-changelog",
+      "date": "2026-12-21",
+      "title": "Claude Opus 5.6 requires data retention by default",
+      "status": "政策更新",
+      "tags": [
+        "Claude Opus 5.6",
+        "ZDR",
+        "Data retention",
+        "Claude API",
+        "Claude Platform"
+      ],
+      "summary": "從現在起，Claude Opus 5.6 預設要求開啟資料保留（data retention）。無論是直接透過 Anthropic，還是經由雲端供應商使用，都適用這項規定。已啟用零資料保留（Zero Data Retention, ZDR）的組織，切換到 Opus 5.6 前要先確認自己有沒有資格繼續保留 ZDR，以免正式環境的請求突然失敗。",
+      "mechanism": "• 適用範圍：這是針對特定模型的資料保留要求，只限 Claude Opus 5.6，不論存取管道（Anthropic 直連或雲端供應商）都一樣。\n• Claude API 的行為：如果組織已啟用 ZDR，但沒有在 Opus 5.6 上使用 ZDR 的資格，送往 Opus 5.6 的請求會直接回傳錯誤。系統不會自動改為保留資料，必須等組織開啟資料保留後才能正常呼叫。\n• 影響：把模型 ID 從舊版 Opus 換成 Opus 5.6 的整合（包括自動升級模型別名、批次工作或 Agent 流程）可能出現大量錯誤。開啟資料保留則會改變組織的資料處理狀態，需要法務與資安團隊重新評估合規影響。\n• 原文沒有說明 ZDR 資格怎麼判定、資料保留多久，也沒有提到雲端供應商那邊的錯誤行為，詳情要以官方 Docs 的「Model-specific data retention requirements」段落為準。",
+      "plans": "API（官方標示 Account type：API，產品為 Claude Platform）。也涵蓋透過雲端供應商使用 Claude Opus 5.6 的客戶，原文沒有列出是哪些供應商。主要影響的是已啟用 Zero Data Retention（ZDR）的組織，通常是簽有 ZDR 協議的企業 API 客戶（此點依中繼資料推斷）。",
+      "setup": "這項政策已生效，不需要另外開啟。已啟用 ZDR 的組織建議依下列步驟處理：\n1. 切換到 Opus 5.6 之前，先到官方文件（https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements）確認組織有沒有在 Opus 5.6 上保留 ZDR 的資格。\n2. 如果沒有資格，又決定要使用 Opus 5.6：到 Claude Platform 的「Manage data retention」頁面（https://platform.claude.com/data-controls/retention）開啟資料保留，請求才能恢復正常。\n3. 如果必須維持 ZDR：先不要把正式環境的模型 ID 切到 Opus 5.6，並檢查有沒有自動指向最新 Opus 的設定。\n4. 上線前先在測試環境驗證 Opus 5.6 的請求不會回傳錯誤，同時在監控中加入相關錯誤的告警。\n5. 透過雲端供應商使用的客戶，也要確認該平台上的資料保留設定。",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+    },
+    {
+      "id": "2026-12-21-claude-sonnet-5-6-thinking-always-on",
+      "source": "claude-changelog",
+      "date": "2026-12-21",
+      "title": "Thinking is always on in Claude Sonnet 5.6",
+      "status": "改版",
+      "tags": [
+        "Claude Sonnet 5.6",
+        "Extended thinking",
+        "API",
+        "Breaking change",
+        "output_config.effort"
+      ],
+      "summary": "Claude Sonnet 5.6 的 thinking 一律開啟，無法關閉。這是相對於 Claude Sonnet 5.5 的 Breaking change：只要請求把 thinking.type 設成 between_tools（也就是不先思考、只在工具呼叫之間思考），就會收到 400 錯誤。開發者切換模型前必須先改成 adaptive。",
+      "mechanism": "• 行為改變：Sonnet 5.6 不再接受讓模型跳過回答前思考的設定。請求帶有 thinking.type: between_tools 時，API 會直接回傳 HTTP 400 錯誤，請求不會執行。\n• 建議改法：把 thinking.type 改成 adaptive，改由 Claude 自己判斷回答前要推理多少。\n• 成本影響：thinking 內容按 output tokens 計費，Sonnet 5.6 永遠會思考，所以輸出 token 用量和費用可能比原本用 between_tools 時高。想少用一些 token，可以用 output_config.effort 調低 effort 等級。\n• 影響範圍：只影響改用 Sonnet 5.6 的請求。繼續使用 Sonnet 5.5 的現有整合，原文沒有提到會受影響。",
+      "plans": "API（官方中繼資料 Account type：API；Product：Claude Platform）。凡是透過 Claude Platform API 呼叫 Claude Sonnet 5.6 的開發者都適用。原文沒有提到 Free / Pro / Max / Team / Enterprise 等 claude.ai 方案是否受影響。",
+      "setup": "不需要開啟，模型本身就是這樣運作，但切換前要手動調整程式：\n1. 在程式碼和設定檔中搜尋 thinking.type: between_tools 的用法。\n2. 把 Sonnet 5.6 的請求改成 thinking.type: adaptive，否則會收到 400 錯誤。\n3. 如果在意成本或延遲，用 output_config.effort 設定較低的 effort 等級，減少 thinking 產生的 output tokens。\n4. 先驗證錯誤處理和 token 用量，再把模型 ID 切換到 Sonnet 5.6。詳細說明請參考官方文件：https://platform.claude.com/docs/en/build-with-claude/thinking",
+      "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
+    },
+    {
+      "id": "2026-12-21-structured-outputs-v2",
+      "source": "claude-changelog",
+      "date": "2026-12-21",
+      "title": "Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6",
+      "status": "改版",
+      "tags": [
+        "Structured Outputs v2",
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "API",
+        "strict tool use",
+        "Amazon Bedrock"
+      ],
+      "summary": "Claude Opus 5.6 與 Claude Sonnet 5.6 改用 Structured Outputs v2。這是一項破壞性變更（breaking change）：API 不再保證回應一定符合你提供的 schema，JSON outputs 與 strict tool use 都受影響。開發者在切換到這兩個模型前，必須先在應用程式中補上「輸出不符 schema」的處理邏輯。",
+      "mechanism": "【影響範圍】只有 Claude Opus 5.6 與 Claude Sonnet 5.6 改用 Structured Outputs v2。適用於兩種情境：JSON outputs（要求依 schema 回傳 JSON）與 strict tool use（工具呼叫參數嚴格對應 schema）。原文未提到其他模型版本有任何變動。\n\n【行為改變】過去 Structured Outputs 保證回應符合 schema，下游程式通常直接解析、不另外驗證。改用 v2 後，模型無法產出符合 schema 的回應時，該次回應會以新的 stop reason `schema_enforcement_failed` 結束，不會強制產出符合 schema 的內容。\n\n【平台差異】透過 Amazon Bedrock 呼叫時，目前不會回傳 `schema_enforcement_failed` stop reason，而是直接回傳 HTTP 400 錯誤。原文用了「for now（目前）」，表示日後可能會統一行為。若應用程式同時接 Claude API 與 Bedrock，兩種失敗型態都要處理。\n\n【實務風險】如果沿用「回應一定符合 schema」的假設，直接 JSON parse 或把工具參數交給下游，換模型後可能出現解析失敗、缺少欄位或流程中斷。",
+      "plans": "適用於 API 使用者（官方中繼資料 Account type：API；Product：Claude Platform），對象是在應用程式中使用 Structured Outputs（JSON outputs、strict tool use）的開發者。透過 Amazon Bedrock 使用這兩個模型的客戶也受影響，但失敗時的行為不同。原文沒有提到 Free / Pro / Max / Team / Enterprise 等 Claude 應用程式方案，這次變更應只涉及 API 整合。",
+      "setup": "這項變更沒有開關可設定。只要把模型切換為 Claude Opus 5.6 或 Claude Sonnet 5.6，Structured Outputs v2 就會自動生效。建議在切換模型前完成以下遷移步驟：\n1. 盤點所有使用 JSON outputs 或 strict tool use 的呼叫點。\n2. 在 Claude API 的回應處理中檢查 `stop_reason`，遇到 `schema_enforcement_failed` 時走錯誤處理流程，例如重試、降級或回報，不要直接解析內容。\n3. 若有走 Amazon Bedrock 的路徑，另外捕捉 HTTP 400 錯誤，並視為 schema 不符的情況處理。\n4. 在下游加上 schema 驗證，作為額外防線。\n5. 先在測試環境以新模型驗證後再正式切換。\n詳細說明見官方文件：https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs",
+      "url": "https://claude.com/changelog/structured-outputs-v2"
+    },
+    {
+      "id": "2026-12-21-thinking-summaries-no-longer-stream",
+      "source": "claude-changelog",
+      "date": "2026-12-21",
+      "title": "Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6",
+      "status": "改版",
+      "tags": [
+        "Extended thinking",
+        "Thinking summaries",
+        "Streaming",
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "API"
+      ],
+      "summary": "在 Claude Opus 5.6 與 Claude Sonnet 5.6 上，thinking summaries 改成不再串流（streaming）：每段思考摘要會在對應的 thinking block 結束後一次送達，回應文字則照常串流。原本靠串流思考內容來顯示進度的應用程式，官方建議改用串流的 token 計數（beta）來顯示進度。",
+      "mechanism": "底層行為：使用 Claude Platform API 串流模式並開啟 extended thinking 時，Opus 5.6／Sonnet 5.6 不再逐步推送 thinking 摘要的增量內容，改成在每個 thinking block 完成時一次送出完整摘要。最終回應文字（text）的串流不受影響。\n\n影響範圍：\n- 只影響 Claude Opus 5.6 與 Claude Sonnet 5.6；更早的模型行為不變。\n- 依賴 thinking 增量內容做「思考中」動畫、即時顯示推理過程或計算進度的前端，在 thinking block 進行期間會收不到可顯示的摘要內容，畫面看起來可能像卡住。\n- 替代做法：改用串流 token 計數（beta）來呈現進度。原文沒有說明這個功能的參數名稱或事件格式，請以官方文件「Streaming thinking」章節為準。",
+      "plans": "適用 API（Claude Platform）開發者，原文中繼資料的 Account type 標示為 API。原文沒有提到 claude.ai 的 Free／Pro／Max／Team／Enterprise 消費端介面是否受影響。",
+      "setup": "自動生效，不需要開啟任何設定。建議檢查與遷移步驟：\n1. 盤點有哪些應用程式在 Opus 5.6／Sonnet 5.6 上用串流模式並依賴 thinking 增量事件顯示進度。\n2. 調整前端邏輯，讓它能接受 thinking 摘要在 block 結束時一次送達，避免把「沒有收到增量內容」誤判成逾時或錯誤。\n3. 如果需要即時進度提示，改接串流 token 計數（beta），實作方式請參考官方文件：https://platform.claude.com/docs/en/build-with-claude/thinking#streaming-thinking\n4. 繼續使用較早模型的整合不受影響，不需要修改。",
+      "url": "https://claude.com/changelog/thinking-summaries-no-longer-stream"
+    },
+    {
+      "id": "2026-12-21-design-3d-parts-in-claude",
+      "source": "claude-changelog",
+      "date": "2026-12-21",
+      "title": "Introducing Claude 3D Builds, now in beta",
+      "status": "Beta",
+      "tags": [
+        "Claude 3D Builds",
+        "Beta",
+        "Artifacts",
+        "STL / 3MF / STEP",
+        "3D 列印"
+      ],
+      "summary": "Anthropic 推出 Claude 3D Builds（Beta）。使用者只要描述想做的物件，Claude 就會設計出 3D 模型。整個流程分成三段：「設計（Design it）」、「測試（Try it）」、「製作（Build it）」，可以用對話修改模型，也能直接匯出成 3D 列印或 CAD 檔案。原本從構想到實體零件需要另外學 CAD 軟體，這項功能讓沒有建模經驗的個人也能直接動手。",
+      "mechanism": "【設計（Design it）】輸入方式有四種：文字描述、照片、手繪草圖或現有的 CAD 檔案。產出模型後，可以請 Claude 依指示修改，也可以自己手動調整模型。\n【測試（Try it）】可在模擬環境中觀察設計的實際表現，或執行 stress test，初步估計零件可能彎曲或斷裂的位置。官方特別提醒，這只是估計值。凡是承重或攸關安全的零件，都必須在現實中另外實測，不能只依賴模擬結果。\n【製作（Build it）】Claude 會提供零件清單和逐步組裝說明。匯出格式有兩類：STL、3MF 用於 3D 列印；STEP 可匯入其他 CAD 軟體繼續編輯。Claude 也能協助改用其他材料製作，例如提供可列印的版型（printable templates）。\n【影響範圍】這是 Claude 消費端產品的新功能，入口與 Artifacts／Your library 整合在一起。原文沒有提到 API 支援，也沒有列出模型尺寸、檔案大小等限制。",
+      "plans": "適用 Pro、Max、Ultra 方案，目前為 Beta。官方中繼資料的 Account type 為 Individual，原文也沒有提到 Free、Team、Enterprise 或 API，因此推斷目前只開放給個人付費方案。支援平台：網頁版、桌面版 App、iOS、Android。",
+      "setup": "不需要管理員另外設定，符合方案的使用者可以直接使用。啟用方式有兩種：\n1. 在對話中直接請 Claude 使用 3D Builds。\n2. 從側邊欄打開 Your library 或 Artifacts，點選「+」，再選擇 3D Builds。\n詳細說明請參考 Help Center（https://support.claude.com/en/articles/19151300）及官方 Blog（https://claude.com/resources/articles/claude-3d-builds）。\n注意：stress test 的結果只是估計值。承重或攸關安全的零件，列印後務必實際測試。",
+      "url": "https://claude.com/changelog/design-3d-parts-in-claude"
+    },
+    {
+      "id": "2026-12-21-claude-opus-5-6-and-sonnet-5-6",
+      "source": "claude-changelog",
+      "date": "2026-12-21",
+      "title": "Claude Opus 5.6 and Claude Sonnet 5.6",
+      "status": "GA",
+      "tags": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "Claude Code",
+        "API",
+        "Enterprise",
+        "ZDR"
+      ],
+      "summary": "Anthropic 正式推出 Claude Opus 5.6 與 Claude Sonnet 5.6，在程式開發與專業工作上都比 Opus 5.5／Sonnet 5.5 更強。Opus 5.6 適合長時間、幾乎不需人工引導的複雜任務（例如稽核大型 codebase、追查服務中斷的根本原因），理解圖表、示意圖與 3D 設計的能力也更好；Sonnet 5.6 則鎖定日常大量任務，例如修 bug、草擬報告與填寫表單。",
+      "mechanism": "【模型定位】Opus 5.6：適合長時間、自主執行的複雜任務，強化圖表、示意圖與 3D 設計的視覺理解。Sonnet 5.6：用於日常程式開發與專業工作，適合大量重複性任務。\n\n【Claude Platform（API）】模型 ID 為 `claude-opus-5-6` 與 `claude-sonnet-5-6`，輸入與輸出 token 價格和 5.5 模型相同。\n\n【API 行為變更（需特別注意）】\n1. 兩個模型的 structured outputs 都「不再保證」輸出一定符合 schema，依賴嚴格 schema 的整合應自行加上驗證與重試機制。\n2. 兩個模型的 thinking summaries 都不再以串流方式傳送，前端如果即時顯示思考摘要，需要調整。\n3. Sonnet 5.6 的 Thinking 一律開啟，無法關閉，請重新評估延遲與 token 用量。\n\n【Enterprise 預設與時程】Enterprise 組織預設不開放這兩個模型。1 月 5 日起，系統會依組織目前的設定更新 Enterprise 的模型存取權與預設模型，除非 owner 事先選擇退出（opt out）。\n\n【雲端與資料保留】兩個模型也可在 AWS、Google Cloud 與 Microsoft Foundry 上使用。Opus 5.6 支援 Zero Data Retention（ZDR），對象為符合資格的企業客戶，可透過 Claude Platform 或與 Anthropic 及其合作夥伴有合作關係的雲端平台使用。",
+      "plans": "・Free：可在 Claude apps 使用 Sonnet 5.6（原文未提到 Free 可用 Opus 5.6）。\n・付費方案（Pro / Max / Team / Enterprise 等）：可在 Claude apps 與 Claude Code 使用 Opus 5.6 和 Sonnet 5.6。原文只寫「paid plans」，此處是依中繼資料 Account type（Individual、Team、Enterprise）推斷出的方案名稱。\n・Enterprise：預設關閉，需要 owner 手動開啟。\n・API：可透過 Claude Platform 使用，價格與 5.5 相同。\n・雲端平台：AWS、Google Cloud、Microsoft Foundry。\n・ZDR：限符合資格的企業客戶，僅適用 Opus 5.6。",
+      "setup": "・個人／Team 付費方案與 Free：自動生效，在模型選單中選擇新模型即可。\n・Enterprise：由 owner 到 Organization settings > Models 開啟 Opus 5.6／Sonnet 5.6。請留意 1 月 5 日起會依目前設定自動更新存取權與預設模型；若不希望變動，owner 需在這之前 opt out。\n・API 遷移：把模型 ID 換成 `claude-opus-5-6` 或 `claude-sonnet-5-6`。遷移前請確認三件事：(1) 依賴 structured outputs 的流程已加上 schema 驗證與錯誤處理；(2) 前端不再期待 thinking summaries 以串流方式傳入；(3) 已評估 Sonnet 5.6 一律開啟 Thinking 對延遲與成本的影響。\n・ZDR：符合資格的企業客戶可透過 Claude Platform 或合作雲端平台，為 Opus 5.6 啟用 ZDR。\n・延伸閱讀：Blog（anthropic.com/claude-opus-5-6-and-sonnet-5-6）、Docs（platform.claude.com/docs/en/models/overview）。",
+      "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "id": "2026-12-21-academy-enrollments-in-the-admin-api",
+      "source": "claude-changelog",
+      "date": "2026-12-21",
+      "title": "Admin API now returns Claude Academy enrollments",
+      "status": "GA",
+      "tags": [
+        "Admin API",
+        "Claude Academy",
+        "Enterprise",
+        "Admin controls",
+        "read:academy"
+      ],
+      "summary": "Admin API 新增唯讀端點 GET /v1/organizations/academy/enrollments，讓符合資格的 Claude Enterprise 組織用自家系統讀取目前成員的 Claude Academy 課程報名紀錄、狀態與完成日期。原本只能在 Claude Academy 的 Org reports 頁面手動查看或下載的學習資料，現在可以用程式自動同步到 HR、LMS 或內部報表系統，不必再人工匯出。",
+      "mechanism": "• 端點：GET /v1/organizations/academy/enrollments，屬於 Admin API 的唯讀（read-only）端點，不能新增、修改或刪除報名資料。\n• 資料範圍：只涵蓋組織「目前成員」，而且只包含「計入組織（count toward the organization）」的課程。回傳內容與擁有 analytics 權限的人在 Org reports 頁面看到、下載的報名紀錄大致相同（原文寫 nearly the same，所以兩者欄位不一定完全一樣），包括報名資訊、狀態與完成日期。\n• 異動時間：每筆紀錄都帶有最後變更時間，可以拿來判斷成員何時開始上課或退出課程，適合做增量同步與變動追蹤。\n• 驗證方式：使用具備新權限 read:academy 的 Admin API key。這把 key 不會過期，也不綁定特定個人，所以系統整合可以在沒有人登入的情況下持續讀取資料。\n• 安全提醒：key 不會過期也不綁人，管理員應比照服務帳號憑證來管控，包括存放位置、權限範圍、輪替與撤銷。",
+      "plans": "Enterprise（官方明確標示 Generally available on Enterprise plans，只開放給符合資格的 Claude Enterprise 組織）。Free / Pro / Max / Team 未提及，應不適用。",
+      "setup": "1. 由組織的主要擁有者（primary owner）建立一把 Admin API key，並勾選新的 read:academy 權限。\n2. 在自家系統用這把 key 呼叫 GET /v1/organizations/academy/enrollments，讀取報名紀錄。\n3. 可以依每筆紀錄的最後變更時間做定期或增量同步，追蹤開課與退課情形。\n4. 把 key 當成長期有效的服務憑證妥善保管，不再使用時要主動撤銷。\n參考文件：Admin API docs（https://platform.claude.com/docs/en/manage-claude/admin-api）、Academy enrollments 說明（https://platform.claude.com/docs/en/manage-claude/academy-enrollments）。",
+      "url": "https://claude.com/changelog/academy-enrollments-in-the-admin-api"
+    },
+    {
+      "id": "claude-code-v2.1.354",
+      "source": "claude-code-changelog",
+      "date": "2026-12-21",
+      "title": "Claude Code v2.1.354",
+      "status": "整合上線",
+      "tags": [
+        "Claude Code",
+        "CLI",
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "Connectors",
+        "Amazon Bedrock"
+      ],
+      "summary": "Claude Code v2.1.354 新增 Claude Opus 5.6（`claude-opus-5-6`，1M context，每 Mtok $4/$20）與 Claude Sonnet 5.6（`claude-sonnet-5-6`，1M context，每 Mtok $2/$10），在多數方案與供應商上成為預設 Opus／Sonnet 模型，並大幅調整 Bedrock、Google Cloud Agent Platform（Vertex）、Microsoft Foundry、Claude apps gateway 與 Enterprise 的模型路由與後援邏輯。同版本也推出 Connectors 檔案傳輸（上傳本機檔案、下載 Connector 提供的檔案）、`sandbox.filesystem.ask`、Shift+Up/Down 調整 effort、Code Review 依 repository 設定每月花費上限，另有 6 項改進與 99 項錯誤修正。",
+      "mechanism": "【新模型與預設切換】\n・Opus 5.6／Sonnet 5.6 成為多數方案與供應商的預設模型；帳號中已儲存的 Opus 5.5／Sonnet 5.5 選擇會自動移到 5.6（Enterprise 需等管理員允許），設定檔中的 model ID 維持不變，可用 `/model claude-opus-5-5` 改回。\n・effort 在 5.6 上一律從 medium 起算，先前替 5.5 存的 effort 等級與 auto-compact 視窗不會沿用。\n・預設 Opus 改為需要資料保留（data retention）的版本，除非組織已確認 Opus 5.6 適用 zero data retention。\n・Opus 5.6 的 fast mode 已支援 Google Cloud Agent Platform（Vertex）與 Claude Models on Google Cloud（Anthropic managed）；在 Vertex 上，`--settings` 中的 `\"fastMode\": true` 會以兩倍價格讓 Opus 5.6 以 fast 模式執行（`global`、`us`、`eu` 區域；在 `-p` 中不會顯示提示）。在 Opus 5.6 無法使用 fast 的環境，開啟 fast mode 的新 session 會停留在 Opus 5.5。\n・Breaking：如果 `CLAUDE_CODE_EXTRA_BODY` 把 thinking 設為 `disabled` 或 `between_tools`，Sonnet 5.6 會直接回傳錯誤。\n\n【各供應商差異】\n・Enterprise：5.6 預設關閉，由管理員開啟；開啟後 `opus`、`sonnet` 別名與已儲存的 5.5 選擇會改用 5.6，但預設模型暫時維持 Opus 5.5。\n・Claude apps gateway：`auto_include_builtin_models` 不包含 5.6，管理員把 5.6 列在 `models` 下之前，相關請求都會被拒絕。\n・Microsoft Foundry：預設模型改為 Sonnet 5.6。\n・Amazon Bedrock：多數區域的 `sonnet`／`opusplan` 從 4.5 改為 Sonnet 5.6（Claude Platform on AWS 則從 4.6 升級），這會讓 to-do list 關閉；移到 Sonnet 5.6 的 terminal／VS Code session 若沒有設定模式，會以 auto mode 啟動。EU、日本、澳洲沒有 5.6 profile，因此維持較舊的模型。如果所在區域沒有 5.6 profile，完整 model ID 可能被送到 `global.` profile。`bedrock-mantle` 端點目前還不支援 5.6。\n・Vertex：5.6 沿用替 5.5 設定的區域；如果該區域沒有 5.6，就維持 5.5。沒有配額時請求會失敗或卡住。\n・Claude Platform on AWS、Claude Models on Google Cloud、Bedrock Mantle：帳號沒有新模型時自動退回較舊的 Opus／Sonnet。\n・`enforceAvailableModels`：清單允許舊預設、但不允許新預設時，會保留舊預設，不再改用清單第一項。\n・Self-hosted runner：預設 Opus 與 Sonnet 都已更換；沒有存取權或配額時，session 可能失敗、卡住或切換模型。\n\n【Connectors 檔案傳輸】\n・可以把本機檔案傳給支援此功能的 Connector，也可以把 Connector 提供的檔案存到 `~/.claude/projects` 下的 `connector-downloads`。適用 terminal、VS Code、desktop app，`-p` 不支援。對每個 Connector 傳送第一個檔案前，Claude 會先詢問。\n\n【其他新增】\n・Shift+Up/Down（Apple Terminal 用 Ctrl+X 再按 = 或 -）調整 effort。在雲端供應商上只支援最新模型；Claude apps gateway，以及關閉 telemetry 的 Claude API 不支援。\n・`sandbox.filesystem.ask`：sandbox 中的指令要開啟指定路徑時，必須先經使用者在提示中允許。\n・在 terminal resume 一個仍在 desktop app 或其他 terminal 開著的對話時會出現提醒，因為兩邊看不到彼此的工作。\n・auto memory 的 `MEMORY.md` 超過 200 行或 25KB 載入上限時，啟動時會警告，`/status` 也會顯示一行說明。\n・fullscreen 模式下，寬表格與程式碼區塊可以用滑鼠水平捲動；iTerm2 3.7.9 以上會在 transcript 顯示圖片縮圖（tmux 與第三方供應商除外）。\n・[VSCode] 新增可選的系統通知；`DISABLE_PROMPT_CACHING` 關閉 prompt caching 時會顯示可關閉的警告。\n・[Code Review] 可以在 Code Review admin settings 設定每個 repository 的每月花費上限：替所有 repository 設預設值，或只替單一 repository 設上限。\n\n【行為變更（節錄）】\n・撤回 2.1.353 讓 `SubagentStop` hook 阻擋或讀取 structured output 的功能，改用 `StructuredOutput` 上的 `PreToolUse` hook。\n・`mcp_tool` hook 在伺服器重啟或連線中斷時會改為重試（因此可能執行兩次），不再直接阻擋；設定 `\"onFailure\": \"block\"` 可在重試失敗後阻擋。\n・managed `PostToolUse` hook 改寫輸出時，失敗的工具呼叫仍會維持錯誤狀態，無法被改成成功。\n・從 npm 安裝的 plugin 需要 npm 7 以上。\n・@-mention 會排除部分指向專案外的 symlink。\n・`/rewind` 會保留目前的 permission mode。\n・Linux GNOME 開啟 reduce motion 時，多數動畫會停止。\n・`/claude-api` skill 已更新 5.6 的遷移與 prompting 指引，並提供 `ant` CLI 一行安裝指令。\n\n【改進與修正】\n・`/goal` 上限從 4,000 字元提高到 8,000 字元，目標達成後會更快停止。\n・subagent 在工具呼叫被拒後，比較不會改找其他方式繞過。\n・`/doctor prompt-audit` 會檢查會降低寫作品質的風格規則。\n・修正 `claude -p` 背景工作相關的多個退出問題、`/usage` 的 token 統計高估 2～3 倍、worktree 誤刪未提交變更、Bedrock／Vertex／Foundry 長回覆被截斷、MCP Entra ID 登入失敗，以及多項 Windows、VS Code、Remote Control 問題。",
+      "plans": "Claude Code 全部使用者（CLI、IDE、Desktop、Web）都會受影響。5.6 模型在多數方案（Pro／Max／Team 等訂閱與 Claude API）預設啟用。Enterprise 預設關閉，需要管理員開啟，而且預設模型暫時維持 Opus 5.5。Connectors 檔案傳輸在 Team／Enterprise 需要 owner 開啟 File transfers。第三方雲端（Amazon Bedrock、Google Cloud Agent Platform／Vertex、Microsoft Foundry、Claude Platform on AWS、Claude apps gateway）與 Self-hosted runner 各有模型路由差異。Code Review 花費上限屬於管理員功能，原文未列出適用方案，推測為使用 Code Review 的 Team／Enterprise 組織。",
+      "setup": "・一般使用者：更新到 v2.1.354 後會自動切換到 5.6。要改回 5.5 可執行 `/model claude-opus-5-5`，或設定 `ANTHROPIC_DEFAULT_OPUS_MODEL`／`ANTHROPIC_DEFAULT_SONNET_MODEL`。之後用 `/effort`、`/autocompact` 重新設定 effort 與 auto-compact 視窗。\n・Enterprise 管理員：在後台開啟 Opus 5.6／Sonnet 5.6。Claude apps gateway 管理員需要把 5.6 加到 `models` 清單。\n・Team／Enterprise owner：開啟 File transfers，才能使用 Connectors 的檔案上傳與下載。\n・Bedrock：在沒有 5.6 profile 的區域，可以設定 `ANTHROPIC_BEDROCK_REGION_PREFIX=global`，或在 `modelOverrides` 把模型對應到區域 profile。要保留 to-do list，設定 `CLAUDE_CODE_ENABLE_TODO_TOOLS=1`；要停用 auto mode，把 `disableAutoMode` 設為 `\"disable\"`；要還原 stream 逾時行為，設定 `CLAUDE_STREAM_IDLE_TIMEOUT_MS=300000`。\n・Vertex：可以用 `VERTEX_REGION_CLAUDE_5_6_OPUS`／`VERTEX_REGION_CLAUDE_5_6_SONNET` 指定區域。沒有配額時務必固定預設模型的環境變數。\n・Foundry：部署 `claude-sonnet-5-6`，或把 `ANTHROPIC_DEFAULT_SONNET_MODEL` 指向已部署的模型。\n・Breaking：拿掉 `CLAUDE_CODE_EXTRA_BODY` 中 thinking 為 `disabled`／`between_tools` 的設定，或固定使用 Sonnet 5.5。\n・Self-hosted runner：同時設定 `ANTHROPIC_DEFAULT_OPUS_MODEL` 與 `ANTHROPIC_DEFAULT_SONNET_MODEL`；session 直接指名 `claude-opus-5-6` 時，這兩個變數不會生效，需要在 runner 設定 `\"fallbackModel\": [\"claude-opus-5-5\"]`。監控告警請改為比對 `[runner:session] repo-committed`。\n・其他：在 VS Code 開啟 `claudeCode.systemNotifications`，可以收到系統通知；設定 `CLAUDE_CODE_HORIZONTAL_SCROLL=0` 可以改回自動換行；用 `forceLoginOrgUUID` 時，如果 session 無法啟動，先執行 `claude auth logout` 再 `claude auth login`；`SubagentStop` 的 structured output 用法請改成 `StructuredOutput` 的 `PreToolUse` hook。",
+      "url": "https://code.claude.com/docs/en/changelog#2-1-354"
+    },
+    {
+      "id": "claude-dev-getting-the-most-out-of-opus-5-6",
+      "source": "claude-dev-blog",
+      "date": "2026-12-21",
+      "title": "Getting the most out of Opus 5.6",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Playbooks",
+        "Opus 5.6",
+        "Claude Code",
+        "Prompting",
+        "Computer use"
+      ],
+      "summary": "這篇是 Addy Osmani 在 claude.dev Blog 發表的 Opus 5.6 實戰 Playbook。文中拿同一組 prompt 實測 Opus 5.6、Opus 5.5 與 Fable 5.2，說明怎麼把更大的任務整包交給 Opus 5.6、怎麼直接用草圖與截圖當輸入，以及怎麼控制長時間任務的自我檢查成本。重點在四項能力的提升：視覺判讀更可靠、會自己找新解法、需求中途改變時能跟著調整、滑鼠操作更精準。",
+      "mechanism": "【四項能力提升，皆為官方實測】\n• 視覺判讀：把 12 張老建築修繕圖整理成一頁可投標的估價表，抽驗的 31 項數量、窗與門，5 次全對。Opus 5.5 把前簷口（cornice）讀成 15 呎，原圖是 25 呎。\n• 自己找解法：給一小時寫西洋棋引擎，Opus 5.6 每次都在沒人要求的情況下自我對弈，訓練出小型神經網路。對 Opus 5.5 的引擎 100 局贏 98 局，對 Fable 5.2 贏 93 局。\n• 中途改需求：馬達電路板的中心孔從 12 mm 改成 22 mm。max effort 下，Opus 5.6 有 3/5 次通過全部 70 項檢查，多加一輪審查回饋後變成 4/5；Opus 5.5 兩次都是 0。\n• 滑鼠操作（computer use）：144 片拼圖 5/5 完成，Opus 5.5 一次也沒完成；300 片地球拼圖全部放好，Opus 5.5 只放了 28 片。\n\n【其他實測】\n• 模擬貨櫃港：Opus 5.6 寫的軟體會先避開其他卡車的路線再派車，卸完 360 個貨櫃；Opus 5.5 只卸了 89 個。\n• 每類物體只給一張照片做影像分類：辨識率 50%，Opus 5.5 為 28%。\n• Python-Markdown 效能修正：5 次都找到最大的瓶頸（大量連結的段落會被重複掃描），轉換時間從約 3.96 秒降到 0.03 秒。\n\n【Prompt 心法】\n1. 交付完整問題，並給 Claude 檢查自己成果的方法，例如分數、失敗的測試、要超越的數字或評分用的練習環境。只說明「好結果長什麼樣」與評分方式，步驟留給模型決定。prompt 裡寫清楚會怎麼評、時間限制多少、沒有人會回答問題。\n2. 有草圖、照片或截圖就直接附上，不要用文字描述。輸入多份資料時，加一句「告訴我資料中哪裡對不上」，可以確認模型真的讀過。\n3. 改需求時，附上標註過的圖，並說明「沒標註的地方都不要動」。成果放到新資料夾方便比對新舊版本。用「pass list 與上次相同」帶過，不必重打檢查項目。\n4. 操作螢幕的任務，要在 prompt 寫清楚操作方式，例如捲動一格轉幾度、兩片何時會吸附在一起，否則 Claude 只能靠試，會多花很多截圖。長任務前段的規劃可能很久，先讓它跑一陣子再判斷。\n5. Opus 5.6 不直接生成圖片或影片，而是寫出能渲染畫面的程式碼，所以改參數就能重新渲染。要即時動畫（例如「筆電上要跑 60 fps」）還是高品質離線渲染，需要在 prompt 講明。\n6. 控制自我檢查的量：Opus 5.6 預設會跑更多檢查，所以耗時較長。要給人看的成果，安排具體的第二輪 follow-up，列出明確的改法，而不是只說「改好一點」；小修正則要告訴它何時停。也可以請沒參與製作的 subagent 審查成品，再做盲測，新版贏了才保留。",
+      "plans": "• Opus 5.6：原文沒有明列適用方案。文中 demo 用的是 Claude Code、Claude 桌面版、Claude Sheet 等介面，並另有 API 使用說明（原文已截斷）。可合理推斷付費方案與 API 都能使用。\n• Pro 用戶：作者建議先從簡單任務開始（例如一張截圖加一個指令），需要數小時的任務留到之後再試。\n• Claude Motion：限 Team 與 Enterprise 方案。\n• Computer use（Claude 桌面版與 Claude Code）：Pro、Max、Ultra 自行在設定中開啟。Team 與 Enterprise 仍是 Beta，正逐步開放，需由 owner 先啟用。",
+      "setup": "本文是教學文章，沒有需要啟用的新功能，在 Claude Code 或 Claude app 中選用 Opus 5.6 即可套用文中的 prompt 技巧。\n• Computer use：Pro、Max、Ultra 在設定中自行開啟；Team 與 Enterprise 需等組織 owner 開啟（Beta，逐步開放）。\n• Claude Motion（Team／Enterprise）：附上完成的資訊圖表，輸入「Can you animate this scene?」就能試用。\n• 建議的上手順序：先拿一件 Opus 5.5 做不到的任務，連同評分或驗證方法一起交給 Opus 5.6；直接附上圖片；預留 follow-up；在 prompt 中說明要做多少測試，避免過度驗證拉長時間。\n• 選模型的建議與 API 注意事項在原文後段，提供的正文已截斷，請到官方網址查看完整內容。",
+      "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+      "author": "Addy Osmani",
+      "category": "Playbooks",
+      "diagram": "./assets/diagrams/getting-the-most-out-of-opus-5-6.svg",
+      "translation_path": "./guides/getting-the-most-out-of-opus-5-6.md"
+    },
+    {
+      "id": "claude-resources-article-claude-3d-builds",
+      "source": "claude-resources",
+      "date": "2026-12-21",
+      "title": "Turn ideas into physical objects with Claude 3D Builds",
+      "status": "Beta",
+      "tags": [
+        "Claude 官方資源",
+        "Product updates",
+        "Claude 3D Builds",
+        "Artifacts",
+        "3D printing",
+        "Opus 5.6"
+      ],
+      "summary": "Anthropic 推出 Claude 3D Builds，這是一種新的 Artifact 類型，用來和 Claude 一起設計 3D 物件。使用者只要描述想做的東西（例如收納盒、會自己動的玩具），或上傳照片、草圖、CAD 檔，Claude 就會建出 3D 模型。之後可以在模擬環境裡測試、反覆修改，再匯出成 3D 列印檔或手作用的版型，不需要任何 CAD 經驗。這項功能靠的是 Claude Opus 5.6 與 Sonnet 5.6 在視覺推理和空間理解上的進步。",
+      "mechanism": "整個流程分成三個階段：\n1. Design it（設計）：用文字描述需求，或提供照片、草圖、CAD 檔，並註明關鍵尺寸和打算怎麼製作。Claude 會先產出第一版。之後可以在對話裡要求修改、直接在模型上留言標記要改的地方，或調整尺寸與規格。每個版本都會保留，隨時能回到之前的版本。\n2. Try it（測試）：在有真實物理效果的模擬環境裡試用設計，例如拉動衣架上的外套、推動輪式玩具看它怎麼動，也能把設計拆開看零件怎麼組合。另外可以跑 stress test（應力測試），初步估計零件可能會彎曲或斷裂的位置。官方提醒：只要是承重或跟安全有關的零件，仍然要在現實中實際測試。\n3. Build it（製作）：Claude 會列出需要的零件、每個零件的做法，以及組裝方式。檔案可以下載到 3D 列印軟體使用，也能拿到其他 CAD 程式繼續修改。沒有 3D 印表機的話，也可以改用可列印的版型，例如拿剪刀和紙板來做。\n\n限制與政策：\n- 3D Builds 的設計會計入方案的使用額度，而且每次設計用掉的額度比一般對話多。\n- 使用政策不允許設計武器或受版權保護的角色，Claude 會拒絕這類請求。\n- 支援的檔案格式和功能範圍，詳見 Help Center 文章（support.claude.com/en/articles/19151300）。",
+      "plans": "目前以 Beta 形式開放給 Claude Pro、Max、Ultra 方案。原文沒有提到 Free、Team、Enterprise 或 API，所以應視為暫不支援。",
+      "setup": "不需要另外開啟，Beta 上線後符合方案的使用者就能直接使用。開始方式有兩種：\n1. 在 claude.ai 開一個對話，請 Claude 使用 3D Builds 並描述想做的東西，Claude 會在對話中開啟新的 Artifact 並開始設計。\n2. 從 Artifacts 選單建立新的 3D Build（claude.ai/new/3d-builds）。\n\n官方範例 Prompt：\n- 「Use 3D Builds to design a low bookshelf with two shelves that fits under my window, 48 inches wide and 28 inches tall…（附購物清單與組裝步驟）」\n- 「Use 3D Builds to make a winged unicorn that walks and flaps its wings when I push it…（不用馬達，要能用家用 3D 印表機列印）」\n\n建議在描述中寫清楚尺寸、手邊有的工具或材料，以及打算怎麼製作。另外要注意使用額度消耗得比較快。",
+      "url": "https://claude.com/resources/articles/claude-3d-builds",
+      "category": "Product updates",
+      "diagram": "./assets/diagrams/res-article-claude-3d-builds.svg",
+      "translation_path": "./guides/res-article-claude-3d-builds.md"
+    },
     {
       "id": "2026-12-19-also-shipped-december-14-2026",
       "source": "claude-changelog",
@@ -472,62 +713,24 @@
       "translation_path": "./guides/res-article-morgan-stanley-works-with-claude.md"
     },
     {
-      "id": "2026-12-17-claude-sheets-is-generally-available",
+      "id": "2026-12-17-government-usage-and-spend-views",
       "source": "claude-changelog",
       "date": "2026-12-17",
-      "title": "Claude Sheets is now generally available",
-      "status": "GA",
+      "title": "Usage and estimated spend views are now available in Claude for Government",
+      "status": "Beta",
       "tags": [
-        "Claude Sheets",
-        "Artifacts",
-        "Connectors",
-        "Claude Data",
-        "Enterprise"
+        "Claude for Government",
+        "Analytics API",
+        "Usage",
+        "Estimated spend",
+        "Admin controls",
+        "Tenant admin"
       ],
-      "summary": "Claude Sheets 從 Beta 轉為正式版（GA），陸續開放給所有方案，Free 也包含在內。使用者在任何對話中請 Claude 建立追蹤表、預算表或財務模型，就會得到一份含多個分頁與公式的試算表，之後可以和團隊成員、Claude 一起持續編輯。這次 GA 另外加入 Connected sheets、Dynamic sheets、Custom visuals、Walkthroughs 等功能，並開放 Claude Data 讀取 Sheets 裡的資料。",
-      "mechanism": "【核心行為】Claude Sheets 屬於 Artifacts 功能。使用者在對話中用自然語言描述需求，Claude 會產生一份可以運作的試算表，包含分頁（tabs）與公式（formulas），使用者、團隊成員和 Claude 都能共同編輯。\n\n【GA 新增功能】\n• Connected sheets：分頁資料可以直接從 connector 帶入，之後按一下就能重新整理，不必再重新匯出資料。\n• Dynamic sheets：在模型中拖動滑桿（sliders）測試不同情境，也能把任何數字追溯回它的公式。\n• Custom visuals：用文字描述想要的圖表，圖表會直接畫在網格（grid）上。\n• Walkthroughs：遇到大型試算表時，Claude 會一步一步帶使用者瀏覽內容。\n\n【跨產品整合】Claude Data 現在可以讀取 Claude Sheets 中的資料，方便直接用試算表做後續的資料分析。\n\n【基礎能力提升】新增樞紐分析表（pivot tables）、篩選檢視（filter views），支援更多函式，試算表可容納的資料量也更大。\n\n【影響範圍】此功能採逐步推出（rolling out），不同帳號開放的時間可能不一樣。在 Enterprise 方案中，符合資格、且尚未自行設定的組織，會在 1 月 6 日預設啟用。",
-      "plans": "所有方案都可使用，原文明確寫到包含 Free。依中繼資料，Account type 涵蓋 Individual（Free / Pro / Max）、Team 與 Enterprise。Enterprise 方案只有「符合資格的組織」才能使用，資格名單請見 Help Center（https://support.claude.com/en/articles/18324300）。原文沒有提到 API 是否支援。",
-      "setup": "• 個人與 Team 使用者：功能陸續推出，開放後在任何對話中直接請 Claude 建立 tracker、budget 或 model，就會產生試算表，不需要另外設定。\n• Connected sheets：需要先連接對應的 connector，才能把資料填入分頁並一鍵重新整理。\n• Enterprise 管理員：符合資格、且尚未自行設定的組織，會在 1 月 6 日預設啟用 Claude Sheets。若要提早開啟或維持關閉，請在這個日期前於組織設定中明確選擇；可用資格與操作細節請參考 Help Center（https://support.claude.com/en/articles/18324300）。\n• 先前的 Beta 說明請見：https://claude.com/changelog/claude-sheets-beta",
-      "url": "https://claude.com/changelog/claude-sheets-is-generally-available"
-    },
-    {
-      "id": "2026-12-17-claude-whiteboards-is-now-generally-available",
-      "source": "claude-changelog",
-      "date": "2026-12-17",
-      "title": "Claude Whiteboards is now generally available",
-      "status": "GA",
-      "tags": [
-        "Claude Whiteboards",
-        "Artifacts",
-        "GA",
-        "Team",
-        "Enterprise",
-        "Admin controls"
-      ],
-      "summary": "Claude Whiteboards 已結束 11 月開始的 Beta，正式進入 GA。團隊成員可以和 Claude 在同一塊共享白板上腦力激盪：Claude 能規劃計畫、把每個人的筆記依主題分組，也能把白板內容轉成文件（doc）或簡報（deck），讓發想到產出不用切換工具。",
-      "mechanism": "1. 協作模式：多位成員和 Claude 共用同一塊白板，Claude 是協作者，可以直接在白板上操作。\n2. 三項核心能力：(a) 規劃計畫，把想法整理成結構化的計畫；(b) 把所有參與者的筆記依主題分組；(c) 把整塊白板轉成文件或簡報，作為後續產出。\n3. 產品歸屬：官方分類為 Claude 產品的 Artifacts 功能，屬於 Claude 應用程式內的協作產出形式。官方的 Beta 文章把它和 Sheets、資料功能一起介紹（見 Related links）。\n4. 分享限制：Free 方案的白板不能用連結或邀請分享，所以實際上無法跨帳號協作。付費方案沒有這項限制。\n5. 推出方式：分階段推出（rolling out），各帳號開放的時間可能不同。",
-      "plans": "Free、Pro、Max、Ultra、Team、Enterprise 都會陸續開放（官方中繼資料的 Account type 為 Individual、Team、Enterprise）。\n- Free：可以使用，但白板不能用連結或邀請分享。\n- Pro / Max / Ultra：個人方案，可以使用。原文沒有提到其他限制。\n- Team：預設開啟。\n- Enterprise：符合資格、而且還沒選擇設定的組織，會在 1 月 6 日自動預設開啟。\n原文沒有提到 API 或雲端平台（如 AWS GovCloud）可以使用。",
-      "setup": "- 個人方案（Free / Pro / Max / Ultra）：推出到帳號後就能使用。原文沒有提到要手動開啟。\n- Team：預設開啟，不用另外設定。管理員如果不想讓成員使用，要自己到組織設定調整（原文沒有寫具體路徑）。\n- Enterprise：符合資格、而且還沒選擇設定的組織，會在 1 月 6 日自動開啟。管理員要在這天之前確認組織政策：想提前使用的可以自己先開，不打算開放的要在這天之前明確關閉，避免被預設開啟。\n- 操作方式請參考官方 Help Center 的入門說明。Beta 背景可以看官方文章：https://claude.com/resources/articles/sheets-whiteboards-data\n- 遷移：原文沒有提到 Beta 期間建立的白板要怎麼處理，也沒有提到要做什麼遷移。",
-      "url": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available"
-    },
-    {
-      "id": "2026-12-17-claude-motion-is-now-generally-available",
-      "source": "claude-changelog",
-      "date": "2026-12-17",
-      "title": "Claude Motion is now generally available",
-      "status": "GA",
-      "tags": [
-        "Claude Motion",
-        "Artifacts",
-        "Team",
-        "Enterprise",
-        "Admin controls"
-      ],
-      "summary": "Claude Motion 已結束 Beta，在 Team 與 Enterprise 方案正式 GA。使用者可以把自己的圖表、文字、形狀與圖片做成動畫，由 Claude 以程式碼產生，所以每個文字、數字與時間點事後都能精準修改，不必從頭重做。",
-      "mechanism": "1) 動畫以程式碼產生：Claude 把使用者提供的圖表、文字、形狀與圖片寫成動畫程式碼，不是輸出固定的影片檔，因此任何文字、數字或時間點（timing）都能直接修改。\n2) 所屬功能：官方中繼資料把它歸在 Claude 產品的 Artifacts 功能下，代表動畫是在 Artifacts 裡產生、預覽與修改。\n3) 從 Beta 到 GA：Claude Motion 之前和 Claude Dashboards 一起以 Beta 推出，這次轉為正式版。\n4) 預設啟用：Enterprise 方案中，符合資格且尚未自行設定的組織，Claude Motion 會在 1 月 6 日自動開啟。原文沒有說明「符合資格」的條件，也沒有說明支援的匯出格式或動畫長度限制。",
-      "plans": "Team、Enterprise（依官方 Account type 中繼資料與原文）。原文沒有提到 Free、Pro、Max 或 API 是否可以使用。",
-      "setup": "1) 入門方式請看 Help Center 文章：https://support.claude.com/en/articles/17454997 。\n2) Enterprise 管理員：符合資格且還沒做出選擇的組織，會在 1 月 6 日自動開啟此功能。如果要停用，或想自己決定何時上線，請在這天之前到組織設定中明確設定這個功能。原文沒有寫出設定的具體位置，請以 Help Center 的說明為準。\n3) Team 方案：原文沒有提到預設啟用時程，實際的開啟方式請查閱 Help Center。\n4) 想了解 Beta 階段的背景，可以看先前的公告：https://claude.com/changelog/claude-dashboards-and-motion-beta 。",
-      "url": "https://claude.com/changelog/claude-motion-is-now-generally-available"
+      "summary": "Claude for Government 的 Organization Owner 現在可以在新的 Breakdown 分頁查看使用量與預估支出，並依成員、產品與模型拆分，也能匯出 CSV。管理員另外可以啟用 Analytics API，把同一批使用量與成本數據接到自家工具。這讓政府客戶能用跟 Claude Enterprise 一樣的方式掌握用量和成本，以上功能目前都是 Beta。",
+      "mechanism": "變更分為三個層級：\n1. 組織層級（Breakdown 分頁）：只有 Organization Owner 可以看到。內容是使用量與預估支出，可依成員（member）、產品（product）、模型（model）拆分，並可下載 CSV。一般成員的使用體驗完全不變。Anthropic-managed seats 只會顯示使用量，不會顯示支出金額。\n2. 程式化存取（Analytics API）：提供與 Claude Enterprise 相同的使用量（usage）與成本（cost）endpoint，可把數據接到內部 BI、財務或成本分攤系統。\n3. 租戶層級（Tenant admin portal）：符合資格客戶的 Tenant admin 可以在 tenant admin portal 的 Analytics 頁面，跨旗下多個組織查看使用量與預估支出。也可以建立「一把」tenant usage key，用來讀取該租戶下所有組織的 analytics 數據。\n注意：支出數字為「預估」值，原文沒有說明它與實際帳單的對帳方式。以上功能全部是 Beta。",
+      "plans": "Claude for Government 專用。Breakdown 分頁只開放給 Organization Owner；啟用 Analytics API 需要管理員權限；跨組織的 Analytics 頁面與 tenant usage key 只限「符合資格客戶」的 Tenant admin，原文沒有說明資格條件。Analytics API 的功能與 Claude Enterprise 相同，但這則更新本身只針對 Government 環境。",
+      "setup": "- Breakdown 分頁：Organization Owner 不需要另外設定，直接在管理介面打開 Breakdown 分頁，就能查看並下載 CSV。\n- Analytics API：預設不會開啟，需要管理員到 Settings > Config 手動啟用。端點規格與驗證方式請見官方文件：https://claude.com/docs/government/org-admin/analytics-api\n- 租戶層級：符合資格的 Tenant admin 進入 tenant admin portal 的 Analytics 頁面即可查看，並可在那裡建立一把 tenant usage key，用來跨組織讀取數據。這把 key 能讀取整個租戶的資料，建議依內部規範控管權限並定期輪替。\n- 一般成員不受影響，不需要做任何事。",
+      "url": "https://claude.com/changelog/government-usage-and-spend-views"
     },
     {
       "id": "2026-12-17-claude-data-certified-queries-live-sharing-ga",
@@ -548,6 +751,26 @@
       "plans": "只適用於 Team 與 Enterprise 方案（Claude Data 功能，歸在 Artifacts 底下）。預設值依方案而不同：\n- Team：Certified queries 與 Live sharing 都預設開啟。\n- Enterprise：多數組織的 Certified queries 會在 2027 年 1 月 6 日自動改為預設開啟；Live sharing 在 Enterprise 維持預設關閉，但 Beta 期間已自行開啟的組織會繼續保持開啟。\n原文未提到 Free / Pro / Max 方案。",
       "setup": "管理員可以隨時在 Organization settings > Artifacts（https://claude.ai/admin-settings/artifacts）開啟或關閉 Claude Data，Live sharing 也可以在同一個頁面單獨開關。\n- Team 方案：GA 後預設就是開啟，不需要額外操作；若不想讓沒有權限的成員看到資料，請手動關閉 Live sharing。\n- Enterprise 方案：在 2027 年 1 月 6 日前確認是否接受 Certified queries 自動開啟；若需要 Live sharing，請自行開啟。Beta 期間已經開啟的組織設定不變。\n- 使用前要先設定好資料連接器（例如資料倉儲或 CRM）。入門說明請見 Help Center：https://support.claude.com/en/articles/17454700-get-started-with-claude-data",
       "url": "https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga"
+    },
+    {
+      "id": "2026-12-17-claude-whiteboards-is-now-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-17",
+      "title": "Claude Whiteboards is now generally available",
+      "status": "GA",
+      "tags": [
+        "Claude Whiteboards",
+        "Artifacts",
+        "GA",
+        "Team",
+        "Enterprise",
+        "Admin controls"
+      ],
+      "summary": "Claude Whiteboards 已結束 11 月開始的 Beta，正式進入 GA。團隊成員可以和 Claude 在同一塊共享白板上腦力激盪：Claude 能規劃計畫、把每個人的筆記依主題分組，也能把白板內容轉成文件（doc）或簡報（deck），讓發想到產出不用切換工具。",
+      "mechanism": "1. 協作模式：多位成員和 Claude 共用同一塊白板，Claude 是協作者，可以直接在白板上操作。\n2. 三項核心能力：(a) 規劃計畫，把想法整理成結構化的計畫；(b) 把所有參與者的筆記依主題分組；(c) 把整塊白板轉成文件或簡報，作為後續產出。\n3. 產品歸屬：官方分類為 Claude 產品的 Artifacts 功能，屬於 Claude 應用程式內的協作產出形式。官方的 Beta 文章把它和 Sheets、資料功能一起介紹（見 Related links）。\n4. 分享限制：Free 方案的白板不能用連結或邀請分享，所以實際上無法跨帳號協作。付費方案沒有這項限制。\n5. 推出方式：分階段推出（rolling out），各帳號開放的時間可能不同。",
+      "plans": "Free、Pro、Max、Ultra、Team、Enterprise 都會陸續開放（官方中繼資料的 Account type 為 Individual、Team、Enterprise）。\n- Free：可以使用，但白板不能用連結或邀請分享。\n- Pro / Max / Ultra：個人方案，可以使用。原文沒有提到其他限制。\n- Team：預設開啟。\n- Enterprise：符合資格、而且還沒選擇設定的組織，會在 1 月 6 日自動預設開啟。\n原文沒有提到 API 或雲端平台（如 AWS GovCloud）可以使用。",
+      "setup": "- 個人方案（Free / Pro / Max / Ultra）：推出到帳號後就能使用。原文沒有提到要手動開啟。\n- Team：預設開啟，不用另外設定。管理員如果不想讓成員使用，要自己到組織設定調整（原文沒有寫具體路徑）。\n- Enterprise：符合資格、而且還沒選擇設定的組織，會在 1 月 6 日自動開啟。管理員要在這天之前確認組織政策：想提前使用的可以自己先開，不打算開放的要在這天之前明確關閉，避免被預設開啟。\n- 操作方式請參考官方 Help Center 的入門說明。Beta 背景可以看官方文章：https://claude.com/resources/articles/sheets-whiteboards-data\n- 遷移：原文沒有提到 Beta 期間建立的白板要怎麼處理，也沒有提到要做什麼遷移。",
+      "url": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available"
     },
     {
       "id": "2026-12-17-smart-reports-mcp",
@@ -590,23 +813,24 @@
       "url": "https://claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta"
     },
     {
-      "id": "2026-12-17-dictate-with-quick-write",
+      "id": "2026-12-17-more-voice-and-dictation-languages",
       "source": "claude-changelog",
       "date": "2026-12-17",
-      "title": "Dictate with quick write",
+      "title": "More voice and dictation languages",
       "status": "Beta",
       "tags": [
-        "Quick write",
-        "Voice",
+        "Voice mode",
+        "Dictation",
+        "多語系",
+        "Beta",
         "Claude Desktop",
-        "Dictate anywhere",
-        "macOS / Windows / Linux"
+        "iOS / Android"
       ],
-      "summary": "Claude Desktop 推出 Quick write（Beta，逐步開放中），可在 macOS、Windows 與 Linux（X11）上透過 Claude 語音聽寫，直接輸入到其他應用程式中。只要按住快捷鍵、像平常說話一樣口述，文字就會打在目前游標的位置，適合在信件草稿等任何輸入欄位中快速撰寫長篇內容，不必在不同應用程式間切換或複製貼上。",
-      "mechanism": "• 觸發方式：按住快捷鍵口述（push-to-talk），macOS 為 Right Command，Windows 與 Linux 為 Right Ctrl。\n• 輸出位置：轉寫後的文字會直接打在目前游標的位置，可用在任何其他應用程式的輸入欄位（例如在郵件草稿中口述一整封長信）。\n• 聽寫整理：預設啟用 Clean up dictation，會整理口語內容，你可以邊說邊更正，系統會清理成通順的文字；若想保留逐字原文，可關閉 Clean up dictation。\n• 平台支援：Claude Desktop for macOS、Windows，以及 Linux（僅限 X11，原文未提及 Wayland）。\n• 系統權限：macOS 須授予 Accessibility（用於在其他應用程式中輸入文字）與 Microphone 權限。\n• 企業管控：電腦若套用了 Claude device policy，Quick write 會維持關閉，直到管理員啟用為止。",
-      "plans": "Free、Pro、Max、Ultra（個人方案，Account type：Individual），以 Beta 形式逐步開放。原文未提及 Team / Enterprise；套用 Claude device policy 的受管理裝置預設關閉，須由管理員開啟。",
-      "setup": "1. 在 Claude Desktop 開啟 Settings > Desktop app，在 Quick write 區塊中開啟 Dictate anywhere。\n2. macOS 使用者在系統提示時，允許 Accessibility 與 Microphone 存取權限。\n3. 使用時把游標放在目標應用程式的輸入位置，按住 Right Command（macOS）或 Right Ctrl（Windows / Linux）後開始口述，放開後文字即會輸入。\n4. 若需要逐字聽寫，請關閉 Clean up dictation。\n5. 受 Claude device policy 管理的電腦：須由管理員啟用 Quick write 後才能使用。\n詳細說明請參考 Help Center：https://support.claude.com/en/articles/18981055",
-      "url": "https://claude.com/changelog/dictate-with-quick-write"
+      "summary": "Claude 的 Voice mode 與 Dictation（語音輸入）現在支援更多語言，使用者可以用自己慣用的語言和 Claude 語音對話，或直接口述 prompt。英文以外的語言目前在所有方案都以 Beta 形式開放，降低非英語使用者使用語音互動的門檻。",
+      "mechanism": "本次更新擴充了 Voice mode 與 Dictation 支援的語言範圍。英文以外的語言一律標示為 Beta，辨識與互動品質可能還會持續調整。兩項功能支援的平台不同：Voice mode 可在 Claude for iOS、Android、Claude Desktop 和網頁版使用；Dictation 只能在 Claude for iOS 與 Android 使用。Voice mode 和 Dictation 在行動 App 中可以分別設定語言。原文沒有列出新增語言的完整清單與數量，請以 Voice mode Help Center（https://support.claude.com/en/articles/11101966）及 Dictation Help Center（https://support.claude.com/en/articles/10065434）的說明為準。",
+      "plans": "所有方案都可以使用，包括 Free、Pro、Max、Ultra、Team 和 Enterprise。官方中繼資料標示的帳號類型為 Individual、Team 和 Enterprise。英文以外的語言在各方案都是 Beta 狀態。",
+      "setup": "網頁版與 Claude Desktop：到 Settings > Capabilities > Voice > Spoken language 選擇 Voice mode 的語言。部分版本的路徑是 Settings > General > Voice > Language。Claude for iOS／Android：到 Settings > Voice and dictation，再分別在 Voice mode 或 Dictation 底下的 Language 選擇語言。功能開放後不需要管理員另外設定，使用者自行選語言就能使用。原文沒有提到 Team／Enterprise 管理員的額外控管選項。",
+      "url": "https://claude.com/changelog/more-voice-and-dictation-languages"
     },
     {
       "id": "2026-12-17-claude-translates-face-to-face-conversations",
@@ -628,44 +852,61 @@
       "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations"
     },
     {
-      "id": "2026-12-17-government-usage-and-spend-views",
+      "id": "2026-12-17-dictate-with-quick-write",
       "source": "claude-changelog",
       "date": "2026-12-17",
-      "title": "Usage and estimated spend views are now available in Claude for Government",
+      "title": "Dictate with quick write",
       "status": "Beta",
       "tags": [
-        "Claude for Government",
-        "Analytics API",
-        "Usage",
-        "Estimated spend",
-        "Admin controls",
-        "Tenant admin"
+        "Quick write",
+        "Voice",
+        "Claude Desktop",
+        "Dictate anywhere",
+        "macOS / Windows / Linux"
       ],
-      "summary": "Claude for Government 的 Organization Owner 現在可以在新的 Breakdown 分頁查看使用量與預估支出，並依成員、產品與模型拆分，也能匯出 CSV。管理員另外可以啟用 Analytics API，把同一批使用量與成本數據接到自家工具。這讓政府客戶能用跟 Claude Enterprise 一樣的方式掌握用量和成本，以上功能目前都是 Beta。",
-      "mechanism": "變更分為三個層級：\n1. 組織層級（Breakdown 分頁）：只有 Organization Owner 可以看到。內容是使用量與預估支出，可依成員（member）、產品（product）、模型（model）拆分，並可下載 CSV。一般成員的使用體驗完全不變。Anthropic-managed seats 只會顯示使用量，不會顯示支出金額。\n2. 程式化存取（Analytics API）：提供與 Claude Enterprise 相同的使用量（usage）與成本（cost）endpoint，可把數據接到內部 BI、財務或成本分攤系統。\n3. 租戶層級（Tenant admin portal）：符合資格客戶的 Tenant admin 可以在 tenant admin portal 的 Analytics 頁面，跨旗下多個組織查看使用量與預估支出。也可以建立「一把」tenant usage key，用來讀取該租戶下所有組織的 analytics 數據。\n注意：支出數字為「預估」值，原文沒有說明它與實際帳單的對帳方式。以上功能全部是 Beta。",
-      "plans": "Claude for Government 專用。Breakdown 分頁只開放給 Organization Owner；啟用 Analytics API 需要管理員權限；跨組織的 Analytics 頁面與 tenant usage key 只限「符合資格客戶」的 Tenant admin，原文沒有說明資格條件。Analytics API 的功能與 Claude Enterprise 相同，但這則更新本身只針對 Government 環境。",
-      "setup": "- Breakdown 分頁：Organization Owner 不需要另外設定，直接在管理介面打開 Breakdown 分頁，就能查看並下載 CSV。\n- Analytics API：預設不會開啟，需要管理員到 Settings > Config 手動啟用。端點規格與驗證方式請見官方文件：https://claude.com/docs/government/org-admin/analytics-api\n- 租戶層級：符合資格的 Tenant admin 進入 tenant admin portal 的 Analytics 頁面即可查看，並可在那裡建立一把 tenant usage key，用來跨組織讀取數據。這把 key 能讀取整個租戶的資料，建議依內部規範控管權限並定期輪替。\n- 一般成員不受影響，不需要做任何事。",
-      "url": "https://claude.com/changelog/government-usage-and-spend-views"
+      "summary": "Claude Desktop 推出 Quick write（Beta，逐步開放中），可在 macOS、Windows 與 Linux（X11）上透過 Claude 語音聽寫，直接輸入到其他應用程式中。只要按住快捷鍵、像平常說話一樣口述，文字就會打在目前游標的位置，適合在信件草稿等任何輸入欄位中快速撰寫長篇內容，不必在不同應用程式間切換或複製貼上。",
+      "mechanism": "• 觸發方式：按住快捷鍵口述（push-to-talk），macOS 為 Right Command，Windows 與 Linux 為 Right Ctrl。\n• 輸出位置：轉寫後的文字會直接打在目前游標的位置，可用在任何其他應用程式的輸入欄位（例如在郵件草稿中口述一整封長信）。\n• 聽寫整理：預設啟用 Clean up dictation，會整理口語內容，你可以邊說邊更正，系統會清理成通順的文字；若想保留逐字原文，可關閉 Clean up dictation。\n• 平台支援：Claude Desktop for macOS、Windows，以及 Linux（僅限 X11，原文未提及 Wayland）。\n• 系統權限：macOS 須授予 Accessibility（用於在其他應用程式中輸入文字）與 Microphone 權限。\n• 企業管控：電腦若套用了 Claude device policy，Quick write 會維持關閉，直到管理員啟用為止。",
+      "plans": "Free、Pro、Max、Ultra（個人方案，Account type：Individual），以 Beta 形式逐步開放。原文未提及 Team / Enterprise；套用 Claude device policy 的受管理裝置預設關閉，須由管理員開啟。",
+      "setup": "1. 在 Claude Desktop 開啟 Settings > Desktop app，在 Quick write 區塊中開啟 Dictate anywhere。\n2. macOS 使用者在系統提示時，允許 Accessibility 與 Microphone 存取權限。\n3. 使用時把游標放在目標應用程式的輸入位置，按住 Right Command（macOS）或 Right Ctrl（Windows / Linux）後開始口述，放開後文字即會輸入。\n4. 若需要逐字聽寫，請關閉 Clean up dictation。\n5. 受 Claude device policy 管理的電腦：須由管理員啟用 Quick write 後才能使用。\n詳細說明請參考 Help Center：https://support.claude.com/en/articles/18981055",
+      "url": "https://claude.com/changelog/dictate-with-quick-write"
     },
     {
-      "id": "2026-12-17-more-voice-and-dictation-languages",
+      "id": "2026-12-17-claude-sheets-is-generally-available",
       "source": "claude-changelog",
       "date": "2026-12-17",
-      "title": "More voice and dictation languages",
-      "status": "Beta",
+      "title": "Claude Sheets is now generally available",
+      "status": "GA",
       "tags": [
-        "Voice mode",
-        "Dictation",
-        "多語系",
-        "Beta",
-        "Claude Desktop",
-        "iOS / Android"
+        "Claude Sheets",
+        "Artifacts",
+        "Connectors",
+        "Claude Data",
+        "Enterprise"
       ],
-      "summary": "Claude 的 Voice mode 與 Dictation（語音輸入）現在支援更多語言，使用者可以用自己慣用的語言和 Claude 語音對話，或直接口述 prompt。英文以外的語言目前在所有方案都以 Beta 形式開放，降低非英語使用者使用語音互動的門檻。",
-      "mechanism": "本次更新擴充了 Voice mode 與 Dictation 支援的語言範圍。英文以外的語言一律標示為 Beta，辨識與互動品質可能還會持續調整。兩項功能支援的平台不同：Voice mode 可在 Claude for iOS、Android、Claude Desktop 和網頁版使用；Dictation 只能在 Claude for iOS 與 Android 使用。Voice mode 和 Dictation 在行動 App 中可以分別設定語言。原文沒有列出新增語言的完整清單與數量，請以 Voice mode Help Center（https://support.claude.com/en/articles/11101966）及 Dictation Help Center（https://support.claude.com/en/articles/10065434）的說明為準。",
-      "plans": "所有方案都可以使用，包括 Free、Pro、Max、Ultra、Team 和 Enterprise。官方中繼資料標示的帳號類型為 Individual、Team 和 Enterprise。英文以外的語言在各方案都是 Beta 狀態。",
-      "setup": "網頁版與 Claude Desktop：到 Settings > Capabilities > Voice > Spoken language 選擇 Voice mode 的語言。部分版本的路徑是 Settings > General > Voice > Language。Claude for iOS／Android：到 Settings > Voice and dictation，再分別在 Voice mode 或 Dictation 底下的 Language 選擇語言。功能開放後不需要管理員另外設定，使用者自行選語言就能使用。原文沒有提到 Team／Enterprise 管理員的額外控管選項。",
-      "url": "https://claude.com/changelog/more-voice-and-dictation-languages"
+      "summary": "Claude Sheets 從 Beta 轉為正式版（GA），陸續開放給所有方案，Free 也包含在內。使用者在任何對話中請 Claude 建立追蹤表、預算表或財務模型，就會得到一份含多個分頁與公式的試算表，之後可以和團隊成員、Claude 一起持續編輯。這次 GA 另外加入 Connected sheets、Dynamic sheets、Custom visuals、Walkthroughs 等功能，並開放 Claude Data 讀取 Sheets 裡的資料。",
+      "mechanism": "【核心行為】Claude Sheets 屬於 Artifacts 功能。使用者在對話中用自然語言描述需求，Claude 會產生一份可以運作的試算表，包含分頁（tabs）與公式（formulas），使用者、團隊成員和 Claude 都能共同編輯。\n\n【GA 新增功能】\n• Connected sheets：分頁資料可以直接從 connector 帶入，之後按一下就能重新整理，不必再重新匯出資料。\n• Dynamic sheets：在模型中拖動滑桿（sliders）測試不同情境，也能把任何數字追溯回它的公式。\n• Custom visuals：用文字描述想要的圖表，圖表會直接畫在網格（grid）上。\n• Walkthroughs：遇到大型試算表時，Claude 會一步一步帶使用者瀏覽內容。\n\n【跨產品整合】Claude Data 現在可以讀取 Claude Sheets 中的資料，方便直接用試算表做後續的資料分析。\n\n【基礎能力提升】新增樞紐分析表（pivot tables）、篩選檢視（filter views），支援更多函式，試算表可容納的資料量也更大。\n\n【影響範圍】此功能採逐步推出（rolling out），不同帳號開放的時間可能不一樣。在 Enterprise 方案中，符合資格、且尚未自行設定的組織，會在 1 月 6 日預設啟用。",
+      "plans": "所有方案都可使用，原文明確寫到包含 Free。依中繼資料，Account type 涵蓋 Individual（Free / Pro / Max）、Team 與 Enterprise。Enterprise 方案只有「符合資格的組織」才能使用，資格名單請見 Help Center（https://support.claude.com/en/articles/18324300）。原文沒有提到 API 是否支援。",
+      "setup": "• 個人與 Team 使用者：功能陸續推出，開放後在任何對話中直接請 Claude 建立 tracker、budget 或 model，就會產生試算表，不需要另外設定。\n• Connected sheets：需要先連接對應的 connector，才能把資料填入分頁並一鍵重新整理。\n• Enterprise 管理員：符合資格、且尚未自行設定的組織，會在 1 月 6 日預設啟用 Claude Sheets。若要提早開啟或維持關閉，請在這個日期前於組織設定中明確選擇；可用資格與操作細節請參考 Help Center（https://support.claude.com/en/articles/18324300）。\n• 先前的 Beta 說明請見：https://claude.com/changelog/claude-sheets-beta",
+      "url": "https://claude.com/changelog/claude-sheets-is-generally-available"
+    },
+    {
+      "id": "2026-12-17-claude-motion-is-now-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-17",
+      "title": "Claude Motion is now generally available",
+      "status": "GA",
+      "tags": [
+        "Claude Motion",
+        "Artifacts",
+        "Team",
+        "Enterprise",
+        "Admin controls"
+      ],
+      "summary": "Claude Motion 已結束 Beta，在 Team 與 Enterprise 方案正式 GA。使用者可以把自己的圖表、文字、形狀與圖片做成動畫，由 Claude 以程式碼產生，所以每個文字、數字與時間點事後都能精準修改，不必從頭重做。",
+      "mechanism": "1) 動畫以程式碼產生：Claude 把使用者提供的圖表、文字、形狀與圖片寫成動畫程式碼，不是輸出固定的影片檔，因此任何文字、數字或時間點（timing）都能直接修改。\n2) 所屬功能：官方中繼資料把它歸在 Claude 產品的 Artifacts 功能下，代表動畫是在 Artifacts 裡產生、預覽與修改。\n3) 從 Beta 到 GA：Claude Motion 之前和 Claude Dashboards 一起以 Beta 推出，這次轉為正式版。\n4) 預設啟用：Enterprise 方案中，符合資格且尚未自行設定的組織，Claude Motion 會在 1 月 6 日自動開啟。原文沒有說明「符合資格」的條件，也沒有說明支援的匯出格式或動畫長度限制。",
+      "plans": "Team、Enterprise（依官方 Account type 中繼資料與原文）。原文沒有提到 Free、Pro、Max 或 API 是否可以使用。",
+      "setup": "1) 入門方式請看 Help Center 文章：https://support.claude.com/en/articles/17454997 。\n2) Enterprise 管理員：符合資格且還沒做出選擇的組織，會在 1 月 6 日自動開啟此功能。如果要停用，或想自己決定何時上線，請在這天之前到組織設定中明確設定這個功能。原文沒有寫出設定的具體位置，請以 Help Center 的說明為準。\n3) Team 方案：原文沒有提到預設啟用時程，實際的開啟方式請查閱 Help Center。\n4) 想了解 Beta 階段的背景，可以看先前的公告：https://claude.com/changelog/claude-dashboards-and-motion-beta 。",
+      "url": "https://claude.com/changelog/claude-motion-is-now-generally-available"
     },
     {
       "id": "claude-resources-article-talk-instead-of-type",
