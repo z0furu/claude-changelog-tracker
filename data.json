@@ -4,6 +4,30 @@
   "tracked_since": "2026-12-04",
   "items": [
     {
+      "id": "claude-dev-we-are-entering-the-software-singularity",
+      "source": "claude-dev-blog",
+      "date": "2026-12-21",
+      "title": "We are entering the software singularity",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Perspectives",
+        "Claude Code",
+        "Software Singularity",
+        "AI Agents",
+        "Engineering"
+      ],
+      "summary": "Claude Code 創辦人 Boris Cherny 發表觀點長文，提出我們正進入「軟體奇點（software singularity）」——軟體打造的速度開始快過規劃的速度。文中回顧 1948 年以來機器碼、高階語言到 AI 提示詞編程三大時代，並分享 Anthropic 與業界實證數據：Anthropic 內部由 Claude 撰寫的程式碼占比已接近 100%、單名產品工程師產出相當於數年前 10–100 人且上線缺陷顯著下降，團隊已放棄長期路線圖，工作重心從「寫程式」轉為「清楚闡述該做什麼」。",
+      "mechanism": "【三大軟體時代與阻力（friction）下降】\n1. 機器碼與組合語言（1948–1957）→ 高階語言（1957–2024）→ 提示詞驅動 AI（2024–至今），每次抽象層級躍升都讓開發阻力下降一個數量級，自然語言成為新的高階語言。\n2. 模型獨立完成的任務長度（以熟練人類工時計）從 2025 年 3 月的約 50 分鐘，躍升至 2026 年底的 30–40 小時，進入「代理管理代理」階段。\n\n【Anthropic 與業界實證】\n• AI 寫碼占比：Claude Code 2025/02 上線時僅低個位數，15 個月後破 80%，如今接近 100%（作者已超過一年未手寫程式碼）；Google 新碼中 AI 占比也在一年半內翻三倍達 75%。\n• 產出與品質：Anthropic 單名產品工程師產出達數年前 10–100 人水準，同時上線缺陷顯著減少；1–2 人小團隊就能打造程式語言、瀏覽器或作業系統。\n• 雙重槓桿：基礎設施本身以程式碼表達，模型不只寫產品碼，也透過改進設計、權限提示、Code Review、Approvals、資安審查等基礎設施讓交付更快更便宜。\n\n【團隊與工程角色轉變】\n• 路線圖週期從 4–6 個月縮短至 2–3 個月、1 個月，最後直接放棄長期 roadmap，改為精進迭代與決策流程。\n• 殘餘瓶頸多半來自跨團隊／非工程部門協調、公司流程，以及引導模型產出一致系統的成本。\n• 工程師核心工作不再是寫碼，而是「清楚闡述（articulating）」：產品問題、高階系統設計、驗證假設流程，以及把每次失敗轉化為自動化測試與防護。",
+      "plans": "本文為 Boris Cherny 發表於個人部落格（borischerny.com）的產業觀點與工程實踐長文，非特定產品功能更新，無方案限制，適合所有軟體工程師、技術主管與產品團隊閱讀。文中提及之 Claude Code、Claude Design、Code Review、Claude Approvals、Auto Mode 與 Automated Security Reviews 等工具，各依其官方方案規範提供。",
+      "setup": "本文無須啟用任何特定設定。若想借鏡文中 Claude Code 團隊的工作模式，可著重四個方向：\n1. 將重心從逐行寫碼轉移到清楚定義產品問題、高階架構與驗證假設的標準。\n2. 盤點設計、權限確認、Code Review、合併核准與資安審查中的瓶頸，將可重複檢查自動化。\n3. 把每一次上線失誤轉化為可重播的測試案例或自動化把關規則（evals／checks），避免重蹈覆轍。\n4. 縮短長期路線圖週期，改為對齊目標與共同方針，讓小團隊快速迭代與驗證。",
+      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "author": "Boris Cherny",
+      "category": "Perspectives",
+      "diagram": "./assets/diagrams/we-are-entering-the-software-singularity.svg",
+      "translation_path": "./guides/we-are-entering-the-software-singularity.md"
+    },
+    {
       "id": "2026-12-21-choose-claude-duet-model-on-more-plans",
       "source": "claude-changelog",
       "date": "2026-12-21",

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="32" y="44" font-size="24" font-weight="800" fill="#1B1917">一張圖看懂：We are entering the software singularity</text>
+  <text x="32" y="68" font-size="13" fill="#545049">Boris Cherny（Claude Code 創辦人）觀點長文｜borischerny.com｜2026-12-21</text>
+  <rect x="756" y="22" width="172" height="30" rx="15" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="842" y="42" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">軟體奇點｜Perspectives</text>
+
+  <!-- Section labels -->
+  <rect x="32" y="83" width="6" height="14" rx="2" fill="#C96442"/>
+  <text x="46" y="95" font-size="14" font-weight="700" fill="#1B1917">四組關鍵實證數據</text>
+  <rect x="540" y="83" width="6" height="14" rx="2" fill="#3730A3"/>
+  <text x="554" y="95" font-size="14" font-weight="700" fill="#1B1917">三大時代與工程工作轉向</text>
+
+  <!-- Card 1 -->
+  <rect x="32" y="104" width="236" height="140" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="104" width="6" height="140" rx="3" fill="#C96442"/>
+  <circle cx="244" cy="128" r="12" fill="#FAEAE2"/>
+  <text x="244" y="132" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">1</text>
+  <text x="52" y="134" font-size="15" font-weight="700" fill="#1B1917">AI 寫碼占比</text>
+  <text x="52" y="168" font-size="21" font-weight="800" fill="#C96442">Anthropic ~100%</text>
+  <text x="52" y="196" font-size="13" fill="#545049">作者已超過 1 年未手寫程式碼</text>
+  <text x="52" y="218" font-size="13" fill="#545049">Google 新碼占比亦升至 75%</text>
+
+  <!-- Card 2 -->
+  <rect x="284" y="104" width="236" height="140" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="284" y="104" width="6" height="140" rx="3" fill="#3730A3"/>
+  <circle cx="496" cy="128" r="12" fill="#EEF2FF"/>
+  <text x="496" y="132" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">2</text>
+  <text x="304" y="134" font-size="15" font-weight="700" fill="#1B1917">模型自主任務長度</text>
+  <text x="304" y="168" font-size="21" font-weight="800" fill="#3730A3">50 分 → 30–40 時</text>
+  <text x="304" y="196" font-size="13" fill="#545049">2025/03 至 2026 年底飛躍</text>
+  <text x="304" y="218" font-size="13" fill="#545049">邁向「代理管理代理」階段</text>
+
+  <!-- Card 3 -->
+  <rect x="32" y="256" width="236" height="140" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="256" width="6" height="140" rx="3" fill="#0F6B58"/>
+  <circle cx="244" cy="280" r="12" fill="#E6F6F1"/>
+  <text x="244" y="284" font-size="12" font-weight="700" fill="#0F6B58" text-anchor="middle">3</text>
+  <text x="52" y="286" font-size="15" font-weight="700" fill="#1B1917">單人工程師產出</text>
+  <text x="52" y="320" font-size="21" font-weight="800" fill="#0F6B58">1 人 ≈ 10–100 人</text>
+  <text x="52" y="348" font-size="13" fill="#545049">上線缺陷反而顯著減少</text>
+  <text x="52" y="370" font-size="13" fill="#545049">1–2 人即可造語言／瀏覽器／OS</text>
+
+  <!-- Card 4 -->
+  <rect x="284" y="256" width="236" height="140" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="284" y="256" width="6" height="140" rx="3" fill="#C96442"/>
+  <circle cx="496" cy="280" r="12" fill="#FAEAE2"/>
+  <text x="496" y="284" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">4</text>
+  <text x="304" y="286" font-size="15" font-weight="700" fill="#1B1917">路線圖週期崩塌</text>
+  <text x="304" y="320" font-size="21" font-weight="800" fill="#C96442">6 月 → 1 月 → 放棄</text>
+  <text x="304" y="348" font-size="13" fill="#545049">原數年遷移縮為數人幾個月</text>
+  <text x="304" y="370" font-size="13" fill="#545049">改為專注迭代與決策流程</text>
+
+  <!-- Double leverage strip -->
+  <rect x="32" y="406" width="488" height="60" rx="10" fill="#FAEAE2" stroke="#E6DFD3"/>
+  <text x="48" y="428" font-size="12.5" font-weight="700" fill="#C96442">雙重槓桿與殘餘瓶頸</text>
+  <text x="48" y="452" font-size="12.5" fill="#1B1917">AI 寫產品碼＋寫基礎設施加速交付｜主要阻力轉為跨團隊協調與流程</text>
+
+  <!-- Right panel: 3 eras & shifts -->
+  <rect x="540" y="104" width="388" height="362" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+
+  <text x="560" y="132" font-size="13.5" font-weight="700" fill="#3730A3">軟體阻力下降的三個時代</text>
+
+  <circle cx="568" cy="162" r="11" fill="#545049"/>
+  <text x="568" y="166" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="588" y="160" font-size="14" font-weight="700" fill="#1B1917">機器碼與組合語言（1948–1957）</text>
+  <text x="588" y="178" font-size="12" fill="#545049">由實體打孔卡轉向載入記憶體虛擬指令</text>
+
+  <circle cx="568" cy="208" r="11" fill="#3730A3"/>
+  <text x="568" y="212" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="588" y="206" font-size="14" font-weight="700" fill="#1B1917">高階程式語言（1957–2024）</text>
+  <text x="588" y="224" font-size="12" fill="#545049">編譯器承擔複雜度，阻力降一個數量級</text>
+
+  <circle cx="568" cy="254" r="11" fill="#C96442"/>
+  <text x="568" y="258" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="588" y="252" font-size="14" font-weight="700" fill="#1B1917">以提示詞驅動 AI（2024–至今）</text>
+  <text x="588" y="270" font-size="12" fill="#545049">自然語言成新高階語言，阻力再降一個數量級</text>
+
+  <line x1="556" y1="290" x2="912" y2="290" stroke="#E6DFD3" stroke-width="1"/>
+  <text x="560" y="314" font-size="13.5" font-weight="700" fill="#0F6B58">工程師核心工作轉移：從寫碼 → 闡述（Articulating）</text>
+
+  <rect x="560" y="328" width="348" height="34" rx="6" fill="#E6F6F1"/>
+  <text x="574" y="350" font-size="13" font-weight="700" fill="#0F6B58">① 定義產品問題與高階系統設計</text>
+
+  <rect x="560" y="370" width="348" height="34" rx="6" fill="#EEF2FF"/>
+  <text x="574" y="392" font-size="13" font-weight="700" fill="#3730A3">② 設計驗證假設與自動化把關流程</text>
+
+  <rect x="560" y="412" width="348" height="34" rx="6" fill="#FAEAE2"/>
+  <text x="574" y="434" font-size="13" font-weight="700" fill="#C96442">③ 把執行交給 Claude，專注想像下一步</text>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="32" y="480" width="896" height="46" rx="10" fill="#C96442"/>
+  <text x="480" y="509" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心定義：軟體奇點＝軟體「打造的速度比規劃還快」，真正的上限已從程式碼變成想像力</text>
+</svg>
