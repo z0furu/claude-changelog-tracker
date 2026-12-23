@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#C96442"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#545049"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <text x="24" y="42" font-size="22" font-weight="700" fill="#1B1917">一張圖看懂 Claude Code Level 2：從單一變更到整個專案</text>
+  <text x="24" y="68" font-size="14" fill="#545049">Delegate the project, not the task：把整個專案交出去，而不是單一任務</text>
+  <rect x="742" y="22" width="194" height="30" rx="15" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="839" y="42" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">免費 90 分鐘線上實作</text>
+
+  <rect x="24" y="86" width="400" height="40" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="44" y="111" font-size="14" font-weight="700" fill="#545049">Level 1</text>
+  <text x="112" y="111" font-size="14" fill="#545049">一張 ticket → reviewed PR</text>
+  <line x1="436" y1="106" x2="522" y2="106" stroke="#545049" stroke-width="2" marker-end="url(#arrGray)"/>
+  <text x="479" y="98" font-size="12" fill="#545049" text-anchor="middle">升級</text>
+  <rect x="536" y="86" width="400" height="40" rx="10" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="556" y="111" font-size="14" font-weight="700" fill="#C96442">Level 2</text>
+  <text x="624" y="111" font-size="14" font-weight="700" fill="#1B1917">整個工程專案交給 Claude Code</text>
+
+  <rect x="24" y="142" width="168" height="160" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="24" y="142" width="168" height="6" rx="3" fill="#C96442"/>
+  <circle cx="52" cy="178" r="14" fill="#C96442"/>
+  <text x="52" y="183" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="74" y="184" font-size="16" font-weight="700" fill="#1B1917">撰寫 Spec</text>
+  <line x1="40" y1="202" x2="176" y2="202" stroke="#E6DFD3"/>
+  <text x="40" y="228" font-size="13" fill="#545049">訪談你的專案目標</text>
+  <text x="40" y="250" font-size="13" fill="#545049">轉成 spec 並切片</text>
+  <text x="40" y="272" font-size="13" fill="#545049">每片附驗收標準</text>
+
+  <line x1="194" y1="222" x2="207" y2="222" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="210" y="142" width="168" height="160" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="210" y="142" width="168" height="6" rx="3" fill="#C96442"/>
+  <circle cx="238" cy="178" r="14" fill="#C96442"/>
+  <text x="238" y="183" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="260" y="184" font-size="16" font-weight="700" fill="#1B1917">測試先行</text>
+  <line x1="226" y1="202" x2="362" y2="202" stroke="#E6DFD3"/>
+  <text x="226" y="228" font-size="13" fill="#545049">先寫會失敗的測試</text>
+  <text x="226" y="250" font-size="13" fill="#545049">實作到全部通過</text>
+  <text x="226" y="272" font-size="13" fill="#545049">人工核准次數更少</text>
+
+  <line x1="380" y1="222" x2="393" y2="222" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="396" y="142" width="168" height="160" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="396" y="142" width="168" height="6" rx="3" fill="#3730A3"/>
+  <circle cx="424" cy="178" r="14" fill="#3730A3"/>
+  <text x="424" y="183" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="446" y="184" font-size="16" font-weight="700" fill="#1B1917">平行拆分</text>
+  <line x1="412" y1="202" x2="548" y2="202" stroke="#E6DFD3"/>
+  <text x="412" y="228" font-size="13" fill="#545049">subagents 平行</text>
+  <text x="412" y="250" font-size="13" fill="#545049">處理各個片段</text>
+  <text x="412" y="272" font-size="13" fill="#545049">完成後再整合</text>
+
+  <line x1="566" y1="222" x2="579" y2="222" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="582" y="142" width="168" height="160" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="582" y="142" width="168" height="6" rx="3" fill="#0F6B58"/>
+  <circle cx="610" cy="178" r="14" fill="#0F6B58"/>
+  <text x="610" y="183" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="632" y="184" font-size="16" font-weight="700" fill="#1B1917">依標準審查</text>
+  <line x1="598" y1="202" x2="734" y2="202" stroke="#E6DFD3"/>
+  <text x="598" y="228" font-size="13" fill="#545049">撰寫 REVIEW.md</text>
+  <text x="598" y="250" font-size="13" fill="#545049">PR 執行 /code-review</text>
+  <text x="598" y="272" font-size="13" fill="#545049">合併前依標準把關</text>
+
+  <line x1="752" y1="222" x2="765" y2="222" stroke="#C96442" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="768" y="142" width="168" height="160" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="768" y="142" width="168" height="6" rx="3" fill="#C96442"/>
+  <circle cx="796" cy="178" r="14" fill="#C96442"/>
+  <text x="796" y="183" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="818" y="184" font-size="16" font-weight="700" fill="#1B1917">排程自動化</text>
+  <line x1="784" y1="202" x2="920" y2="202" stroke="#E6DFD3"/>
+  <text x="784" y="228" font-size="13" fill="#545049">夜間 triage issue</text>
+  <text x="784" y="250" font-size="13" fill="#545049">小型 issue 自動</text>
+  <text x="784" y="272" font-size="13" fill="#545049">開 draft PR</text>
+
+  <rect x="24" y="316" width="560" height="154" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="40" y="344" font-size="16" font-weight="700" fill="#0F6B58">結訓帶走 4 項成果</text>
+  <rect x="40" y="358" width="256" height="44" rx="8" fill="#E6F6F1"/>
+  <text x="56" y="385" font-size="13.5" fill="#1B1917"><tspan font-weight="700" fill="#0F6B58">✓</tspan> 專案 spec＋首片段 reviewed PR</text>
+  <rect x="312" y="358" width="256" height="44" rx="8" fill="#E6F6F1"/>
+  <text x="328" y="385" font-size="13.5" fill="#1B1917"><tspan font-weight="700" fill="#0F6B58">✓</tspan> 可重複套用的 REVIEW.md</text>
+  <rect x="40" y="412" width="256" height="44" rx="8" fill="#E6F6F1"/>
+  <text x="56" y="439" font-size="13.5" fill="#1B1917"><tspan font-weight="700" fill="#0F6B58">✓</tspan> 每天早上都有成果的排程</text>
+  <rect x="312" y="412" width="256" height="44" rx="8" fill="#E6F6F1"/>
+  <text x="328" y="439" font-size="13.5" fill="#1B1917"><tspan font-weight="700" fill="#0F6B58">✓</tspan> 下個專案＋30 天追蹤指標</text>
+
+  <rect x="598" y="316" width="338" height="154" rx="12" fill="#EEF2FF" stroke="#E6DFD3"/>
+  <text x="614" y="344" font-size="16" font-weight="700" fill="#3730A3">課前準備清單</text>
+  <text x="614" y="374" font-size="13.5" fill="#1B1917"><tspan fill="#3730A3" font-weight="700">①</tspan> 熟悉 Level 1 內容（hooks 等）</text>
+  <text x="614" y="400" font-size="13.5" fill="#1B1917"><tspan fill="#3730A3" font-weight="700">②</tspan> Claude Code＋付費方案登入</text>
+  <text x="614" y="426" font-size="13.5" fill="#1B1917"><tspan fill="#3730A3" font-weight="700">③</tspan> git、Node，GitHub 先連結</text>
+  <text x="614" y="452" font-size="13.5" fill="#1B1917"><tspan fill="#3730A3" font-weight="700">④</tspan> 自帶專案或用 practice repo</text>
+
+  <rect x="24" y="484" width="912" height="42" rx="10" fill="#C96442"/>
+  <text x="480" y="511" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話：別只交辦任務，把整個專案交給 Claude Code — Spec → 測試 → 平行 → 審查 → 排程</text>
+</svg>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C96442"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題區 -->
+  <text x="30" y="48" font-size="25" font-weight="700" fill="#1B1917">一張圖看懂｜Claude Code Level 1：從 Ticket 到 PR</text>
+  <text x="30" y="76" font-size="14" fill="#545049">Anthropic 免費 90 分鐘線上實作研討會・陌生的金融科技 merchant console＋真實 ticket</text>
+  <rect x="790" y="28" width="140" height="30" rx="15" fill="#C96442"/>
+  <text x="860" y="48" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Webinar・多場次</text>
+
+  <!-- 起點 / 終點時間軸 -->
+  <rect x="30" y="98" width="230" height="32" rx="16" fill="#EEF2FF" stroke="#3730A3" stroke-width="1"/>
+  <text x="145" y="119" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">起點：陌生 repo＋真實 ticket</text>
+  <line x1="268" y1="114" x2="716" y2="114" stroke="#C96442" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+  <rect x="396" y="102" width="168" height="24" rx="12" fill="#FAF6F0"/>
+  <text x="480" y="119" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">5 個習慣・一次一個主題</text>
+  <rect x="730" y="98" width="200" height="32" rx="16" fill="#E6F6F1" stroke="#0F6B58" stroke-width="1"/>
+  <text x="830" y="119" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="middle">終點：經過審查的 PR</text>
+
+  <!-- 卡片 1 -->
+  <g>
+    <rect x="30" y="148" width="164" height="180" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <rect x="30" y="148" width="164" height="6" rx="3" fill="#C96442"/>
+    <circle cx="56" cy="180" r="14" fill="#C96442"/>
+    <text x="56" y="185" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="78" y="185" font-size="15" font-weight="700" fill="#1B1917">設定脈絡</text>
+    <line x1="46" y1="202" x2="178" y2="202" stroke="#E6DFD3"/>
+    <text x="46" y="224" font-size="13" fill="#545049">clone 陌生 repo</text>
+    <text x="46" y="244" font-size="13" fill="#545049">Claude 掃描並</text>
+    <text x="46" y="264" font-size="13" fill="#545049">整理程式碼架構</text>
+    <rect x="46" y="288" width="132" height="24" rx="6" fill="#FAEAE2"/>
+    <text x="112" y="305" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle" font-family="Menlo, monospace">CLAUDE.md</text>
+  </g>
+
+  <!-- 卡片 2 -->
+  <g>
+    <rect x="214" y="148" width="164" height="180" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <rect x="214" y="148" width="164" height="6" rx="3" fill="#3730A3"/>
+    <circle cx="240" cy="180" r="14" fill="#3730A3"/>
+    <text x="240" y="185" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="262" y="185" font-size="15" font-weight="700" fill="#1B1917">管理脈絡</text>
+    <line x1="230" y1="202" x2="362" y2="202" stroke="#E6DFD3"/>
+    <text x="230" y="224" font-size="13" fill="#545049">看清 context</text>
+    <text x="230" y="244" font-size="13" fill="#545049">被什麼內容佔用</text>
+    <text x="230" y="264" font-size="13" fill="#545049">依工作選模型</text>
+    <rect x="230" y="288" width="132" height="24" rx="6" fill="#EEF2FF"/>
+    <text x="296" y="305" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle" font-family="Menlo, monospace">model + effort</text>
+  </g>
+
+  <!-- 卡片 3 -->
+  <g>
+    <rect x="398" y="148" width="164" height="180" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <rect x="398" y="148" width="164" height="6" rx="3" fill="#0F6B58"/>
+    <circle cx="424" cy="180" r="14" fill="#0F6B58"/>
+    <text x="424" y="185" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="446" y="185" font-size="15" font-weight="700" fill="#1B1917">先規劃再實作</text>
+    <line x1="414" y1="202" x2="546" y2="202" stroke="#E6DFD3"/>
+    <text x="414" y="224" font-size="13" fill="#545049">在 plan mode</text>
+    <text x="414" y="244" font-size="13" fill="#545049">先談定變更內容</text>
+    <text x="414" y="264" font-size="13" fill="#545049">再實作＋跑測試</text>
+    <rect x="414" y="288" width="132" height="24" rx="6" fill="#E6F6F1"/>
+    <text x="480" y="305" font-size="12" font-weight="700" fill="#0F6B58" text-anchor="middle" font-family="Menlo, monospace">plan mode</text>
+  </g>
+
+  <!-- 卡片 4 -->
+  <g>
+    <rect x="582" y="148" width="164" height="180" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <rect x="582" y="148" width="164" height="6" rx="3" fill="#C96442"/>
+    <circle cx="608" cy="180" r="14" fill="#C96442"/>
+    <text x="608" y="185" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="630" y="185" font-size="15" font-weight="700" fill="#1B1917">撰寫 skill</text>
+    <line x1="598" y1="202" x2="730" y2="202" stroke="#E6DFD3"/>
+    <text x="598" y="224" font-size="13" fill="#545049">教 Claude 學會</text>
+    <text x="598" y="244" font-size="13" fill="#545049">團隊 PR 格式</text>
+    <text x="598" y="264" font-size="13" fill="#545049">用 skill 開出 PR</text>
+    <rect x="598" y="288" width="132" height="24" rx="6" fill="#FAEAE2"/>
+    <text x="664" y="305" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle" font-family="Menlo, monospace">Skill</text>
+  </g>
+
+  <!-- 卡片 5 -->
+  <g>
+    <rect x="766" y="148" width="164" height="180" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+    <rect x="766" y="148" width="164" height="6" rx="3" fill="#3730A3"/>
+    <circle cx="792" cy="180" r="14" fill="#3730A3"/>
+    <text x="792" y="185" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="814" y="185" font-size="15" font-weight="700" fill="#1B1917">建立檢查機制</text>
+    <line x1="782" y1="202" x2="914" y2="202" stroke="#E6DFD3"/>
+    <text x="782" y="224" font-size="13" fill="#545049">執行 /code-review</text>
+    <text x="782" y="244" font-size="13" fill="#545049">審查 subagent</text>
+    <text x="782" y="264" font-size="13" fill="#545049">hook 擋壞 push</text>
+    <rect x="782" y="288" width="132" height="24" rx="6" fill="#EEF2FF"/>
+    <text x="848" y="305" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle" font-family="Menlo, monospace">subagent + hook</text>
+  </g>
+
+  <!-- 卡片間箭頭 -->
+  <path d="M197,232 L211,238 L197,244 z" fill="#C96442"/>
+  <path d="M381,232 L395,238 L381,244 z" fill="#C96442"/>
+  <path d="M565,232 L579,238 L565,244 z" fill="#C96442"/>
+  <path d="M749,232 L763,238 L749,244 z" fill="#C96442"/>
+
+  <!-- 下方左：帶走成果 -->
+  <rect x="30" y="344" width="560" height="118" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="46" y="370" font-size="15" font-weight="700" fill="#1B1917">課程結束，你會帶走</text>
+  <g font-size="13" fill="#1B1917">
+    <rect x="46" y="384" width="256" height="28" rx="8" fill="#E6F6F1"/>
+    <circle cx="62" cy="398" r="5" fill="#0F6B58"/>
+    <text x="76" y="403">一個經過審查的 PR</text>
+    <rect x="318" y="384" width="256" height="28" rx="8" fill="#E6F6F1"/>
+    <circle cx="334" cy="398" r="5" fill="#0F6B58"/>
+    <text x="348" y="403">自己寫的 CLAUDE.md</text>
+    <rect x="46" y="420" width="256" height="28" rx="8" fill="#E6F6F1"/>
+    <circle cx="62" cy="434" r="5" fill="#0F6B58"/>
+    <text x="76" y="439">自己寫的 skill</text>
+    <rect x="318" y="420" width="256" height="28" rx="8" fill="#E6F6F1"/>
+    <circle cx="334" cy="434" r="5" fill="#0F6B58"/>
+    <text x="348" y="439">審查 subagent＋擋 push hook</text>
+  </g>
+
+  <!-- 下方右：適合誰 / 怎麼開始 -->
+  <rect x="606" y="344" width="324" height="118" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="622" y="370" font-size="15" font-weight="700" fill="#1B1917">適合誰・怎麼開始</text>
+  <text x="622" y="395" font-size="13" fill="#545049">• Claude Code 新手、只在 chat 問程式的人</text>
+  <text x="622" y="418" font-size="13" fill="#545049">• 課前先裝好 Claude Code＋可用帳號</text>
+  <text x="622" y="441" font-size="13" fill="#545049">• 專家線上解惑，結業可接 Level 2</text>
+
+  <!-- 底部總結橫幅 -->
+  <rect x="30" y="478" width="900" height="44" rx="12" fill="#C96442"/>
+  <text x="480" y="506" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心 takeaway：先給脈絡、先規劃，重複工作做成 skill，再讓 subagent 與 hook 把關</text>
+</svg>

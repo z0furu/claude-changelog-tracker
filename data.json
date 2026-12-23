@@ -1,31 +1,88 @@
 {
-  "last_synced_at": "2026-12-22T08:45:14+08:00",
+  "last_synced_at": "2026-12-23T08:45:12+08:00",
   "rss_url": "https://claude.com/changelog/rss.xml",
   "tracked_since": "2026-12-04",
   "items": [
     {
-      "id": "claude-dev-we-are-entering-the-software-singularity",
-      "source": "claude-dev-blog",
-      "date": "2026-12-21",
-      "title": "We are entering the software singularity",
+      "id": "claude-resources-webinar-claude-code-level-2",
+      "source": "claude-resources",
+      "date": "2026-12-23",
+      "title": "Claude Code, Level 2: From One Change to Whole Projects",
       "status": "教學指南",
       "tags": [
-        "Claude 教學",
-        "Perspectives",
+        "Claude 官方資源",
+        "Webinar",
         "Claude Code",
-        "Software Singularity",
-        "AI Agents",
-        "Engineering"
+        "Subagents",
+        "/code-review",
+        "REVIEW.md"
       ],
-      "summary": "Claude Code 創辦人 Boris Cherny 發表觀點長文，提出我們正進入「軟體奇點（software singularity）」——軟體打造的速度開始快過規劃的速度。文中回顧 1948 年以來機器碼、高階語言到 AI 提示詞編程三大時代，並分享 Anthropic 與業界實證數據：Anthropic 內部由 Claude 撰寫的程式碼占比已接近 100%、單名產品工程師產出相當於數年前 10–100 人且上線缺陷顯著下降，團隊已放棄長期路線圖，工作重心從「寫程式」轉為「清楚闡述該做什麼」。",
-      "mechanism": "【三大軟體時代與阻力（friction）下降】\n1. 機器碼與組合語言（1948–1957）→ 高階語言（1957–2024）→ 提示詞驅動 AI（2024–至今），每次抽象層級躍升都讓開發阻力下降一個數量級，自然語言成為新的高階語言。\n2. 模型獨立完成的任務長度（以熟練人類工時計）從 2025 年 3 月的約 50 分鐘，躍升至 2026 年底的 30–40 小時，進入「代理管理代理」階段。\n\n【Anthropic 與業界實證】\n• AI 寫碼占比：Claude Code 2025/02 上線時僅低個位數，15 個月後破 80%，如今接近 100%（作者已超過一年未手寫程式碼）；Google 新碼中 AI 占比也在一年半內翻三倍達 75%。\n• 產出與品質：Anthropic 單名產品工程師產出達數年前 10–100 人水準，同時上線缺陷顯著減少；1–2 人小團隊就能打造程式語言、瀏覽器或作業系統。\n• 雙重槓桿：基礎設施本身以程式碼表達，模型不只寫產品碼，也透過改進設計、權限提示、Code Review、Approvals、資安審查等基礎設施讓交付更快更便宜。\n\n【團隊與工程角色轉變】\n• 路線圖週期從 4–6 個月縮短至 2–3 個月、1 個月，最後直接放棄長期 roadmap，改為精進迭代與決策流程。\n• 殘餘瓶頸多半來自跨團隊／非工程部門協調、公司流程，以及引導模型產出一致系統的成本。\n• 工程師核心工作不再是寫碼，而是「清楚闡述（articulating）」：產品問題、高階系統設計、驗證假設流程，以及把每次失敗轉化為自動化測試與防護。",
-      "plans": "本文為 Boris Cherny 發表於個人部落格（borischerny.com）的產業觀點與工程實踐長文，非特定產品功能更新，無方案限制，適合所有軟體工程師、技術主管與產品團隊閱讀。文中提及之 Claude Code、Claude Design、Code Review、Claude Approvals、Auto Mode 與 Automated Security Reviews 等工具，各依其官方方案規範提供。",
-      "setup": "本文無須啟用任何特定設定。若想借鏡文中 Claude Code 團隊的工作模式，可著重四個方向：\n1. 將重心從逐行寫碼轉移到清楚定義產品問題、高階架構與驗證假設的標準。\n2. 盤點設計、權限確認、Code Review、合併核准與資安審查中的瓶頸，將可重複檢查自動化。\n3. 把每一次上線失誤轉化為可重播的測試案例或自動化把關規則（evals／checks），避免重蹈覆轍。\n4. 縮短長期路線圖週期，改為對齊目標與共同方針，讓小團隊快速迭代與驗證。",
-      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
-      "author": "Boris Cherny",
-      "category": "Perspectives",
-      "diagram": "./assets/diagrams/we-are-entering-the-software-singularity.svg",
-      "translation_path": "./guides/we-are-entering-the-software-singularity.md"
+      "summary": "Anthropic 推出免費 90 分鐘線上實作研討會「Claude Code, Level 2」，主軸是「Delegate the project, not the task」：Level 1 是把單一 ticket 做到 reviewed pull request，Level 2 則把整個工程專案交給 Claude Code。學員會依序完成撰寫 spec、測試先行、用 subagents 平行拆分工作、以 REVIEW.md 搭配 /code-review 審查 PR，最後把例行工作排程化，讓 Claude Code 在下班時段自動 triage issue。",
+      "mechanism": "研討會流程分為五個實作環節：\n1. Spec the whole project：Claude Code 會先訪談學員，把目標轉成 spec，再切成多個片段，每段都附 acceptance criteria。\n2. Tests first, then hand it off：依 spec 先寫出會失敗的測試，再讓 Claude Code 一路實作到測試通過，過程中需要人工核准的次數更少。\n3. Split the work：用 subagents 平行處理各片段，完成後再整合回來。\n4. Review against your standards：撰寫 REVIEW.md 定義團隊審查標準，再對 pull request 執行 /code-review，讓 Claude 在合併前依這套標準檢查。\n5. Have it done before you log on：把例行工作排入排程，Claude Code 會在夜間 triage 新 issue，並針對小型 issue 開 draft pull request。\n\n結訓成果：自己的專案完成 spec，第一個片段已實作、測試完畢並進入 reviewed PR；一份可重複套用在每次 /code-review 的 REVIEW.md；一個每天早上都有成果等著你的排程；下一個要交出去的專案，以及一項追蹤 30 天的指標。課程中有 Claude Code 專家在線上回答問題並協助排除卡關。",
+      "plans": "研討會本身免費，但要跟著實作需要任一付費 Claude 方案（例如 Pro / Max / Team / Enterprise，有公司帳號就用公司的）。原文只寫「any paid Claude plan」，以上方案名稱是依此推斷。對象是工程、IT／基礎架構、資料、AI 及產品領域的技術 IC 與主管（工程師、資料科學家、工程經理、Director、CTO），且應已完成 Level 1，或已經實際動手用過 Claude Code。",
+      "setup": "1. 到官方頁面（https://claude.com/resources/webinars/claude-code-level-2）報名。活動有多個場次，報名後會收到加入連結。\n2. 先備知識：熟悉 Level 1 涵蓋的 CLAUDE.md、plan mode、skills、subagents、hooks 與 /code-review。\n3. 筆電環境：安裝 Claude Code，並用付費方案帳號登入，另外要裝好 git 與 Node。\n4. 準備 GitHub 帳號，並在課前連結到 Claude，排程執行時才存取得到你的 repo。若用公司帳號，可能要請管理員先允許。\n5. 課前先跑過第一個 prompt，確認環境可用。\n6. 帶一個想交出去的工程專案，在公司允許的前提下使用自己的 repo；若公司不允許，可以改用官方提供的 practice repo，不需要動到公司程式碼。",
+      "url": "https://claude.com/resources/webinars/claude-code-level-2",
+      "category": "Webinar",
+      "diagram": "./assets/diagrams/res-webinar-claude-code-level-2.svg",
+      "translation_path": "./guides/res-webinar-claude-code-level-2.md"
+    },
+    {
+      "id": "2026-12-22-projects-can-message-each-other",
+      "source": "claude-changelog",
+      "date": "2026-12-22",
+      "title": "Projects can now message each other",
+      "status": "Beta",
+      "tags": [
+        "Projects",
+        "Claude Code",
+        "Beta",
+        "Pro",
+        "Max",
+        "Ultra"
+      ],
+      "summary": "在 Claude apps 中同時經營多個 Projects 的使用者，現在可以讓某個 project 主動傳訊息給自己的其他 projects，讓不同專案之間能互相傳遞資訊與協作，不用再手動在專案之間複製貼上脈絡。此功能目前在 Pro、Max、Ultra 方案以 Beta 形式提供。",
+      "mechanism": "某個 project 第一次要傳訊息給另一個 project 時，系統會先跳出權限確認，提供「Allow once」（只允許這一次）和「Always allow」（之後一律允許）兩個選項，由使用者決定授權範圍。使用者也能在個別 project 的設定中關閉訊息功能，從源頭阻止該 project 參與跨專案傳訊。訊息只能在同一位使用者自己的 projects 之間傳遞（原文為「your other projects」）。官方分類標示此功能適用於 Claude 和 Claude Code，相關操作說明在 Claude Code 文件的「Message another project」章節。官方說明 Beta 期間功能內容可能會變動；原文沒有提到訊息格式、頻率或數量限制。",
+      "plans": "個人方案 Pro、Max、Ultra（中繼資料 Account type：Individual），以 Beta 形式在 Claude apps 中提供。原文沒有提到 Free、Team、Enterprise 或 API，目前推斷不在這次開放範圍內。",
+      "setup": "不需要另外開啟。某個 project 第一次傳訊息給另一個 project 時，畫面會跳出權限確認，可以選「Allow once」或「Always allow」。如果不想讓某個 project 參與跨專案傳訊，到該 project 的設定中關閉 messaging 即可。詳細操作請看官方文件：https://code.claude.com/docs/en/claude-projects#message-another-project 。Beta 期間行為可能會調整，建議定期確認文件更新。",
+      "url": "https://claude.com/changelog/projects-can-message-each-other"
+    },
+    {
+      "id": "claude-code-v2.1.356",
+      "source": "claude-code-changelog",
+      "date": "2026-12-22",
+      "title": "Claude Code v2.1.356",
+      "status": "改版",
+      "tags": [
+        "Claude Code",
+        "CLI",
+        "v2.1.356",
+        "Bug fixes",
+        "Reliability"
+      ],
+      "summary": "Claude Code v2.1.356 於 2026-12-22 發佈，是一次例行維護版本，重點在錯誤修正（Bug fixes）與穩定性改善（reliability improvements）。官方沒有列出新功能，也沒有提到行為或設定上的變動，主要用途是讓日常使用更穩定。",
+      "mechanism": "官方原文只有一句「Bug fixes and reliability improvements」，沒有說明修了哪些問題、改了哪些模組，也沒有提到效能數據。依中繼資料，這版適用於 Claude Code 的 CLI、IDE（如 VS Code、JetBrains 外掛）、Desktop 與 Web 等介面。原文沒有提到破壞性變更（breaking changes）、新設定項目或已停用的功能，所以既有的工作流程、設定檔與權限設定應該不受影響。",
+      "plans": "原文沒有標示方案限制。Claude Code 的一般更新通常適用於所有能使用 Claude Code 的方案（Pro、Max、Team、Enterprise 與 API 用戶），這點是依產品中繼資料推斷，不是官方明說的。",
+      "setup": "不需要另外設定。開啟自動更新的 CLI 會自動升到 v2.1.356；也可以手動執行 `claude update`，或用原本的安裝方式（如 npm、原生安裝程式）升級。IDE 外掛、Desktop 與 Web 介面會依各自的更新機制套用新版。升級後可以用 `claude --version` 確認版本。企業管理員如果有鎖定版本，可以視內部測試流程決定何時開放升級。",
+      "url": "https://code.claude.com/docs/en/changelog#2-1-356"
+    },
+    {
+      "id": "claude-code-v2.1.355",
+      "source": "claude-code-changelog",
+      "date": "2026-12-22",
+      "title": "Claude Code v2.1.355",
+      "status": "改版",
+      "tags": [
+        "Claude Code",
+        "CLI",
+        "v2.1.355",
+        "Bug fixes",
+        "Reliability"
+      ],
+      "summary": "Claude Code v2.1.355 於 2026-12-22 發佈，是一次維護性更新，官方只寫了「Bug fixes and reliability improvements」（錯誤修正與可靠性改善）。這版沒有新功能，也沒有行為或介面上的已知變更，重點是讓日常使用更穩定。",
+      "mechanism": "原文沒有列出修了哪些錯誤、改了哪些模組，也沒提到相容性問題，所以無法判斷是哪些具體行為被修正。依中繼資料，這版適用的 Surface 包括 CLI、IDE（如 VS Code 等編輯器整合）、Desktop 與 Web，屬於 Claude Code 全平台共用的修補版本。目前沒有已知的破壞性變更，也沒有設定格式、指令或 API 的調整。",
+      "plans": "原文沒有寫明方案限制。依 Claude Code 的一般提供範圍推斷，凡是能使用 Claude Code 的方案都會收到這版，例如 Pro、Max、Team、Enterprise，以及透過 API 金鑰使用的使用者（此為推斷）。",
+      "setup": "不需要另外開啟任何功能。有開自動更新的 CLI 會自行升級；手動升級可執行 `claude update`，或透過原本的套件管理工具更新到 v2.1.355。IDE 擴充功能與 Desktop 依各自的更新機制升級，Web 版（claude.ai/code）會由伺服器端直接生效。升級後可用 `claude --version` 確認版本。企業管理員若有鎖定版本，可視需要把這版納入核准清單。",
+      "url": "https://code.claude.com/docs/en/changelog#2-1-355"
     },
     {
       "id": "2026-12-21-choose-claude-duet-model-on-more-plans",
@@ -200,6 +257,50 @@
       "plans": "Enterprise（官方明確標示 Generally available on Enterprise plans，只開放給符合資格的 Claude Enterprise 組織）。Free / Pro / Max / Team 未提及，應不適用。",
       "setup": "1. 由組織的主要擁有者（primary owner）建立一把 Admin API key，並勾選新的 read:academy 權限。\n2. 在自家系統用這把 key 呼叫 GET /v1/organizations/academy/enrollments，讀取報名紀錄。\n3. 可以依每筆紀錄的最後變更時間做定期或增量同步，追蹤開課與退課情形。\n4. 把 key 當成長期有效的服務憑證妥善保管，不再使用時要主動撤銷。\n參考文件：Admin API docs（https://platform.claude.com/docs/en/manage-claude/admin-api）、Academy enrollments 說明（https://platform.claude.com/docs/en/manage-claude/academy-enrollments）。",
       "url": "https://claude.com/changelog/academy-enrollments-in-the-admin-api"
+    },
+    {
+      "id": "2026-12-21-claude-code-advisor-turns-off-by-default",
+      "source": "claude-changelog",
+      "date": "2026-12-21",
+      "title": "The experimental advisor in Claude Code turns off in January",
+      "status": "退役",
+      "tags": [
+        "Claude Code",
+        "advisor",
+        "subagent",
+        "VS Code",
+        "Claude Desktop",
+        "環境變數"
+      ],
+      "summary": "從 2027 年 1 月 5 日起，Claude Code 的實驗性 advisor 功能將預設關閉，範圍涵蓋 Claude Code CLI、Claude Desktop 與 VS Code，只要是透過 Anthropic 自家 API 與 apps 使用 Claude Code 都會受影響。官方表示，模型能力自 advisor 推出以來已大幅提升，多數任務不再需要第二個模型提供意見。目前仍可用環境變數重新開啟這項功能。",
+      "mechanism": "advisor 是 Claude Code 的實驗性功能，做法是請另一個（通常更強的）模型對目前的工作提供第二意見。這次調整的範圍與限制如下：\n1. 影響範圍：Claude Code CLI、Claude Desktop 與 VS Code 擴充功能。條件是透過 Anthropic 自家 API 與 apps 使用 Claude Code。\n2. 例外：在 AWS Marketplace 購買的 Claude Enterprise 不在這次預設關閉的範圍內。\n3. 替代做法：如果還是想取得更強模型的第二意見，可以直接請 Claude 用指定模型的 subagent 來處理。\n4. 計費：手動重新開啟 advisor 後，每次 advisor 呼叫會依方案與 advisor 模型而定，可能計入方案的用量上限，也可能另外計費。\n5. 「for now」代表用環境變數重新開啟只是目前的過渡做法，日後可能取消，建議盡早改用 subagent。",
+      "plans": "中繼資料標示的帳戶類型是 Individual、Team、Enterprise、API。推斷個人方案 Pro、Max 也包含在內。只要透過 Anthropic 自家 API 與 apps 使用 Claude Code 都適用。唯一例外是在 AWS Marketplace 購買的 Claude Enterprise。",
+      "setup": "自動生效：2027 年 1 月 5 日起 advisor 會預設關閉，不需要任何操作。\n- 想繼續使用 advisor：設定官方指定的環境變數就能重新開啟。原文沒有寫出變數名稱，請到官方文件 https://code.claude.com/docs/en/advisor 確認。開啟前也要留意 advisor 呼叫會計入用量上限或另外計費。\n- 建議遷移方式：改成在對話中請 Claude 使用指定強模型的 subagent 來取得第二意見，避免日後環境變數失效時受影響。\n- 企業管理員：盤點團隊有哪些地方依賴 advisor（例如工作流程、共用設定檔或 CI 環境變數），並在 1 月 5 日前通知開發者。",
+      "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default"
+    },
+    {
+      "id": "claude-dev-we-are-entering-the-software-singularity",
+      "source": "claude-dev-blog",
+      "date": "2026-12-21",
+      "title": "We are entering the software singularity",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Perspectives",
+        "Claude Code",
+        "Software Singularity",
+        "AI Agents",
+        "Engineering"
+      ],
+      "summary": "Claude Code 創辦人 Boris Cherny 發表觀點長文，提出我們正進入「軟體奇點（software singularity）」——軟體打造的速度開始快過規劃的速度。文中回顧 1948 年以來機器碼、高階語言到 AI 提示詞編程三大時代，並分享 Anthropic 與業界實證數據：Anthropic 內部由 Claude 撰寫的程式碼占比已接近 100%、單名產品工程師產出相當於數年前 10–100 人且上線缺陷顯著下降，團隊已放棄長期路線圖，工作重心從「寫程式」轉為「清楚闡述該做什麼」。",
+      "mechanism": "【三大軟體時代與阻力（friction）下降】\n1. 機器碼與組合語言（1948–1957）→ 高階語言（1957–2024）→ 提示詞驅動 AI（2024–至今），每次抽象層級躍升都讓開發阻力下降一個數量級，自然語言成為新的高階語言。\n2. 模型獨立完成的任務長度（以熟練人類工時計）從 2025 年 3 月的約 50 分鐘，躍升至 2026 年底的 30–40 小時，進入「代理管理代理」階段。\n\n【Anthropic 與業界實證】\n• AI 寫碼占比：Claude Code 2025/02 上線時僅低個位數，15 個月後破 80%，如今接近 100%（作者已超過一年未手寫程式碼）；Google 新碼中 AI 占比也在一年半內翻三倍達 75%。\n• 產出與品質：Anthropic 單名產品工程師產出達數年前 10–100 人水準，同時上線缺陷顯著減少；1–2 人小團隊就能打造程式語言、瀏覽器或作業系統。\n• 雙重槓桿：基礎設施本身以程式碼表達，模型不只寫產品碼，也透過改進設計、權限提示、Code Review、Approvals、資安審查等基礎設施讓交付更快更便宜。\n\n【團隊與工程角色轉變】\n• 路線圖週期從 4–6 個月縮短至 2–3 個月、1 個月，最後直接放棄長期 roadmap，改為精進迭代與決策流程。\n• 殘餘瓶頸多半來自跨團隊／非工程部門協調、公司流程，以及引導模型產出一致系統的成本。\n• 工程師核心工作不再是寫碼，而是「清楚闡述（articulating）」：產品問題、高階系統設計、驗證假設流程，以及把每次失敗轉化為自動化測試與防護。",
+      "plans": "本文為 Boris Cherny 發表於個人部落格（borischerny.com）的產業觀點與工程實踐長文，非特定產品功能更新，無方案限制，適合所有軟體工程師、技術主管與產品團隊閱讀。文中提及之 Claude Code、Claude Design、Code Review、Claude Approvals、Auto Mode 與 Automated Security Reviews 等工具，各依其官方方案規範提供。",
+      "setup": "本文無須啟用任何特定設定。若想借鏡文中 Claude Code 團隊的工作模式，可著重四個方向：\n1. 將重心從逐行寫碼轉移到清楚定義產品問題、高階架構與驗證假設的標準。\n2. 盤點設計、權限確認、Code Review、合併核准與資安審查中的瓶頸，將可重複檢查自動化。\n3. 把每一次上線失誤轉化為可重播的測試案例或自動化把關規則（evals／checks），避免重蹈覆轍。\n4. 縮短長期路線圖週期，改為對齊目標與共同方針，讓小團隊快速迭代與驗證。",
+      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "author": "Boris Cherny",
+      "category": "Perspectives",
+      "diagram": "./assets/diagrams/we-are-entering-the-software-singularity.svg",
+      "translation_path": "./guides/we-are-entering-the-software-singularity.md"
     },
     {
       "id": "claude-code-v2.1.354",
@@ -607,6 +708,26 @@
       "url": "https://claude.com/changelog/claude-finds-verification-codes"
     },
     {
+      "id": "2026-12-18-skills-from-mcp-servers-are-generally-available",
+      "source": "claude-changelog",
+      "date": "2026-12-18",
+      "title": "Skills from MCP servers are now generally available",
+      "status": "GA",
+      "tags": [
+        "MCP",
+        "Skills",
+        "Claude Code",
+        "Plugins",
+        "Admin controls",
+        "Team / Enterprise"
+      ],
+      "summary": "Skills over MCP 已結束 Beta，正式進入 GA：連接 MCP server 後，伺服器除了提供工具（tools），也能一併提供 Skills，也就是「把任務做好的指示」，讓 Claude 不只拿到工具，也知道該怎麼用。Pro、Max、Ultra 方案預設開啟；Team 與 Enterprise 方案目前預設關閉，將於 2027-01-21 改為對符合資格的成員預設開啟。",
+      "mechanism": "・MCP server 可以把 Skills 跟它的工具一起傳給 Claude。Skills 是說明如何把某項任務做好的指示，等於把工具的用法與最佳實務直接附在連線內容中，使用者不必另外安裝或手動撰寫對應的 Skill。\n・適用產品：Claude 與 Claude Code（官方中繼資料的 Feature 分類為 Plugins）。\n・預設狀態依方案而定：個人方案（Pro / Max / Ultra）直接啟用，沒有開關可調；組織方案（Team / Enterprise）目前預設關閉，由組織自行決定是否開啟。\n・時程變更：2027 年 1 月 21 日起，此功能會對「符合資格」的 Team 與 Enterprise 成員改為預設開啟。管理員若要維持關閉，須在該日期前調整兩項設定（原文沒有寫出這兩項設定的名稱）。\n・影響範圍：組織成員連接的 MCP server 送來的 Skills 會影響 Claude 執行任務的方式。企業管理員應先盤點已核准的 MCP server，評估其內容是否可信與合規。",
+      "plans": "Pro、Max、Ultra：預設開啟，沒有開關可設定。Team、Enterprise：目前預設關閉，組織可自行開啟；2027-01-21 起對符合資格的成員預設開啟。官方中繼資料的 Account type 為 Individual、Team、Enterprise。原文沒有提到 Free 方案與 API。",
+      "setup": "・Pro / Max / Ultra 使用者：自動生效，不需任何設定。連接支援 Skills 的 MCP server 後即可使用它提供的 Skills。\n・Team / Enterprise 管理員：\n  1. 想現在就用：可由組織在管理設定中開啟。\n  2. 想維持關閉：必須在 2027-01-21 前修改兩項相關設定，否則屆時會對符合資格的成員自動開啟。原文沒有寫出這兩項設定的名稱，請以官方文件為準。\n・建議動作：在 2027-01-21 前完成評估，包括檢視組織允許的 MCP server 清單、決定開或關，並通知成員。\n・參考文件：https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers",
+      "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
+    },
+    {
       "id": "2026-12-18-project-tags-is-now-generally-available",
       "source": "claude-changelog",
       "date": "2026-12-18",
@@ -627,24 +748,27 @@
       "url": "https://claude.com/changelog/project-tags-is-now-generally-available"
     },
     {
-      "id": "2026-12-18-skills-from-mcp-servers-are-generally-available",
-      "source": "claude-changelog",
+      "id": "claude-resources-webinar-claude-code-level-1",
+      "source": "claude-resources",
       "date": "2026-12-18",
-      "title": "Skills from MCP servers are now generally available",
-      "status": "GA",
+      "title": "Claude Code, Level 1: From Ticket to Pull Request",
+      "status": "教學指南",
       "tags": [
-        "MCP",
-        "Skills",
+        "Claude 官方資源",
+        "Webinar",
         "Claude Code",
-        "Plugins",
-        "Admin controls",
-        "Team / Enterprise"
+        "CLAUDE.md",
+        "Skills",
+        "Subagents"
       ],
-      "summary": "Skills over MCP 已結束 Beta，正式進入 GA：連接 MCP server 後，伺服器除了提供工具（tools），也能一併提供 Skills，也就是「把任務做好的指示」，讓 Claude 不只拿到工具，也知道該怎麼用。Pro、Max、Ultra 方案預設開啟；Team 與 Enterprise 方案目前預設關閉，將於 2027-01-21 改為對符合資格的成員預設開啟。",
-      "mechanism": "・MCP server 可以把 Skills 跟它的工具一起傳給 Claude。Skills 是說明如何把某項任務做好的指示，等於把工具的用法與最佳實務直接附在連線內容中，使用者不必另外安裝或手動撰寫對應的 Skill。\n・適用產品：Claude 與 Claude Code（官方中繼資料的 Feature 分類為 Plugins）。\n・預設狀態依方案而定：個人方案（Pro / Max / Ultra）直接啟用，沒有開關可調；組織方案（Team / Enterprise）目前預設關閉，由組織自行決定是否開啟。\n・時程變更：2027 年 1 月 21 日起，此功能會對「符合資格」的 Team 與 Enterprise 成員改為預設開啟。管理員若要維持關閉，須在該日期前調整兩項設定（原文沒有寫出這兩項設定的名稱）。\n・影響範圍：組織成員連接的 MCP server 送來的 Skills 會影響 Claude 執行任務的方式。企業管理員應先盤點已核准的 MCP server，評估其內容是否可信與合規。",
-      "plans": "Pro、Max、Ultra：預設開啟，沒有開關可設定。Team、Enterprise：目前預設關閉，組織可自行開啟；2027-01-21 起對符合資格的成員預設開啟。官方中繼資料的 Account type 為 Individual、Team、Enterprise。原文沒有提到 Free 方案與 API。",
-      "setup": "・Pro / Max / Ultra 使用者：自動生效，不需任何設定。連接支援 Skills 的 MCP server 後即可使用它提供的 Skills。\n・Team / Enterprise 管理員：\n  1. 想現在就用：可由組織在管理設定中開啟。\n  2. 想維持關閉：必須在 2027-01-21 前修改兩項相關設定，否則屆時會對符合資格的成員自動開啟。原文沒有寫出這兩項設定的名稱，請以官方文件為準。\n・建議動作：在 2027-01-21 前完成評估，包括檢視組織允許的 MCP server 清單、決定開或關，並通知成員。\n・參考文件：https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers",
-      "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
+      "summary": "這是 Anthropic 推出的免費 90 分鐘線上實作研討會「Claude Code, Level 1: From Ticket to Pull Request」。學員會拿到一個從沒看過的金融科技 merchant console 程式碼庫和一張真實 ticket，在 Claude Code 中一路做到產出經過審查的 pull request。課程用的是真實專案，不是 to-do app 那種玩具範例，目的是讓學員養成在任何程式碼庫都適用的 Claude Code 工作習慣。",
+      "mechanism": "課程一次只講一個主題，依序帶過五個核心習慣：\n1. 先設定脈絡：clone repo，讓 Claude Code 掃描並整理出程式碼庫架構，再建立一份寫入團隊規範的 CLAUDE.md。\n2. 管理脈絡：了解 context window 被哪些內容佔用，並依工作性質選擇合適的模型與 effort。\n3. 先規劃再實作：在 plan mode 中先談定變更內容，再讓 Claude Code 實作並執行測試。\n4. 撰寫第一個 skill：教 Claude Code 學會團隊的 pull request 格式，並用這個 skill 開出 PR。\n5. 建立檢查機制：執行 /code-review、打造一個依團隊標準審查的 subagent，再加上一個能阻擋不良 push 的 hook。\n課程結束時，學員會帶走一個已審查完成的 PR、自己寫的 CLAUDE.md 與 skill、一個審查用 subagent 和一個阻擋不良 push 的 hook，也會知道回到自己的 repo 後第一件該做的事，以及進階到 Level 2 的路徑。直播期間有 Claude Code 專家在線上回答問題、協助排除卡關。",
+      "plans": "研討會本身免費參加。原文沒有說明實作時需要哪一種 Claude 方案；實際操作 Claude Code 需要有可用的帳號（例如 Pro、Max、Team、Enterprise 或 API）。目標對象包括平台、產品、基礎架構與開發者體驗領域的軟體工程師、tech lead、工程經理與總監，特別適合常在別人寫的程式碼庫中出貨的工程師，以及剛接觸 Claude Code、或過去只在聊天介面問程式問題的人。",
+      "setup": "到官方頁面 https://claude.com/resources/webinars/claude-code-level-1 選擇場次報名，研討會有多個場次（Multiple dates）。上課前建議先安裝好 Claude Code 並準備可用的帳號，課堂上會實際 clone 範例 repo 跟著操作。完成 Level 1 後可以接著參加 Level 2 進階課程。",
+      "url": "https://claude.com/resources/webinars/claude-code-level-1",
+      "category": "Webinar",
+      "diagram": "./assets/diagrams/res-webinar-claude-code-level-1.svg",
+      "translation_path": "./guides/res-webinar-claude-code-level-1.md"
     },
     {
       "id": "claude-code-v2.1.353",
