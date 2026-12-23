@@ -373,6 +373,8 @@
       text-overflow: ellipsis;
     }
 
+    .brand-title-short { display: none; }
+
     .topbar-right {
       display: flex;
       align-items: center;
@@ -1601,6 +1603,32 @@
 
     .search-clear.visible { display: inline-flex; }
     .search-clear:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+    .search-kbd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 20px;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .search-wrap:focus-within .search-kbd,
+    .search-wrap:has(.search-clear.visible) .search-kbd {
+      opacity: 0;
+    }
 
     .filter-trigger-btn {
       flex-shrink: 0;
@@ -2917,6 +2945,9 @@
       .brand { gap: 7px; min-width: 0; }
       .brand-mark { width: 26px; height: 26px; border-radius: 7px; }
       .brand-title { font-size: 0.98rem; }
+      .brand-title-full { display: none; }
+      .brand-title-short { display: inline; }
+      .search-kbd { display: none; }
       .topbar-right { gap: 6px; }
       .sync-badge { font-size: 0.68rem; padding: 3px 7px; gap: 4px; }
       .cloud-auth-btn { height: 30px; padding: 0 8px; font-size: 0.74rem; }
@@ -3269,7 +3300,7 @@
             <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
           </svg>
         </div>
-        <h1 class="brand-title">Claude Changelog</h1>
+        <h1 class="brand-title"><span class="brand-title-full">Claude Changelog</span><span class="brand-title-short">Claude 日誌</span></h1>
       </div>
 
       <div class="topbar-right">
@@ -3818,7 +3849,9 @@
               class="input-control search-input"
               placeholder="搜尋標題、功能、方案或標籤..."
               autocomplete="off"
+              aria-keyshortcuts="/"
             />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
             <button type="button" class="search-clear" id="searchClearBtn" aria-label="清除搜尋">✕</button>
           </div>
 
@@ -6279,6 +6312,16 @@
             }
             return;
           }
+          if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !activeModal) {
+            const tag = (document.activeElement && document.activeElement.tagName) || "";
+            const isEditable = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (document.activeElement && document.activeElement.isContentEditable);
+            if (!isEditable && el.searchInput && el.searchInput.offsetParent !== null) {
+              e.preventDefault();
+              el.searchInput.focus();
+              el.searchInput.select();
+              return;
+            }
+          }
           if (e.key === "Escape") {
             if (el.lightboxOverlay.classList.contains("open")) {
               closeDiagramLightbox();
@@ -6286,6 +6329,14 @@
             }
             if (el.readerOverlay.classList.contains("open")) {
               closeTranslationReader();
+              return;
+            }
+            if (document.activeElement === el.searchInput) {
+              if (el.searchInput.value) {
+                el.searchClearBtn.click();
+              } else {
+                el.searchInput.blur();
+              }
               return;
             }
             setFilterPanelOpen(false);
