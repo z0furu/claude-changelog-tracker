@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-size="23" font-weight="800" fill="#1B1917">一張圖看懂：Boris Cherny 的最新 Claude Code 12 大用法</text>
+  <text x="32" y="66" font-size="13" fill="#545049">Boris Cherny（Claude Code 創辦人）X 實戰長串文｜x.com/bcherny｜2026-12-23</text>
+  <rect x="744" y="20" width="184" height="30" rx="15" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="836" y="40" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">實戰教學｜Best practices</text>
+
+  <!-- Card 1: Top-Left (Tips 1-3) -->
+  <rect x="32" y="84" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="84" width="6" height="184" rx="3" fill="#C96442"/>
+  <rect x="52" y="96" width="142" height="22" rx="11" fill="#FAEAE2"/>
+  <text x="123" y="111" font-size="11.5" font-weight="700" fill="#C96442" text-anchor="middle">一、工作場域與執行模式</text>
+
+  <circle cx="64" cy="142" r="10" fill="#C96442"/>
+  <text x="64" y="146" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="82" y="140" font-size="13.5" font-weight="700" fill="#1B1917">95% Projects＋5% Slack Tag</text>
+  <text x="82" y="157" font-size="12" fill="#545049">告別多終端機分頁切換，交付大任務自動編排 subagents</text>
+
+  <circle cx="64" cy="190" r="10" fill="#C96442"/>
+  <text x="64" y="194" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="82" y="188" font-size="13.5" font-weight="700" fill="#1B1917">幾乎全面在雲端（Cloud）執行</text>
+  <text x="82" y="205" font-size="12" fill="#545049">免顧筆電與 worktree，無人看管連續運作數天至數週</text>
+
+  <circle cx="64" cy="238" r="10" fill="#C96442"/>
+  <text x="64" y="242" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="82" y="236" font-size="13.5" font-weight="700" fill="#1B1917">全面開啟 Auto mode 自動放行</text>
+  <text x="82" y="253" font-size="12" fill="#545049">第二個 Claude 審查工具安全，誤擋用 /permissions 調校</text>
+
+  <!-- Card 2: Top-Right (Tips 4-6) -->
+  <rect x="488" y="84" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="488" y="84" width="6" height="184" rx="3" fill="#0F6B58"/>
+  <rect x="508" y="96" width="142" height="22" rx="11" fill="#E6F6F1"/>
+  <text x="579" y="111" font-size="11.5" font-weight="700" fill="#0F6B58" text-anchor="middle">二、驗證迴圈與自動維運</text>
+
+  <circle cx="520" cy="142" r="10" fill="#0F6B58"/>
+  <text x="520" y="146" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="538" y="140" font-size="13.5" font-weight="700" fill="#1B1917">提供端對端驗證：.claude/skills/verify</text>
+  <text x="538" y="157" font-size="12" fill="#545049">搭配 iOS 模擬器／Chrome 擴充／Docker 自測找 bug</text>
+
+  <circle cx="520" cy="190" r="10" fill="#0F6B58"/>
+  <text x="520" y="194" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="538" y="188" font-size="13.5" font-weight="700" fill="#1B1917">大量使用 Routines 每週排程維護</text>
+  <text x="538" y="205" font-size="12" fill="#545049">自動清 dead code、fuzz、修 flaky tests、縮 bundle、更文件</text>
+
+  <circle cx="520" cy="238" r="10" fill="#0F6B58"/>
+  <text x="520" y="242" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="538" y="236" font-size="13.5" font-weight="700" fill="#1B1917">說清目標，不過度指定執行步驟</text>
+  <text x="538" y="253" font-size="12" fill="#545049">像交辦同事般給高層次標準，讓模型自行規劃拆解</text>
+
+  <!-- Card 3: Bottom-Left (Tips 7-8 + 11) -->
+  <rect x="32" y="282" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="282" width="6" height="184" rx="3" fill="#3730A3"/>
+  <rect x="52" y="294" width="172" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="138" y="309" font-size="11.5" font-weight="700" fill="#3730A3" text-anchor="middle">三、上下文、原則與理解工具</text>
+
+  <circle cx="64" cy="340" r="10" fill="#3730A3"/>
+  <text x="64" y="344" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+  <text x="82" y="338" font-size="13.5" font-weight="700" fill="#1B1917">掛載日常工作 MCP 工具</text>
+  <text x="82" y="355" font-size="12" fill="#545049">常駐 GitHub、Datadog、Slack、BigQuery、Google Docs</text>
+
+  <circle cx="64" cy="388" r="10" fill="#3730A3"/>
+  <text x="64" y="392" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+  <text x="82" y="386" font-size="13.5" font-weight="700" fill="#1B1917">原則與威脅模型寫進 repo 文件</text>
+  <text x="82" y="403" font-size="12" fill="#545049">docs/PRODUCT、DESIGN、SECURITY.md 避免過度保守</text>
+
+  <circle cx="64" cy="436" r="10" fill="#3730A3"/>
+  <text x="64" y="440" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">11</text>
+  <text x="82" y="434" font-size="13.5" font-weight="700" fill="#1B1917">用解說影片與互動 Artifact 讀懂系統</text>
+  <text x="82" y="451" font-size="12" fill="#545049">像白板 pair programming，並附於 PR 討論設計取捨</text>
+
+  <!-- Card 4: Bottom-Right (Tips 9, 10, 12) -->
+  <rect x="488" y="282" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="488" y="282" width="6" height="184" rx="3" fill="#B45309"/>
+  <rect x="508" y="294" width="172" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="594" y="309" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="middle">四、自動化交付、優化與心態</text>
+
+  <circle cx="520" cy="340" r="10" fill="#B45309"/>
+  <text x="520" y="344" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+  <text x="538" y="338" font-size="13.5" font-weight="700" fill="#1B1917">自動化 Code Review、Stewarding 與核准</text>
+  <text x="538" y="355" font-size="12" fill="#545049">CI 或 /code-review 按 effort 審查、修測試並護送 PR</text>
+
+  <circle cx="520" cy="388" r="10" fill="#B45309"/>
+  <text x="520" y="392" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+  <text x="538" y="386" font-size="13.5" font-weight="700" fill="#1B1917">指標導向全面做效能優化（Opus 4.8+）</text>
+  <text x="538" y="403" font-size="12" fill="#545049">壓低 P90 CI 時間 &lt;5 分、按鈕載入 &lt;500ms 反覆驗證</text>
+
+  <circle cx="520" cy="436" r="10" fill="#B45309"/>
+  <text x="520" y="440" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">12</text>
+  <text x="538" y="434" font-size="13.5" font-weight="700" fill="#1B1917">敢交付「覺得太難」的任務（Opus 5.6）</text>
+  <text x="538" y="451" font-size="12" fill="#545049">跳脫一年前用法，把單一修補放大為整套系統與長期維運</text>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="32" y="480" width="896" height="46" rx="10" fill="#C96442"/>
+  <text x="480" y="509" font-size="15.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心轉變：從「本機盯終端機」邁向「雲端專案＋自動驗證＋排程維運」，持續拉高交給 Claude 的任務天花板</text>
+</svg>

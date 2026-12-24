@@ -4,6 +4,32 @@
   "tracked_since": "2026-12-04",
   "items": [
     {
+      "id": "claude-dev-how-i-use-claude-code-today",
+      "source": "claude-dev-blog",
+      "date": "2026-12-23",
+      "title": "This is how I use Claude Code today",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Best practices",
+        "Claude Code",
+        "Projects",
+        "Cloud",
+        "Auto Mode",
+        "Routines",
+        "MCP"
+      ],
+      "summary": "Claude Code 創辦人 Boris Cherny 發表 12 則實戰長串文，完整公開他 2026 年底最新日常用法（與一年前多終端機分頁的風格截然不同）。核心轉向包含：95% 工作改在 Claude Desktop 的 Projects 進行（5% 用 Slack Tag）、全面搬上雲端無人看管執行、全域啟用 Auto mode、以 `.claude/skills/verify` 建立端對端驗證迴圈、大量排程 Routines 維護專案、將 `docs/PRODUCT.md`/`DESIGN.md`/`SECURITY.md` 納入 repo，並自動化 Code Review、效能優化與挑戰更大規模的系統任務。",
+      "mechanism": "【一、工作場域與執行模式（1–3）】\n1. Projects＋Tag：95% 在 Claude Desktop App 的 Code 分頁使用 Projects，直接派大型任務由 Claude 編排 subagents，有需要再浮現回報；5% 用 Slack Tag，幾乎不再開一堆本地終端機分頁。\n2. 全面雲端（Cloud）：避免筆電不能闔上、清理 worktree 與多開 `tsc` 當機，改跑雲端讓任務無人看管連續運作數小時到數週；僅本機專屬需求才用本機 session。\n3. Auto mode：由第二個 Claude 審查工具呼叫是否安全，免去頻繁按 yes；被誤擋時執行 `/permissions` 調校並越用越聰明。\n\n【二、驗證迴圈、排程維運與提示方式（4–6）】\n4. 端對端驗證：透過內建 iOS 模擬器、Claude Chrome 擴充功能或 Docker 容器自測找 bug，並在 `.claude/skills/` 建立可巢狀配置的多個 `verify` skill。\n5. Routines 每週排程：自動刪除 dead code、fuzz 找 crash、內聯已上線實驗、修復 flaky tests、優化 CI、縮減 bundle size 與同步文件。\n6. 高層次指令：不再逐步微管理，像對同事交代目標與驗收標準（例如用 CI 資料徹底找出並修掉 flaky test 根因，每週執行）。\n\n【三、上下文、原則文件與自動化交付（7–12）】\n7. 掛載工作 MCP：常駐 GitHub、Datadog、Slack、BigQuery、Google Docs，讓 Claude 看見與工程師相同的上下文。\n8. 原則與威脅模型入庫：維護 `docs/PRODUCT.md`、`docs/DESIGN.md`、`docs/SECURITY.md`，明確定義安全邊界以避免模型過度保守。\n9. 自動化 Code Review 與 Stewarding：在 CI 或以 `/code-review <effort>` 自動審查、修測試與回應 comment 並核准 PR。\n10. 效能優化：Opus 4.8+ 搭配驗證迴圈持續壓低 P90 CI 時間（<5 分）與互動載入延遲（<500ms）。\n11. 解說影片與互動 Artifact：快速理解陌生系統並附在 PR 討論技術設計取捨。\n12. 刻意派「覺得太難」的任務：隨 Opus 5.6 等模型快速演進，把單一修補放大為整套系統與長期維護。",
+      "plans": "本文為 Boris Cherny 發表於 X（@bcherny）的實戰工作流分享，免費公開閱讀。文中提及之 Auto mode 為所有 Claude 方案免費預設提供；Projects、Cloud sessions、Routines、Slack Tag、MCP 與 Code Review 等功能各依對應 Claude 方案與團隊權限提供。",
+      "setup": "可依循文中 12 招逐步升級工作流：\n1. 在 Claude Desktop App 的 Code 分頁建立 Project，並將執行環境（Runs on）切換至 Cloud。\n2. 開啟 Auto mode；若遇誤擋執行 `/permissions` 調整放行規則。\n3. 在專案的 `.claude/skills/verify/SKILL.md` 建立端對端驗證指令（搭配模擬器、Chrome 擴充或 Docker）。\n4. 至 `claude.ai/code#settings/plugins/yours` 連接 GitHub、Datadog、Slack、BigQuery 等日常 MCP。\n5. 在 repo 新增 `docs/PRODUCT.md`、`docs/DESIGN.md` 與 `docs/SECURITY.md` 明確記載產品／設計原則與威脅模型。\n6. 直接向 Claude 或 Tag 建立每週 Routines 處理技術債，並在 CI 或 session 中使用 `/code-review <effort>` 自動化審查。",
+      "url": "https://x.com/bcherny/status/2135821781680509089",
+      "author": "Boris Cherny",
+      "category": "Best practices",
+      "diagram": "./assets/diagrams/how-i-use-claude-code-today.svg",
+      "translation_path": "./guides/how-i-use-claude-code-today.md"
+    },
+    {
       "id": "claude-resources-webinar-claude-code-level-2",
       "source": "claude-resources",
       "date": "2026-12-23",
