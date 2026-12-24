@@ -1,8 +1,27 @@
 {
-  "last_synced_at": "2026-12-23T08:45:12+08:00",
+  "last_synced_at": "2026-12-24T08:45:12+08:00",
   "rss_url": "https://claude.com/changelog/rss.xml",
   "tracked_since": "2026-12-04",
   "items": [
+    {
+      "id": "claude-code-v2.1.357",
+      "source": "claude-code-changelog",
+      "date": "2026-12-23",
+      "title": "Claude Code v2.1.357",
+      "status": "改版",
+      "tags": [
+        "Claude Code",
+        "CLI",
+        "v2.1.357",
+        "Bug fixes",
+        "Reliability"
+      ],
+      "summary": "Claude Code v2.1.357 於 2026-12-23 發佈，是一次以維護為主的小版本更新。官方只寫了「Bug fixes and reliability improvements」，沒有新增功能、沒有變更指令或設定，重點在修正錯誤與提升穩定性。",
+      "mechanism": "官方只寫了「錯誤修正與可靠性改善」，沒有說明修了哪些問題、改了哪些模組，也沒有提到行為改變或相容性影響，因此無法確認具體修正了哪些項目。依中繼資料，這次更新涵蓋 CLI、IDE（如 VS Code 擴充功能）、Desktop、Web 四種介面。從版號（patch 版）與內容判斷，應不含不相容的變更，現有工作流程、設定檔與 Plugins／MCP 整合應可照常運作。建議團隊照常升級；如果先前遇到偶發錯誤或連線不穩，升級後可再測一次，看問題是否已排除。",
+      "plans": "原文沒有限定方案。依 Product: Claude Code 推斷，凡是能使用 Claude Code 的帳號都適用，包括 Pro、Max、Team、Enterprise 訂閱，以及透過 API（Console）計費的使用者，涵蓋 CLI、IDE、Desktop、Web 各介面。",
+      "setup": "不需要另外設定。有開啟自動更新的 Claude Code 會自動升級到 v2.1.357；也可以執行 `claude update` 手動升級，再用 `claude --version` 確認版本。IDE 擴充功能與 Desktop app 依各自的更新機制取得新版，Web 版會在伺服器端自動生效。這次沒有需要遷移或要停用的設定。企業環境如果鎖定版本，可依內部發佈流程評估後放行。",
+      "url": "https://code.claude.com/docs/en/changelog#2-1-357"
+    },
     {
       "id": "claude-dev-how-i-use-claude-code-today",
       "source": "claude-dev-blog",
@@ -71,6 +90,52 @@
       "plans": "個人方案 Pro、Max、Ultra（中繼資料 Account type：Individual），以 Beta 形式在 Claude apps 中提供。原文沒有提到 Free、Team、Enterprise 或 API，目前推斷不在這次開放範圍內。",
       "setup": "不需要另外開啟。某個 project 第一次傳訊息給另一個 project 時，畫面會跳出權限確認，可以選「Allow once」或「Always allow」。如果不想讓某個 project 參與跨專案傳訊，到該 project 的設定中關閉 messaging 即可。詳細操作請看官方文件：https://code.claude.com/docs/en/claude-projects#message-another-project 。Beta 期間行為可能會調整，建議定期確認文件更新。",
       "url": "https://claude.com/changelog/projects-can-message-each-other"
+    },
+    {
+      "id": "claude-resources-webinar-cyber-at-the-frontier-level-1",
+      "source": "claude-resources",
+      "date": "2026-12-22",
+      "title": "Cyber at the Frontier, Level 1: Defend at the Speed of AI",
+      "status": "教學指南",
+      "tags": [
+        "Claude 官方資源",
+        "Webinar",
+        "Claude Security plugin",
+        "Claude Code",
+        "Threat Modeling",
+        "Incident Response"
+      ],
+      "summary": "Anthropic 推出免費的 90 分鐘線上實作工作坊「Cyber at the Frontier, Level 1」，對象是資安個人貢獻者與主管。課程點出攻擊者已開始使用 AI agents，從修補程式公開到出現可用攻擊的時間已從數週縮短到數小時。學員會實際用 Claude 進行防禦，完整走過系統盤點、威脅建模、用 Claude Security plugin 從掃描結果做到修補草稿，並擬定事件發生後第一小時的應變計畫。",
+      "mechanism": "課程共分五個實作階段：\n1. 了解變化：攻擊者目前怎麼使用 AI agents、為什麼修補窗口縮短到只剩數小時，以及 AI 在防禦上能做到與做不到的事。\n2. 掌握現有資產：用 Claude 建立系統盤點清單，記下每個系統執行什麼、由誰負責。\n3. 先做威脅建模：讓 Claude 以訪談方式向你提問，並起草一份簡短的威脅模型，用來判斷哪些發現值得優先處理。\n4. 找出並修補：在引導式瀏覽器模擬環境中操作 Claude Security plugin，閱讀已驗證過的發現，並審閱修補草稿。修補必須經過人員核准，屬於 human-in-the-loop 流程。\n5. 規劃第一小時：建立權責明確的事件應變計畫。\n\n課後成果包括：已起步的系統盤點與威脅模型、第一小時事件應變計畫、Claude Security plugin 的引導式操作經驗，以及一個可套用到自己 repo 的連結。另外還有 30 天後續行動，以及三項追蹤指標：\n- 從發現問題到修補上線至正式環境的時間\n- 每個修補耗用的人力分鐘數\n- 附有證據的已結案發現數",
+      "plans": "工作坊本身免費，不限方案都能報名。課後若要讓 Claude Security plugin 掃描自己的 repo，原文註明需要 Claude Code 與付費存取。原文未指定方案，推測為 Pro、Max、Team、Enterprise 等付費方案或 API。\n\n適合對象：\n- 資安工程師、分析師、經理、總監與 VP，領域涵蓋應用程式安全、資安維運（SecOps）、雲端與基礎架構安全、IT、風險與法遵\n- 負責程式碼安全的工程主管\n- 剛開始用 AI 處理資安工作，或過去只用 AI 讀報告、分類告警的人",
+      "setup": "請到官方頁面 https://claude.com/resources/webinars/cyber-at-the-frontier-level-1 選擇場次並報名。活動有多個梯次（Multiple dates），全程線上進行，長度 90 分鐘。\n\n課中的 Claude Security plugin 操作是在引導式瀏覽器模擬環境中進行，不需要事先安裝。課後要把 plugin 套用到自己的 repo，需先準備好 Claude Code 與付費帳號，再使用課程提供的連結。",
+      "url": "https://claude.com/resources/webinars/cyber-at-the-frontier-level-1",
+      "category": "Webinar",
+      "diagram": "./assets/diagrams/res-webinar-cyber-at-the-frontier-level-1.svg",
+      "translation_path": "./guides/res-webinar-cyber-at-the-frontier-level-1.md"
+    },
+    {
+      "id": "claude-resources-webinar-claude-for-security-leaders-level-2",
+      "source": "claude-resources",
+      "date": "2026-12-22",
+      "title": "Claude for Security Leaders, Level 2: From Findings to Fixes at Scale",
+      "status": "教學指南",
+      "tags": [
+        "Claude 官方資源",
+        "Webinar",
+        "Claude Security plugin",
+        "Semgrep",
+        "Threat model",
+        "DevSecOps"
+      ],
+      "summary": "Anthropic 推出「Claude for Security Leaders」系列 Level 2 免費 90 分鐘線上工作坊，延續 Level 1 的單一漏洞修補流程，改為交給 Claude 處理規模更大的資安專案：以 Threat model 帶動掃描、消化 scanner backlog、產出有測試與審查的修補程式，並找出同類漏洞的所有變體。課程全程透過瀏覽器模擬操作 Claude Security plugin（beta），不需要安裝任何軟體。",
+      "mechanism": "工作坊在練習用 app 上，以引導式瀏覽器模擬操作 Claude Security plugin（beta），分為四個階段：\n1. Threat model 帶動掃描：從練習 app 的 Threat model 出發，修正其中對信任邊界（trust）的錯誤假設，並透過示範觀察重新掃描（rescan）後的結果差異。\n2. 消化 Backlog：將 scanner backlog 與實際程式碼逐一比對，把重複的發現依 root cause 歸類，再依 Threat model 排定優先順序並指派負責人。\n3. 有憑據的修補（Fix with proof）：先產生一個會失敗的測試，再草擬 patch，由另一個獨立 agent 審查，最後產出 pull request，交由人工核准。\n4. 追查變體（Hunt the variants）：把單一發現轉成 Semgrep rule，讓 Claude 搜尋整個 app 中所有存在相同缺陷的位置，並排序結果。\n課程結束後，學員將帶走：可修正、可在每次掃描重複使用的 Threat model；一套可重複執行的 backlog 檢查、排序與指派流程；以經過測試與審查的 PR 收尾的修補流程；一份可依自家程式碼調整的 Semgrep rule 範例，以及練習 app 中同一漏洞所有出現位置的排序清單。",
+      "plans": "原文未限定 Claude 方案，工作坊本身免費參加，課程在瀏覽器模擬環境中進行。適合對象：AppSec／Product Security、Security Engineering、SecOps、Cloud／Infrastructure Security 或 DevSecOps 領域的資安個人貢獻者與主管（從工程師、分析師、架構師到經理、總監、VP），以及負責自家程式碼安全的工程主管。建議先完成 Cyber Level 1，或已在用 Claude 處理資安工作，且手上有 backlog、scanner 或發布流程需要 Claude 協助。若要在實際環境使用 Claude Security plugin（目前為 beta），可用方案請以官方公告為準。",
+      "setup": "到官方頁面 https://claude.com/resources/webinars/claude-for-security-leaders-level-2 報名，有多個場次可選（Multiple dates）。課程是引導式瀏覽器模擬，不需要安裝任何工具或外掛。建議先上完 Level 1（Cyber at the Frontier Level 1），熟悉從掃描結果到修補草稿的基本流程，並準備好自家的 scanner backlog 或發布流程情境，課後就能把 Threat model、Semgrep rule 與「failing test → patch → 獨立 agent 審查 → 人工核准 PR」的流程套用到實際環境。",
+      "url": "https://claude.com/resources/webinars/claude-for-security-leaders-level-2",
+      "category": "Webinar",
+      "diagram": "./assets/diagrams/res-webinar-claude-for-security-leaders-level-2.svg",
+      "translation_path": "./guides/res-webinar-claude-for-security-leaders-level-2.md"
     },
     {
       "id": "claude-code-v2.1.356",
@@ -1220,6 +1285,26 @@
       "url": "https://code.claude.com/docs/en/changelog#2-1-352"
     },
     {
+      "id": "2026-12-16-api-keys-view-telemetry-destinations",
+      "source": "claude-changelog",
+      "date": "2026-12-16",
+      "title": "Console API keys can now only view and test telemetry destinations",
+      "status": "政策更新",
+      "tags": [
+        "Claude Platform",
+        "OpenTelemetry",
+        "Admin API",
+        "ant CLI",
+        "Console",
+        "Service account"
+      ],
+      "summary": "Claude Platform 收緊了 telemetry destination（OpenTelemetry 匯出目的地）的管理權限。現在所有 Console API key（包括 Admin API key）都只能查看和測試 telemetry destination，不能再新增、修改或刪除。設定變更改由 Console、以管理員身分登入的 ant CLI，或 service account 的 org:admin token 處理，降低 API key 外洩時遙測資料被導到其他地方的風險。",
+      "mechanism": "• 權限拆分：API key（含 Admin API key）在 telemetry destination 上只剩唯讀與測試權限，可以列出設定、查看內容和測試連線。新增、修改和刪除這三種寫入操作不再接受 API key 驗證。\n• 寫入操作的三種方式：(1) Console 的 OpenTelemetry 設定頁面；(2) 用管理員身分執行 `ant auth login --admin --profile otel-setup`，取得管理員登入的 ant CLI profile；(3) 使用 service account 的 `org:admin` token。\n• 影響範圍：之前用 API key 或 Admin API key 自動建立或更新 telemetry destination 的腳本、IaC 或 CI 流程，執行寫入操作時會失敗。只讀取或測試的流程不受影響。\n• 安全意涵：telemetry destination 決定組織的可觀測性資料會送到哪裡，所以改成只有互動式管理員身分或專用的 service account admin token 能修改，避免長期有效的 API key 被濫用來把遙測資料導到外部端點。原文沒有提到錯誤代碼或過渡期。",
+      "plans": "API（Claude Platform／Console 組織）。主要影響 IT 與組織管理員，以及用 API key 自動化管理 OpenTelemetry 設定的團隊。原文沒有提到 Claude.ai 的 Pro、Max、Team、Enterprise 等方案。",
+      "setup": "變更已自動生效，API key 不需要額外設定就會變成唯讀與測試權限。\n遷移步驟：\n1. 盤點目前用 API key 或 Admin API key 新增、修改、刪除 telemetry destination 的腳本、Terraform/IaC 和 CI 流程。\n2. 依使用情境改用以下其中一種方式：\n   - 手動調整：到 Console 的 OpenTelemetry 設定頁面操作。\n   - 在本機用 CLI 操作：由管理員執行 `ant auth login --admin --profile otel-setup`，再用這個 profile 管理 destination。\n   - 自動化流程：改用 service account 的 `org:admin` token，並妥善保管和輪替這個 token。\n3. 只查看或測試 destination 的流程可以繼續使用 API key。\n詳細說明請參考 https://platform.claude.com/docs/en/manage-claude/opentelemetry/api 與 Release notes。",
+      "url": "https://claude.com/changelog/api-keys-view-telemetry-destinations"
+    },
+    {
       "id": "2026-12-16-web-search-on-by-default",
       "source": "claude-changelog",
       "date": "2026-12-16",
@@ -1847,6 +1932,26 @@
       "plans": "適用於以 Claude 訂閱方案使用 Claude Code 的使用者；原文僅註明需要 Claude subscription，未逐一列出方案名稱。不支援 API 金鑰，已啟用 HIPAA 的組織也無法使用。",
       "setup": "【前置需求】\n- Claude Code v2.1.346 或以上版本，並以 Claude 訂閱登入；若設有 `ANTHROPIC_API_KEY`，請在啟動前移除。\n- 保持遙測開啟；`DISABLE_TELEMETRY`、`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 等設定會停用此指令。\n- 完整 clone 的 Git 儲存庫，且歷史中包含 bug 修正或 revert。\n- 執行 code review 評估時，session 模型不可為 Claude Opus 5，可改用 Claude Opus 5.5 等模型；原生 Windows 另需安裝 Git Bash。\n\n【測試 /code-review】\n1. 在儲存庫根目錄開啟 Claude Code，執行 `/eval-builder`。\n2. 確認 Claude 找到的 pull request 與 bug 描述，儲存測試集後核准執行。\n3. 擴充測試集。調整規則前先停用自動更新、固定模型與測試集，並連跑兩次以掌握分數的自然波動。\n4. 在根目錄的 `REVIEW.md` 新增規則（沒有此檔案則自行建立），再重跑評估。\n5. 確認有效後，將 `REVIEW.md` 合併至預設分支，`/code-review` 才會遵循該規則。\n\n【測試 classifier】執行 `/eval-builder classifier <名稱>`，例如 `/eval-builder classifier change_risk`。若有錯誤答案，直接修改工作目錄中的 classifier 檔案後重跑。",
       "url": "https://code.claude.com/docs/en/eval-builder"
+    },
+    {
+      "id": "2026-12-14-eval-builder-for-code-review-beta",
+      "source": "claude-changelog",
+      "date": "2026-12-14",
+      "title": "Tune code review with /eval-builder",
+      "status": "Beta",
+      "tags": [
+        "Claude Code",
+        "/eval-builder",
+        "/code-review",
+        "REVIEW.md",
+        "Beta",
+        "Code review"
+      ],
+      "summary": "Claude Code 推出 Beta 版 /eval-builder 指令。它會用專案過去曾引入 bug、後來又修正的 pull request 建立測試集，回推 /code-review 當時能否抓到這些 bug。團隊可以用自己的程式碼量化 /code-review 的實際成效，再透過 REVIEW.md 規則補強漏抓的地方，形成「評估、調整、再評估」的循環。",
+      "mechanism": "1. 建立測試集：在 repository 根目錄執行 /eval-builder 後，它會協助從過去的 pull request 中挑出「曾引入 bug、之後被修正」的案例，作為評估資料集。\n2. 回放審查：對每個 pull request 還原到「合併當下」的程式碼狀態，再執行 /code-review，避免後來的修正影響結果。\n3. 成效報告：回報哪些既有 bug 會被 /code-review 抓到、哪些會漏掉。\n4. 調整與驗證：針對漏抓的 bug，在 REVIEW.md 新增審查規則，然後重跑 eval，比較新規則是否真的提升偵測率。\n影響範圍與限制：建立測試集和執行 eval 都會計入使用量（usage）；原文沒有提到每次 eval 能處理的 PR 數量上限或執行時間。適合在 bug 逃過審查之後，用來檢討並調整審查規則。",
+      "plans": "適用於符合資格的 Claude 訂閱方案（原文寫的是 eligible Claude subscriptions）。依中繼資料，Account type 涵蓋 Individual、Team、Enterprise，推斷包含 Pro、Max、Team、Enterprise 等可使用 Claude Code 的方案。原文沒有寫明確的方案清單，Free 是否適用也未說明。目前是 Beta 狀態。",
+      "setup": "在 Claude Code 中切換到 repository 根目錄，直接執行 /eval-builder，再照引導建立歷史 bug 的測試集並執行評估。看完報告後，把漏抓 bug 對應的審查規則寫進 REVIEW.md，再重新執行 eval 驗證效果。不需要另外開啟設定，但要注意這些操作會計入使用量。詳細說明請參考官方文件：https://code.claude.com/docs/en/eval-builder",
+      "url": "https://claude.com/changelog/eval-builder-for-code-review-beta"
     },
     {
       "id": "2026-12-14-your-library",

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="40" y="50" font-size="24" font-weight="700" fill="#1B1917">一張圖看懂｜Claude for Security Leaders Level 2</text>
+  <text x="40" y="78" font-size="14" fill="#545049">從 Findings 到規模化修補：免費 90 分鐘線上工作坊</text>
+  <rect x="756" y="30" width="164" height="30" rx="15" fill="#FAEAE2" stroke="#C96442"/>
+  <text x="838" y="50" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">Webinar · 多場次</text>
+
+  <!-- Stage 1 -->
+  <rect x="40" y="100" width="206" height="212" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="40" y="100" width="206" height="5" rx="2" fill="#C96442"/>
+  <circle cx="64" cy="130" r="14" fill="#C96442"/>
+  <text x="64" y="135" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="86" y="135" font-size="12" font-weight="700" fill="#C96442">STEP 1</text>
+  <text x="56" y="168" font-size="15" font-weight="700" fill="#1B1917">Threat model 帶動掃描</text>
+  <text x="56" y="188" font-size="12" fill="#545049">Model drives the scan</text>
+  <line x1="56" y1="200" x2="230" y2="200" stroke="#E6DFD3"/>
+  <text font-size="13" fill="#1B1917">
+    <tspan x="56" y="224">• 修正信任邊界錯誤假設</tspan>
+    <tspan x="56" dy="24">• Rescan 觀察結果差異</tspan>
+    <tspan x="56" dy="24">• 每次掃描都可重用</tspan>
+  </text>
+
+  <!-- Arrow 1 -->
+  <circle cx="255.5" cy="206" r="11" fill="#FFFFFF" stroke="#C96442" stroke-width="1.5"/>
+  <path d="M252 200 L258 206 L252 212" fill="none" stroke="#C96442" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 2 -->
+  <rect x="265" y="100" width="206" height="212" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="265" y="100" width="206" height="5" rx="2" fill="#3730A3"/>
+  <circle cx="289" cy="130" r="14" fill="#3730A3"/>
+  <text x="289" y="135" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="311" y="135" font-size="12" font-weight="700" fill="#3730A3">STEP 2</text>
+  <text x="281" y="168" font-size="15" font-weight="700" fill="#1B1917">消化 Scanner Backlog</text>
+  <text x="281" y="188" font-size="12" fill="#545049">Burn down the backlog</text>
+  <line x1="281" y1="200" x2="455" y2="200" stroke="#E6DFD3"/>
+  <text font-size="13" fill="#1B1917">
+    <tspan x="281" y="224">• 逐一比對實際程式碼</tspan>
+    <tspan x="281" dy="24">• 依 root cause 歸類重複</tspan>
+    <tspan x="281" dy="24">• 依威脅模型排序</tspan>
+    <tspan x="281" dy="24">• 指派負責人</tspan>
+  </text>
+
+  <!-- Arrow 2 -->
+  <circle cx="480.5" cy="206" r="11" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.5"/>
+  <path d="M477 200 L483 206 L477 212" fill="none" stroke="#3730A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 3 -->
+  <rect x="490" y="100" width="206" height="212" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="490" y="100" width="206" height="5" rx="2" fill="#0F6B58"/>
+  <circle cx="514" cy="130" r="14" fill="#0F6B58"/>
+  <text x="514" y="135" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="536" y="135" font-size="12" font-weight="700" fill="#0F6B58">STEP 3</text>
+  <text x="506" y="168" font-size="15" font-weight="700" fill="#1B1917">有憑據的修補</text>
+  <text x="506" y="188" font-size="12" fill="#545049">Fix with proof</text>
+  <line x1="506" y1="200" x2="680" y2="200" stroke="#E6DFD3"/>
+  <text font-size="13" fill="#1B1917">
+    <tspan x="506" y="224">① 先寫會失敗的測試</tspan>
+    <tspan x="506" dy="24">② 草擬 patch</tspan>
+    <tspan x="506" dy="24">③ 獨立 agent 審查</tspan>
+    <tspan x="506" dy="24">④ 人工核准 PR</tspan>
+  </text>
+
+  <!-- Arrow 3 -->
+  <circle cx="705.5" cy="206" r="11" fill="#FFFFFF" stroke="#0F6B58" stroke-width="1.5"/>
+  <path d="M702 200 L708 206 L702 212" fill="none" stroke="#0F6B58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 4 -->
+  <rect x="715" y="100" width="206" height="212" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="715" y="100" width="206" height="5" rx="2" fill="#C96442"/>
+  <circle cx="739" cy="130" r="14" fill="#C96442"/>
+  <text x="739" y="135" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="761" y="135" font-size="12" font-weight="700" fill="#C96442">STEP 4</text>
+  <text x="731" y="168" font-size="15" font-weight="700" fill="#1B1917">追查同類變體</text>
+  <text x="731" y="188" font-size="12" fill="#545049">Hunt the variants</text>
+  <line x1="731" y1="200" x2="905" y2="200" stroke="#E6DFD3"/>
+  <text font-size="13" fill="#1B1917">
+    <tspan x="731" y="224">• 發現 → Semgrep rule</tspan>
+    <tspan x="731" dy="24">• 全 app 搜尋相同缺陷</tspan>
+    <tspan x="731" dy="24">• 排序所有出現位置</tspan>
+  </text>
+
+  <!-- Deliverables -->
+  <text x="40" y="340" font-size="13" font-weight="700" fill="#C96442">課後帶走 Deliverables</text>
+  <rect x="40" y="350" width="206" height="44" rx="10" fill="#FAEAE2"/>
+  <text x="143" y="377" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">可重用的 Threat model</text>
+  <rect x="265" y="350" width="206" height="44" rx="10" fill="#EEF2FF"/>
+  <text x="368" y="377" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">可重複的排序指派流程</text>
+  <rect x="490" y="350" width="206" height="44" rx="10" fill="#E6F6F1"/>
+  <text x="593" y="377" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="middle">測試＋審查過的 PR</text>
+  <rect x="715" y="350" width="206" height="44" rx="10" fill="#FAEAE2"/>
+  <text x="818" y="377" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">Semgrep rule＋排序清單</text>
+
+  <!-- Info bar -->
+  <rect x="40" y="408" width="881" height="48" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="60" y="437" font-size="13" fill="#1B1917"><tspan font-weight="700" fill="#3730A3">前置：</tspan>建議先完成 Level 1（單一漏洞 → 修補草稿）</text>
+  <line x1="480" y1="420" x2="480" y2="444" stroke="#E6DFD3"/>
+  <text x="500" y="437" font-size="13" fill="#1B1917"><tspan font-weight="700" fill="#0F6B58">形式：</tspan>瀏覽器模擬 Security plugin（beta），免安裝</text>
+
+  <!-- Takeaway banner -->
+  <rect x="40" y="470" width="881" height="50" rx="12" fill="#C96442"/>
+  <text x="480.5" y="501" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">從單點修補升級到規模化資安：Threat model 帶路、測試當證明、變體一網打盡</text>
+</svg>

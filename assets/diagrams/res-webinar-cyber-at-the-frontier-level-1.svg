@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#545049"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="32" y="44" font-size="22" font-weight="700" fill="#1B1917">一張圖看懂｜Cyber at the Frontier, Level 1</text>
+  <text x="32" y="68" font-size="13" fill="#545049">Anthropic 免費 90 分鐘線上工作坊：用 Claude 以 AI 的速度防禦</text>
+
+  <rect x="640" y="16" width="288" height="62" rx="12" fill="#FAEAE2" stroke="#C96442" stroke-width="1.5"/>
+  <text x="784" y="39" font-size="12" fill="#545049" text-anchor="middle">修補公開 → 出現可用攻擊</text>
+  <text x="784" y="66" font-size="20" font-weight="700" fill="#C96442" text-anchor="middle">數週 ⟶ 數小時</text>
+
+  <text x="32" y="101" font-size="13" font-weight="700" fill="#545049">五大實作階段 ｜ 90 分鐘・全程線上・多梯次・課中 plugin 免安裝</text>
+
+  <!-- Stage 1 -->
+  <rect x="32" y="110" width="160" height="190" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="110" width="160" height="5" rx="2" fill="#C96442"/>
+  <circle cx="62" cy="140" r="14" fill="#C96442"/>
+  <text x="62" y="145" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="84" y="146" font-size="15" font-weight="700" fill="#1B1917">了解變化</text>
+  <line x1="48" y1="164" x2="176" y2="164" stroke="#E6DFD3"/>
+  <text x="48" y="190" font-size="13" fill="#1B1917">攻擊者改用 AI</text>
+  <text x="48" y="212" font-size="13" fill="#1B1917">agents 自動攻擊</text>
+  <text x="48" y="234" font-size="13" fill="#1B1917">修補窗口剩數小時</text>
+  <text x="48" y="256" font-size="13" fill="#1B1917">認清 AI 能與不能</text>
+  <rect x="48" y="266" width="128" height="22" rx="11" fill="#FAEAE2"/>
+  <text x="112" y="281" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">Why</text>
+
+  <!-- Stage 2 -->
+  <rect x="216" y="110" width="160" height="190" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="216" y="110" width="160" height="5" rx="2" fill="#3730A3"/>
+  <circle cx="246" cy="140" r="14" fill="#3730A3"/>
+  <text x="246" y="145" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="268" y="146" font-size="15" font-weight="700" fill="#1B1917">盤點資產</text>
+  <line x1="232" y1="164" x2="360" y2="164" stroke="#E6DFD3"/>
+  <text x="232" y="190" font-size="13" fill="#1B1917">用 Claude 建立</text>
+  <text x="232" y="212" font-size="13" fill="#1B1917">系統盤點清單</text>
+  <text x="232" y="234" font-size="13" fill="#1B1917">記下執行什麼</text>
+  <text x="232" y="256" font-size="13" fill="#1B1917">以及由誰負責</text>
+  <rect x="232" y="266" width="128" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="296" y="281" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">Inventory</text>
+
+  <!-- Stage 3 -->
+  <rect x="400" y="110" width="160" height="190" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="400" y="110" width="160" height="5" rx="2" fill="#3730A3"/>
+  <circle cx="430" cy="140" r="14" fill="#3730A3"/>
+  <text x="430" y="145" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="452" y="146" font-size="15" font-weight="700" fill="#1B1917">威脅建模</text>
+  <line x1="416" y1="164" x2="544" y2="164" stroke="#E6DFD3"/>
+  <text x="416" y="190" font-size="13" fill="#1B1917">Claude 訪談你</text>
+  <text x="416" y="212" font-size="13" fill="#1B1917">起草簡短威脅模型</text>
+  <text x="416" y="234" font-size="13" fill="#1B1917">判斷哪些發現</text>
+  <text x="416" y="256" font-size="13" fill="#1B1917">值得優先處理</text>
+  <rect x="416" y="266" width="128" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="480" y="281" font-size="12" font-weight="700" fill="#3730A3" text-anchor="middle">Threat Model</text>
+
+  <!-- Stage 4 -->
+  <rect x="584" y="110" width="160" height="190" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="584" y="110" width="160" height="5" rx="2" fill="#0F6B58"/>
+  <circle cx="614" cy="140" r="14" fill="#0F6B58"/>
+  <text x="614" y="145" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="636" y="146" font-size="15" font-weight="700" fill="#1B1917">找出並修補</text>
+  <line x1="600" y1="164" x2="728" y2="164" stroke="#E6DFD3"/>
+  <text x="600" y="190" font-size="13" fill="#1B1917">Security plugin</text>
+  <text x="600" y="212" font-size="13" fill="#1B1917">瀏覽器模擬操作</text>
+  <text x="600" y="234" font-size="13" fill="#1B1917">讀已驗證的發現</text>
+  <text x="600" y="256" font-size="13" fill="#1B1917">審閱修補草稿</text>
+  <rect x="600" y="266" width="128" height="22" rx="11" fill="#E6F6F1"/>
+  <text x="664" y="281" font-size="12" font-weight="700" fill="#0F6B58" text-anchor="middle">✓ 人員核准 HITL</text>
+
+  <!-- Stage 5 -->
+  <rect x="768" y="110" width="160" height="190" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="768" y="110" width="160" height="5" rx="2" fill="#C96442"/>
+  <circle cx="798" cy="140" r="14" fill="#C96442"/>
+  <text x="798" y="145" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="820" y="146" font-size="15" font-weight="700" fill="#1B1917">規劃第一小時</text>
+  <line x1="784" y1="164" x2="912" y2="164" stroke="#E6DFD3"/>
+  <text x="784" y="190" font-size="13" fill="#1B1917">事件發生後</text>
+  <text x="784" y="212" font-size="13" fill="#1B1917">第一小時應變計畫</text>
+  <text x="784" y="234" font-size="13" fill="#1B1917">每個步驟</text>
+  <text x="784" y="256" font-size="13" fill="#1B1917">指定明確負責人</text>
+  <rect x="784" y="266" width="128" height="22" rx="11" fill="#FAEAE2"/>
+  <text x="848" y="281" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">First Hour</text>
+
+  <!-- Arrows -->
+  <line x1="195" y1="205" x2="212" y2="205" stroke="#545049" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="379" y1="205" x2="396" y2="205" stroke="#545049" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="563" y1="205" x2="580" y2="205" stroke="#545049" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="747" y1="205" x2="764" y2="205" stroke="#545049" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Outcomes -->
+  <rect x="32" y="316" width="436" height="136" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="48" y="342" font-size="15" font-weight="700" fill="#1B1917">課後帶走</text>
+  <text x="48" y="368" font-size="13" fill="#1B1917"><tspan fill="#0F6B58" font-weight="700">✓</tspan> 已起步的系統盤點＋威脅模型</text>
+  <text x="48" y="390" font-size="13" fill="#1B1917"><tspan fill="#0F6B58" font-weight="700">✓</tspan> 第一小時事件應變計畫</text>
+  <text x="48" y="412" font-size="13" fill="#1B1917"><tspan fill="#0F6B58" font-weight="700">✓</tspan> Claude Security plugin 引導式操作經驗</text>
+  <text x="48" y="434" font-size="13" fill="#1B1917"><tspan fill="#0F6B58" font-weight="700">✓</tspan> 套用自有 repo 的連結（需 Claude Code＋付費）</text>
+
+  <!-- 30-day metrics -->
+  <rect x="484" y="316" width="444" height="136" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="500" y="342" font-size="15" font-weight="700" fill="#1B1917">30 天後續：追蹤三個數字</text>
+
+  <rect x="500" y="356" width="128" height="82" rx="10" fill="#EEF2FF"/>
+  <text x="564" y="380" font-size="13" font-weight="700" fill="#3730A3" text-anchor="middle">① 發現→修補</text>
+  <text x="564" y="402" font-size="13" fill="#1B1917" text-anchor="middle">上線正式環境</text>
+  <text x="564" y="424" font-size="13" fill="#1B1917" text-anchor="middle">所需時間</text>
+
+  <rect x="640" y="356" width="128" height="82" rx="10" fill="#E6F6F1"/>
+  <text x="704" y="380" font-size="13" font-weight="700" fill="#0F6B58" text-anchor="middle">② 每個修補</text>
+  <text x="704" y="402" font-size="13" fill="#1B1917" text-anchor="middle">耗用的</text>
+  <text x="704" y="424" font-size="13" fill="#1B1917" text-anchor="middle">人力分鐘數</text>
+
+  <rect x="780" y="356" width="132" height="82" rx="10" fill="#FAEAE2"/>
+  <text x="846" y="380" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">③ 附證據的</text>
+  <text x="846" y="402" font-size="13" fill="#1B1917" text-anchor="middle">已結案</text>
+  <text x="846" y="424" font-size="13" fill="#1B1917" text-anchor="middle">發現數</text>
+
+  <!-- Takeaway banner -->
+  <rect x="32" y="466" width="896" height="56" rx="12" fill="#C96442"/>
+  <text x="480" y="499" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">一句話：攻擊已進入 AI 速度——先盤點、先建模，用 Claude 加速修補，由人把關上線</text>
+</svg>
