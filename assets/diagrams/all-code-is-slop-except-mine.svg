@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-size="22.5" font-weight="800" fill="#1B1917">一張圖看懂：All Code Is Slop (Except Mine)</text>
+  <text x="32" y="66" font-size="13" fill="#545049">Lauren Tan (poteto)｜Grok Bot @ SpaceXSI｜AI Engineer Code Summit 2026｜2026-11-14</text>
+  <rect x="744" y="20" width="184" height="30" rx="15" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="836" y="40" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">演講精華｜Engineering</text>
+
+  <!-- Card 1: Top-Left (Poteto Pyramid) -->
+  <rect x="32" y="84" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="84" width="6" height="184" rx="3" fill="#C96442"/>
+  <rect x="52" y="96" width="232" height="22" rx="11" fill="#FAEAE2"/>
+  <text x="168" y="111" font-size="11.5" font-weight="700" fill="#C96442" text-anchor="middle">一、信任倒金字塔（Poteto Pyramid）</text>
+
+  <circle cx="64" cy="142" r="10" fill="#C96442"/>
+  <text x="64" y="146" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="82" y="140" font-size="13.5" font-weight="700" fill="#1B1917">程式碼庫即記憶（Code is Memory）</text>
+  <text x="82" y="157" font-size="12" fill="#545049">好 API 與重構根除錯法；清雜草免得 agent 複製反模式</text>
+
+  <circle cx="64" cy="190" r="10" fill="#C96442"/>
+  <text x="64" y="194" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="82" y="188" font-size="13.5" font-weight="700" fill="#1B1917">靜態分析固化每次審查（7 → 167 條 Lint）</text>
+  <text x="82" y="205" font-size="12" fill="#545049">把每次糾正轉成 lint、型別與 CI，而非只補 AGENTS.md</text>
+
+  <circle cx="64" cy="238" r="10" fill="#C96442"/>
+  <text x="64" y="242" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="82" y="236" font-size="13.5" font-weight="700" fill="#1B1917">驗證 → 規則文字 → 人工審查（成本遞增）</text>
+  <text x="82" y="253" font-size="12" fill="#545049">盡量在前兩層決定性攔截，把人工審查留給關鍵判斷</text>
+
+  <!-- Card 2: Top-Right (Architecture & Anti-Comments) -->
+  <rect x="488" y="84" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="488" y="84" width="6" height="184" rx="3" fill="#0F6B58"/>
+  <rect x="508" y="96" width="176" height="22" rx="11" fill="#E6F6F1"/>
+  <text x="596" y="111" font-size="11.5" font-weight="700" fill="#0F6B58" text-anchor="middle">二、架構約束與消滅註解債</text>
+
+  <circle cx="520" cy="142" r="10" fill="#0F6B58"/>
+  <text x="520" y="146" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="538" y="140" font-size="13.5" font-weight="700" fill="#1B1917">Dune 框架：產品碼全面禁用 useEffect</text>
+  <text x="538" y="157" font-size="12" fill="#545049">需要微妙拿捏的 API 最易變 slop，集中封裝於框架層</text>
+
+  <circle cx="520" cy="190" r="10" fill="#0F6B58"/>
+  <text x="520" y="194" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="538" y="188" font-size="13.5" font-weight="700" fill="#1B1917">目錄結構即上下文（防跨層 import）</text>
+  <text x="538" y="205" font-size="12" fill="#545049">electron-renderer 與 main 禁互匯，連型別都放 shared/</text>
+
+  <circle cx="520" cy="238" r="10" fill="#0F6B58"/>
+  <text x="520" y="242" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="538" y="236" font-size="13.5" font-weight="700" fill="#1B1917">禁用 99% 註解（65,824 → 1,227 條）</text>
+  <text x="538" y="253" font-size="12" fill="#545049">防 agent 拿註解合理化 hack，改用 lint 錯誤導向根因</text>
+
+  <!-- Card 3: Bottom-Left (Verification Stack) -->
+  <rect x="32" y="282" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="282" width="6" height="184" rx="3" fill="#3730A3"/>
+  <rect x="52" y="294" width="220" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="162" y="309" font-size="11.5" font-weight="700" fill="#3730A3" text-anchor="middle">三、投入 70% Token 建立多層驗證</text>
+
+  <circle cx="64" cy="340" r="10" fill="#3730A3"/>
+  <text x="64" y="344" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+  <text x="82" y="338" font-size="13.5" font-weight="700" fill="#1B1917">執行期驗證：Feature Map＋自訂 CLI</text>
+  <text x="82" y="355" font-size="12" fill="#545049">透過 Chrome DevTools 驅動真 App，產截圖與影片驗收</text>
+
+  <circle cx="64" cy="388" r="10" fill="#3730A3"/>
+  <text x="64" y="392" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+  <text x="82" y="386" font-size="13.5" font-weight="700" fill="#1B1917">形式驗證＋屬性測試（TLA+／Lean／Bombadil）</text>
+  <text x="82" y="403" font-size="12" fill="#545049">TLA+ 驗多裝置通知；Lean 證演算法；Bombadil 測 UI</text>
+
+  <circle cx="64" cy="436" r="10" fill="#3730A3"/>
+  <text x="64" y="440" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+  <text x="82" y="434" font-size="13.5" font-weight="700" fill="#1B1917">pstack Statechart 視覺化對齊產品意圖</text>
+  <text x="82" y="451" font-size="12" fill="#545049">從使用者視角呈現狀態機，搭配影片截圖快速審查 PR</text>
+
+  <!-- Card 4: Bottom-Right (Results & Software Factory) -->
+  <rect x="488" y="282" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="488" y="282" width="6" height="184" rx="3" fill="#B45309"/>
+  <rect x="508" y="294" width="212" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="614" y="309" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="middle">四、實戰成果與軟體工廠先決條件</text>
+
+  <circle cx="520" cy="340" r="10" fill="#B45309"/>
+  <text x="520" y="344" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+  <text x="538" y="338" font-size="13.5" font-weight="700" fill="#1B1917">單月 11,000 PR（個人 3,127）、回滾率 ~0.5%</text>
+  <text x="538" y="355" font-size="12" fill="#545049">227 人貢獻、日更穩定版；冷啟動快 39%、打字延遲降 65%</text>
+
+  <circle cx="520" cy="388" r="10" fill="#B45309"/>
+  <text x="520" y="392" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">11</text>
+  <text x="538" y="386" font-size="13.5" font-weight="700" fill="#1B1917">切勿自動化糟糕的內迴圈</text>
+  <text x="538" y="403" font-size="12" fill="#545049">先修好「寫碼→自測→修正」高信任迴圈，否則只會量產 slop</text>
+
+  <circle cx="520" cy="436" r="10" fill="#B45309"/>
+  <text x="520" y="440" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">12</text>
+  <text x="538" y="434" font-size="13.5" font-weight="700" fill="#1B1917">Grok Bot 外迴圈：發版自動 Fuzz 與自動合併</text>
+  <text x="538" y="451" font-size="12" fill="#545049">切版自動開雲端專案模擬真實操作，找 bug 開 PR 直接合併</text>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="32" y="480" width="896" height="46" rx="10" fill="#C96442"/>
+  <text x="480" y="509" font-size="15.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心心法：把對 Agent 的每次糾正固化為架構約束、Lint 規則與自動驗證，才能高產出且不犧牲品質</text>
+</svg>

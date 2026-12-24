@@ -47,7 +47,7 @@ from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 import feedparser
 import requests
@@ -181,6 +181,10 @@ def normalize_url(url: str) -> str:
     scheme = parsed.scheme or "https"
     netloc = parsed.netloc.lower() or "claude.com"
     path = parsed.path.rstrip("/")
+    if netloc in {"www.youtube.com", "youtube.com", "m.youtube.com"} and path == "/watch":
+        video_ids = parse_qs(parsed.query).get("v")
+        if video_ids and video_ids[0]:
+            return f"{scheme}://{netloc}{path}?v={video_ids[0]}"
     return f"{scheme}://{netloc}{path}"
 
 

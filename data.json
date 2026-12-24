@@ -3448,6 +3448,32 @@
       "translation_path": "./guides/how-the-claude-code-team-thinks-about-verification.md"
     },
     {
+      "id": "claude-dev-all-code-is-slop-except-mine",
+      "source": "claude-dev-blog",
+      "date": "2026-11-14",
+      "title": "All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Engineering",
+        "AI Engineer",
+        "Verification",
+        "Static Analysis",
+        "TLA+",
+        "Lean",
+        "Software Factory"
+      ],
+      "summary": "SpaceXSI Grok Bot 團隊工程師 Lauren Tan（poteto）於 AI Engineer Code Summit 2026 發表 17 分鐘實戰演講，揭露她個人單月交付 3,127 個 PR、全團隊單月合併 10,926 個 PR 至正式環境，卻仍將回滾率壓低至約 0.5% 且全面加速產品效能的關鍵方法。核心在於提出「信任倒金字塔（The Poteto Pyramid）」：優先把每次對 AI Agent 的糾正固化成架構約束、API 設計與 Lint 規則，禁用 99% 容易過期且無法強制執行的程式碼註解，並投入約 70% Token 建立執行期與形式驗證，先修好高信任內迴圈，再建置自動化軟體工廠。",
+      "mechanism": "【一、信任倒金字塔（The Poteto Pyramid）與程式碼即記憶】\n1. 由寬到窄、成本由低到高分為五層：程式碼庫設計（API／架構／重構）→ 靜態分析（Lint／型別／編譯器／測試／CI）→ 驗證（執行期＋形式驗證）→ 文字規範（Rules／Skills／AGENTS.md）→ 人工審查。\n2. 程式碼庫是 Agent 最大的輸入來源（Code is Memory），工程師的角色越來越像「園藝」：若放任權宜之計或舊反模式留在 repo，下一個 Agent 會把它當成既定寫法不斷複製蔓延。\n\n【二、Dune 框架架構約束與消滅註解債】\n3. 需要細微拿捏的 API 最容易產出 slop：團隊自建的 Electron 框架 Dune 在產品層全面禁用 React `useEffect`，僅允許封裝於框架層特定 API 中。\n4. 目錄結構即上下文：明確切分 `electron-renderer/` 與 `electron-main/` 頂層目錄，以相依圖分析與 Lint 規則封鎖互匯（連型別都不允許，統一抽至 `shared/`）；副專案亦用 `tick.hot.ts` 檔名傳達零記憶體配置約束。\n5. 禁用 99% 註解與隨意 Markdown：團隊曾因 Cursor 中 `setTimeout(..., 0)` 搭配「合理化註解」在五週內蔓延出 183 個 timer 並引發嚴重 GC 卡頓。在 Grok Bot 中將註解從 65,824 條大砍至 1,227 條，改以 167 條具明確根因導引的 Lint 規則取代。\n\n【三、多層驗證與 70% Token 預算配置】\n6. 執行期驗證：在 Skill 中維護使用者視角的「Feature Map（功能地圖）」作為共同語彙，並打包可重用自訂 CLI 透過 Chrome DevTools Protocol 驅動真實 App，產出截圖與錄影作為 PR 審查證據。\n7. 形式驗證與屬性測試：導入 TLA+ 驗證跨裝置通知狀態機、Lean 證明客製虛擬化演算法不會閃爍抖動、Bombadil 進行屬性導向 UI 測試，並以 `pstack` 的 Statechart Skill 從使用者視角視覺化狀態轉換。\n\n【四、實戰成果與軟體工廠先決條件】\n8. 10 月全隊 227 人合併 10,926 PR、每日發佈穩定版、回滾率穩定約 0.5%；相較 5 月冷啟動快 39%（2,304→1,395 ms）、長對話打字延遲降 65%（8.4→2.9 ms）。\n9. 切勿自動化糟糕的內迴圈：先建立「寫好碼 → Agent 自測 → 修正」高信任內迴圈，再於外迴圈串接 Linear、Slack、警報或發版觸發器——Grok Bot 目前在每次切版時會自動啟動雲端專案 fuzz 整個 App，找到 bug 自動開修復 PR 並自動合併。",
+      "plans": "本影片為 AI Engineer Code Summit 2026 公開演講（免費觀看於 YouTube，官方整理頁於 ai.engineer 免費閱讀逐字稿與投影片）。文中提及之開源外掛 `pstack`（含 `/no-comments`、`/create-verification-skill`、`/create-formal-verification-skill` 與 Statechart skill）可於 `github.com/cursor/plugins/tree/main/pstack` 取得，其方法論同樣適用於 Claude Code 等各類 AI Coding Agent 工作流。",
+      "setup": "可依講者建議的落地順序逐步強化團隊的 Agent 開發環境：\n1. 每次糾正 Agent 時，優先新增一條附有根因指引的 Lint 規則（或調整 API／目錄邊界），而非僅在 `AGENTS.md` 或 `CLAUDE.md` 追加文字規則。\n2. 同步清理程式碼庫中既有的反模式與權宜之計，避免後續 Agent 依樣畫葫蘆。\n3. 限制無約束力的解釋性註解與未經要求生成的 Markdown 文件，改讓型別系統與相依圖分析器強制把關。\n4. 為產品建立使用者視角的 Feature Map 與可重用驗證 CLI，讓 Agent 能親自啟動應用、操作介面並回傳截圖／影片證據。\n5. 對關鍵狀態機與高複雜度演算法評估疊加 TLA+、Lean 或屬性導向 UI 測試（如 Bombadil），待內迴圈穩定後再導入排程或發版自動修復外迴圈。",
+      "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+      "author": "Lauren Tan (poteto)",
+      "category": "Engineering",
+      "diagram": "./assets/diagrams/all-code-is-slop-except-mine.svg",
+      "translation_path": "./guides/all-code-is-slop-except-mine.md"
+    },
+    {
       "id": "claude-dev-which-claude-model-should-you-build-with",
       "source": "claude-dev-blog",
       "date": "2026-11-09",
