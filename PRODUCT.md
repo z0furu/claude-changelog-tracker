@@ -14,7 +14,7 @@ web
 
 ## Product Purpose
 
-Claude Changelog Tracker collects five official Anthropic sources every day and republishes them in Traditional Chinese: the claude.com changelog and RSS, Claude Code releases, new Claude Code Docs pages, claude.dev tutorials, and claude.com/resources (Articles, Guides, Webinars). Each item gets an in-depth summary, a full Traditional Chinese translation, and a 「一張圖看懂」 SVG diagram.
+Claude × AI 開發脈動（Claude × AI 日誌）collects five official Anthropic sources every day and curates standout AI engineering talks, workflows, and essays in Traditional Chinese: the claude.com changelog and RSS, Claude Code releases, new Claude Code Docs pages, claude.dev tutorials, claude.com/resources (Articles, Guides, Webinars), and selected AI developer perspectives. Each item gets an in-depth summary, a full Traditional Chinese translation, and a 「一張圖看懂」 SVG diagram.
 
 Success means a reader can find out what changed today, and what it means for them, in under a minute, and can find any past change again fast.
 
@@ -37,7 +37,7 @@ It is the one place that combines all five official sources and translates each 
 
 ## Brand Commitments
 
-- Name: 「Claude 更新脈動」 / Claude Changelog 繁體中文深度追蹤 (short name 「Claude 日誌」).
+- Name: 「Claude × AI 開發脈動」 / Claude × AI 日誌 (short name 「Claude 日誌」).
 - This is an unofficial tracker. It always links back to the original source (「原文 ↗」) and must not present itself as Anthropic.
 
 ## Evidence on Hand

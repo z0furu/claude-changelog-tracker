@@ -1,7 +1,7 @@
 {
-  "name": "Claude Changelog 繁體中文深度追蹤",
+  "name": "Claude × AI 開發脈動｜繁體中文深度追蹤",
   "short_name": "Claude 日誌",
-  "description": "每日自動追蹤 Anthropic Claude 官方更新日誌、Claude Code 版本與文件異動，提供繁體中文深度摘要。",
+  "description": "追蹤 Anthropic Claude 五大官方更新來源，並精選 AI 開發實戰工作流、深度文章與演講圖解，提供繁體中文整理與全譯。",
   "start_url": "./",
   "scope": "./",
   "display": "browser",
