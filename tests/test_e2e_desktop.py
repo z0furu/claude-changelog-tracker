@@ -280,3 +280,45 @@ def test_desktop_sidebar_collapse_and_expand(desktop_page: Page, base_url: str) 
 
     desktop_page.locator("#expandDesktopSidebarBtn").click()
     expect(desktop_page.locator("#sidebar")).to_be_visible()
+
+
+def test_dark_mode_diagram_softening_and_orig_toggle(desktop_page: Page, base_url: str) -> None:
+    _goto_home(desktop_page, base_url)
+    expect(desktop_page.locator("html")).to_have_attribute("data-theme", "dark")
+
+    diagram_card = desktop_page.locator("article.card:has(.diagram-img-btn)").first
+    header = diagram_card.locator(".card-header")
+    if header.get_attribute("aria-expanded") != "true":
+        header.click()
+
+    diagram_img = diagram_card.locator(".diagram-img-btn img").first
+    expect(diagram_img).to_be_visible()
+    card_filter = diagram_img.evaluate("el => getComputedStyle(el).filter")
+    assert "brightness(" in card_filter, f"Expected dark-mode softening filter, got: {card_filter!r}"
+
+    # Open lightbox and verify original-color toggle + persistence
+    diagram_card.locator(".diagram-img-btn").first.click()
+    color_btn = desktop_page.locator("#lightboxColorBtn")
+    expect(color_btn).to_be_visible()
+    expect(color_btn).to_have_attribute("aria-pressed", "false")
+    lb_filter_dim = desktop_page.locator("#lightboxImg").evaluate("el => getComputedStyle(el).filter")
+    assert "brightness(" in lb_filter_dim
+
+    color_btn.click()
+    expect(color_btn).to_have_attribute("aria-pressed", "true")
+    expect(desktop_page.locator("#lightboxOverlay")).to_have_class(re.compile(r"\borig-color\b"))
+    expect(desktop_page.locator("#lightboxImg")).to_have_css("filter", "none")
+
+    # Reload and confirm preference persisted
+    desktop_page.reload(wait_until="domcontentloaded")
+    expect(desktop_page.locator("article.card").first).to_be_visible(timeout=10_000)
+    expect(desktop_page.locator("#lightboxOverlay")).to_have_class(re.compile(r"\borig-color\b"))
+
+    # Light mode should hide #lightboxColorBtn and remove softening filter on cards
+    desktop_page.locator("#themeToggleBtn").click()
+    expect(desktop_page.locator("html")).to_have_attribute("data-theme", "light")
+    light_card_img = desktop_page.locator("article.card:has(.diagram-img-btn)").first
+    if light_card_img.locator(".card-header").get_attribute("aria-expanded") != "true":
+        light_card_img.locator(".card-header").click()
+    expect(light_card_img.locator(".diagram-img-btn img").first).to_have_css("filter", "none")
+    expect(color_btn).to_be_hidden()

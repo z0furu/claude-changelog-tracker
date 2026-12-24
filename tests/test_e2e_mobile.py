@@ -83,3 +83,26 @@ def test_mobile_card_favorite_and_reader(mobile_page: Page, base_url: str) -> No
     else:
         mobile_page.locator("#closeReaderBtn").click()
     expect(overlay).not_to_have_class(re.compile(r"\bopen\b"))
+
+
+def test_mobile_lightbox_toolbar_no_overflow(mobile_page: Page, base_url: str) -> None:
+    _goto_mobile_home(mobile_page, base_url)
+
+    diagram_card = mobile_page.locator("article.card:has(.diagram-img-btn)").first
+    header = diagram_card.locator(".card-header")
+    if header.get_attribute("aria-expanded") != "true":
+        header.click()
+
+    diagram_card.locator(".diagram-img-btn").first.click()
+    lightbox = mobile_page.locator("#lightboxOverlay")
+    expect(lightbox).to_have_class(re.compile(r"\bopen\b"))
+    expect(mobile_page.locator("#lightboxColorBtn")).to_be_visible()
+    _assert_no_horizontal_overflow(mobile_page)
+
+    toolbar_overflow = mobile_page.evaluate(
+        "() => { const t = document.querySelector('.lightbox-toolbar'); return t ? t.scrollWidth - t.clientWidth : 0; }"
+    )
+    assert toolbar_overflow <= 1, f"Lightbox toolbar overflow on mobile: {toolbar_overflow}px"
+
+    mobile_page.locator("#closeLightboxBtn").click()
+    expect(lightbox).not_to_have_class(re.compile(r"\bopen\b"))

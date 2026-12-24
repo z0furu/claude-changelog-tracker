@@ -43,6 +43,10 @@
       --accent-grad: var(--accent-fill);
       --accent-glow: rgba(15, 23, 42, 0.14);
       --surface-diagram: #f8fafc;
+      --surface-diagram-hover: #f8fafc;
+      --surface-diagram-orig: #f8fafc;
+      --diagram-filter: none;
+      --diagram-filter-hover: none;
       --code-bg: #0b0e16;
       --fav-accent: #be123c;
       --fav-bg-soft: rgba(190, 18, 60, 0.08);
@@ -184,7 +188,10 @@
       --accent-2: #22d3ee;
       --accent-grad: var(--accent-fill);
       --accent-glow: rgba(0, 0, 0, 0.36);
-      --surface-diagram: #f8fafc;
+      --surface-diagram: #d7d4ce;
+      --surface-diagram-hover: #ece8e1;
+      --diagram-filter: brightness(0.86) saturate(0.94);
+      --diagram-filter-hover: brightness(0.95) saturate(0.98);
       --code-bg: #0b0e16;
       --fav-accent: #fb7185;
       --fav-bg-soft: rgba(251, 113, 133, 0.14);
@@ -2216,6 +2223,12 @@
       border: none;
       background: var(--surface-diagram);
       cursor: zoom-in;
+      transition: background-color 0.2s ease;
+    }
+
+    .diagram-img-btn:hover,
+    .diagram-img-btn:focus-visible {
+      background: var(--surface-diagram-hover);
     }
 
     .diagram-img-btn img {
@@ -2223,6 +2236,13 @@
       width: 100%;
       height: auto;
       border-radius: 8px;
+      filter: var(--diagram-filter);
+      transition: filter 0.2s ease;
+    }
+
+    .diagram-img-btn:hover img,
+    .diagram-img-btn:focus-visible img {
+      filter: var(--diagram-filter-hover);
     }
 
     .guide-cta-bar {
@@ -2372,6 +2392,11 @@
       border: 1px solid var(--border);
       margin: 14px 0;
       display: block;
+      filter: var(--diagram-filter);
+      transition: filter 0.2s ease;
+    }
+    .reader-body img:hover {
+      filter: var(--diagram-filter-hover);
     }
     .reader-body hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
     .reader-body table {
@@ -2461,6 +2486,14 @@
       touch-action: pan-x pan-y;
     }
 
+    #lightboxColorBtn {
+      display: none;
+    }
+
+    html[data-theme="dark"] #lightboxColorBtn {
+      display: inline-flex;
+    }
+
     .lightbox-canvas {
       margin: auto;
       background: var(--surface-diagram);
@@ -2468,6 +2501,7 @@
       padding: 8px;
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.52);
       flex-shrink: 0;
+      transition: background-color 0.2s ease;
     }
 
     .lightbox-canvas img {
@@ -2480,6 +2514,16 @@
       cursor: zoom-in;
       user-select: none;
       -webkit-user-drag: none;
+      filter: var(--diagram-filter);
+      transition: filter 0.2s ease;
+    }
+
+    .lightbox-overlay.orig-color .lightbox-canvas {
+      background: var(--surface-diagram-orig);
+    }
+
+    .lightbox-overlay.orig-color .lightbox-canvas img {
+      filter: none;
     }
 
     .lightbox-canvas.zoomed img {
@@ -3140,6 +3184,10 @@
         overscroll-behavior: contain;
       }
 
+      .lightbox-toolbar { padding: max(10px, env(safe-area-inset-top)) 10px 10px; gap: 6px; }
+      .lightbox-zoom-group { gap: 4px; }
+      .lb-btn { min-width: 32px; height: 34px; padding: 0 8px; font-size: 0.78rem; white-space: nowrap; }
+      .lb-zoom-label { min-width: 48px; }
       .lightbox-stage { padding: 10px; }
       .lightbox-canvas { padding: 6px; border-radius: 10px; }
       .lightbox-canvas img { max-width: calc(100vw - 32px); max-height: calc(100dvh - 140px); }
@@ -3272,7 +3320,12 @@
       .btn,
       .icon-btn,
       .theme-capsule,
-      .modal-overlay {
+      .modal-overlay,
+      .diagram-img-btn,
+      .diagram-img-btn img,
+      .reader-body img,
+      .lightbox-canvas,
+      .lightbox-canvas img {
         transition-duration: 150ms !important;
         transition-property: opacity, background-color, border-color, color !important;
       }
@@ -3988,6 +4041,7 @@
         <button type="button" class="lb-btn lb-zoom-label" id="lightboxZoomResetBtn" title="重設為適合螢幕">100%</button>
         <button type="button" class="lb-btn" id="lightboxZoomInBtn" aria-label="放大">＋</button>
         <button type="button" class="lb-btn" id="lightboxQuickZoomBtn">放大看字</button>
+        <button type="button" class="lb-btn" id="lightboxColorBtn" aria-pressed="false" aria-label="切換為圖解原色顯示（目前為深色護眼柔光）" title="目前為護眼柔光，點擊切換為 100% 原色">原色</button>
       </div>
       <button type="button" class="lb-btn" id="closeLightboxBtn" aria-label="關閉圖解">✕</button>
     </div>
@@ -4069,6 +4123,7 @@
       const SIDEBAR_STORAGE_KEY = "claude-changelog-sidebar-collapsed";
       const VIEW_MODE_STORAGE_KEY = "claude-changelog-view-mode";
       const SHOW_EMPTY_DAYS_STORAGE_KEY = "claude-changelog-show-empty-days";
+      const DIAGRAM_ORIG_COLOR_KEY = "claude-changelog-diagram-orig";
       const INITIAL_TAG_LIMIT = 12;
 
       // Firebase Web App config (public client config; access is protected by Firestore Auth Rules)
@@ -4100,6 +4155,7 @@
         viewMode: "standard",
         sidebarCollapsed: false,
         showEmptyDays: true,
+        lightboxOrigColor: false,
         showAllTags: false,
         filterPanelOpen: false,
         activeReaderItemId: null,
@@ -4178,6 +4234,7 @@
         lightboxZoomOutBtn: document.getElementById("lightboxZoomOutBtn"),
         lightboxZoomResetBtn: document.getElementById("lightboxZoomResetBtn"),
         lightboxQuickZoomBtn: document.getElementById("lightboxQuickZoomBtn"),
+        lightboxColorBtn: document.getElementById("lightboxColorBtn"),
         closeLightboxBtn: document.getElementById("closeLightboxBtn"),
         toastBanner: document.getElementById("toastBanner"),
       };
@@ -4206,6 +4263,40 @@
         const saved = localStorage.getItem(THEME_STORAGE_KEY);
         if (saved === "dark" || saved === "light") applyTheme(saved);
         else applyTheme("dark"); /* Signal theme is dark-first */
+      }
+
+      function applyLightboxColorMode(useOrig, persist = true) {
+        state.lightboxOrigColor = Boolean(useOrig);
+        el.lightboxOverlay.classList.toggle("orig-color", state.lightboxOrigColor);
+        if (el.lightboxColorBtn) {
+          el.lightboxColorBtn.classList.toggle("active", state.lightboxOrigColor);
+          el.lightboxColorBtn.setAttribute("aria-pressed", String(state.lightboxOrigColor));
+          el.lightboxColorBtn.setAttribute(
+            "title",
+            state.lightboxOrigColor
+              ? "目前為 100% 原色，點擊切回護眼柔光"
+              : "目前為護眼柔光，點擊切換為 100% 原色"
+          );
+          el.lightboxColorBtn.setAttribute(
+            "aria-label",
+            state.lightboxOrigColor
+              ? "切回深色護眼柔光顯示（目前為原色）"
+              : "切換為圖解原色顯示（目前為深色護眼柔光）"
+          );
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(DIAGRAM_ORIG_COLOR_KEY, state.lightboxOrigColor ? "1" : "0");
+          } catch (_) {}
+        }
+      }
+
+      function initLightboxColorMode() {
+        let saved = false;
+        try {
+          saved = localStorage.getItem(DIAGRAM_ORIG_COLOR_KEY) === "1";
+        } catch (_) {}
+        applyLightboxColorMode(saved, false);
       }
 
       /* ---------- Collapsible Desktop Sidebar ---------- */
@@ -6233,6 +6324,11 @@
           const targetZoom = window.innerWidth <= 680 ? 2.2 : 1.8;
           applyLightboxZoom(lightboxZoom > 1.05 ? 1 : targetZoom);
         });
+        if (el.lightboxColorBtn) {
+          el.lightboxColorBtn.addEventListener("click", () => {
+            applyLightboxColorMode(!state.lightboxOrigColor);
+          });
+        }
         el.lightboxImg.addEventListener("click", (e) => {
           e.stopPropagation();
           const rect = el.lightboxImg.getBoundingClientRect();
@@ -6490,6 +6586,7 @@
       }
 
       initTheme();
+      initLightboxColorMode();
       initHeroMotion();
       loadFavorites();
       updateFavoritesUI();
