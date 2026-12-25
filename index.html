@@ -53,6 +53,9 @@
       --fav-bg-active: rgba(190, 18, 60, 0.13);
       --fav-bd-soft: rgba(190, 18, 60, 0.45);
       --fav-ink: #ffffff;
+      --mark-bg: #fef08a;
+      --mark-fg: #0b1220;
+      --mark-bd: #eab308;
 
       /* Ambient page dots & signal glow */
       --bg-dot: rgba(100, 120, 160, 0.12);
@@ -198,6 +201,9 @@
       --fav-bg-active: rgba(251, 113, 133, 0.14);
       --fav-bd-soft: rgba(251, 113, 133, 0.45);
       --fav-ink: #ffffff;
+      --mark-bg: rgba(251, 191, 36, 0.28);
+      --mark-fg: #fef3c7;
+      --mark-bd: rgba(251, 191, 36, 0.48);
 
       --bg-dot: rgba(160, 180, 230, 0.05);
       --bg-glow-1: rgba(59, 130, 246, 0.2);
@@ -2660,6 +2666,44 @@
       display: none;
     }
 
+    /* Search Match Highlight & Hidden-Field Hint */
+    .search-mark {
+      background: var(--mark-bg);
+      color: var(--mark-fg);
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: inherit;
+    }
+
+    .card-match-hint {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-start;
+      max-width: 100%;
+      margin-top: 2px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      line-height: 1.45;
+    }
+
+    .card-match-hint.match-summary-only {
+      display: none;
+    }
+
+    .feed.compact-mode .card:not(.expanded) .card-match-hint.match-summary-only {
+      display: inline-flex;
+    }
+
+    .card.expanded .card-match-hint {
+      display: none;
+    }
+
     /* Expanded Body — Smooth Accordion + Clean Left-Accent Editorial Blocks */
     .card-body-wrap {
       display: grid;
@@ -2760,6 +2804,17 @@
     .tag-pill:hover {
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    .tag-pill.tag-match {
+      background: var(--mark-bg);
+      color: var(--mark-fg);
+      border-color: var(--mark-bd);
+    }
+
+    .tag-pill.tag-match:hover {
+      border-color: var(--mark-bd);
+      color: var(--mark-fg);
     }
 
     .card-footer-actions {
@@ -4832,8 +4887,63 @@
           .replace(/'/g, "&#39;");
       }
 
-      function formatRichText(str) {
-        return escapeHtml(str).replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+      function escapeRegExp(str) {
+        return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function getActiveSearchQuery() {
+        return state.sharedItemId ? "" : state.search.trim();
+      }
+
+      function highlightPlainText(raw, query) {
+        const text = String(raw ?? "");
+        const q = String(query ?? "").trim();
+        if (!q || !text) return escapeHtml(text);
+        const re = new RegExp(`(${escapeRegExp(q)})`, "gi");
+        return text
+          .split(re)
+          .map((part, idx) =>
+            idx % 2 === 1
+              ? `<mark class="search-mark">${escapeHtml(part)}</mark>`
+              : escapeHtml(part)
+          )
+          .join("");
+      }
+
+      function formatRichText(str, query = "") {
+        const text = String(str ?? "");
+        const parts = text.split(/(`[^`\n]+`)/g);
+        return parts
+          .map((part, idx) =>
+            idx % 2 === 1
+              ? `<code class="inline-code">${highlightPlainText(part.slice(1, -1), query)}</code>`
+              : highlightPlainText(part, query)
+          )
+          .join("");
+      }
+
+      function getCardMatchHint(item, query) {
+        const q = String(query ?? "").trim().toLowerCase();
+        if (!q) return null;
+        const includesQ = (val) => String(val ?? "").toLowerCase().includes(q);
+        if (includesQ(item.title)) return null;
+        const inSummary = includesQ(item.summary);
+        const otherFields = [];
+        if (includesQ(item.mechanism)) otherFields.push("運作機制");
+        if (includesQ(item.plans)) otherFields.push("適用方案");
+        if (includesQ(item.setup)) otherFields.push("啟用方式");
+        if ((item.tags || []).some((t) => includesQ(t))) otherFields.push("標籤");
+        if (includesQ(item.status)) otherFields.push("發佈狀態");
+        if (includesQ(item.date)) otherFields.push("日期");
+        if (includesQ(SOURCE_LABEL_MAP[getItemSource(item)] || "")) otherFields.push("來源");
+
+        if (!inSummary && otherFields.length > 0) {
+          return { summaryOnly: false, fields: otherFields };
+        }
+        if (inSummary) {
+          return { summaryOnly: true, fields: ["核心摘要", ...otherFields] };
+        }
+        return null;
       }
 
       /* ---------- Lightweight Safe Markdown Renderer for Full Translations ---------- */
@@ -5714,29 +5824,31 @@
       }
 
       function renderCardDetailsHtml(item) {
+        const q = getActiveSearchQuery();
+        const qLower = q.toLowerCase();
         const tagsHtml = (item.tags || [])
-          .map(
-            (t) =>
-              `<button type="button" class="tag-pill" data-card-tag="${escapeHtml(t)}" title="依標籤篩選：${escapeHtml(t)}">#${escapeHtml(t)}</button>`
-          )
+          .map((t) => {
+            const isMatch = qLower && String(t).toLowerCase().includes(qLower);
+            return `<button type="button" class="tag-pill${isMatch ? " tag-match" : ""}" data-card-tag="${escapeHtml(t)}" title="依標籤篩選：${escapeHtml(t)}">#${escapeHtml(t)}</button>`;
+          })
           .join("");
         return `
           <div class="detail-grid">
             <div class="detail-block">
               <h4 class="detail-block-title">核心功能與解決的問題</h4>
-              <p class="detail-block-text">${formatRichText(item.summary)}</p>
+              <p class="detail-block-text">${formatRichText(item.summary, q)}</p>
             </div>
             <div class="detail-block">
               <h4 class="detail-block-title">運作機制與技術細節</h4>
-              <p class="detail-block-text">${formatRichText(item.mechanism)}</p>
+              <p class="detail-block-text">${formatRichText(item.mechanism, q)}</p>
             </div>
             <div class="detail-block">
               <h4 class="detail-block-title">適用方案／對象</h4>
-              <p class="detail-block-text">${formatRichText(item.plans)}</p>
+              <p class="detail-block-text">${formatRichText(item.plans, q)}</p>
             </div>
             <div class="detail-block">
               <h4 class="detail-block-title">啟用方式與注意事項</h4>
-              <p class="detail-block-text">${formatRichText(item.setup)}</p>
+              <p class="detail-block-text">${formatRichText(item.setup, q)}</p>
             </div>
           </div>
           <div class="card-footer-row">
@@ -5797,6 +5909,11 @@
             </div>
           `
           : "";
+        const q = getActiveSearchQuery();
+        const matchHint = getCardMatchHint(item, q);
+        const matchHintHtml = matchHint
+          ? `<div class="card-match-hint${matchHint.summaryOnly ? " match-summary-only" : ""}">符合於：${escapeHtml(matchHint.fields.join("・"))}</div>`
+          : "";
 
         return `
           <article class="card fade-in-up ${isExpanded ? "expanded" : ""}" style="--stagger:${stagger};" data-card-id="${escapeHtml(item.id)}" data-card-source="${escapeHtml(srcKey)}">
@@ -5842,8 +5959,9 @@
                   </span>
                 </div>
               </div>
-              <h3 class="card-title">${escapeHtml(item.title)}</h3>
-              <p class="card-preview">${formatRichText(item.summary)}</p>
+              <h3 class="card-title">${highlightPlainText(item.title, q)}</h3>
+              <p class="card-preview">${formatRichText(item.summary, q)}</p>
+              ${matchHintHtml}
               <div class="card-mobile-actions">
                 <div class="card-mobile-actions-left">
                   <button
@@ -6013,18 +6131,33 @@
           }
         });
 
-        el.searchInput.addEventListener("input", (e) => {
+        let isComposingSearch = false;
+        const applySearchValue = (rawVal) => {
           exitSharedFocusMode();
-          state.search = e.target.value;
+          state.search = rawVal;
+          if (el.searchInput.value !== state.search) el.searchInput.value = state.search;
           el.searchClearBtn.classList.toggle("visible", state.search.length > 0);
           if (el.mobileSearchInput && el.mobileSearchInput.value !== state.search) {
             el.mobileSearchInput.value = state.search;
           }
           if (el.mobileSearchClearBtn) el.mobileSearchClearBtn.classList.toggle("visible", state.search.length > 0);
           renderAll();
+        };
+
+        el.searchInput.addEventListener("compositionstart", () => {
+          isComposingSearch = true;
+        });
+        el.searchInput.addEventListener("compositionend", (e) => {
+          isComposingSearch = false;
+          applySearchValue(e.target.value);
+        });
+        el.searchInput.addEventListener("input", (e) => {
+          if (e.isComposing || isComposingSearch) return;
+          applySearchValue(e.target.value);
         });
 
         el.searchClearBtn.addEventListener("click", () => {
+          isComposingSearch = false;
           state.search = "";
           el.searchInput.value = "";
           el.searchClearBtn.classList.remove("visible");
@@ -6035,17 +6168,21 @@
         });
 
         if (el.mobileSearchInput) {
+          el.mobileSearchInput.addEventListener("compositionstart", () => {
+            isComposingSearch = true;
+          });
+          el.mobileSearchInput.addEventListener("compositionend", (e) => {
+            isComposingSearch = false;
+            applySearchValue(e.target.value);
+          });
           el.mobileSearchInput.addEventListener("input", (e) => {
-            exitSharedFocusMode();
-            state.search = e.target.value;
-            el.searchInput.value = state.search;
-            el.searchClearBtn.classList.toggle("visible", state.search.length > 0);
-            if (el.mobileSearchClearBtn) el.mobileSearchClearBtn.classList.toggle("visible", state.search.length > 0);
-            renderAll();
+            if (e.isComposing || isComposingSearch) return;
+            applySearchValue(e.target.value);
           });
         }
         if (el.mobileSearchClearBtn) {
           el.mobileSearchClearBtn.addEventListener("click", () => {
+            isComposingSearch = false;
             state.search = "";
             el.searchInput.value = "";
             el.searchClearBtn.classList.remove("visible");

@@ -322,3 +322,76 @@ def test_dark_mode_diagram_softening_and_orig_toggle(desktop_page: Page, base_ur
         light_card_img.locator(".card-header").click()
     expect(light_card_img.locator(".diagram-img-btn img").first).to_have_css("filter", "none")
     expect(color_btn).to_be_hidden()
+
+
+def test_search_highlights_match_hints_and_ime_guard(
+    desktop_page: Page, base_url: str, site_data: dict
+) -> None:
+    _goto_home(desktop_page, base_url)
+    total = len(site_data["items"])
+    search_input = desktop_page.locator("#searchInput")
+
+    # Title/summary matches render <mark class="search-mark">
+    first_title = site_data["items"][0]["title"]
+    keyword = first_title[:6].strip()
+    search_input.fill(keyword)
+    marks = desktop_page.locator("article.card mark.search-mark")
+    expect(marks.first).to_be_visible()
+    assert keyword.lower() in marks.first.inner_text().lower()
+
+    # Regex metacharacters in search query should not break highlighting
+    search_input.fill("v2.1.")
+    expect(desktop_page.locator("article.card mark.search-mark").first).to_be_visible()
+
+    # Term matching only outside title/summary reveals .card-match-hint on collapsed card
+    hidden_query = None
+    hidden_card_id = None
+    for item in site_data["items"]:
+        title_l = item.get("title", "").lower()
+        summary_l = item.get("summary", "").lower()
+        for tag in item.get("tags", []):
+            tag_l = tag.lower()
+            if len(tag_l) >= 4 and tag_l not in title_l and tag_l not in summary_l:
+                hidden_query = tag
+                hidden_card_id = item["id"]
+                break
+        if hidden_query:
+            break
+
+    if hidden_query and hidden_card_id:
+        search_input.fill(hidden_query)
+        target_card = desktop_page.locator(f'article.card[data-card-id="{hidden_card_id}"]')
+        expect(target_card).to_be_visible()
+        if target_card.locator(".card-header").get_attribute("aria-expanded") == "true":
+            target_card.locator(".card-header").click()
+        expect(target_card.locator(".card-match-hint")).to_be_visible()
+        expect(target_card.locator(".card-match-hint")).to_contain_text("標籤")
+        # Expanding hides hint and highlights matching tag pill
+        target_card.locator(".card-header").click()
+        expect(target_card.locator(".card-match-hint")).to_be_hidden()
+        expect(target_card.locator(".tag-pill.tag-match").first).to_be_visible()
+
+    # Clear removes all search highlights and hints
+    desktop_page.locator("#searchClearBtn").click()
+    expect(desktop_page.locator("mark.search-mark")).to_have_count(0)
+    expect(desktop_page.locator(".card-match-hint")).to_have_count(0)
+    expect(desktop_page.locator("article.card")).to_have_count(total)
+
+    # IME compositionstart -> input does not filter until compositionend
+    search_input.evaluate(
+        """el => {
+            el.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+            el.value = '__ime_partial_xyz_999__';
+            el.dispatchEvent(new InputEvent('input', { bubbles: true, isComposing: true }));
+        }"""
+    )
+    expect(desktop_page.locator("article.card")).to_have_count(total)
+
+    search_input.evaluate(
+        """el => {
+            el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: el.value }));
+        }"""
+    )
+    expect(desktop_page.locator("article.card")).to_have_count(0)
+    desktop_page.locator("#emptyResetBtn").click()
+    expect(desktop_page.locator("article.card")).to_have_count(total)

@@ -106,3 +106,24 @@ def test_mobile_lightbox_toolbar_no_overflow(mobile_page: Page, base_url: str) -
 
     mobile_page.locator("#closeLightboxBtn").click()
     expect(lightbox).not_to_have_class(re.compile(r"\bopen\b"))
+
+
+def test_mobile_search_highlights_and_no_overflow(
+    mobile_page: Page, base_url: str, site_data: dict
+) -> None:
+    _goto_mobile_home(mobile_page, base_url)
+    mobile_page.locator("#dockFilterBtn").click()
+    expect(mobile_page.locator("#filterPanel")).to_have_class(re.compile(r"\bopen\b"))
+
+    keyword = site_data["items"][0]["title"][:6].strip()
+    mobile_page.locator("#mobileSearchInput").fill(keyword)
+    mobile_page.locator("#applyFilterBtn").click()
+    expect(mobile_page.locator("#filterPanel")).not_to_have_class(re.compile(r"\bopen\b"))
+
+    marks = mobile_page.locator("article.card mark.search-mark")
+    expect(marks.first).to_be_visible()
+    _assert_no_horizontal_overflow(mobile_page)
+
+    mobile_page.locator("#clearFiltersBtn").click()
+    expect(mobile_page.locator("mark.search-mark")).to_have_count(0)
+    _assert_no_horizontal_overflow(mobile_page)
