@@ -395,3 +395,73 @@ def test_search_highlights_match_hints_and_ime_guard(
     expect(desktop_page.locator("article.card")).to_have_count(0)
     desktop_page.locator("#emptyResetBtn").click()
     expect(desktop_page.locator("article.card")).to_have_count(total)
+
+
+def test_reader_toc_and_reading_time(
+    desktop_page: Page, base_url: str, site_data: dict
+) -> None:
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    target_item = None
+    for item in site_data["items"]:
+        tp = item.get("translation_path")
+        if not tp:
+            continue
+        md_path = root / tp.lstrip("./")
+        if not md_path.exists():
+            continue
+        h2_count = len(re.findall(r"^##\s+", md_path.read_text(encoding="utf-8"), re.M))
+        if h2_count >= 4:
+            target_item = item
+            break
+
+    assert target_item is not None, "Expected at least one guide with >= 4 H2 headings"
+
+    desktop_page.goto(
+        f"{base_url}/?item={target_item['id']}&view=reader",
+        wait_until="domcontentloaded",
+    )
+    overlay = desktop_page.locator("#readerOverlay")
+    expect(overlay).to_have_class(re.compile(r"\bopen\b"), timeout=10_000)
+
+    # Estimated reading time appears in reader metadata
+    expect(desktop_page.locator("#readerMeta .reader-reading-time")).to_have_text(
+        re.compile(r"^約\s*\d+\s*分鐘閱讀$"), timeout=10_000
+    )
+
+    # Collapsible chapter TOC starts collapsed and expands on summary click
+    toc = desktop_page.locator("#readerToc")
+    expect(toc).to_be_visible()
+    assert toc.get_attribute("open") is None
+
+    toc.locator("summary").click()
+    expect(toc).to_have_attribute("open", "")
+    toc_links = toc.locator("a[data-reader-jump]")
+    link_count = toc_links.count()
+    assert link_count >= 4
+
+    # Jumping to the last chapter scrolls #readerBody, focuses the heading, and preserves URL
+    last_link = toc_links.nth(link_count - 1)
+    target_sec_id = last_link.get_attribute("data-reader-jump")
+    assert target_sec_id
+    last_link.click()
+    expect(desktop_page.locator(f"#readerBody #{target_sec_id}")).to_be_focused()
+    desktop_page.wait_for_function(
+        "() => { const b = document.getElementById('readerBody'); return b && b.scrollTop > 20; }",
+        timeout=5_000,
+    )
+    assert "#reader-sec-" not in desktop_page.url
+
+    # Back-to-top button returns scroll position to top and focuses TOC summary
+    back_top_btn = desktop_page.locator("#readerBody .reader-back-top-btn")
+    expect(back_top_btn).to_be_visible()
+    back_top_btn.click()
+    desktop_page.wait_for_function(
+        "() => { const b = document.getElementById('readerBody'); return b && b.scrollTop <= 2; }",
+        timeout=5_000,
+    )
+    expect(toc.locator("summary")).to_be_focused()
+
+    desktop_page.locator("#closeReaderBtn").click()
+    expect(overlay).not_to_have_class(re.compile(r"\bopen\b"))

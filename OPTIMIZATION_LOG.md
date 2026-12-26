@@ -25,3 +25,12 @@
   - 為桌機與手機搜尋框（`#searchInput`、`#mobileSearchInput`）補上 `compositionstart`／`compositionend` 偵測，避免繁體中文注音／拼音組字期間重複觸發 192 筆資料篩選與畫面閃爍；補充桌機與手機 Playwright E2E 回歸測試。
 - **影響檔案**：`index.html`、`tests/test_e2e_desktop.py`、`tests/test_e2e_mobile.py`、`OPTIMIZATION_LOG.md`
 - **驗證結果**：`.venv/bin/pytest` 全數通過（23/23 passed，含新增的搜尋高亮、正則字元跳脫、符合欄位提示、標籤高亮、IME 組字保護與手機版無水平溢出測試），並完成桌機深／淺色與手機深色視覺截圖及 WCAG 對比度實測。
+
+## 2026-12-26 — 全文翻譯閱讀器「章節目錄（TOC）＋ 預估閱讀時間」
+- **改動摘要**：
+  - 新增 `estimateReadingMinutes()`：針對繁中／英文混合技術長文估算閱讀時間（排除程式碼區塊與網址圖片語法，中文字 380 字/分、英文 220 詞/分，並為程式碼區塊加計閱讀緩衝，最低 1 分鐘），以膠囊樣式（`約 N 分鐘閱讀`）呈現於 `#readerMeta` 與目錄摘要列；同時將 `.reader-head-sub` 改為 `flex-wrap`，消除手機換行時行首多餘分隔點。
+  - 擴充 `renderMarkdownToHtml()` 支援選填的 `tocOut` 陣列收集 `##` 章節標題（自動忽略程式碼區塊內的 `#` 註解，並以 `stripInlineMd()` 清除行內語法），在包含 2 個以上章節的文章（目前 60/65 篇指南）渲染語意化可收合的 `<details id="readerToc">` 章節目錄（桌機 4 章以上採雙欄排版、手機單欄防溢出，並自動偵測原標題已含編號者省略重複序號）。
+  - 點擊目錄章節可在 `#readerBody` 內平滑捲動定位（尊重 `prefers-reduced-motion`）並將焦點移至目標標題（不改動網址 hash 以免影響分享深連結與返回紀錄），長文結尾亦新增「回到頂部與目錄」按鈕；同步為 `#readerBody` 內段落、清單與引言補上 `overflow-wrap: anywhere`，修復手機版長網址造成的橫向溢出。
+  - 實測對比度均高於 WCAG 2.2 AA 標準（深色 8.94:1～16.24:1、淺色 6.90:1～16.67:1），並於 `prefers-reduced-motion: reduce` 納管新增的目錄與返回頂部過渡樣式；新增桌機與手機 Playwright E2E 回歸測試。
+- **影響檔案**：`index.html`、`tests/test_e2e_desktop.py`、`tests/test_e2e_mobile.py`、`OPTIMIZATION_LOG.md`
+- **驗證結果**：`.venv/bin/pytest` 全數通過（25/25 passed，含新增的閱讀器章節目錄、預估閱讀時間、焦點移動、URL 保留與手機版零水平溢出測試），並完成桌機深／淺色（含已編號與未編號指南）與手機深色視覺截圖確認。

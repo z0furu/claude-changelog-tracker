@@ -127,3 +127,54 @@ def test_mobile_search_highlights_and_no_overflow(
     mobile_page.locator("#clearFiltersBtn").click()
     expect(mobile_page.locator("mark.search-mark")).to_have_count(0)
     _assert_no_horizontal_overflow(mobile_page)
+
+
+def test_mobile_reader_toc_no_overflow(
+    mobile_page: Page, base_url: str, site_data: dict
+) -> None:
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    target_item = None
+    for item in site_data["items"]:
+        tp = item.get("translation_path")
+        if not tp:
+            continue
+        md_path = root / tp.lstrip("./")
+        if not md_path.exists():
+            continue
+        h2_count = len(re.findall(r"^##\s+", md_path.read_text(encoding="utf-8"), re.M))
+        if h2_count >= 4:
+            target_item = item
+            break
+
+    assert target_item is not None, "Expected at least one guide with >= 4 H2 headings"
+
+    mobile_page.goto(
+        f"{base_url}/?item={target_item['id']}&view=reader",
+        wait_until="domcontentloaded",
+    )
+    overlay = mobile_page.locator("#readerOverlay")
+    expect(overlay).to_have_class(re.compile(r"\bopen\b"), timeout=10_000)
+    expect(mobile_page.locator("#readerMeta .reader-reading-time")).to_have_text(
+        re.compile(r"^約\s*\d+\s*分鐘閱讀$"), timeout=10_000
+    )
+
+    toc = mobile_page.locator("#readerToc")
+    expect(toc).to_be_visible()
+    _assert_no_horizontal_overflow(mobile_page)
+
+    toc.locator("summary").click()
+    expect(toc).to_have_attribute("open", "")
+    body_overflow = mobile_page.evaluate(
+        "() => { const b = document.getElementById('readerBody'); return b ? b.scrollWidth - b.clientWidth : 0; }"
+    )
+    assert body_overflow <= 1, f"Reader body horizontal overflow on mobile: {body_overflow}px"
+
+    toc_links = toc.locator("a[data-reader-jump]")
+    toc_links.last.click()
+    mobile_page.wait_for_function(
+        "() => { const b = document.getElementById('readerBody'); return b && b.scrollTop > 20; }",
+        timeout=5_000,
+    )
+    _assert_no_horizontal_overflow(mobile_page)

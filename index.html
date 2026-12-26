@@ -2349,6 +2349,10 @@
     .reader-head-sub {
       font-size: 0.75rem;
       color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px 6px;
     }
 
     .reader-head-actions {
@@ -2369,9 +2373,9 @@
     .reader-body h1 { font-family: var(--font-serif); font-size: 1.55rem; margin: 0 0 14px; line-height: 1.28; }
     .reader-body h2 { font-family: var(--font-serif); font-size: 1.28rem; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
     .reader-body h3 { font-size: 1.06rem; margin: 22px 0 8px; color: var(--accent); }
-    .reader-body p { margin: 0 0 14px; }
+    .reader-body p { margin: 0 0 14px; overflow-wrap: anywhere; }
     .reader-body ul, .reader-body ol { margin: 0 0 16px; padding-left: 22px; }
-    .reader-body li { margin-bottom: 6px; }
+    .reader-body li { margin-bottom: 6px; overflow-wrap: anywhere; }
     .reader-body blockquote {
       margin: 16px 0;
       padding: 10px 16px;
@@ -2379,6 +2383,7 @@
       background: var(--bg-subtle);
       border-radius: 0 10px 10px 0;
       color: var(--text-secondary);
+      overflow-wrap: anywhere;
     }
     .reader-body pre {
       margin: 14px 0 18px;
@@ -2419,6 +2424,172 @@
       text-align: left;
     }
     .reader-body th { background: var(--bg-subtle); font-weight: 700; }
+    .reader-body h2[id] { scroll-margin-top: 16px; }
+    .reader-body h2[id]:focus { outline: none; }
+    .reader-body h2[id]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    /* Reader Estimated Reading Time & Collapsible Chapter TOC */
+    .reader-reading-time {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+    .reader-toc {
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .reader-toc[open] {
+      border-color: var(--border-strong);
+    }
+    .reader-toc-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 14px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      user-select: none;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .reader-toc-summary::-webkit-details-marker { display: none; }
+    .reader-toc-summary:hover { background: var(--bg-hover); }
+    .reader-toc[open] .reader-toc-summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .reader-toc-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .reader-toc-summary-left svg {
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .reader-toc-count {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .reader-toc-summary-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .reader-toc-meta {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .reader-toc-chevron {
+      color: var(--text-secondary);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .reader-toc[open] .reader-toc-chevron {
+      transform: rotate(180deg);
+    }
+    .reader-body ol.reader-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 8px 10px 10px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px 8px;
+    }
+    .reader-body ol.reader-toc-list.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .reader-body ol.reader-toc-list li {
+      margin: 0;
+      min-width: 0;
+    }
+    .reader-toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-height: 36px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      line-height: 1.42;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .reader-toc-link:hover {
+      background: var(--bg-hover);
+      color: var(--accent);
+    }
+    .reader-toc-num {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      min-width: 1.35em;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .reader-toc-link:hover .reader-toc-num {
+      color: var(--accent);
+    }
+    .reader-toc-text {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .reader-bottom-nav {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .reader-back-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .reader-back-top-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
 
     /* Fullscreen Zoomable Lightbox (Desktop + Mobile) */
     .lightbox-overlay {
@@ -3238,6 +3409,10 @@
         font-size: 0.95rem;
         overscroll-behavior: contain;
       }
+      .reader-toc-summary { padding: 10px 12px; gap: 6px; font-size: 0.85rem; }
+      .reader-toc-count, .reader-toc-meta { font-size: 0.74rem; }
+      .reader-body ol.reader-toc-list.two-col { grid-template-columns: 1fr; }
+      .reader-toc-link { min-height: 40px; padding: 8px 9px; }
 
       .lightbox-toolbar { padding: max(10px, env(safe-area-inset-top)) 10px 10px; gap: 6px; }
       .lightbox-zoom-group { gap: 4px; }
@@ -3379,6 +3554,10 @@
       .diagram-img-btn,
       .diagram-img-btn img,
       .reader-body img,
+      .reader-toc-summary,
+      .reader-toc-chevron,
+      .reader-toc-link,
+      .reader-back-top-btn,
       .lightbox-canvas,
       .lightbox-canvas img {
         transition-duration: 150ms !important;
@@ -4947,6 +5126,65 @@
       }
 
       /* ---------- Lightweight Safe Markdown Renderer for Full Translations ---------- */
+      function stripInlineMd(raw) {
+        return String(raw || "")
+          .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+          .replace(/`([^`\n]+)`/g, "$1")
+          .replace(/\*\*([^*]+)\*\*/g, "$1")
+          .replace(/\*([^*]+)\*/g, "$1")
+          .trim();
+      }
+
+      function estimateReadingMinutes(md) {
+        let text = String(md || "").replace(/\r\n/g, "\n");
+        const fenceMatches = text.match(/^```/gm);
+        const codeBlocks = fenceMatches ? Math.floor(fenceMatches.length / 2) : 0;
+        text = text.replace(/```[\s\S]*?(?:```|$)/g, " ");
+        text = text.replace(/!\[[^\]]*\]\([^)]*\)/g, " ");
+        text = text.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
+        text = text.replace(/https?:\/\/\S+/g, " ");
+        const cjkMatches = text.match(/[\u3400-\u9fff\uf900-\ufaff]/g);
+        const cjkCount = cjkMatches ? cjkMatches.length : 0;
+        const nonCjk = text.replace(/[\u3400-\u9fff\uf900-\ufaff]/g, " ");
+        const wordMatches = nonCjk.match(/[A-Za-z0-9_]+/g);
+        const wordCount = wordMatches ? wordMatches.length : 0;
+        return Math.max(1, Math.round(cjkCount / 380 + wordCount / 220 + codeBlocks * 0.25));
+      }
+
+      function buildReaderTocHtml(tocItems, readingMins) {
+        if (!Array.isArray(tocItems) || tocItems.length < 2) return "";
+        const listClass = tocItems.length >= 4 ? "reader-toc-list two-col" : "reader-toc-list";
+        const hasNumberedHeadings =
+          tocItems.filter((s) => /^\d+[.、．]\s+/.test(s.title)).length >= 2;
+        const itemsHtml = tocItems
+          .map((sec, idx) => {
+            const numHtml = hasNumberedHeadings
+              ? ""
+              : `<span class="reader-toc-num">${idx + 1}</span>`;
+            return `<li><a href="#${escapeHtml(sec.id)}" class="reader-toc-link" data-reader-jump="${escapeHtml(sec.id)}">${numHtml}<span class="reader-toc-text">${escapeHtml(sec.title)}</span></a></li>`;
+          })
+          .join("");
+        return `
+          <details class="reader-toc" id="readerToc">
+            <summary class="reader-toc-summary">
+              <span class="reader-toc-summary-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span>本文目錄</span>
+                <span class="reader-toc-count">${tocItems.length} 章</span>
+              </span>
+              <span class="reader-toc-summary-right">
+                <span class="reader-toc-meta">約 ${readingMins} 分鐘</span>
+                <svg class="reader-toc-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <nav aria-label="本文目錄">
+              <ol class="${listClass}">${itemsHtml}</ol>
+            </nav>
+          </details>
+        `;
+      }
+
       function renderInlineMd(raw) {
         let s = escapeHtml(raw);
         // Inline code
@@ -4964,7 +5202,7 @@
         return s;
       }
 
-      function renderMarkdownToHtml(md) {
+      function renderMarkdownToHtml(md, tocOut = null) {
         const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
         const out = [];
         let inCode = false;
@@ -5035,7 +5273,13 @@
           if (hm) {
             closeLists(); closeQuote();
             const lvl = hm[1].length;
-            out.push(`<h${lvl}>${renderInlineMd(hm[2])}</h${lvl}>`);
+            if (lvl === 2 && Array.isArray(tocOut)) {
+              const secId = `reader-sec-${tocOut.length + 1}`;
+              tocOut.push({ id: secId, title: stripInlineMd(hm[2]) });
+              out.push(`<h2 id="${secId}" tabindex="-1">${renderInlineMd(hm[2])}</h2>`);
+            } else {
+              out.push(`<h${lvl}>${renderInlineMd(hm[2])}</h${lvl}>`);
+            }
             continue;
           }
 
@@ -5323,10 +5567,21 @@
             md = await resp.text();
             guideCache.set(item.translation_path, md);
           }
+          if (state.activeReaderItemId !== item.id) return;
+          const readingMins = estimateReadingMinutes(md);
+          const baseMeta = [item.date, item.author, item.category].filter(Boolean).join(" ・ ");
+          el.readerMeta.innerHTML = `${baseMeta ? `<span>${escapeHtml(baseMeta)}</span>` : ""}<span class="reader-reading-time">約 ${readingMins} 分鐘閱讀</span>`;
+          const tocItems = [];
+          const articleHtml = renderMarkdownToHtml(md, tocItems);
+          const tocHtml = buildReaderTocHtml(tocItems, readingMins);
+          const backToTopHtml =
+            tocItems.length >= 2 || readingMins >= 3
+              ? `<div class="reader-bottom-nav"><button type="button" class="reader-back-top-btn" data-reader-top="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg><span>${tocItems.length >= 2 ? "回到頂部與目錄" : "回到頂部"}</span></button></div>`
+              : "";
           const diagramBlock = item.diagram
             ? `<div class="diagram-card"><div class="diagram-card-head"><span>一張圖看懂</span><span class="diagram-zoom-hint">點擊放大</span></div><button type="button" class="diagram-img-btn" data-zoom-diagram="${escapeHtml(item.diagram)}"><img src="${escapeHtml(item.diagram)}" alt="一張圖看懂：${escapeHtml(item.title)}" /></button></div>`
             : "";
-          el.readerBody.innerHTML = diagramBlock + renderMarkdownToHtml(md);
+          el.readerBody.innerHTML = diagramBlock + tocHtml + articleHtml + backToTopHtml;
           el.readerBody.scrollTop = 0;
           requestAnimationFrame(updateReaderProgress);
         } catch (err) {
@@ -6443,6 +6698,38 @@
         }
         el.readerOverlay.addEventListener("click", (e) => {
           if (e.target === el.readerOverlay) closeTranslationReader();
+          const tocLink = e.target.closest("a[data-reader-jump]");
+          if (tocLink) {
+            e.preventDefault();
+            const targetId = tocLink.getAttribute("data-reader-jump");
+            const targetEl = targetId
+              ? el.readerBody.querySelector(`#${CSS.escape(targetId)}`)
+              : null;
+            if (targetEl) {
+              const bodyRect = el.readerBody.getBoundingClientRect();
+              const targetRect = targetEl.getBoundingClientRect();
+              const nextTop = el.readerBody.scrollTop + (targetRect.top - bodyRect.top) - 16;
+              const prefersReduced =
+                window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              el.readerBody.scrollTo({
+                top: Math.max(0, nextTop),
+                behavior: prefersReduced ? "auto" : "smooth",
+              });
+              targetEl.focus({ preventScroll: true });
+            }
+            return;
+          }
+          if (e.target.closest("button[data-reader-top]")) {
+            const prefersReduced =
+              window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            el.readerBody.scrollTo({
+              top: 0,
+              behavior: prefersReduced ? "auto" : "smooth",
+            });
+            const tocSummary = el.readerBody.querySelector("#readerToc summary");
+            if (tocSummary) tocSummary.focus({ preventScroll: true });
+            return;
+          }
           const zoomBtn = e.target.closest("button[data-zoom-diagram]");
           if (zoomBtn) {
             openDiagramLightbox(zoomBtn.getAttribute("data-zoom-diagram"), el.readerTitle.textContent);
