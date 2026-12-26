@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-size="22.5" font-weight="800" fill="#1B1917">一張圖看懂：Addy Osmani 交付大型任務給 Claude Code 的 12 招</text>
+  <text x="32" y="66" font-size="13" fill="#545049">Addy Osmani（Claude Code @anthropicai）X 長文實戰指南｜x.com/addyosmani｜2026-12-26</text>
+  <rect x="744" y="20" width="184" height="30" rx="15" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="836" y="40" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">實戰教學｜Best practices</text>
+
+  <!-- Card 1: Top-Left (Tips 1-3) -->
+  <rect x="32" y="84" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="84" width="6" height="184" rx="3" fill="#C96442"/>
+  <rect x="52" y="96" width="166" height="22" rx="11" fill="#FAEAE2"/>
+  <text x="135" y="111" font-size="11.5" font-weight="700" fill="#C96442" text-anchor="middle">一、自測基石與拉高目標</text>
+
+  <circle cx="64" cy="142" r="10" fill="#C96442"/>
+  <text x="64" y="146" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="82" y="140" font-size="13.5" font-weight="700" fill="#1B1917">教會啟動與實測：/run-skill-generator</text>
+  <text x="82" y="157" font-size="12" fill="#545049">寫成 Skill 搭配 /verify、Browser 面板與分層測試自驗</text>
+
+  <circle cx="64" cy="190" r="10" fill="#C96442"/>
+  <text x="64" y="194" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="82" y="188" font-size="13.5" font-weight="700" fill="#1B1917">交出完整有野心的問題</text>
+  <text x="82" y="205" font-size="12" fill="#545049">給足 crash 報告與上下文，讓它一次抓根因並盤點缺權限</text>
+
+  <circle cx="64" cy="238" r="10" fill="#C96442"/>
+  <text x="64" y="242" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="82" y="236" font-size="13.5" font-weight="700" fill="#1B1917">描述量化結果，把步驟留給 Claude</text>
+  <text x="82" y="253" font-size="12" fill="#545049">明確給數字（如 &lt;100ms）、限制條件與 /goal 驗收標準</text>
+
+  <!-- Card 2: Top-Right (Tips 4-6) -->
+  <rect x="488" y="84" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="488" y="84" width="6" height="184" rx="3" fill="#0F6B58"/>
+  <rect x="508" y="96" width="166" height="22" rx="11" fill="#E6F6F1"/>
+  <text x="591" y="111" font-size="11.5" font-weight="700" fill="#0F6B58" text-anchor="middle">二、事前對齊與多重驗證</text>
+
+  <circle cx="520" cy="142" r="10" fill="#0F6B58"/>
+  <text x="520" y="146" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="538" y="140" font-size="13.5" font-weight="700" fill="#1B1917">動工前先讓 Claude 訪談你</text>
+  <text x="538" y="157" font-size="12" fill="#545049">每次一題先問架構取捨、寫 implementation-notes.md</text>
+
+  <circle cx="520" cy="190" r="10" fill="#0F6B58"/>
+  <text x="520" y="194" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="538" y="188" font-size="13.5" font-weight="700" fill="#1B1917">用第二個 Claude 反證結論</text>
+  <text x="538" y="205" font-size="12" fill="#545049">獨立 subagent 跑程式嘗試推翻發現，競態 bug 可配 TLA+</text>
+
+  <circle cx="520" cy="238" r="10" fill="#0F6B58"/>
+  <text x="520" y="242" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="538" y="236" font-size="13.5" font-weight="700" fill="#1B1917">Stop Hook 收尾前強制跑測試</text>
+  <text x="538" y="253" font-size="12" fill="#545049">寫入 .claude/settings.json，測試沒過就擋下退回修復</text>
+
+  <!-- Card 3: Bottom-Left (Tips 7-9) -->
+  <rect x="32" y="282" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="282" width="6" height="184" rx="3" fill="#3730A3"/>
+  <rect x="52" y="294" width="166" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="135" y="309" font-size="11.5" font-weight="700" fill="#3730A3" text-anchor="middle">三、規則沉澱與雲端執行</text>
+
+  <circle cx="64" cy="340" r="10" fill="#3730A3"/>
+  <text x="64" y="344" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+  <text x="82" y="338" font-size="13.5" font-weight="700" fill="#1B1917">糾正兩次就寫進 CLAUDE.md</text>
+  <text x="82" y="355" font-size="12" fill="#545049">維持 &lt;200 行並定期 /doctor prompt-audit 清理過時規則</text>
+
+  <circle cx="64" cy="388" r="10" fill="#3730A3"/>
+  <text x="64" y="392" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+  <text x="82" y="386" font-size="13.5" font-weight="700" fill="#1B1917">白話設定 Auto Mode 邊界</text>
+  <text x="82" y="403" font-size="12" fill="#545049">soft_deny／allow 保留 $defaults，禁改目錄疊加 Edit deny</text>
+
+  <circle cx="64" cy="436" r="10" fill="#3730A3"/>
+  <text x="64" y="440" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+  <text x="82" y="434" font-size="13.5" font-weight="700" fill="#1B1917">長任務搬上雲端、闔上筆電</text>
+  <text x="82" y="451" font-size="12" fill="#545049">Cloud＋Projects 平行跑、/rc 手機監控、Duet 語音交辦</text>
+
+  <!-- Card 4: Bottom-Right (Tips 10-12) -->
+  <rect x="488" y="282" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="488" y="282" width="6" height="184" rx="3" fill="#B45309"/>
+  <rect x="508" y="294" width="166" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="591" y="309" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="middle">四、排程交付與高風險審查</text>
+
+  <circle cx="520" cy="340" r="10" fill="#B45309"/>
+  <text x="520" y="344" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+  <text x="538" y="338" font-size="13.5" font-weight="700" fill="#1B1917">重複雜務設雲端每週排程</text>
+  <text x="538" y="355" font-size="12" fill="#545049">Scheduled／/schedule 自動清 flaky tests 並附 20 次驗證</text>
+
+  <circle cx="520" cy="388" r="10" fill="#B45309"/>
+  <text x="520" y="392" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">11</text>
+  <text x="538" y="386" font-size="13.5" font-weight="700" fill="#1B1917">用 /ship 與 Auto-fix 護送 PR</text>
+  <text x="538" y="403" font-size="12" fill="#545049">先跑 git status 再 /ship；雲端開 Auto-fix 自修 CI 與留言</text>
+
+  <circle cx="520" cy="436" r="10" fill="#B45309"/>
+  <text x="520" y="440" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">12</text>
+  <text x="538" y="434" font-size="13.5" font-weight="700" fill="#1B1917">審 Code 前先鎖定高風險變更</text>
+  <text x="538" y="451" font-size="12" fill="#545049">先問最難回滾項與未驗證盲點，用 /btw 與行內留言互動</text>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="32" y="480" width="896" height="46" rx="10" fill="#C96442"/>
+  <text x="480" y="509" font-size="15.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心心法：賦予自測能力、把每次人工介入補成規則／工具／驗證，再放手交付更大的系統目標</text>
+</svg>

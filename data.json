@@ -4,6 +4,33 @@
   "tracked_since": "2026-12-04",
   "items": [
     {
+      "id": "claude-dev-how-to-hand-claude-code-bigger-work",
+      "source": "claude-dev-blog",
+      "date": "2026-12-26",
+      "title": "How to hand Claude Code bigger work",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Best practices",
+        "Claude Code",
+        "Verification",
+        "Stop Hook",
+        "Auto Mode",
+        "Cloud",
+        "Routines",
+        "/ship"
+      ],
+      "summary": "Anthropic Claude Code 團隊成員 Addy Osmani 發表 12 招進階實戰指南，聚焦如何賦予 Claude 自我驗證能力，並在保持掌控權的前提下交付更大型的系統任務。全文以 Desktop App 與雲端工作階段為主、附終端機對照與可直接複製的提示詞／設定片段，涵蓋 `/run-skill-generator`、事前訪談、雙 subagent 對抗反證、Stop Hook 強制測試、`CLAUDE.md` 與 Auto Mode 白話邊界、雲端排程、`/ship`／Auto-fix 與高風險優先審查。",
+      "mechanism": "【一、自測基石與拉高目標（1–3）】\n1. 教會啟動與實測：透過 `/run-skill-generator` 讓 Claude 一次性學會專案啟動與基本測試並存成 Skill，再搭配 `/verify`、Browser 面板與 E2E／Property Tests／TLA+／Lean 建立驗證迴圈。\n2. 交付完整問題：給足 crash reports、版本對應與重現步驟，讓 Claude 從修單一 bug 升級為批次歸因修復，並主動回報缺少哪些連接器權限。\n3. 描述結果不綁步驟：給定明確量化指標（如 20,000 筆 CSV 匯出壓到 `<100ms`）、限制條件與 `/goal`，讓 Claude 自行找瓶頸與迭代驗證。\n\n【二、事前對齊與多重驗證（4–6）】\n4. 動工前反向訪談：要求 Claude 先讀碼再逐題訪談會改變架構的決策並附最佳猜測，同步維護 `implementation-notes.md` 記錄執行中偏離與安全取捨。\n5. 第二個 Claude 反證：派獨立 subagent 實跑程式碼推翻第一個 subagent 的結論，只保留經得起實測的真漏洞；競態問題可先用 TLA+ 模擬再重現。\n6. Stop Hook 強制收尾測試：在 `.claude/settings.json` 配置 Stop hook，收尾前自動跑 `npm test` 失敗即退回修復（連續阻擋 8 次後系統自動介入避免死迴圈）。\n\n【三、規則沉澱與雲端執行（7–9）】\n7. 糾正兩次就寫成規則：將重複踩雷精簡寫入 `CLAUDE.md`（控制在 ~200 行內），複雜流程改寫 Skill，並定期以 `/doctor prompt-audit CLAUDE.md` 清理。\n8. 白話設定 Auto Mode：在 `~/.claude/settings.json` 用自然語言設定 `soft_deny`／`allow`（保留 `$defaults`），雲端同步寫入 `CLAUDE.md`，絕對禁改目錄另在 `.claude/settings.json` 疊加 `Edit(...)` deny。\n9. 長任務搬上雲端：用 Cloud sessions 與 Projects 平行執行、`/rc` 手機監控、終端機 `claude --cloud`／`--teleport` 接力，並善用 Claude Duet 語音交辦。\n\n【四、排程交付與高風險審查（10–12）】\n10. 雲端排程清雜務：在 Scheduled 或 `/schedule` 建立每週雲端任務（如自修 flaky tests 並附連過 20 次證據的 Draft PR），以修正指令持續調校。\n11. `/ship` 與 Auto-fix 護送 PR：本機先跑 `git status` 再 `/ship` 自動推送與應對檢查（關閉 auto-merge 並設分支保護）；雲端開 PR 後啟用 Auto-fix 自動修 CI 與留言。\n12. 風險導向審查：看 diff 前先要 Claude 盤點「最難回滾的變更、已驗證與未驗證項、自主決策」，聚焦認證／計費／刪資料／migration，途中可用 `Cmd+;` 或 `/btw` 側邊提問。",
+      "plans": "本文為 Addy Osmani 發表於 X（@addyosmani）的公開實戰指南，免費閱讀。文中功能依平台與方案提供：Auto Mode、`/verify`、Stop Hook、`/diff` 與 `/btw` 適用 Claude Code 桌面版與終端機；Cloud sessions、Projects（beta）、Scheduled 雲端排程（Research Preview）與 Remote Control 需搭配對應 Claude 訂閱方案與 GitHub 串接；`/ship` 需 Claude Code v2.1.333+（Windows v2.1.339+）與 GitHub CLI。",
+      "setup": "可依作者建議循序落地：\n1. 今天就先在專案執行 `/run-skill-generator`，審閱產出的 Skill 並 commit，讓本機與雲端 Claude 都能以 `/verify` 實跑驗證。\n2. 在專案 `.claude/settings.json` 加入 Stop Hook 跑核心測試，並於 `~/.claude/settings.json`（保留 `$defaults`）與 `CLAUDE.md` 設定 Auto Mode 白話邊界。\n3. 遇到大型任務先讓 Claude 逐題訪談並輸出決策摘要，再轉交 Cloud 或 Project 長時間執行。\n4. 挑選一項無聊但高頻的維護雜務（如修復 flaky tests）設成每週雲端 Scheduled 任務。\n5. 交付前先跑 `git status` 再用 `/ship`（雲端改開 Auto-fix），審 Code 前先要求 Claude 列出最難回滾變更與未測盲點。",
+      "url": "https://x.com/addyosmani/status/2136723307953262903",
+      "author": "Addy Osmani",
+      "category": "Best practices",
+      "diagram": "./assets/diagrams/how-to-hand-claude-code-bigger-work.svg",
+      "translation_path": "./guides/how-to-hand-claude-code-bigger-work.md"
+    },
+    {
       "id": "claude-code-v2.1.358",
       "source": "claude-code-changelog",
       "date": "2026-12-24",
