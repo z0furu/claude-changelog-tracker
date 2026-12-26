@@ -1961,6 +1961,33 @@
       "url": "https://code.claude.com/docs/en/changelog#2-1-348"
     },
     {
+      "id": "claude-dev-how-i-use-claude-code-to-build-apps",
+      "source": "claude-dev-blog",
+      "date": "2026-12-15",
+      "title": "How I use Claude Code to build apps",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Best practices",
+        "Claude Code",
+        "Verification",
+        "Projects",
+        "Artifacts",
+        "TLA+",
+        "Cloud",
+        "Mods"
+      ],
+      "summary": "Anthropic Claude Code 團隊成員 Addy Osmani 以自製 3D 聖誕滑雪遊戲 Shred The Halls 為完整實戰案例，分享 10 招涵蓋終端機與 Desktop App、本機與雲端的開發心法。核心涵蓋整包高標準交付、用 Claude Projects 協調多條雲端執行緒、打造可無頭自測與 `/goal` 迭代的驗證迴圈、用 Artifacts 拍板體感設計、依任務切分 Subagent 脈絡並以 TLA+ 抓出狀態機存檔漏洞、雲端／收件匣多工管理、自動 Compact 搭配 `NOTES.md`，以及自製 Mods 與夜間 `/schedule` 巡邏。",
+      "mechanism": "【一、整包交付與自我驗證（1–3）】\n1. 一次要求整個建置：不微管理框架與物理引擎，直接描述遊戲體感、品質門檻與「產出實際運作錄影／預告片」，迫使 Claude 親自操作驗證；寫不出大綱就先讓它訪談你。\n2. 單一入口指揮多執行緒：透過 Claude Projects 由協調者拆解多條獨立雲端 threads，並在 instructions 明確定義何時自決、何時先問再動（如改存檔格式或合併）。\n3. 讓 App 可被 Claude 操作：內建隨機種子、步進時鐘與自動駕駛，讓 Claude 無頭模式 10 秒跑完 36 趟實測；把啟動測試寫成 `.claude/skills/` 的 `verify` Skill，再接 `/goal` 持續迭代（嚴禁修改測試本身）。\n\n【二、品味拍板與深度抓蟲（4–6）】\n4. 用 Artifacts 拍板體感：遇到鏡頭距離等主觀設計題，請 Claude 產出帶參數滑桿與「複製成提示詞」按鈕的拋棄式 Artifact，快速互動決策。\n5. 依任務切分 Subagent 脈絡：支線任務用 `/subtask` 或 `/fork` 給滿脈絡；審查改派全新 subagent 或 `/code-review` 隔離偏見（超過 3 輪未收斂就重檢架構）；大範圍掃描用 Dynamic workflows 切片並派第二位 Agent 反證推翻假陽性。\n6. 用 TLA+ 與 Lean 查狀態機：請 Claude 替存檔／同步邏輯寫 TLA+ 模型與不變量，成功在 4 步內抓出「衝線慶祝 3 秒內按 Pause + Restart 導致 496,682 分歸零」漏洞，並先在瀏覽器重現再修；亦可用 `fast-check`／`Hypothesis` 屬性測試。\n\n【三、雲端與本機多工管理（7–8）】\n7. 闔上筆電送往雲端：將耗時算圖與實測透過 `claude --cloud` 或 Desktop「Continue in cloud」送往雲端、用手機隨時續接，或以 `claude remote-control --spawn worktree`＋`caffeinate -i` 遠端操控本機；離開前務必保護 `main`、開 Auto Mode 並設本機 `deny` 規則。\n8. 把本機當收件匣管理：終端機以 `claude agents` 管理 Ready for review／Needs input／Working／Completed，Desktop 可跨工作階段詢問衝突並 `Option/Alt` 分割檢視；搭配 `.worktreeinclude`、獨立 port/DB、`/ship` 與依風險分級的人工審查。\n\n【四、長程記憶與自建工具（9–10）】\n9. 放手自動 Compact：1M 模型維持 ~400k 預設壓縮，在根目錄 `CLAUDE.md` 指示維護 `NOTES.md`（目標、決策原因、踩雷與下一步）且壓縮後必讀；側邊提問用 `/btw`、走歪路用 `/rewind`。\n10. 讓 Claude 自造工具：透過 Mods 打造 Blast Radius（危險指令預覽）與 Token Weather（context 預報）；重複糾正寫 lint、重複提示詞改 `/schedule` 夜間自動巡邏開 PR，新模型上線以 `/doctor prompt-audit` 清理舊規則。",
+      "plans": "本文為 Addy Osmani 發表於 X（@addyosmani）的公開實戰指南，免費閱讀。文中功能依平台與方案提供：`/verify`、`/goal`、`/subtask`、`/fork`、`/code-review`、`/btw`、`/rewind`、Mods 與 Auto Mode 適用 Claude Code 終端機與 Desktop App；Dynamic workflows 需在 `/config` 開啟（Pro 可用）；Projects、Cloud sessions、Remote Control 與 `/schedule` 雲端排程需搭配對應 Claude 訂閱方案與 GitHub 串接。",
+      "setup": "可依作者建議從今晚開始落地：\n1. 挑一個一直拖著的大任務，寫一段描述體驗與驗收標準的提示詞並要求輸出實作錄影，放手讓 Claude 跑完第一版。\n2. 替專案補上可重複測試的入口（種子資料、測試帳號或狀態跳轉），寫成 `.claude/skills/verify` 並搭配 `/goal` 建立自動迭代迴圈。\n3. 遇到主觀介面或參數取捨時，請 Claude 做一個附滑桿與複製提示詞按鈕的 Artifact 快速拍板。\n4. 在根目錄 `CLAUDE.md` 加入維護 `NOTES.md` 與壓縮後重讀的規則，並在 `.worktreeinclude` 列出開發用 `.env` 方便平行 worktree 開發。\n5. 針對常重複的檢查寫成 lint 或 `/schedule` 夜間巡邏任務，每次人工介入時反問「Claude 缺了什麼」並補進設定。",
+      "url": "https://x.com/addyosmani/status/2132737146096353512",
+      "author": "Addy Osmani",
+      "category": "Best practices",
+      "diagram": "./assets/diagrams/how-i-use-claude-code-to-build-apps.svg",
+      "translation_path": "./guides/how-i-use-claude-code-to-build-apps.md"
+    },
+    {
       "id": "2026-12-15-docs-eval-builder",
       "source": "claude-code-docs",
       "date": "2026-12-15",

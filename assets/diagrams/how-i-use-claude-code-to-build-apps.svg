@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-size="22.5" font-weight="800" fill="#1B1917">一張圖看懂：Addy Osmani 用 Claude Code 打造 App 的 10 招</text>
+  <text x="32" y="66" font-size="13" fill="#545049">Addy Osmani（Claude Code @anthropicai）以 3D 滑雪遊戲 Shred The Halls 為實戰範例｜2026-12-15</text>
+  <rect x="744" y="20" width="184" height="30" rx="15" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="836" y="40" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">實戰教學｜Best practices</text>
+
+  <!-- Card 1: Top-Left (Tips 1-3) -->
+  <rect x="32" y="84" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="84" width="6" height="184" rx="3" fill="#C96442"/>
+  <rect x="52" y="96" width="180" height="22" rx="11" fill="#FAEAE2"/>
+  <text x="142" y="111" font-size="11.5" font-weight="700" fill="#C96442" text-anchor="middle">一、整包交付與自我驗證（1–3）</text>
+
+  <circle cx="64" cy="142" r="10" fill="#C96442"/>
+  <text x="64" y="146" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="82" y="140" font-size="13.5" font-weight="700" fill="#1B1917">保持野心，一次要求整個建置</text>
+  <text x="82" y="157" font-size="12" fill="#545049">描述體感與品質標準、要求錄影或預告片，不微管理框架</text>
+
+  <circle cx="64" cy="190" r="10" fill="#C96442"/>
+  <text x="64" y="194" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="82" y="188" font-size="13.5" font-weight="700" fill="#1B1917">對一個 Claude 說話，指揮多條執行緒</text>
+  <text x="82" y="205" font-size="12" fill="#545049">用 Claude Projects 協調雲端 threads，指令寫明何時才打斷你</text>
+
+  <circle cx="64" cy="238" r="10" fill="#C96442"/>
+  <text x="64" y="242" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="82" y="236" font-size="13.5" font-weight="700" fill="#1B1917">讓 App 可被 Claude 操作與量測</text>
+  <text x="82" y="253" font-size="12" fill="#545049">隨機種子＋步進時鐘＋verify Skill＋/goal（嚴禁改測試）</text>
+
+  <!-- Card 2: Top-Right (Tips 4-6) -->
+  <rect x="488" y="84" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="488" y="84" width="6" height="184" rx="3" fill="#0F6B58"/>
+  <rect x="508" y="96" width="180" height="22" rx="11" fill="#E6F6F1"/>
+  <text x="598" y="111" font-size="11.5" font-weight="700" fill="#0F6B58" text-anchor="middle">二、品味拍板與深度抓蟲（4–6）</text>
+
+  <circle cx="520" cy="142" r="10" fill="#0F6B58"/>
+  <text x="520" y="146" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="538" y="140" font-size="13.5" font-weight="700" fill="#1B1917">用 Artifacts 快速拍板主觀設計</text>
+  <text x="538" y="157" font-size="12" fill="#545049">做出帶滑桿與「複製成提示詞」按鈕的拋棄式決策工具</text>
+
+  <circle cx="520" cy="190" r="10" fill="#0F6B58"/>
+  <text x="520" y="194" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="538" y="188" font-size="13.5" font-weight="700" fill="#1B1917">依任務給脈絡，讓 Subagents 反證</text>
+  <text x="538" y="205" font-size="12" fill="#545049">/subtask 全給、審查不給脈絡、workflow 切片加第二 Agent 推翻</text>
+
+  <circle cx="520" cy="238" r="10" fill="#0F6B58"/>
+  <text x="520" y="242" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="538" y="236" font-size="13.5" font-weight="700" fill="#1B1917">把 TLA+ / Lean 對準狀態機</text>
+  <text x="538" y="253" font-size="12" fill="#545049">窮舉事件順序抓出存檔歸零漏洞，要求實測重現後再修</text>
+
+  <!-- Card 3: Bottom-Left (Tips 7-8) -->
+  <rect x="32" y="282" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="282" width="6" height="184" rx="3" fill="#3730A3"/>
+  <rect x="52" y="294" width="180" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="142" y="309" font-size="11.5" font-weight="700" fill="#3730A3" text-anchor="middle">三、雲端與本機多工管理（7–8）</text>
+
+  <circle cx="64" cy="348" r="10" fill="#3730A3"/>
+  <text x="64" y="352" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+  <text x="82" y="346" font-size="13.5" font-weight="700" fill="#1B1917">闔上筆電：長任務送往雲端與手機續跑</text>
+  <text x="82" y="364" font-size="12" fill="#545049">claude --cloud / Remote Control；先保護 main 並設 deny 規則</text>
+  <text x="82" y="381" font-size="11.5" fill="#6F6A62">• 雲端不套用本機 hooks，需在 CI 補齊必要檢查與最小密鑰</text>
+
+  <circle cx="64" cy="414" r="10" fill="#3730A3"/>
+  <text x="64" y="418" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+  <text x="82" y="412" font-size="13.5" font-weight="700" fill="#1B1917">把本機工作階段當收件匣管理</text>
+  <text x="82" y="430" font-size="12" fill="#545049">claude agents、Desktop 分割檢視、獨立 worktree 與 /ship</text>
+  <text x="82" y="447" font-size="11.5" fill="#6F6A62">• 依風險分級審查：小錯字自動合、手感親自玩、存檔必須讀碼</text>
+
+  <!-- Card 4: Bottom-Right (Tips 9-10) -->
+  <rect x="488" y="282" width="440" height="184" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="488" y="282" width="6" height="184" rx="3" fill="#9A3412"/>
+  <rect x="508" y="294" width="180" height="22" rx="11" fill="#FFF7ED"/>
+  <text x="598" y="309" font-size="11.5" font-weight="700" fill="#9A3412" text-anchor="middle">四、長程記憶與自建工具（9–10）</text>
+
+  <circle cx="520" cy="348" r="10" fill="#9A3412"/>
+  <text x="520" y="352" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+  <text x="538" y="346" font-size="13.5" font-weight="700" fill="#1B1917">放手自動 Compact，靠 NOTES.md 留住原因</text>
+  <text x="538" y="364" font-size="12" fill="#545049">1M 模型預設 ~400k 壓縮；CLAUDE.md 指示壓縮後必讀筆記</text>
+  <text x="538" y="381" font-size="11.5" fill="#6F6A62">• 側問用 /btw、歪路用 /rewind，走太遠就寫下教訓重開一局</text>
+
+  <circle cx="520" cy="414" r="10" fill="#9A3412"/>
+  <text x="520" y="418" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+  <text x="538" y="412" font-size="13.5" font-weight="700" fill="#1B1917">讓 Claude 自造工具與夜間巡邏</text>
+  <text x="538" y="430" font-size="12" fill="#545049">寫 Mods（Blast Radius / Token Weather）、lint 與 /schedule</text>
+  <text x="538" y="447" font-size="11.5" fill="#6F6A62">• 新模型上線跑 /doctor prompt-audit 清理過時指令</text>
+
+  <!-- Footer -->
+  <rect x="32" y="482" width="896" height="40" rx="8" fill="#F2ECE2" stroke="#E6DFD3"/>
+  <text x="480" y="507" font-size="13" font-weight="700" fill="#1B1917" text-anchor="middle">核心飛輪：敢交大任務 → 給它自測與量測手段 → 每次人工介入都反問「Claude 缺了什麼」並補齊</text>
+</svg>
