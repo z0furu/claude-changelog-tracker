@@ -2396,6 +2396,81 @@
       font-size: 0.82rem;
       line-height: 1.6;
     }
+    .reader-code-block {
+      margin: 14px 0 18px;
+      border-radius: 12px;
+      border: 1px solid #262e42;
+      background: var(--code-bg);
+      overflow: hidden;
+      max-width: 100%;
+    }
+    .reader-code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px 6px 14px;
+      background: #141926;
+      border-bottom: 1px solid #262e42;
+    }
+    .reader-code-lang {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #b8c4dc;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .reader-code-block[data-code-kind="prompt"] .reader-code-lang {
+      color: #fcd34d;
+    }
+    .reader-code-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid #33405b;
+      background: #1c2334;
+      color: #e2e8f0;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .reader-code-copy-btn svg {
+      flex-shrink: 0;
+    }
+    .reader-code-copy-btn:hover {
+      background: #263047;
+      border-color: #55688f;
+      color: #ffffff;
+    }
+    .reader-code-copy-btn:focus-visible {
+      outline: 2px solid #7aa9ff;
+      outline-offset: 2px;
+    }
+    .reader-code-copy-btn.is-copied {
+      background: #123526;
+      border-color: #2d8a5e;
+      color: #86efac;
+    }
+    .reader-body .reader-code-block pre {
+      margin: 0;
+      border-radius: 0;
+      background: transparent;
+      padding: 14px 16px;
+    }
+    .reader-body .reader-code-block[data-code-kind="prompt"] pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
     .reader-body img {
       max-width: 100%;
       height: auto;
@@ -3413,6 +3488,9 @@
       .reader-toc-count, .reader-toc-meta { font-size: 0.74rem; }
       .reader-body ol.reader-toc-list.two-col { grid-template-columns: 1fr; }
       .reader-toc-link { min-height: 40px; padding: 8px 9px; }
+      .reader-code-head { padding: 6px 8px 6px 12px; }
+      .reader-code-copy-btn { min-height: 34px; padding: 0 11px; font-size: 0.76rem; }
+      .reader-body .reader-code-block pre { padding: 12px 13px; font-size: 0.8rem; }
 
       .lightbox-toolbar { padding: max(10px, env(safe-area-inset-top)) 10px 10px; gap: 6px; }
       .lightbox-zoom-group { gap: 4px; }
@@ -3557,6 +3635,7 @@
       .reader-toc-summary,
       .reader-toc-chevron,
       .reader-toc-link,
+      .reader-code-copy-btn,
       .reader-back-top-btn,
       .lightbox-canvas,
       .lightbox-canvas img {
@@ -5202,10 +5281,67 @@
         return s;
       }
 
+      const CODE_LANG_LABELS = {
+        prompt: "Prompt",
+        shell: "Shell",
+        sh: "Shell",
+        bash: "Shell",
+        zsh: "Shell",
+        json: "JSON",
+        javascript: "JavaScript",
+        js: "JavaScript",
+        typescript: "TypeScript",
+        ts: "TypeScript",
+        python: "Python",
+        py: "Python",
+        yaml: "YAML",
+        yml: "YAML",
+        markdown: "Markdown",
+        md: "Markdown",
+        html: "HTML",
+        css: "CSS",
+        sql: "SQL",
+        text: "純文字",
+        plaintext: "純文字",
+        txt: "純文字",
+      };
+      const CODE_COPY_ICON_SVG =
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      const CODE_CHECK_ICON_SVG =
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+      const codeCopyTimers = new WeakMap();
+
+      function formatCodeLangLabel(rawLang) {
+        const key = String(rawLang || "").trim().toLowerCase();
+        if (!key) return { key: "text", kind: "code", label: "內容" };
+        const label = CODE_LANG_LABELS[key] || String(rawLang).trim();
+        const kind = key === "prompt" ? "prompt" : "code";
+        return { key, kind, label };
+      }
+
+      function buildReaderCodeBlockHtml(rawLang, codeText) {
+        const { key, kind, label } = formatCodeLangLabel(rawLang);
+        const safeLabel = escapeHtml(label);
+        const safeKey = escapeHtml(key.replace(/[^a-z0-9_-]/g, "") || "text");
+        const ariaLabel = escapeHtml(`複製 ${label} 內容`);
+        return (
+          `<div class="reader-code-block" data-code-lang="${safeKey}" data-code-kind="${kind}">` +
+          `<div class="reader-code-head">` +
+          `<span class="reader-code-lang">${safeLabel}</span>` +
+          `<button type="button" class="reader-code-copy-btn" data-copy-code="1" data-copy-label="${safeLabel}" aria-label="${ariaLabel}">` +
+          `${CODE_COPY_ICON_SVG}<span class="reader-code-copy-label">複製</span>` +
+          `</button>` +
+          `</div>` +
+          `<pre><code>${escapeHtml(codeText)}</code></pre>` +
+          `</div>`
+        );
+      }
+
       function renderMarkdownToHtml(md, tocOut = null) {
         const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
         const out = [];
         let inCode = false;
+        let codeLang = "";
         let codeBuf = [];
         let inUl = false;
         let inOl = false;
@@ -5238,10 +5374,13 @@
             closeLists(); closeQuote(); flushTable();
             if (!inCode) {
               inCode = true;
+              const lm = trimmed.match(/^```([^\s`]*)/);
+              codeLang = lm ? lm[1] : "";
               codeBuf = [];
             } else {
-              out.push(`<pre><code>${escapeHtml(codeBuf.join("\n"))}</code></pre>`);
+              out.push(buildReaderCodeBlockHtml(codeLang, codeBuf.join("\n")));
               inCode = false;
+              codeLang = "";
             }
             continue;
           }
@@ -5312,7 +5451,7 @@
           out.push(`<p>${renderInlineMd(trimmed)}</p>`);
         }
 
-        if (inCode) out.push(`<pre><code>${escapeHtml(codeBuf.join("\n"))}</code></pre>`);
+        if (inCode) out.push(buildReaderCodeBlockHtml(codeLang, codeBuf.join("\n")));
         closeLists(); closeQuote(); flushTable();
         return out.join("\n");
       }
@@ -6717,6 +6856,34 @@
               });
               targetEl.focus({ preventScroll: true });
             }
+            return;
+          }
+          const copyCodeBtn = e.target.closest("button[data-copy-code]");
+          if (copyCodeBtn) {
+            const block = copyCodeBtn.closest(".reader-code-block");
+            const codeEl = block ? block.querySelector("pre code") : null;
+            if (!codeEl) return;
+            const rawText = codeEl.textContent || "";
+            const langLabel = copyCodeBtn.getAttribute("data-copy-label") || "內容";
+            copyTextToClipboard(rawText).then((ok) => {
+              if (!ok) {
+                showToast("無法自動複製，請手動選取內容");
+                return;
+              }
+              const prevTimer = codeCopyTimers.get(copyCodeBtn);
+              if (prevTimer) clearTimeout(prevTimer);
+              copyCodeBtn.classList.add("is-copied");
+              copyCodeBtn.setAttribute("aria-label", `已複製 ${langLabel} 內容`);
+              copyCodeBtn.innerHTML = `${CODE_CHECK_ICON_SVG}<span class="reader-code-copy-label">已複製</span>`;
+              showToast(`已複製 ${langLabel} 內容 ✓`);
+              const timer = setTimeout(() => {
+                copyCodeBtn.classList.remove("is-copied");
+                copyCodeBtn.setAttribute("aria-label", `複製 ${langLabel} 內容`);
+                copyCodeBtn.innerHTML = `${CODE_COPY_ICON_SVG}<span class="reader-code-copy-label">複製</span>`;
+                codeCopyTimers.delete(copyCodeBtn);
+              }, 1800);
+              codeCopyTimers.set(copyCodeBtn, timer);
+            });
             return;
           }
           if (e.target.closest("button[data-reader-top]")) {

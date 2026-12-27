@@ -178,3 +178,50 @@ def test_mobile_reader_toc_no_overflow(
         timeout=5_000,
     )
     _assert_no_horizontal_overflow(mobile_page)
+
+
+def test_mobile_reader_code_block_copy_and_no_overflow(
+    mobile_page: Page, base_url: str, site_data: dict
+) -> None:
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    target_item = None
+    for item in site_data["items"]:
+        tp = item.get("translation_path")
+        if not tp:
+            continue
+        md_path = root / tp.lstrip("./")
+        if not md_path.exists():
+            continue
+        text = md_path.read_text(encoding="utf-8")
+        if "```json" in text and "```shell" in text:
+            target_item = item
+            break
+
+    assert target_item is not None, "Expected at least one guide with json and shell blocks"
+
+    mobile_page.goto(
+        f"{base_url}/?item={target_item['id']}&view=reader",
+        wait_until="domcontentloaded",
+    )
+    overlay = mobile_page.locator("#readerOverlay")
+    expect(overlay).to_have_class(re.compile(r"\bopen\b"), timeout=10_000)
+
+    json_block = mobile_page.locator('.reader-code-block[data-code-lang="json"]').first
+    expect(json_block.locator(".reader-code-lang")).to_have_text("JSON", timeout=10_000)
+    copy_btn = json_block.locator("button[data-copy-code]")
+    expect(copy_btn).to_be_visible()
+
+    btn_height = copy_btn.evaluate("el => el.getBoundingClientRect().height")
+    assert btn_height >= 34, f"Mobile copy button target too small: {btn_height}px"
+
+    _assert_no_horizontal_overflow(mobile_page)
+    body_overflow = mobile_page.evaluate(
+        "() => { const b = document.getElementById('readerBody'); return b ? b.scrollWidth - b.clientWidth : 0; }"
+    )
+    assert body_overflow <= 1, f"Reader body horizontal overflow with code blocks: {body_overflow}px"
+
+    copy_btn.click()
+    expect(copy_btn).to_have_class(re.compile(r"\bis-copied\b"))
+    expect(copy_btn.locator(".reader-code-copy-label")).to_have_text("已複製")

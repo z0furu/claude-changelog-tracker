@@ -465,3 +465,70 @@ def test_reader_toc_and_reading_time(
 
     desktop_page.locator("#closeReaderBtn").click()
     expect(overlay).not_to_have_class(re.compile(r"\bopen\b"))
+
+
+def test_reader_code_block_labels_and_copy(
+    desktop_page: Page, base_url: str, site_data: dict
+) -> None:
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    target_item = None
+    for item in site_data["items"]:
+        tp = item.get("translation_path")
+        if not tp:
+            continue
+        md_path = root / tp.lstrip("./")
+        if not md_path.exists():
+            continue
+        text = md_path.read_text(encoding="utf-8")
+        if "```prompt" in text and "```shell" in text:
+            target_item = item
+            break
+
+    assert target_item is not None, "Expected at least one guide with prompt and shell blocks"
+
+    desktop_page.goto(
+        f"{base_url}/?item={target_item['id']}&view=reader",
+        wait_until="domcontentloaded",
+    )
+    overlay = desktop_page.locator("#readerOverlay")
+    expect(overlay).to_have_class(re.compile(r"\bopen\b"), timeout=10_000)
+
+    prompt_block = desktop_page.locator('.reader-code-block[data-code-kind="prompt"]').first
+    shell_block = desktop_page.locator('.reader-code-block[data-code-lang="shell"]').first
+    expect(prompt_block.locator(".reader-code-lang")).to_have_text("Prompt", timeout=10_000)
+    expect(shell_block.locator(".reader-code-lang")).to_have_text("Shell")
+    expect(prompt_block.locator("pre")).to_have_css("white-space", "pre-wrap")
+    expect(shell_block.locator("pre")).to_have_css("white-space", "pre")
+
+    expected_text = prompt_block.locator("pre code").text_content()
+    assert expected_text and expected_text.strip()
+
+    # Capture copied text via Clipboard API stub so test is deterministic in headless mode
+    desktop_page.evaluate(
+        """() => {
+            window.__copiedCodeText = null;
+            Object.defineProperty(navigator, 'clipboard', {
+                configurable: true,
+                value: {
+                    writeText: async (txt) => { window.__copiedCodeText = txt; }
+                }
+            });
+        }"""
+    )
+
+    copy_btn = prompt_block.locator("button[data-copy-code]")
+    copy_btn.click()
+    expect(copy_btn).to_have_class(re.compile(r"\bis-copied\b"))
+    expect(copy_btn.locator(".reader-code-copy-label")).to_have_text("已複製")
+    expect(desktop_page.locator("#toastBanner")).to_contain_text("已複製 Prompt 內容")
+    copied = desktop_page.evaluate("() => window.__copiedCodeText")
+    assert copied == expected_text
+
+    # Button resets after the confirmation window
+    expect(copy_btn).not_to_have_class(re.compile(r"\bis-copied\b"), timeout=4_000)
+    expect(copy_btn.locator(".reader-code-copy-label")).to_have_text("複製")
+
+    desktop_page.locator("#closeReaderBtn").click()
+    expect(overlay).not_to_have_class(re.compile(r"\bopen\b"))

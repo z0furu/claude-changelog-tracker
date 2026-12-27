@@ -34,3 +34,12 @@
   - 實測對比度均高於 WCAG 2.2 AA 標準（深色 8.94:1～16.24:1、淺色 6.90:1～16.67:1），並於 `prefers-reduced-motion: reduce` 納管新增的目錄與返回頂部過渡樣式；新增桌機與手機 Playwright E2E 回歸測試。
 - **影響檔案**：`index.html`、`tests/test_e2e_desktop.py`、`tests/test_e2e_mobile.py`、`OPTIMIZATION_LOG.md`
 - **驗證結果**：`.venv/bin/pytest` 全數通過（25/25 passed，含新增的閱讀器章節目錄、預估閱讀時間、焦點移動、URL 保留與手機版零水平溢出測試），並完成桌機深／淺色（含已編號與未編號指南）與手機深色視覺截圖確認。
+
+## 2026-12-27 — 全文翻譯閱讀器「程式碼／Prompt 區塊語言標籤＋一鍵複製＋Prompt 自動換行」
+- **改動摘要**：
+  - 擴充 `renderMarkdownToHtml()`，新增 `formatCodeLangLabel()` 與 `buildReaderCodeBlockHtml()`，解析所有 fenced code block（目前 15 篇以上指南、共 127 個區塊，涵蓋 37 個 `prompt` 與 18 個 `shell` 等）的語言標記並轉為易讀標籤（`Prompt`、`Shell`、`JSON`、`JavaScript`、`TypeScript`、`Python`、`YAML`、`Markdown`、`純文字` 等；未標記則顯示 `內容`），對 `prompt` 類型採用暖琥珀色標籤強化辨識。
+  - 為每個區塊頂部加入統一深色工具列與一鍵「複製」按鈕（複用既有的 `copyTextToClipboard()` 與 `showToast()`），點擊後複製原始程式碼／提示詞內容、切換為「已複製」勾選狀態並顯示 Toast 提示，1.8 秒後自動復原（以 `WeakMap` 控管計時器避免連點閃爍），失敗時提示手動選取；手機版（`<= 680px`）將按鈕觸控高度提升至 `34px`。
+  - 視覺截圖檢視時發現長篇繁中 `Prompt` 區塊預設不換行會需橫向捲動，因此僅針對 `[data-code-kind="prompt"] pre` 啟用 `white-space: pre-wrap; overflow-wrap: anywhere;`，確保桌機與手機皆可直接讀完提示詞全文，同時保留 `Shell`／`JSON` 等程式碼區塊的縮排與橫向捲動。
+  - 實測新增配色對比度皆遠高於 WCAG 2.2 AA 4.5:1 標準（`9.57:1`～`16.39:1`），將 `.reader-code-copy-btn` 納入 `prefers-reduced-motion: reduce` 規則，並補充桌機與手機 Playwright E2E 回歸測試。
+- **影響檔案**：`index.html`、`tests/test_e2e_desktop.py`、`tests/test_e2e_mobile.py`、`OPTIMIZATION_LOG.md`
+- **驗證結果**：`.venv/bin/pytest` 全數通過（27/27 passed，含新增的語言標籤、Prompt 換行與 Shell 保留不換行檢查、剪貼簿複製內容驗證、狀態復原及手機版零水平溢出測試），並完成桌機深／淺色與手機深色視覺截圖確認。
