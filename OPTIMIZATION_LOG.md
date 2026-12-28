@@ -43,3 +43,12 @@
   - 實測新增配色對比度皆遠高於 WCAG 2.2 AA 4.5:1 標準（`9.57:1`～`16.39:1`），將 `.reader-code-copy-btn` 納入 `prefers-reduced-motion: reduce` 規則，並補充桌機與手機 Playwright E2E 回歸測試。
 - **影響檔案**：`index.html`、`tests/test_e2e_desktop.py`、`tests/test_e2e_mobile.py`、`OPTIMIZATION_LOG.md`
 - **驗證結果**：`.venv/bin/pytest` 全數通過（27/27 passed，含新增的語言標籤、Prompt 換行與 Shell 保留不換行檢查、剪貼簿複製內容驗證、狀態復原及手機版零水平溢出測試），並完成桌機深／淺色與手機深色視覺截圖確認。
+
+## 2026-12-28 — 桌機主列表「回到頂部＋目前瀏覽日期」浮動膠囊
+- **改動摘要**：
+  - 針對桌機長列表瀏覽情境（目前收錄 194 則內容、總頁高約 41,676px），於主列表容器內新增浮動「回到頂部＋目前瀏覽日期」膠囊按鈕（`#backToTopBtn`），捲動超過 `420px` 後平滑顯現，並以 `requestAnimationFrame` 節流的被動捲動監聽與 `tabular-nums` 等寬字體即時顯示目前頂部所屬的日期區塊（`#backToTopDate`，例如 `2026-12-26`）；頁面篩選、重設或視窗縮放時亦自動同步更新。
+  - 按鈕置於 `.shell` 內（`z-index: 38`），開啟全文閱讀器或圖解燈箱時會自動隨背景標記為 `inert` 不殘留焦點；位於頂部時採 `visibility: hidden` 避免鍵盤 Tab 誤停。點擊後平滑捲動回頂端（尊重 `prefers-reduced-motion: reduce`），以鍵盤啟動（`e.detail === 0`）時會將焦點移回 `#mainContent` 以銜接頂部閱讀順序。
+  - 手機版（`<= 680px`）維持既有底部快捷導覽列「最新」的返頂功能，隱藏浮動膠囊以避免遮擋卡片 CTA 或與 Toast 提示重疊；同步將 `.back-to-top-btn` 納入 `prefers-reduced-motion: reduce` 規則，並補充桌機與手機 Playwright E2E 回歸測試。
+  - 實測深／淺色模式及懸停狀態文字對比度皆遠高於 WCAG 2.2 AA 4.5:1 標準（深色預設 `17.96:1`／日期 `9.9:1`、深色懸停 `5.9:1`／日期 `17.45:1`；淺色預設 `18.58:1`／日期 `7.69:1`、淺色懸停 `6.7:1`／日期 `18.72:1`）。
+- **影響檔案**：`index.html`、`tests/test_e2e_desktop.py`、`tests/test_e2e_mobile.py`、`OPTIMIZATION_LOG.md`
+- **驗證結果**：`.venv/bin/pytest` 全數通過（29/29 passed，含新增的桌機返頂膠囊顯隱、目前日期追蹤、Modal `inert` 阻隔與手機版隱藏防遮擋／零水平溢出測試），並完成桌機深／淺色（1440px）與筆電寬度（1024px）視覺截圖確認。

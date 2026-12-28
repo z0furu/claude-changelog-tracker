@@ -3184,6 +3184,88 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Desktop Floating Back-to-Top & Current Date Pill */
+    .back-to-top-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 38;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-translucent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.22s,
+        border-color 0.15s ease,
+        background-color 0.15s ease,
+        color 0.15s ease;
+    }
+
+    .back-to-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s,
+        border-color 0.15s ease,
+        background-color 0.15s ease,
+        color 0.15s ease;
+    }
+
+    .back-to-top-btn:hover {
+      background: var(--bg-surface);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .back-to-top-btn:active {
+      transform: translateY(1px);
+    }
+
+    .btt-date {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding-right: 8px;
+      border-right: 1px solid var(--border-strong);
+      transition: color 0.15s ease;
+    }
+
+    .btt-date:empty {
+      display: none;
+    }
+
+    .back-to-top-btn:hover .btt-date {
+      color: var(--text-primary);
+    }
+
+    .btt-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
     /* Empty / Loading / Error States */
     .state-box {
       background: var(--bg-surface);
@@ -3580,6 +3662,10 @@
       .toast-banner {
         bottom: calc(74px + env(safe-area-inset-bottom));
       }
+      /* Mobile already provides the bottom-dock "最新" scroll-to-top tab */
+      .back-to-top-btn {
+        display: none;
+      }
       .site-footer {
         padding-bottom: calc(88px + env(safe-area-inset-bottom));
       }
@@ -3637,6 +3723,7 @@
       .reader-toc-link,
       .reader-code-copy-btn,
       .reader-back-top-btn,
+      .back-to-top-btn,
       .lightbox-canvas,
       .lightbox-canvas img {
         transition-duration: 150ms !important;
@@ -4311,6 +4398,15 @@
           <p>正在從 <code>data.json</code> 讀取最新同步的繁體中文更新紀錄。</p>
         </div>
       </section>
+
+      <!-- Desktop Floating Back-to-Top & Current Date Pill (inside .shell so modals mark it inert) -->
+      <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="回到頁面頂部" title="回到頂部（搜尋與來源篩選）">
+        <span class="btt-date" id="backToTopDate" aria-hidden="true"></span>
+        <span class="btt-action">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+          <span>回到頂部</span>
+        </span>
+      </button>
     </main>
   </div>
 
@@ -4530,6 +4626,9 @@
         viewModeSwitch: document.getElementById("viewModeSwitch"),
         toggleExpandAllBtn: document.getElementById("toggleExpandAllBtn"),
         feedContainer: document.getElementById("feedContainer"),
+        topbar: document.querySelector("header.topbar"),
+        backToTopBtn: document.getElementById("backToTopBtn"),
+        backToTopDate: document.getElementById("backToTopDate"),
         readerOverlay: document.getElementById("readerOverlay"),
         readerTitle: document.getElementById("readerTitle"),
         readerMeta: document.getElementById("readerMeta"),
@@ -6406,6 +6505,38 @@
         `;
       }
 
+      let backToTopRaf = 0;
+
+      function updateBackToTopState() {
+        backToTopRaf = 0;
+        if (!el.backToTopBtn) return;
+        const shouldShow = window.innerWidth > 680 && window.scrollY > 420;
+        el.backToTopBtn.classList.toggle("visible", shouldShow);
+        if (!shouldShow || !el.backToTopDate) return;
+
+        const headerHeight = el.topbar ? el.topbar.getBoundingClientRect().height : 58;
+        const threshold = headerHeight + 148;
+        const sections = el.feedContainer.querySelectorAll("section.date-section[data-section-date]");
+        let currentDate = "";
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= threshold) {
+            currentDate = sec.getAttribute("data-section-date") || "";
+          } else {
+            if (!currentDate) currentDate = sec.getAttribute("data-section-date") || "";
+            break;
+          }
+        }
+        if (el.backToTopDate.textContent !== currentDate) {
+          el.backToTopDate.textContent = currentDate;
+        }
+      }
+
+      function scheduleBackToTopUpdate() {
+        if (backToTopRaf) return;
+        backToTopRaf = requestAnimationFrame(updateBackToTopState);
+      }
+
       function renderAll() {
         const filtered = getFilteredItems();
         renderSourceBar();
@@ -6415,6 +6546,7 @@
         renderResultsMeta(filtered);
         renderFeed(filtered);
         syncMobileDockUI();
+        scheduleBackToTopUpdate();
       }
 
       function resetAllFilters() {
@@ -6972,9 +7104,24 @@
           applyDeepLink({ fromPopstate: true, instant: true });
         });
 
+        window.addEventListener("scroll", scheduleBackToTopUpdate, { passive: true });
+
         window.addEventListener("resize", () => {
           positionSourceSliderPill(true);
+          scheduleBackToTopUpdate();
         });
+
+        if (el.backToTopBtn) {
+          el.backToTopBtn.addEventListener("click", (e) => {
+            const prefersReduced =
+              window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+            if (e.detail === 0) {
+              const mainEl = document.getElementById("mainContent");
+              if (mainEl) mainEl.focus({ preventScroll: true });
+            }
+          });
+        }
 
         document.addEventListener("keydown", (e) => {
           const activeModal = getActiveModalOverlay();

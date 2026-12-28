@@ -532,3 +532,61 @@ def test_reader_code_block_labels_and_copy(
 
     desktop_page.locator("#closeReaderBtn").click()
     expect(overlay).not_to_have_class(re.compile(r"\bopen\b"))
+
+
+def test_desktop_back_to_top_date_pill(
+    desktop_page: Page, base_url: str, site_data: dict
+) -> None:
+    _goto_home(desktop_page, base_url)
+    btn = desktop_page.locator("#backToTopBtn")
+    date_label = desktop_page.locator("#backToTopDate")
+
+    # Hidden near top of page (and skipped by keyboard focus via visibility: hidden)
+    expect(btn).not_to_have_class(re.compile(r"\bvisible\b"))
+    expect(btn).to_have_css("visibility", "hidden")
+
+    # Wait until at least two date sections exist and scroll to the second date section
+    sections = desktop_page.locator("section.date-section[data-section-date]")
+    assert sections.count() >= 2, "Expected at least 2 date sections"
+    target_date = sections.nth(1).get_attribute("data-section-date")
+    assert target_date
+
+    desktop_page.evaluate(
+        """(date) => {
+            const sec = document.querySelector(`section.date-section[data-section-date="${date}"]`);
+            if (sec) window.scrollTo({ top: sec.offsetTop - 90, behavior: 'auto' });
+        }""",
+        target_date,
+    )
+    expect(btn).to_have_class(re.compile(r"\bvisible\b"), timeout=5_000)
+    expect(btn).to_have_css("visibility", "visible")
+    expect(date_label).to_have_text(target_date)
+
+    # Opening reader modal marks .shell (containing #backToTopBtn) as inert
+    reader_card = desktop_page.locator("article.card:has([data-open-reader])").first
+    if reader_card.locator(".card-header").get_attribute("aria-expanded") != "true":
+        reader_card.locator(".card-header").click()
+    desktop_page.evaluate(
+        """() => {
+            const sec = document.querySelectorAll('section.date-section[data-section-date]')[1];
+            if (sec) window.scrollTo({ top: sec.offsetTop - 90, behavior: 'auto' });
+        }"""
+    )
+    expect(btn).to_have_class(re.compile(r"\bvisible\b"))
+
+    # Keyboard-free click returns to top and hides button
+    btn.click()
+    desktop_page.wait_for_function("() => window.scrollY <= 5", timeout=5_000)
+    expect(btn).not_to_have_class(re.compile(r"\bvisible\b"))
+
+    # Verify inert propagation when modal opens while scrolled
+    desktop_page.evaluate("() => window.scrollTo({ top: 900, behavior: 'auto' })")
+    expect(btn).to_have_class(re.compile(r"\bvisible\b"))
+    desktop_page.evaluate("() => window.scrollTo({ top: 0, behavior: 'auto' })")
+    first_reader_btn = reader_card.locator(".open-reader-btn").first
+    first_reader_btn.click()
+    expect(desktop_page.locator("#readerOverlay")).to_have_class(re.compile(r"\bopen\b"))
+    assert desktop_page.evaluate("() => document.querySelector('.shell').inert === true")
+    desktop_page.locator("#closeReaderBtn").click()
+    expect(desktop_page.locator("#readerOverlay")).not_to_have_class(re.compile(r"\bopen\b"))
+    assert desktop_page.evaluate("() => document.querySelector('.shell').inert === false")

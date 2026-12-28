@@ -225,3 +225,12 @@ def test_mobile_reader_code_block_copy_and_no_overflow(
     copy_btn.click()
     expect(copy_btn).to_have_class(re.compile(r"\bis-copied\b"))
     expect(copy_btn.locator(".reader-code-copy-label")).to_have_text("已複製")
+
+
+def test_mobile_back_to_top_pill_hidden(mobile_page: Page, base_url: str) -> None:
+    _goto_mobile_home(mobile_page, base_url)
+    mobile_page.evaluate("() => window.scrollTo({ top: 1200, behavior: 'auto' })")
+    mobile_page.wait_for_timeout(150)
+    expect(mobile_page.locator("#backToTopBtn")).to_be_hidden()
+    expect(mobile_page.locator("#dockFeedBtn")).to_be_visible()
+    _assert_no_horizontal_overflow(mobile_page)
