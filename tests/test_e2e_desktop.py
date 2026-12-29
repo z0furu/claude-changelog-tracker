@@ -590,3 +590,53 @@ def test_desktop_back_to_top_date_pill(
     desktop_page.locator("#closeReaderBtn").click()
     expect(desktop_page.locator("#readerOverlay")).not_to_have_class(re.compile(r"\bopen\b"))
     assert desktop_page.evaluate("() => document.querySelector('.shell').inert === false")
+
+
+def test_reader_prev_next_article_navigation(
+    desktop_page: Page, base_url: str, site_data: dict
+) -> None:
+    translated = [i for i in site_data["items"] if i.get("translation_path")]
+    assert len(translated) >= 2, "Expected at least 2 translated guides"
+    first_item, second_item = translated[0], translated[1]
+
+    # Open the newest translated guide via shared deep link
+    desktop_page.goto(
+        f"{base_url}/?item={first_item['id']}&view=reader",
+        wait_until="domcontentloaded",
+    )
+    overlay = desktop_page.locator("#readerOverlay")
+    expect(overlay).to_have_class(re.compile(r"\bopen\b"), timeout=10_000)
+    expect(desktop_page.locator("#readerTitle")).to_have_text(first_item["title"])
+
+    # First (newest) guide has no prev button, shows total position and next button
+    nav = desktop_page.locator("#readerBody .reader-article-nav")
+    expect(nav).to_be_visible(timeout=10_000)
+    expect(desktop_page.locator("#readerBody .reader-article-pos")).to_have_text(
+        f"第 1 / {len(translated)} 篇翻譯文章"
+    )
+    expect(nav.locator(".reader-article-nav-btn.is-prev")).to_have_count(0)
+    next_btn = nav.locator(".reader-article-nav-btn.is-next")
+    expect(next_btn).to_be_visible()
+    expect(next_btn).to_contain_text(second_item["title"])
+
+    # Navigate to the next guide (replaces URL instead of stacking history, moves focus to title)
+    next_btn.click()
+    expect(desktop_page.locator("#readerTitle")).to_have_text(second_item["title"], timeout=10_000)
+    expect(desktop_page.locator("#readerTitle")).to_be_focused()
+    assert f"item={second_item['id']}" in desktop_page.url
+    assert "view=reader" in desktop_page.url
+    expect(desktop_page.locator("#readerBody .reader-article-pos")).to_have_text(
+        f"第 2 / {len(translated)} 篇翻譯文章"
+    )
+    expect(desktop_page.locator("#readerBody .reader-article-nav-btn.is-prev")).to_contain_text(
+        first_item["title"]
+    )
+    desktop_page.wait_for_function(
+        "() => { const b = document.getElementById('readerBody'); return b && b.scrollTop <= 2; }",
+        timeout=5_000,
+    )
+
+    # Closing exits shared single-item mode so the full feed is restored
+    desktop_page.locator("#closeReaderBtn").click()
+    expect(overlay).not_to_have_class(re.compile(r"\bopen\b"))
+    expect(desktop_page.locator("article.card")).to_have_count(len(site_data["items"]))

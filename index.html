@@ -2346,6 +2346,13 @@
       -webkit-user-select: text;
     }
 
+    .reader-head-title:focus { outline: none; }
+    .reader-head-title:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
     .reader-head-sub {
       font-size: 0.75rem;
       color: var(--text-muted);
@@ -2644,6 +2651,95 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: flex-end;
+    }
+    .reader-bottom-nav.has-article-nav {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+    }
+    .reader-bottom-utility {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .reader-bottom-utility.only-top {
+      justify-content: flex-end;
+    }
+    .reader-article-pos {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .reader-article-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .reader-article-nav-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+      min-height: 70px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .reader-article-nav-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+    .reader-article-nav-btn.is-next {
+      grid-column: 2;
+      text-align: right;
+    }
+    .reader-article-nav-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 0.16s ease;
+    }
+    .reader-article-nav-btn:hover .reader-article-nav-dir {
+      color: var(--accent);
+    }
+    .reader-article-nav-dir {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .reader-article-nav-date {
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .reader-article-nav-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+    .reader-article-nav-btn:hover .reader-article-nav-title {
+      color: var(--accent);
     }
     .reader-back-top-btn {
       display: inline-flex;
@@ -3573,6 +3669,10 @@
       .reader-code-head { padding: 6px 8px 6px 12px; }
       .reader-code-copy-btn { min-height: 34px; padding: 0 11px; font-size: 0.76rem; }
       .reader-body .reader-code-block pre { padding: 12px 13px; font-size: 0.8rem; }
+      .reader-article-nav { grid-template-columns: 1fr; }
+      .reader-article-nav-btn { min-height: 62px; padding: 11px 13px; }
+      .reader-article-nav-btn.is-next { grid-column: auto; text-align: left; }
+      .reader-article-nav-btn.is-next .reader-article-nav-meta { flex-direction: row-reverse; }
 
       .lightbox-toolbar { padding: max(10px, env(safe-area-inset-top)) 10px 10px; gap: 6px; }
       .lightbox-zoom-group { gap: 4px; }
@@ -3723,6 +3823,8 @@
       .reader-toc-link,
       .reader-code-copy-btn,
       .reader-back-top-btn,
+      .reader-article-nav-btn,
+      .reader-article-nav-meta,
       .back-to-top-btn,
       .lightbox-canvas,
       .lightbox-canvas img {
@@ -4419,7 +4521,7 @@
           <span>返回</span>
         </button>
         <div class="reader-head-info">
-          <h3 class="reader-head-title" id="readerTitle">完整繁體中文翻譯</h3>
+          <h3 class="reader-head-title" id="readerTitle" tabindex="-1">完整繁體中文翻譯</h3>
           <div class="reader-head-sub" id="readerMeta"></div>
         </div>
         <div class="reader-head-actions">
@@ -5779,13 +5881,85 @@
         }
       }
 
+      function getReaderNavContext(itemId) {
+        const useAll = Boolean(state.sharedItemId);
+        const baseList = useAll ? state.items : getFilteredItems();
+        let readable = baseList.filter((x) => Boolean(x.translation_path));
+        let idx = readable.findIndex((x) => x.id === itemId);
+        let isFiltered = !useAll && readable.length !== state.items.filter((x) => Boolean(x.translation_path)).length;
+        if (idx === -1) {
+          readable = state.items.filter((x) => Boolean(x.translation_path));
+          idx = readable.findIndex((x) => x.id === itemId);
+          isFiltered = false;
+        }
+        return {
+          prev: idx > 0 ? readable[idx - 1] : null,
+          next: idx >= 0 && idx < readable.length - 1 ? readable[idx + 1] : null,
+          index: idx,
+          total: readable.length,
+          isFiltered,
+        };
+      }
+
+      function buildReaderBottomNavHtml(itemId, showBackToTop, hasToc) {
+        const navCtx = getReaderNavContext(itemId);
+        const hasArticleNav = Boolean(navCtx.prev || navCtx.next);
+        if (!showBackToTop && !hasArticleNav) return "";
+
+        const backTopBtnHtml = showBackToTop
+          ? `<button type="button" class="reader-back-top-btn" data-reader-top="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg><span>${hasToc ? "回到頂部與目錄" : "回到頂部"}</span></button>`
+          : "";
+
+        if (!hasArticleNav) {
+          return `<div class="reader-bottom-nav">${backTopBtnHtml}</div>`;
+        }
+
+        const posLabel = navCtx.isFiltered
+          ? `目前篩選・第 ${navCtx.index + 1} / ${navCtx.total} 篇翻譯`
+          : `第 ${navCtx.index + 1} / ${navCtx.total} 篇翻譯文章`;
+        const prevHtml = navCtx.prev
+          ? `<button type="button" class="reader-article-nav-btn is-prev" data-reader-nav-id="${escapeHtml(navCtx.prev.id)}" aria-label="上一篇：${escapeHtml(navCtx.prev.title)}">
+              <span class="reader-article-nav-meta">
+                <span class="reader-article-nav-dir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>上一篇（較新）</span>
+                <span class="reader-article-nav-date">${escapeHtml(navCtx.prev.date)}</span>
+              </span>
+              <span class="reader-article-nav-title">${escapeHtml(navCtx.prev.title)}</span>
+            </button>`
+          : "";
+        const nextHtml = navCtx.next
+          ? `<button type="button" class="reader-article-nav-btn is-next" data-reader-nav-id="${escapeHtml(navCtx.next.id)}" aria-label="下一篇：${escapeHtml(navCtx.next.title)}">
+              <span class="reader-article-nav-meta">
+                <span class="reader-article-nav-date">${escapeHtml(navCtx.next.date)}</span>
+                <span class="reader-article-nav-dir">下一篇（較舊）<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+              </span>
+              <span class="reader-article-nav-title">${escapeHtml(navCtx.next.title)}</span>
+            </button>`
+          : "";
+
+        return `
+          <div class="reader-bottom-nav has-article-nav">
+            <div class="reader-bottom-utility">
+              <span class="reader-article-pos">${escapeHtml(posLabel)}</span>
+              ${backTopBtnHtml}
+            </div>
+            <nav class="reader-article-nav" aria-label="相鄰翻譯文章導覽">
+              ${prevHtml}
+              ${nextHtml}
+            </nav>
+          </div>
+        `;
+      }
+
       async function openTranslationReader(item, options = {}) {
         const wasOpen = el.readerOverlay.classList.contains("open");
+        const isCached = guideCache.has(item.translation_path);
         state.activeReaderItemId = item.id;
         el.readerTitle.textContent = item.title;
         el.readerMeta.textContent = [item.date, item.author, item.category].filter(Boolean).join(" ・ ");
         el.readerOrigLink.href = item.url;
-        el.readerBody.innerHTML = "<p>正在載入完整繁體中文翻譯...</p>";
+        if (!isCached) {
+          el.readerBody.innerHTML = "<p>正在載入完整繁體中文翻譯...</p>";
+        }
         if (el.readerProgressFill) el.readerProgressFill.style.transform = "scaleX(0)";
         syncReaderFavBtn();
         el.readerOverlay.classList.add("open");
@@ -5794,7 +5968,7 @@
           enterModalFocus(el.readerOverlay, el.closeReaderBtn);
         }
         if (options.syncUrl !== false) {
-          syncUrlState(item.id, "reader", { push: true });
+          syncUrlState(item.id, "reader", { push: options.pushUrl !== false });
         }
 
         try {
@@ -5812,15 +5986,19 @@
           const tocItems = [];
           const articleHtml = renderMarkdownToHtml(md, tocItems);
           const tocHtml = buildReaderTocHtml(tocItems, readingMins);
-          const backToTopHtml =
-            tocItems.length >= 2 || readingMins >= 3
-              ? `<div class="reader-bottom-nav"><button type="button" class="reader-back-top-btn" data-reader-top="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg><span>${tocItems.length >= 2 ? "回到頂部與目錄" : "回到頂部"}</span></button></div>`
-              : "";
+          const bottomNavHtml = buildReaderBottomNavHtml(
+            item.id,
+            tocItems.length >= 2 || readingMins >= 3,
+            tocItems.length >= 2
+          );
           const diagramBlock = item.diagram
             ? `<div class="diagram-card"><div class="diagram-card-head"><span>一張圖看懂</span><span class="diagram-zoom-hint">點擊放大</span></div><button type="button" class="diagram-img-btn" data-zoom-diagram="${escapeHtml(item.diagram)}"><img src="${escapeHtml(item.diagram)}" alt="一張圖看懂：${escapeHtml(item.title)}" /></button></div>`
             : "";
-          el.readerBody.innerHTML = diagramBlock + tocHtml + articleHtml + backToTopHtml;
+          el.readerBody.innerHTML = diagramBlock + tocHtml + articleHtml + bottomNavHtml;
           el.readerBody.scrollTop = 0;
+          if (options.focusTitle) {
+            el.readerTitle.focus({ preventScroll: true });
+          }
           requestAnimationFrame(updateReaderProgress);
         } catch (err) {
           el.readerBody.innerHTML = `<p>無法載入全文翻譯（${escapeHtml(err.message)}），請改為閱讀<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">官方原文</a>。</p>`;
@@ -7027,6 +7205,20 @@
             });
             const tocSummary = el.readerBody.querySelector("#readerToc summary");
             if (tocSummary) tocSummary.focus({ preventScroll: true });
+            return;
+          }
+          const readerNavBtn = e.target.closest("button[data-reader-nav-id]");
+          if (readerNavBtn) {
+            const nextId = readerNavBtn.getAttribute("data-reader-nav-id");
+            const nextItem = state.items.find((i) => i.id === nextId && i.translation_path);
+            if (nextItem) {
+              if (state.sharedItemId) {
+                exitSharedFocusMode({ syncUrl: false });
+                state.selectedSource = "all";
+                renderAll();
+              }
+              openTranslationReader(nextItem, { pushUrl: false, focusTitle: true });
+            }
             return;
           }
           const zoomBtn = e.target.closest("button[data-zoom-diagram]");

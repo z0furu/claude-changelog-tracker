@@ -234,3 +234,35 @@ def test_mobile_back_to_top_pill_hidden(mobile_page: Page, base_url: str) -> Non
     expect(mobile_page.locator("#backToTopBtn")).to_be_hidden()
     expect(mobile_page.locator("#dockFeedBtn")).to_be_visible()
     _assert_no_horizontal_overflow(mobile_page)
+
+
+def test_mobile_reader_prev_next_navigation_no_overflow(
+    mobile_page: Page, base_url: str, site_data: dict
+) -> None:
+    translated = [i for i in site_data["items"] if i.get("translation_path")]
+    assert len(translated) >= 2, "Expected at least 2 translated guides"
+    first_item, second_item = translated[0], translated[1]
+
+    mobile_page.goto(
+        f"{base_url}/?item={first_item['id']}&view=reader",
+        wait_until="domcontentloaded",
+    )
+    overlay = mobile_page.locator("#readerOverlay")
+    expect(overlay).to_have_class(re.compile(r"\bopen\b"), timeout=10_000)
+
+    next_btn = mobile_page.locator("#readerBody .reader-article-nav-btn.is-next")
+    expect(next_btn).to_be_visible(timeout=10_000)
+    next_btn.scroll_into_view_if_needed()
+    assert next_btn.evaluate("el => el.getBoundingClientRect().height") >= 44
+    _assert_no_horizontal_overflow(mobile_page)
+    body_overflow = mobile_page.evaluate(
+        "() => { const b = document.getElementById('readerBody'); return b ? b.scrollWidth - b.clientWidth : 0; }"
+    )
+    assert body_overflow <= 1, f"Reader body horizontal overflow with prev/next nav: {body_overflow}px"
+
+    next_btn.click()
+    expect(mobile_page.locator("#readerTitle")).to_have_text(second_item["title"], timeout=10_000)
+    prev_btn = mobile_page.locator("#readerBody .reader-article-nav-btn.is-prev")
+    expect(prev_btn).to_be_visible(timeout=10_000)
+    prev_btn.scroll_into_view_if_needed()
+    _assert_no_horizontal_overflow(mobile_page)
