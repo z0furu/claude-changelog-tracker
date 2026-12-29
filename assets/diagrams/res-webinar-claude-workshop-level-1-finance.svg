@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#C96442"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="32" y="24" width="6" height="50" rx="3" fill="#C96442"/>
+  <text x="50" y="46" font-size="25" font-weight="700" fill="#1B1917">Claude 財務工作坊 Level 1</text>
+  <text x="50" y="71" font-size="14" fill="#545049">從「向 Claude 提問」進展到「完成實際財務工作」</text>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="648" y="34" width="72" height="30" rx="15" fill="#FAEAE2"/>
+    <text x="684" y="54" fill="#C96442">免費</text>
+    <rect x="732" y="34" width="92" height="30" rx="15" fill="#EEF2FF"/>
+    <text x="778" y="54" fill="#3730A3">90 分鐘</text>
+    <rect x="836" y="34" width="92" height="30" rx="15" fill="#E6F6F1"/>
+    <text x="882" y="54" fill="#0F6B58">線上實作</text>
+  </g>
+
+  <!-- 步驟 1 -->
+  <g transform="translate(32 92)">
+    <rect width="280" height="130" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="32" cy="30" r="14" fill="#C96442"/>
+    <text x="32" y="35" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+    <text x="56" y="36" font-size="16" font-weight="700" fill="#1B1917">Instructions for Claude</text>
+    <text x="18" y="65" font-size="14" fill="#545049">
+      <tspan x="18">Claude 訪談你的職務</tspan>
+      <tspan x="18" dy="22">經手數字與報告方式</tspan>
+    </text>
+    <rect x="18" y="98" width="148" height="22" rx="11" fill="#FAEAE2"/>
+    <text x="92" y="113" font-size="12" font-weight="700" text-anchor="middle" fill="#C96442">每次對話自動套用</text>
+  </g>
+
+  <!-- 步驟 2 -->
+  <g transform="translate(340 92)">
+    <rect width="280" height="130" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="32" cy="30" r="14" fill="#C96442"/>
+    <text x="32" y="35" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+    <text x="56" y="36" font-size="16" font-weight="700" fill="#1B1917">建立第一個 Project</text>
+    <text x="18" y="65" font-size="14" fill="#545049">
+      <tspan x="18">Claude 詢問每週任務</tspan>
+      <tspan x="18" dy="22">並建議最適合的起點</tspan>
+    </text>
+    <rect x="18" y="98" width="148" height="22" rx="11" fill="#FAEAE2"/>
+    <text x="92" y="113" font-size="12" font-weight="700" text-anchor="middle" fill="#C96442">例如：報告週期</text>
+  </g>
+
+  <!-- 步驟 3 -->
+  <g transform="translate(648 92)">
+    <rect width="280" height="130" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="32" cy="30" r="14" fill="#C96442"/>
+    <text x="32" y="35" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+    <text x="56" y="36" font-size="16" font-weight="700" fill="#1B1917">連接常用工具</text>
+    <text x="18" y="65" font-size="14" fill="#545049">
+      <tspan x="18">串接電子郵件、行事曆</tspan>
+      <tspan x="18" dy="22">或雲端硬碟</tspan>
+    </text>
+    <rect x="18" y="98" width="164" height="22" rx="11" fill="#FAEAE2"/>
+    <text x="100" y="113" font-size="12" font-weight="700" text-anchor="middle" fill="#C96442">若遭封鎖：改上傳檔案</text>
+  </g>
+
+  <!-- 步驟 4 -->
+  <g transform="translate(32 246)">
+    <rect width="280" height="130" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="32" cy="30" r="14" fill="#3730A3"/>
+    <text x="32" y="35" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+    <text x="56" y="36" font-size="16" font-weight="700" fill="#1B1917">打造第一個 skill</text>
+    <text x="18" y="65" font-size="14" fill="#545049">
+      <tspan x="18">把重複性工作</tspan>
+      <tspan x="18" dy="22">變成可重複使用的技能</tspan>
+    </text>
+    <rect x="18" y="98" width="164" height="22" rx="11" fill="#EEF2FF"/>
+    <text x="100" y="113" font-size="12" font-weight="700" text-anchor="middle" fill="#3730A3">例如：團隊風格差異說明</text>
+  </g>
+
+  <!-- 步驟 5 -->
+  <g transform="translate(340 246)">
+    <rect width="280" height="130" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+    <circle cx="32" cy="30" r="14" fill="#3730A3"/>
+    <text x="32" y="35" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text>
+    <text x="56" y="36" font-size="16" font-weight="700" fill="#1B1917">設定每週排程</text>
+    <text x="18" y="65" font-size="14" fill="#545049">
+      <tspan x="18">平日：每日簡報</tspan>
+      <tspan x="18" dy="22">週五：flash recap</tspan>
+    </text>
+    <rect x="18" y="98" width="148" height="22" rx="11" fill="#EEF2FF"/>
+    <text x="92" y="113" font-size="12" font-weight="700" text-anchor="middle" fill="#3730A3">需付費方案</text>
+  </g>
+
+  <!-- 步驟 6 -->
+  <g transform="translate(648 246)">
+    <rect width="280" height="130" rx="12" fill="#E6F6F1" stroke="#0F6B58" stroke-width="2"/>
+    <circle cx="32" cy="30" r="14" fill="#0F6B58"/>
+    <text x="32" y="35" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">6</text>
+    <text x="56" y="36" font-size="16" font-weight="700" fill="#1B1917">完成實際成果</text>
+    <text x="18" y="65" font-size="14" fill="#545049">
+      <tspan x="18">初稿 → 套用設定重做</tspan>
+      <tspan x="18" dy="22">→ 逐一核對數字並修正</tspan>
+    </text>
+    <rect x="18" y="98" width="176" height="22" rx="11" fill="#0F6B58"/>
+    <text x="106" y="113" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">差異分析摘要或財務快報</text>
+  </g>
+
+  <!-- 流程箭頭 -->
+  <g fill="none" stroke="#C96442" stroke-width="2" stroke-linejoin="round">
+    <path d="M315 157 H337" marker-end="url(#arrow)"/>
+    <path d="M623 157 H645" marker-end="url(#arrow)"/>
+    <path d="M788 223 V233 H172 V245" marker-end="url(#arrow)"/>
+    <path d="M315 311 H337" marker-end="url(#arrow)"/>
+    <path d="M623 311 H645" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- 事前準備 -->
+  <rect x="32" y="392" width="588" height="70" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="50" y="432" font-size="15" font-weight="700" fill="#C96442">事前準備</text>
+  <path d="M126 406 V448" stroke="#E6DFD3" stroke-width="1.5"/>
+  <g font-size="13" fill="#1B1917">
+    <text x="142" y="422"><tspan x="142">確認公司是否允許</tspan><tspan x="142" dy="22">connectors 與檔案</tspan></text>
+    <text x="306" y="422"><tspan x="306">挑一項每週重複的</tspan><tspan x="306" dy="22">財務工作</tspan></text>
+    <text x="464" y="422"><tspan x="464">備妥相關檔案</tspan><tspan x="464" dy="22">作為實作素材</tspan></text>
+  </g>
+
+  <!-- 注意限制 -->
+  <rect x="648" y="392" width="280" height="70" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="666" y="432" font-size="15" font-weight="700" fill="#3730A3">限制</text>
+  <path d="M710 406 V448" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="726" y="422" font-size="13" fill="#1B1917"><tspan x="726">排程功能需付費方案</tspan><tspan x="726" dy="22">檔案使用須符合公司規定</tspan></text>
+
+  <!-- 總結橫幅 -->
+  <rect x="32" y="476" width="896" height="46" rx="12" fill="#C96442"/>
+  <text x="480" y="505" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">先讓 Claude 懂你的工作方式，再用自己的檔案做出核對無誤的財務成果</text>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#C96442"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="32" y="24" width="6" height="50" rx="3" fill="#C96442"/>
+  <text x="50" y="46" font-size="24" font-weight="700" fill="#1B1917">Claude 行銷工作坊 Level 1</text>
+  <text x="50" y="71" font-size="14" fill="#545049">六個步驟，從只會聊天到完成行銷成品</text>
+  <rect x="648" y="32" width="280" height="34" rx="17" fill="#FAEAE2"/>
+  <text x="788" y="54" font-size="14" font-weight="700" fill="#C96442" text-anchor="middle">免費｜90 分鐘｜線上實作</text>
+
+  <!-- 步驟 1 -->
+  <rect x="32" y="92" width="280" height="120" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <circle cx="62" cy="122" r="14" fill="#3730A3"/>
+  <text x="62" y="127" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="86" y="128" font-size="16" font-weight="700" fill="#1B1917">說明工作方式</text>
+  <rect x="236" y="111" width="60" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="266" y="126" font-size="11" font-weight="700" fill="#3730A3" text-anchor="middle">打基礎</text>
+  <text x="52" y="160" font-size="13" fill="#545049">Claude 訪談職務、受眾、語調</text>
+  <text x="52" y="184" font-size="13" font-weight="700" fill="#3730A3">存成 Instructions for Claude</text>
+
+  <!-- 步驟 2 -->
+  <rect x="340" y="92" width="280" height="120" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <circle cx="370" cy="122" r="14" fill="#3730A3"/>
+  <text x="370" y="127" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="394" y="128" font-size="16" font-weight="700" fill="#1B1917">建立 Project</text>
+  <rect x="544" y="111" width="60" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="574" y="126" font-size="11" font-weight="700" fill="#3730A3" text-anchor="middle">打基礎</text>
+  <text x="360" y="160" font-size="13" fill="#545049">Claude 詢問每週例行工作</text>
+  <text x="360" y="184" font-size="13" font-weight="700" fill="#3730A3">建議切入點：活動或品牌</text>
+
+  <!-- 步驟 3 -->
+  <rect x="648" y="92" width="280" height="120" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <circle cx="678" cy="122" r="14" fill="#3730A3"/>
+  <text x="678" y="127" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="702" y="128" font-size="16" font-weight="700" fill="#1B1917">連接工具</text>
+  <rect x="852" y="111" width="60" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="882" y="126" font-size="11" font-weight="700" fill="#3730A3" text-anchor="middle">打基礎</text>
+  <text x="668" y="160" font-size="13" fill="#545049">串接郵件、行事曆或雲端硬碟</text>
+  <text x="668" y="184" font-size="13" font-weight="700" fill="#3730A3">公司封鎖時：改為上傳檔案</text>
+
+  <!-- 步驟 4 -->
+  <rect x="32" y="240" width="280" height="120" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <circle cx="62" cy="270" r="14" fill="#0F6B58"/>
+  <text x="62" y="275" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="86" y="276" font-size="16" font-weight="700" fill="#1B1917">建立 skill</text>
+  <rect x="236" y="259" width="60" height="22" rx="11" fill="#E6F6F1"/>
+  <text x="266" y="274" font-size="11" font-weight="700" fill="#0F6B58" text-anchor="middle">可重複</text>
+  <text x="52" y="308" font-size="13" fill="#545049">把重複工作變成可重用技能</text>
+  <text x="52" y="332" font-size="13" font-weight="700" fill="#0F6B58">例：brief 改寫成社群貼文</text>
+
+  <!-- 步驟 5 -->
+  <rect x="340" y="240" width="280" height="120" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <circle cx="370" cy="270" r="14" fill="#0F6B58"/>
+  <text x="370" y="275" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="394" y="276" font-size="16" font-weight="700" fill="#1B1917">安排每週排程</text>
+  <rect x="528" y="259" width="76" height="22" rx="11" fill="#E6F6F1"/>
+  <text x="566" y="274" font-size="11" font-weight="700" fill="#0F6B58" text-anchor="middle">需付費方案</text>
+  <text x="360" y="308" font-size="13" fill="#545049">平日：自動產出工作簡報</text>
+  <text x="360" y="332" font-size="13" font-weight="700" fill="#0F6B58">週五：行銷活動回顧</text>
+
+  <!-- 步驟 6 -->
+  <rect x="648" y="240" width="280" height="120" rx="12" fill="#FAEAE2" stroke="#C96442" stroke-width="2"/>
+  <circle cx="678" cy="270" r="14" fill="#C96442"/>
+  <text x="678" y="275" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="702" y="276" font-size="16" font-weight="700" fill="#1B1917">完成實際成品</text>
+  <rect x="852" y="259" width="60" height="22" rx="11" fill="#C96442"/>
+  <text x="882" y="274" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">成果</text>
+  <text x="668" y="308" font-size="13" fill="#545049">初稿 → 套用設定重做 → 修正</text>
+  <text x="668" y="332" font-size="13" font-weight="700" fill="#C96442">上市計畫或內容行事曆</text>
+
+  <!-- 流程箭頭 -->
+  <g fill="none" stroke="#C96442" stroke-width="2">
+    <path d="M315 152 H336" marker-end="url(#arrow)"/>
+    <path d="M623 152 H644" marker-end="url(#arrow)"/>
+    <path d="M788 213 V225 H172 V237" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M315 300 H336" marker-end="url(#arrow)"/>
+    <path d="M623 300 H644" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- 事前準備 -->
+  <rect x="32" y="376" width="588" height="84" rx="12" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1.5"/>
+  <text x="52" y="400" font-size="14" font-weight="700" fill="#1B1917">事前準備</text>
+  <g fill="#0F6B58">
+    <circle cx="57" cy="417" r="4"/>
+    <circle cx="57" cy="439" r="4"/>
+    <circle cx="345" cy="417" r="4"/>
+    <circle cx="345" cy="439" r="4"/>
+  </g>
+  <g font-size="13" fill="#545049">
+    <text x="70" y="422">選一項正在進行的行銷工作</text>
+    <text x="70" y="444">整理職務、受眾與品牌語調</text>
+    <text x="358" y="422">列出每週重複執行的任務</text>
+    <text x="358" y="444">確認可否使用 connectors</text>
+  </g>
+
+  <!-- 方案限制 -->
+  <rect x="648" y="376" width="280" height="84" rx="12" fill="#EEF2FF" stroke="#3730A3" stroke-opacity="0.3" stroke-width="1.5"/>
+  <text x="668" y="400" font-size="14" font-weight="700" fill="#3730A3">方案限制</text>
+  <text x="668" y="422" font-size="13" fill="#545049">付費方案：可實際操作排程</text>
+  <text x="668" y="444" font-size="13" fill="#545049">Free 方案：排程段落跟著看</text>
+
+  <!-- 總結橫幅 -->
+  <rect x="32" y="474" width="896" height="46" rx="12" fill="#C96442"/>
+  <text x="52" y="503" font-size="16" font-weight="700" fill="#FFFFFF">先讓 Claude 懂你的工作方式，再一起做出真正的行銷成品</text>
+  <rect x="772" y="484" width="140" height="26" rx="13" fill="#FFFFFF"/>
+  <text x="842" y="502" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">下一站：Level 2</text>
+</svg>

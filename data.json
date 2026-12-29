@@ -1,8 +1,100 @@
 {
-  "last_synced_at": "2026-12-28T08:45:10+08:00",
+  "last_synced_at": "2026-12-29T08:45:12+08:00",
   "rss_url": "https://claude.com/changelog/rss.xml",
   "tracked_since": "2026-12-04",
   "items": [
+    {
+      "id": "claude-resources-webinar-claude-workshop-level-1-finance",
+      "source": "claude-resources",
+      "date": "2026-12-29",
+      "title": "Claude Workshop, Level 1 for Finance: Get Started with Claude",
+      "status": "教學指南",
+      "tags": [
+        "Claude 官方資源",
+        "Webinar",
+        "Claude Workshop",
+        "Finance",
+        "Projects",
+        "Skills"
+      ],
+      "summary": "Anthropic 推出免費的 90 分鐘線上實作工作坊「Claude Workshop, Level 1 for Finance」，協助財務人員從「向 Claude 提問」進展到「用 Claude 完成實際財務工作」。學員會依自身工作方式逐步設定 Claude，並以自己的檔案產出一份 variance summary（差異分析摘要）或 flash update（財務快報），作為銜接 Level 2 的基礎。",
+      "mechanism": "課程全程動手操作，共六個環節：\n1. 建立 Instructions for Claude：由 Claude 訪談你的職務、經手數字與報告方式，儲存後每次對話都會套用。\n2. 建立第一個 Project：Claude 詢問每週任務，並建議最適合的起點，例如報告週期。\n3. 連接工具：串接電子郵件、行事曆或雲端硬碟；若公司封鎖 connectors，可改為上傳檔案。\n4. 打造第一個 skill：將重複性工作（如符合團隊風格的差異說明）轉為可重複使用的 skill。\n5. 設定每週排程：建立平日簡報與週五 flash recap。\n6. 完成實際成果：先用自己的檔案快速產出初稿，再套用前述設定重做，並逐一核對數字、修正至正確為止。\n\n限制：排程功能需付費方案；使用公司檔案與 connectors 須符合公司規定。",
+      "plans": "工作坊免費參加，Free 與付費方案使用者皆可跟著操作；其中排程環節僅限付費方案，Free 使用者只能觀摩。原文未列出付費方案的具體名稱。\n\n適合對象：FP&A、會計、controllership、財資、稅務、採購、投資人關係與財務營運等領域的個人貢獻者與主管，特別是剛接觸 Claude 或主要只用來聊天，以及想在參加 Level 2 前打好基礎的人。",
+      "setup": "活動為線上形式，提供多個場次（Multiple dates），可至官方頁面查看：https://claude.com/resources/webinars/claude-workshop-level-1-finance 。原文未列出具體日期、時區與授課語言。\n\n建議事前準備：\n- 確認公司是否允許使用 connectors，以及能否將財務檔案提供給 Claude；若 connectors 遭封鎖，請先備妥可上傳的檔案。\n- 準備一項每週重複的財務工作與相關檔案，作為 variance summary 或 flash update 的素材。\n- 若要實際設定排程，請使用付費方案帳號。",
+      "url": "https://claude.com/resources/webinars/claude-workshop-level-1-finance",
+      "category": "Webinar",
+      "diagram": "./assets/diagrams/res-webinar-claude-workshop-level-1-finance.svg",
+      "translation_path": "./guides/res-webinar-claude-workshop-level-1-finance.md"
+    },
+    {
+      "id": "claude-resources-webinar-claude-workshop-level-1-marketing",
+      "source": "claude-resources",
+      "date": "2026-12-29",
+      "title": "Claude Workshop, Level 1 for Marketing: Get Started with Claude",
+      "status": "教學指南",
+      "tags": [
+        "Claude 官方資源",
+        "Webinar",
+        "Claude Workshop",
+        "Marketing",
+        "Projects",
+        "Skills"
+      ],
+      "summary": "Anthropic 推出行銷人員專屬的免費 90 分鐘線上實作工作坊「Claude Workshop, Level 1 for Marketing」，協助從未用過 Claude 或只拿來聊天的使用者，把 Claude 用在實際的行銷工作上。學員會依自己的工作方式逐步完成 Instructions for Claude、Project、連接工具、skill 與排程設定，並產出一份行銷上市計畫（launch plan）或內容行事曆（content calendar）。",
+      "mechanism": "課程全程動手操作，依序進行六個步驟：\n1. 說明工作方式：由 Claude 訪談你的職務、目標受眾與品牌語調，存成 Instructions for Claude，讓每次對話都以此為起點。\n2. 建立第一個 Project：Claude 詢問每週例行工作，並建議最適合的切入點，例如行銷活動或品牌。\n3. 連接工具：串接既有的電子郵件、行事曆或存放內容的雲端硬碟；若公司封鎖 connectors，可改為上傳檔案。\n4. 建立第一個 skill：將重複性工作（如把 brief 改寫成社群貼文、以品牌語調撰文）做成可重複使用的 skill。\n5. 安排每週排程：設定平日簡報與週五行銷活動回顧。\n6. 完成實際成品：先快速產出 launch plan 或 content calendar 初稿，再運用前述設定重做，並檢查、修正到正確為止。\n\n限制：排程功能需付費方案，Free 方案使用者在該段落僅能跟著觀看。",
+      "plans": "工作坊免費參加，Free 方案使用者也可參與；排程實作需付費方案（原文僅註明 paid plans，未列出具體方案名稱）。適合對象為行銷領域的個人貢獻者與主管，涵蓋行銷活動、內容、品牌、公關傳播、活動、產品行銷、需求開發與行銷營運；特別適合 Claude 新手、主要用於聊天的使用者，以及想在參加 Claude Workshop, Level 2 前打好基礎的人。",
+      "setup": "活動為線上形式，提供多個場次（Multiple dates），可至官方頁面查看場次與報名資訊：https://claude.com/resources/webinars/claude-workshop-level-1-marketing 。\n\n建議事前準備：\n- 想好一項正在進行、可做成 launch plan 或 content calendar 的工作。\n- 整理職務、受眾與品牌語調等資訊，以及每週重複執行的任務。\n- 確認公司是否允許使用 connectors；若被封鎖，請先備妥可上傳的檔案。\n- 若要實際操作排程，請使用付費方案帳號。\n\n完成後可銜接 Claude Workshop, Level 2。",
+      "url": "https://claude.com/resources/webinars/claude-workshop-level-1-marketing",
+      "category": "Webinar",
+      "diagram": "./assets/diagrams/res-webinar-claude-workshop-level-1-marketing.svg",
+      "translation_path": "./guides/res-webinar-claude-workshop-level-1-marketing.md"
+    },
+    {
+      "id": "claude-resources-webinar-claude-workshop-level-2",
+      "source": "claude-resources",
+      "date": "2026-12-29",
+      "title": "Claude Workshop, Level 2: From Tasks to Projects",
+      "status": "教學指南",
+      "tags": [
+        "Claude 官方資源",
+        "Webinar",
+        "Claude Workshop",
+        "Claude Project",
+        "Skills",
+        "Excel"
+      ],
+      "summary": "Anthropic 推出免費的 90 分鐘線上工作坊「Claude Workshop, Level 2: From Tasks to Projects」，主軸是「交付整個專案，而非單一任務」。學員會帶著自己的一項專案（如季度檢討、規劃文件、團隊報告或每週例行流程），從 brief 一路做到完成，由 Claude 承擔主要工作。課程銜接 Level 1 的單一任務協作，補上專案委派、成果查核與週期性自動執行等環節。",
+      "mechanism": "課程依專案委派流程分為五個實作環節：\n1. 撰寫專案 brief：寫明目標、受眾、資料來源與完成標準，而非只下單次 prompt。\n2. 提供脈絡：將工作標準、範本與術語設定為 skills 與 Claude Project。\n3. 整體交付：Claude 在一次執行中分析 Excel 活頁簿資料、製作 PowerPoint 簡報並草擬摘要。\n4. 查核與引導：要求 Claude 說明工作過程並標示無法驗證之處，再由學員審閱、回饋退修並做最終決定。\n5. 擴大應用：將週期性專案排入排程，讓 Claude 在使用者上線前完成，使用者只需審閱。\n\n學員結束後可帶走：一項已完成的專案與可重複使用的 brief、對外發送前的審查檢查清單、一項每週自動產出且無需再下 prompt 的週期性專案，以及後續可交付的專案清單。本項目為教學活動，並非產品功能變更。",
+      "plans": "工作坊免費參加，原文未說明實作所需的 Claude 方案，也未列出 skills、Claude Project 或排程功能的方案限制，建議報名前於官方頁面確認。\n\n適合對象：\n- 任何商務職能的個人貢獻者與主管，涵蓋營運、策略、HR、客戶成功、財務、業務、行銷、法務與產品。\n- 已完成 Claude Workshop, Level 1，或已在工作中使用 Claude 者。\n- 已有初步成效，準備將完整專案交付給 Claude 者。",
+      "setup": "此為線上活動，無需啟用或遷移任何產品設定。工作坊提供多個場次（Multiple dates），原文未列出具體日期與時區，請至官方頁面查看並報名：https://claude.com/resources/webinars/claude-workshop-level-2\n\n建議事前準備（依課程內容整理）：\n- 選定一項自己的實際專案，例如季度檢討或每週報告。\n- 備妥相關資料來源，以及團隊的工作標準、範本與術語。\n- 尚未使用過 Claude 者，可先完成 Claude Workshop, Level 1。",
+      "url": "https://claude.com/resources/webinars/claude-workshop-level-2",
+      "category": "Webinar",
+      "diagram": "./assets/diagrams/res-webinar-claude-workshop-level-2.svg",
+      "translation_path": "./guides/res-webinar-claude-workshop-level-2.md"
+    },
+    {
+      "id": "claude-resources-webinar-claude-workshop-level-1-sales",
+      "source": "claude-resources",
+      "date": "2026-12-29",
+      "title": "Claude Workshop, Level 1 for Sales: Get Started with Claude",
+      "status": "教學指南",
+      "tags": [
+        "Claude 官方資源",
+        "Webinar",
+        "Claude Workshop",
+        "Sales",
+        "Projects",
+        "Skills"
+      ],
+      "summary": "Anthropic 推出專為銷售團隊設計的 90 分鐘免費線上實作工作坊「Claude Workshop, Level 1 for Sales」，帶領學員從「向 Claude 提問」進展到「用 Claude 完成實際銷售工作」。學員會依自己的銷售方式逐步設定 Instructions for Claude、Project、連接工具、skill 與排程，最後針對真實客戶完成一份客戶計畫（account plan）或會議準備資料。",
+      "mechanism": "課程全程動手操作，共六個環節：\n1. **說明工作方式**：由 Claude 訪談學員的職務、客戶與銷售方式，再存成 Instructions for Claude，讓每次對話都以此為起點。\n2. **建立第一個 Project**：由 Claude 詢問每週任務，並建議最適合的切入點，例如銷售區域或重點客戶。\n3. **連接工具**：串接已在使用的電子郵件、行事曆或 CRM；若公司封鎖 connectors，可改為上傳檔案。\n4. **建立第一個 skill**：把通話準備、後續追蹤信等重複性工作轉為可重複使用的 skill。\n5. **安排每週排程**：設定平日的 pipeline 簡報與週五的客戶回顧。\n6. **產出實際成果**：先快速產出客戶計畫或會議準備初稿，再運用前述設定重做一次，並檢查、修正到正確為止。\n\n完成後，學員會帶走個人化的 Instructions for Claude、一個 Project、一個已儲存的 skill、一項已連接的工具、每週排程與一份成品，並清楚如何銜接 Level 2。",
+      "plans": "工作坊免費參加。排程環節的實作需使用付費方案，Free 方案使用者可跟著觀看；原文未列出具體的付費方案名稱，也未說明其他環節有方案限制。\n\n適合對象為銷售領域的個人貢獻者與主管，涵蓋客戶主管（account executives）、銷售主管、客戶成功、銷售營運、營收營運與銷售賦能（enablement）人員，特別是剛接觸 Claude、主要只用來聊天，或想在參加 Claude Workshop, Level 2 前打好基礎的人。",
+      "setup": "活動以線上方式舉行，提供多個場次（Multiple dates），原文未列出具體日期，請至官方活動頁面查看場次與報名資訊：https://claude.com/resources/webinars/claude-workshop-level-1-sales\n\n建議事前準備：\n- 選定一個真實客戶或近期會議，作為實作題材。\n- 確認公司是否允許使用 connectors；若遭封鎖，請先備妥可上傳的檔案。\n- 若要實際設定排程，請準備付費方案帳號。",
+      "url": "https://claude.com/resources/webinars/claude-workshop-level-1-sales",
+      "category": "Webinar",
+      "diagram": "./assets/diagrams/res-webinar-claude-workshop-level-1-sales.svg",
+      "translation_path": "./guides/res-webinar-claude-workshop-level-1-sales.md"
+    },
     {
       "id": "claude-dev-how-to-hand-claude-code-bigger-work",
       "source": "claude-dev-blog",

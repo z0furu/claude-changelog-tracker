@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#C96442"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0F6B58"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- 標題 -->
+  <rect x="32" y="26" width="6" height="54" rx="3" fill="#C96442"/>
+  <text x="52" y="52" font-size="28" font-weight="700" fill="#1B1917">從單一任務到交付整個專案</text>
+  <text x="52" y="78" font-size="14" fill="#545049">Claude Workshop, Level 2｜免費 90 分鐘線上工作坊</text>
+
+  <!-- Level 對照 -->
+  <rect x="604" y="28" width="140" height="50" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="674" y="48" font-size="12" fill="#545049" text-anchor="middle">Level 1</text>
+  <text x="674" y="67" font-size="14" font-weight="600" fill="#545049" text-anchor="middle">一次一項任務</text>
+  <line x1="750" y1="53" x2="780" y2="53" stroke="#C96442" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="788" y="28" width="140" height="50" rx="10" fill="#FAEAE2" stroke="#C96442" stroke-width="1.5"/>
+  <text x="858" y="48" font-size="12" fill="#C96442" text-anchor="middle">Level 2</text>
+  <text x="858" y="67" font-size="14" font-weight="700" fill="#1B1917" text-anchor="middle">委派整個專案</text>
+
+  <!-- 步驟 1 -->
+  <rect x="32" y="104" width="160" height="216" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="62" cy="134" r="14" fill="#C96442"/>
+  <text x="62" y="139" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="176" y="139" font-size="12" fill="#545049" text-anchor="end">你來定義</text>
+  <text x="48" y="176" font-size="16" font-weight="700" fill="#1B1917">撰寫專案 brief</text>
+  <g font-size="13" fill="#545049">
+    <circle cx="51" cy="199" r="2.5" fill="#C96442"/>
+    <text x="60" y="204">目標與受眾</text>
+    <circle cx="51" cy="223" r="2.5" fill="#C96442"/>
+    <text x="60" y="228">資料來源</text>
+    <circle cx="51" cy="247" r="2.5" fill="#C96442"/>
+    <text x="60" y="252">完成標準</text>
+  </g>
+  <rect x="44" y="274" width="136" height="30" rx="8" fill="#FAEAE2"/>
+  <text x="112" y="294" font-size="12" font-weight="600" fill="#C96442" text-anchor="middle">不只下 prompt</text>
+
+  <!-- 步驟 2 -->
+  <rect x="216" y="104" width="160" height="216" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <circle cx="246" cy="134" r="14" fill="#C96442"/>
+  <text x="246" y="139" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="360" y="139" font-size="12" fill="#545049" text-anchor="end">你來設定</text>
+  <text x="232" y="176" font-size="16" font-weight="700" fill="#1B1917">提供脈絡</text>
+  <g font-size="13" fill="#545049">
+    <circle cx="235" cy="199" r="2.5" fill="#C96442"/>
+    <text x="244" y="204">工作標準</text>
+    <circle cx="235" cy="223" r="2.5" fill="#C96442"/>
+    <text x="244" y="228">團隊範本</text>
+    <circle cx="235" cy="247" r="2.5" fill="#C96442"/>
+    <text x="244" y="252">專用術語</text>
+  </g>
+  <rect x="228" y="274" width="136" height="30" rx="8" fill="#FAEAE2"/>
+  <text x="296" y="294" font-size="12" font-weight="600" fill="#C96442" text-anchor="middle">Skills + Project</text>
+
+  <!-- 步驟 3 -->
+  <rect x="400" y="104" width="160" height="216" rx="12" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.5"/>
+  <circle cx="430" cy="134" r="14" fill="#3730A3"/>
+  <text x="430" y="139" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="544" y="139" font-size="12" fill="#545049" text-anchor="end">Claude 執行</text>
+  <text x="416" y="176" font-size="16" font-weight="700" fill="#1B1917">整體交付</text>
+  <g font-size="13" fill="#545049">
+    <circle cx="419" cy="199" r="2.5" fill="#3730A3"/>
+    <text x="428" y="204">分析 Excel 資料</text>
+    <circle cx="419" cy="223" r="2.5" fill="#3730A3"/>
+    <text x="428" y="228">製作 PPT 簡報</text>
+    <circle cx="419" cy="247" r="2.5" fill="#3730A3"/>
+    <text x="428" y="252">草擬摘要</text>
+  </g>
+  <rect x="412" y="274" width="136" height="30" rx="8" fill="#EEF2FF"/>
+  <text x="480" y="294" font-size="12" font-weight="600" fill="#3730A3" text-anchor="middle">一次執行完成</text>
+
+  <!-- 步驟 4 -->
+  <rect x="584" y="104" width="160" height="216" rx="12" fill="#FFFFFF" stroke="#0F6B58" stroke-width="1.5"/>
+  <circle cx="614" cy="134" r="14" fill="#0F6B58"/>
+  <text x="614" y="139" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="728" y="139" font-size="12" fill="#545049" text-anchor="end">你來把關</text>
+  <text x="600" y="176" font-size="16" font-weight="700" fill="#1B1917">查核與引導</text>
+  <g font-size="13" fill="#545049">
+    <circle cx="603" cy="199" r="2.5" fill="#0F6B58"/>
+    <text x="612" y="204">要求說明過程</text>
+    <circle cx="603" cy="223" r="2.5" fill="#0F6B58"/>
+    <text x="612" y="228">標示無法驗證處</text>
+    <circle cx="603" cy="247" r="2.5" fill="#0F6B58"/>
+    <text x="612" y="252">審閱並給回饋</text>
+  </g>
+  <rect x="596" y="274" width="136" height="30" rx="8" fill="#E6F6F1"/>
+  <text x="664" y="294" font-size="12" font-weight="600" fill="#0F6B58" text-anchor="middle">由你做最終決定</text>
+
+  <!-- 步驟 5 -->
+  <rect x="768" y="104" width="160" height="216" rx="12" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.5"/>
+  <circle cx="798" cy="134" r="14" fill="#3730A3"/>
+  <text x="798" y="139" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="912" y="139" font-size="12" fill="#545049" text-anchor="end">Claude 執行</text>
+  <text x="784" y="176" font-size="16" font-weight="700" fill="#1B1917">擴大應用</text>
+  <g font-size="13" fill="#545049">
+    <circle cx="787" cy="199" r="2.5" fill="#3730A3"/>
+    <text x="796" y="204">週期專案排程</text>
+    <circle cx="787" cy="223" r="2.5" fill="#3730A3"/>
+    <text x="796" y="228">你上線前完成</text>
+    <circle cx="787" cy="247" r="2.5" fill="#3730A3"/>
+    <text x="796" y="252">你只需審閱</text>
+  </g>
+  <rect x="780" y="274" width="136" height="30" rx="8" fill="#EEF2FF"/>
+  <text x="848" y="294" font-size="12" font-weight="600" fill="#3730A3" text-anchor="middle">定期自動產出</text>
+
+  <!-- 步驟箭頭 -->
+  <g stroke="#C96442" stroke-width="2">
+    <line x1="195" y1="212" x2="212" y2="212" marker-end="url(#arrow)"/>
+    <line x1="379" y1="212" x2="396" y2="212" marker-end="url(#arrow)"/>
+    <line x1="563" y1="212" x2="580" y2="212" marker-end="url(#arrow)"/>
+    <line x1="747" y1="212" x2="764" y2="212" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- 退修迴圈 -->
+  <path d="M664 321 V340 H480 V325" fill="none" stroke="#0F6B58" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowGreen)"/>
+  <rect x="524" y="329" width="96" height="22" rx="11" fill="#E6F6F1"/>
+  <text x="572" y="344" font-size="12" font-weight="600" fill="#0F6B58" text-anchor="middle">帶回饋退修</text>
+
+  <!-- 帶走成果 -->
+  <rect x="32" y="368" width="160" height="88" rx="12" fill="#0F6B58"/>
+  <text x="112" y="407" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">結束後可帶走</text>
+  <text x="112" y="431" font-size="13" fill="#E6F6F1" text-anchor="middle">四項實際成果</text>
+
+  <rect x="216" y="368" width="160" height="88" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="296" y="407" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">一項完成的專案</text>
+  <text x="296" y="431" font-size="13" fill="#545049" text-anchor="middle">附可重複用 brief</text>
+
+  <rect x="400" y="368" width="160" height="88" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="480" y="407" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">審查檢查清單</text>
+  <text x="480" y="431" font-size="13" fill="#545049" text-anchor="middle">對外發送前使用</text>
+
+  <rect x="584" y="368" width="160" height="88" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="664" y="407" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">每週自動專案</text>
+  <text x="664" y="431" font-size="13" fill="#545049" text-anchor="middle">無需再下 prompt</text>
+
+  <rect x="768" y="368" width="160" height="88" rx="12" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <text x="848" y="407" font-size="15" font-weight="700" fill="#1B1917" text-anchor="middle">後續專案清單</text>
+  <text x="848" y="431" font-size="13" fill="#545049" text-anchor="middle">接著可交付的專案</text>
+
+  <!-- 底部總結 -->
+  <rect x="32" y="474" width="896" height="46" rx="12" fill="#C96442"/>
+  <text x="480" y="503" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">交付整個專案，而非單一任務：Claude 承擔主要工作，你負責查核與決定</text>
+</svg>
