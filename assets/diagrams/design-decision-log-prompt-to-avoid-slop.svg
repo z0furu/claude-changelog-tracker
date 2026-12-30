@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-size="22.5" font-weight="800" fill="#1B1917">一張圖看懂：防 AI 味的 Design Decision Log 提示詞</text>
+  <text x="32" y="65" font-size="13" fill="#545049">Thariq Shihipar（@trq212）X 貼文與範例輸出截圖｜x.com/trq212｜2026-12-26</text>
+  <rect x="744" y="20" width="184" height="30" rx="15" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="836" y="40" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">實戰教學｜Best practices</text>
+
+  <!-- Top Prompt Card -->
+  <rect x="32" y="82" width="896" height="90" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="82" width="6" height="90" rx="3" fill="#C96442"/>
+  <rect x="52" y="94" width="136" height="22" rx="11" fill="#FAEAE2"/>
+  <text x="120" y="109" font-size="11.5" font-weight="700" fill="#C96442" text-anchor="middle">核心 Prompt 原文</text>
+  <text x="200" y="109" font-size="12" fill="#545049">貼在實作任務提示詞尾端，讓模型主動揭露隱性設計決策</text>
+
+  <rect x="52" y="122" width="860" height="40" rx="6" fill="#FBF8F3" stroke="#EAE2D6"/>
+  <text x="64" y="139" font-size="12.2" font-weight="600" fill="#1B1917">“while implementing this, keep a running list of the taste and design decisions you run into that weren't in my prompt.</text>
+  <text x="64" y="155" font-size="12.2" font-weight="600" fill="#1B1917">Output them for me at the end, along with the other options you considered for each one.”</text>
+
+  <!-- Left Card: Example Output Table (6 rows from tweet image) -->
+  <rect x="32" y="186" width="548" height="282" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="186" width="6" height="282" rx="3" fill="#0F6B58"/>
+  <rect x="52" y="198" width="194" height="22" rx="11" fill="#E6F6F1"/>
+  <text x="149" y="213" font-size="11.5" font-weight="700" fill="#0F6B58" text-anchor="middle">範例輸出：Design decision log</text>
+  <text x="256" y="213" font-size="11.5" fill="#545049">原推文附圖 6 項實例摘要</text>
+
+  <!-- Table Header -->
+  <rect x="52" y="228" width="512" height="26" rx="5" fill="#F4EFE6"/>
+  <text x="62" y="245" font-size="11.5" font-weight="700" fill="#1B1917">設計決策（Decision）</text>
+  <text x="210" y="245" font-size="11.5" font-weight="700" fill="#1B1917">考慮過的替代方案</text>
+  <text x="394" y="245" font-size="11.5" font-weight="700" fill="#1B1917">採用原因（Why）</text>
+
+  <!-- Row 1 -->
+  <line x1="52" y1="286" x2="564" y2="286" stroke="#EFE9DF" stroke-width="1"/>
+  <text x="62" y="274" font-size="11.5" font-weight="700" fill="#1B1917">1. 三行行內預覽</text>
+  <text x="210" y="274" font-size="11" fill="#545049">懸停預覽、迷你編輯器、側邊欄</text>
+  <text x="394" y="274" font-size="11" fill="#0F6B58">立即有用且不擠壓輸入框</text>
+
+  <!-- Row 2 -->
+  <line x1="52" y1="320" x2="564" y2="320" stroke="#EFE9DF" stroke-width="1"/>
+  <text x="62" y="308" font-size="11.5" font-weight="700" fill="#1B1917">2. 靜止橘色游標</text>
+  <text x="210" y="308" font-size="11" fill="#545049">閃爍游標、段落反白</text>
+  <text x="394" y="308" font-size="11" fill="#0F6B58">定位精準且視覺安靜</text>
+
+  <!-- Row 3 -->
+  <line x1="52" y1="354" x2="564" y2="354" stroke="#EFE9DF" stroke-width="1"/>
+  <text x="62" y="342" font-size="11.5" font-weight="700" fill="#1B1917">3. 沿用原稿字體排版</text>
+  <text x="210" y="342" font-size="11" fill="#545049">標準聊天介面字體</text>
+  <text x="394" y="342" font-size="11" fill="#0F6B58">摘錄更像文件原生一部分</text>
+
+  <!-- Row 4 -->
+  <line x1="52" y1="388" x2="564" y2="388" stroke="#EFE9DF" stroke-width="1"/>
+  <text x="62" y="376" font-size="11.5" font-weight="700" fill="#1B1917">4. 空白行附鄰近文句</text>
+  <text x="210" y="376" font-size="11" fill="#545049">空白預覽、僅顯示文件標題</text>
+  <text x="394" y="376" font-size="11" fill="#0F6B58">賦予空插入點語意脈絡</text>
+
+  <!-- Row 5 -->
+  <line x1="52" y1="422" x2="564" y2="422" stroke="#EFE9DF" stroke-width="1"/>
+  <text x="62" y="410" font-size="11.5" font-weight="700" fill="#1B1917">5. 各對話獨立錨定</text>
+  <text x="210" y="410" font-size="11" fill="#545049">凍結快照、跟隨最新游標</text>
+  <text x="394" y="410" font-size="11" fill="#0F6B58">跨編輯保留「這裡」語意</text>
+
+  <!-- Row 6 -->
+  <text x="62" y="446" font-size="11.5" font-weight="700" fill="#1B1917">6. 點擊摘錄直接跳轉</text>
+  <text x="210" y="446" font-size="11" fill="#545049">被動摘錄、獨立跳轉按鈕</text>
+  <text x="394" y="446" font-size="11" fill="#0F6B58">少一個需學習的控制項</text>
+
+  <!-- Right Card Top: Why It Works -->
+  <rect x="596" y="186" width="332" height="162" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="596" y="186" width="6" height="162" rx="3" fill="#3730A3"/>
+  <rect x="616" y="198" width="152" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="692" y="213" font-size="11.5" font-weight="700" fill="#3730A3" text-anchor="middle">為何能有效降低 AI 味</text>
+
+  <circle cx="628" cy="242" r="9" fill="#3730A3"/>
+  <text x="628" y="246" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="644" y="240" font-size="12.5" font-weight="700" fill="#1B1917">鎖定提示詞沒說的灰色地帶</text>
+  <text x="644" y="256" font-size="11.2" fill="#545049">只列 AI 自行拍板的細節，不被已知需求稀釋</text>
+
+  <circle cx="628" cy="284" r="9" fill="#3730A3"/>
+  <text x="628" y="288" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="644" y="282" font-size="12.5" font-weight="700" fill="#1B1917">並排攤開沒選的替代方案</text>
+  <text x="644" y="298" font-size="11.2" fill="#545049">一眼看出是否被默認採用了平庸的通用寫法</text>
+
+  <circle cx="628" cy="326" r="9" fill="#3730A3"/>
+  <text x="628" y="330" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="644" y="324" font-size="12.5" font-weight="700" fill="#1B1917">對照採用理由快速糾偏</text>
+  <text x="644" y="340" font-size="11.2" fill="#545049">直接點名「改用替代方案 B」，免重讀整份 diff</text>
+
+  <!-- Right Card Bottom: How to Use -->
+  <rect x="596" y="362" width="332" height="106" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="596" y="362" width="6" height="106" rx="3" fill="#B45309"/>
+  <rect x="616" y="374" width="114" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="673" y="389" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="middle">三種日常用法</text>
+
+  <text x="616" y="416" font-size="12" fill="#1B1917"><tspan font-weight="700" fill="#B45309">• 單次附註：</tspan>寫在 UI / 功能開發提示詞最末段</text>
+  <text x="616" y="436" font-size="12" fill="#1B1917"><tspan font-weight="700" fill="#B45309">• 規則常駐：</tspan>寫入 CLAUDE.md 交付檢查項目</text>
+  <text x="616" y="456" font-size="12" fill="#1B1917"><tspan font-weight="700" fill="#B45309">• 輔助審碼：</tspan>隨 PR 附上自主決策清單加速 Review</text>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="32" y="480" width="896" height="46" rx="10" fill="#C96442"/>
+  <text x="480" y="509" font-size="15.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心心法：把 AI「默默幫你決定」的品味與設計取捨攤在陽光下，一眼挑出不合預期的細節</text>
+</svg>

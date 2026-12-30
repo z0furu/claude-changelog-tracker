@@ -96,6 +96,31 @@
       "translation_path": "./guides/res-webinar-claude-workshop-level-1-sales.md"
     },
     {
+      "id": "claude-dev-design-decision-log-prompt-to-avoid-slop",
+      "source": "claude-dev-blog",
+      "date": "2026-12-26",
+      "title": "A Prompt to Avoid Slop: Keep a Running Design Decision Log",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Best practices",
+        "Prompt Engineering",
+        "Design Decision Log",
+        "Avoid Slop",
+        "Claude Code",
+        "Code Review"
+      ],
+      "summary": "前 Anthropic Claude Code 團隊成員 Thariq Shihipar（@trq212）分享一段防 AI 味（avoid slop）的精簡提示詞，要求模型在實作期間持續記錄所有「提示詞未明講的品味與設計決策」，並於結尾連同考慮過的其他方案與理由一併輸出。附圖展示實際產出的 Design decision log 三欄決策表（共 6 項介面與互動取捨），協助開發者一眼揪出 AI 自作主張的細節並快速糾偏。",
+      "mechanism": "【核心提示詞原文】\n`while implementing this, keep a running list of the taste and design decisions you run into that weren't in my prompt. Output them for me at the end, along with the other options you considered for each one.`\n\n【範例輸出結構：Design decision log（原推文附圖 6 項實例）】\n模型在完成文件內嵌對話／選段預覽實作後，自動以 `Decision`｜`Other options considered`｜`Why` 三欄表格彙整 6 項自主決策：\n1. 三行行內預覽（取代懸停預覽、迷你編輯器、側邊欄）— 立即有用且不擠壓輸入框。\n2. 靜止橘色游標（取代閃爍游標、段落反白）— 定位精準且視覺安靜。\n3. 沿用原稿字體排版（取代標準聊天介面字體）— 讓摘錄片段更像文件原生一部分。\n4. 空白行以鄰近文句包圍顯示（取代空白預覽、僅顯示文件標題）— 賦予空白插入點有意義的上下文。\n5. 各對話各自獨立錨定（取代凍結快照、跟隨最新游標）— 跨編輯仍保留你對「這裡」的原本語意。\n6. 點擊摘錄直接跳轉（取代被動摘錄、獨立跳轉按鈕）— 少一個需要學習的控制項。\n\n【為何能降低 AI 味（Slop）】\n透過「只列未明講決策＋並排呈現未選方案＋簡短說明理由」，將模型在背景默默補完的灰色地帶攤開，讓開發者不需逐行翻查 diff 就能迅速比對品味是否吻合。",
+      "plans": "本文整理自 Thariq Shihipar 發表於 X（@trq212）的公開貼文與範例附圖，免費閱讀。提示詞本身為純自然語言技巧，不限方案與工具，可直接套用於 Claude Code、Claude Desktop、claude.ai 或其他 AI 寫碼代理。",
+      "setup": "可立即融入日常開發流程：\n1. 單次任務：在交付 UI 元件、互動設計或重構的提示詞最末段，直接貼上原英文或繁體中文對照版 Prompt。\n2. 快速糾偏：看到收尾輸出的 Design decision log 表格後，直接針對不符品味的項目指定改換其他替代方案。\n3. 常駐規範：若團隊重視產品品味與決策透明度，可將此要求寫入專案 `CLAUDE.md` 的交付慣例中，或隨 PR 描述附上自主決策清單加速 Code Review。",
+      "url": "https://x.com/trq212/status/2136923689232855137",
+      "author": "Thariq Shihipar",
+      "category": "Best practices",
+      "diagram": "./assets/diagrams/design-decision-log-prompt-to-avoid-slop.svg",
+      "translation_path": "./guides/design-decision-log-prompt-to-avoid-slop.md"
+    },
+    {
       "id": "claude-dev-how-to-hand-claude-code-bigger-work",
       "source": "claude-dev-blog",
       "date": "2026-12-26",
