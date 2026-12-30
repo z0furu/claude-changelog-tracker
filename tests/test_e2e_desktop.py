@@ -640,3 +640,57 @@ def test_reader_prev_next_article_navigation(
     desktop_page.locator("#closeReaderBtn").click()
     expect(overlay).not_to_have_class(re.compile(r"\bopen\b"))
     expect(desktop_page.locator("article.card")).to_have_count(len(site_data["items"]))
+
+
+def test_desktop_hero_latest_digest_pill(
+    desktop_page: Page, base_url: str, site_data: dict
+) -> None:
+    _goto_home(desktop_page, base_url)
+    items = site_data["items"]
+    latest_date = max(i["date"] for i in items)
+    latest_count = sum(1 for i in items if i["date"] == latest_date)
+    sync_date = (site_data.get("last_synced_at") or "")[:10]
+    latest_md = f"{int(latest_date[5:7])}/{int(latest_date[8:10])}"
+
+    pill = desktop_page.locator("#heroLatestBtn")
+    expect(pill).to_be_visible()
+    expect(desktop_page.locator("#mobileLatestDigest")).to_be_hidden()
+    expect(pill).to_have_attribute("aria-pressed", "false")
+    if sync_date == latest_date:
+        expect(pill).to_have_class(re.compile(r"\bis-today\b"))
+        expect(pill).to_contain_text(f"新上線 {latest_count} 則")
+    elif sync_date > latest_date:
+        expect(pill).to_contain_text("無新更新")
+        expect(pill).to_contain_text(latest_md)
+        expect(pill).to_contain_text(f"{latest_count} 則")
+    else:
+        expect(pill).to_contain_text(latest_md)
+        expect(pill).to_contain_text(f"{latest_count} 則")
+
+    # Switch to another source tab, then click the pill: resets source & filters to latest_date
+    desktop_page.locator('#sourceBar button[data-source="claude-code-changelog"]').click()
+    pill.click()
+    expect(pill).to_have_attribute("aria-pressed", "true")
+    expect(desktop_page.locator("article.card")).to_have_count(latest_count)
+    expect(desktop_page.locator("#activePillsRow")).to_contain_text(f"日期：{latest_date}")
+
+    # Clicking again toggles back to all items
+    pill.click()
+    expect(pill).to_have_attribute("aria-pressed", "false")
+    expect(desktop_page.locator("article.card")).to_have_count(len(items))
+
+    # Simulate today-synced updates via route intercept to verify .is-today state
+    mocked = dict(site_data)
+    mocked["last_synced_at"] = f"{latest_date}T08:45:00+08:00"
+    desktop_page.route(
+        "**/data.json",
+        lambda route: route.fulfill(
+            content_type="application/json",
+            body=__import__("json").dumps(mocked, ensure_ascii=False),
+        ),
+    )
+    desktop_page.goto(base_url, wait_until="domcontentloaded")
+    expect(pill).to_be_visible(timeout=10_000)
+    expect(pill).to_have_class(re.compile(r"\bis-today\b"))
+    expect(pill).to_contain_text(f"今日 {latest_md} 新上線 {latest_count} 則")
+    desktop_page.unroute("**/data.json")

@@ -1444,6 +1444,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      min-height: 28px;
       padding: 3px 10px;
       border-radius: 999px;
       background: var(--bg-surface-translucent);
@@ -1457,6 +1458,132 @@
     .hero-stat-pill strong {
       color: var(--text-primary);
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-latest-pill {
+      cursor: pointer;
+      font-family: inherit;
+      line-height: inherit;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .hero-latest-pill[hidden] { display: none; }
+
+    .hero-latest-pill:hover {
+      background: var(--bg-accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-latest-pill:hover strong {
+      color: inherit;
+    }
+
+    .hero-latest-pill.is-today {
+      background: var(--st-ga-bg);
+      border-color: var(--st-ga-bd);
+      color: var(--st-ga-fg);
+    }
+
+    .hero-latest-pill.is-today strong {
+      color: inherit;
+    }
+
+    .hero-latest-pill.active,
+    .hero-latest-pill.is-today.active {
+      background: var(--bg-accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-latest-pill.active strong {
+      color: inherit;
+    }
+
+    html[data-theme="dark"] .hero-latest-pill:hover,
+    html[data-theme="dark"] .hero-latest-pill.active,
+    html[data-theme="dark"] .hero-latest-pill.is-today.active {
+      color: var(--accent-hover);
+      border-color: var(--accent);
+    }
+
+    .latest-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      background: var(--text-muted);
+    }
+
+    .latest-status-dot.is-today {
+      background: var(--st-ga-fg);
+    }
+
+    /* Mobile-only compact latest update digest row (replaces hidden Hero) */
+    .mobile-latest-digest {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px 8px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+      font-size: 0.77rem;
+      line-height: 1.35;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mobile-latest-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .mobile-latest-digest.is-today .mobile-latest-status {
+      color: var(--st-ga-fg);
+      font-weight: 600;
+    }
+
+    .mobile-latest-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mobile-latest-btn:active {
+      background: var(--bg-hover);
+    }
+
+    .mobile-latest-digest.is-today .mobile-latest-btn {
+      background: var(--st-ga-bg);
+      border-color: var(--st-ga-bd);
+      color: var(--st-ga-fg);
     }
 
     /* ============================================================
@@ -3558,6 +3685,7 @@
         margin-bottom: 14px;
       }
 
+      .mobile-latest-digest.visible { display: flex; }
       .results-meta { flex-wrap: wrap; gap: 6px 8px; font-size: 0.78rem; padding: 2px 2px 0; }
       .view-mode-btn { padding: 4px 7px; min-height: 30px; }
       .view-mode-btn span { display: none; }
@@ -3825,6 +3953,8 @@
       .reader-back-top-btn,
       .reader-article-nav-btn,
       .reader-article-nav-meta,
+      .hero-latest-pill,
+      .mobile-latest-btn,
       .back-to-top-btn,
       .lightbox-canvas,
       .lightbox-canvas img {
@@ -4385,6 +4515,7 @@
           <div class="hero-stats" id="heroStats">
             <span class="hero-stat-pill">收錄 <strong id="heroTotalCount">--</strong> 則內容</span>
             <span class="hero-stat-pill"><strong>5</strong> 大官方來源＋精選觀點</span>
+            <button type="button" class="hero-stat-pill hero-latest-pill" id="heroLatestBtn" hidden aria-pressed="false"></button>
           </div>
         </div>
       </section>
@@ -4474,6 +4605,12 @@
           <button type="button" class="btn btn-primary" id="applyFilterBtn">查看結果</button>
         </div>
       </section>
+
+      <!-- Mobile-only compact latest update digest -->
+      <div class="mobile-latest-digest" id="mobileLatestDigest" role="region" aria-label="今日同步與最新更新速覽">
+        <span class="mobile-latest-status" id="mobileLatestDigestStatus"></span>
+        <button type="button" class="mobile-latest-btn" id="mobileLatestDigestBtn"></button>
+      </div>
 
       <!-- Clean Result Count + View Mode Switch + Expand/Collapse Toggle -->
       <div class="results-meta">
@@ -4678,6 +4815,10 @@
         html: document.documentElement,
         lastSyncedText: document.getElementById("lastSyncedText"),
         heroTotalCount: document.getElementById("heroTotalCount"),
+        heroLatestBtn: document.getElementById("heroLatestBtn"),
+        mobileLatestDigest: document.getElementById("mobileLatestDigest"),
+        mobileLatestDigestStatus: document.getElementById("mobileLatestDigestStatus"),
+        mobileLatestDigestBtn: document.getElementById("mobileLatestDigestBtn"),
         rssFooterLink: document.getElementById("rssFooterLink"),
         cloudAuthWrap: document.getElementById("cloudAuthWrap"),
         cloudAuthBtn: document.getElementById("cloudAuthBtn"),
@@ -6133,6 +6274,161 @@
         return `(${names[d.getUTCDay()]})`;
       }
 
+      function formatMonthDay(dateStr) {
+        if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr || "";
+        return `${Number(dateStr.slice(5, 7))}/${Number(dateStr.slice(8, 10))}`;
+      }
+
+      function getLatestDigestStats() {
+        if (!state.items.length) return null;
+        let latestDate = "";
+        for (const item of state.items) {
+          if (item.date && item.date > latestDate) latestDate = item.date;
+        }
+        if (!latestDate) return null;
+        const latestItems = state.items.filter((item) => item.date === latestDate);
+        const translatedCount = latestItems.filter((item) => Boolean(item.translation_path)).length;
+        const diagramCount = latestItems.filter((item) => Boolean(item.diagram)).length;
+        const srcCounts = new Map();
+        for (const item of latestItems) {
+          const label = SOURCE_LABEL_MAP[getItemSource(item)] || "主站日誌";
+          srcCounts.set(label, (srcCounts.get(label) || 0) + 1);
+        }
+        const sourceBreakdown = Array.from(srcCounts.entries()).sort((a, b) => b[1] - a[1]);
+        const syncDate = extractDatePart(state.lastSyncedAt);
+        const hasTodayUpdates = Boolean(syncDate && latestDate === syncDate);
+        const isQuietToday = Boolean(syncDate && syncDate > latestDate);
+        return {
+          syncDate,
+          latestDate,
+          total: latestItems.length,
+          translatedCount,
+          diagramCount,
+          sourceBreakdown,
+          hasTodayUpdates,
+          isQuietToday,
+        };
+      }
+
+      function renderLatestDigest() {
+        const stats = getLatestDigestStats();
+        if (!stats) {
+          if (el.heroLatestBtn) el.heroLatestBtn.hidden = true;
+          if (el.mobileLatestDigest) el.mobileLatestDigest.classList.remove("visible", "is-today");
+          return;
+        }
+
+        const latestMd = formatMonthDay(stats.latestDate);
+        const syncMd = formatMonthDay(stats.syncDate);
+        const srcDetail = stats.sourceBreakdown.map(([label, cnt]) => `${label} ${cnt}`).join("、");
+        const extras = [];
+        if (stats.translatedCount > 0) extras.push(`${stats.translatedCount} 篇繁中全譯`);
+        if (stats.diagramCount > 0) extras.push(`${stats.diagramCount} 張圖解`);
+        const extrasDetail = extras.length ? `，含 ${extras.join("・")}` : "";
+        const isSelected =
+          state.selectedDay === stats.latestDate &&
+          state.selectedSource === "all" &&
+          !state.onlyFavorites &&
+          !state.sharedItemId &&
+          !state.search.trim() &&
+          !state.dateFrom &&
+          !state.dateTo &&
+          state.selectedStatuses.size === 0 &&
+          state.selectedTags.size === 0;
+
+        if (el.heroLatestBtn) {
+          el.heroLatestBtn.hidden = false;
+          el.heroLatestBtn.classList.toggle("is-today", stats.hasTodayUpdates);
+          el.heroLatestBtn.classList.toggle("active", isSelected);
+          el.heroLatestBtn.setAttribute("aria-pressed", String(isSelected));
+          const dotClass = stats.hasTodayUpdates ? "latest-status-dot is-today" : "latest-status-dot";
+          let innerHtml = "";
+          if (stats.hasTodayUpdates) {
+            const trPart = stats.translatedCount > 0 ? `・<strong>${stats.translatedCount}</strong> 全譯` : "";
+            innerHtml = `<span class="${dotClass}" aria-hidden="true"></span><span>今日 ${escapeHtml(syncMd)} 新上線 <strong>${stats.total}</strong> 則${trPart}</span>`;
+          } else if (stats.isQuietToday) {
+            innerHtml = `<span class="${dotClass}" aria-hidden="true"></span><span>今日 ${escapeHtml(syncMd)} 無新更新 · 最新 <strong>${escapeHtml(latestMd)}</strong>：<strong>${stats.total}</strong> 則</span>`;
+          } else {
+            const trPart = stats.translatedCount > 0 ? `・<strong>${stats.translatedCount}</strong> 全譯` : "";
+            innerHtml = `<span class="${dotClass}" aria-hidden="true"></span><span>最新 <strong>${escapeHtml(latestMd)}</strong>：<strong>${stats.total}</strong> 則${trPart}</span>`;
+          }
+          el.heroLatestBtn.innerHTML = innerHtml;
+          const actionHint = isSelected ? "點擊返回全部更新" : "點擊只看該日更新";
+          const tip = `${stats.latestDate} 共 ${stats.total} 則（${srcDetail}${extrasDetail}）— ${actionHint}`;
+          el.heroLatestBtn.title = tip;
+          el.heroLatestBtn.setAttribute("aria-label", tip);
+        }
+
+        if (el.mobileLatestDigest && el.mobileLatestDigestStatus && el.mobileLatestDigestBtn) {
+          const hasAnyFilter =
+            state.selectedSource !== "all" ||
+            state.onlyFavorites ||
+            Boolean(state.sharedItemId) ||
+            Boolean(state.selectedDay) ||
+            Boolean(state.search.trim()) ||
+            Boolean(state.dateFrom) ||
+            Boolean(state.dateTo) ||
+            state.selectedStatuses.size > 0 ||
+            state.selectedTags.size > 0;
+          el.mobileLatestDigest.classList.toggle("visible", !hasAnyFilter);
+          el.mobileLatestDigest.classList.toggle("is-today", stats.hasTodayUpdates);
+          const dotClass = stats.hasTodayUpdates ? "latest-status-dot is-today" : "latest-status-dot";
+          if (stats.hasTodayUpdates) {
+            el.mobileLatestDigestStatus.innerHTML = `<span class="${dotClass}" aria-hidden="true"></span><span>今日 ${escapeHtml(syncMd)} 新上線</span>`;
+            const trPart = stats.translatedCount > 0 ? ` · ${stats.translatedCount} 全譯` : "";
+            el.mobileLatestDigestBtn.textContent = `${stats.total} 則${trPart} →`;
+          } else if (stats.isQuietToday) {
+            el.mobileLatestDigestStatus.innerHTML = `<span class="${dotClass}" aria-hidden="true"></span><span>今日 ${escapeHtml(syncMd)} 無新更新</span>`;
+            el.mobileLatestDigestBtn.textContent = `最新 ${latestMd} · ${stats.total} 則 →`;
+          } else {
+            el.mobileLatestDigestStatus.innerHTML = `<span class="${dotClass}" aria-hidden="true"></span><span>最新更新日</span>`;
+            const trPart = stats.translatedCount > 0 ? ` · ${stats.translatedCount} 全譯` : "";
+            el.mobileLatestDigestBtn.textContent = `${latestMd} · ${stats.total} 則${trPart} →`;
+          }
+          el.mobileLatestDigestBtn.setAttribute(
+            "aria-label",
+            `只看 ${stats.latestDate} 的 ${stats.total} 則更新（${srcDetail}${extrasDetail}）`
+          );
+        }
+      }
+
+      function jumpToLatestDigest() {
+        const stats = getLatestDigestStats();
+        if (!stats) return;
+        const alreadyViewing =
+          state.selectedDay === stats.latestDate &&
+          state.selectedSource === "all" &&
+          !state.onlyFavorites &&
+          !state.sharedItemId &&
+          !state.search.trim() &&
+          !state.dateFrom &&
+          !state.dateTo &&
+          state.selectedStatuses.size === 0 &&
+          state.selectedTags.size === 0;
+        exitSharedFocusMode();
+        state.selectedSource = "all";
+        state.onlyFavorites = false;
+        state.search = "";
+        state.dateFrom = "";
+        state.dateTo = "";
+        state.selectedStatuses.clear();
+        state.selectedTags.clear();
+        el.searchInput.value = "";
+        el.searchClearBtn.classList.remove("visible");
+        if (el.mobileSearchInput) el.mobileSearchInput.value = "";
+        if (el.mobileSearchClearBtn) el.mobileSearchClearBtn.classList.remove("visible");
+        el.dateFromInput.value = "";
+        el.dateToInput.value = "";
+        state.selectedDay = alreadyViewing ? null : stats.latestDate;
+        updateFavoritesUI();
+        renderAll();
+        if (window.innerWidth <= 680) {
+          const prefersReduced =
+            window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+        }
+      }
+
       /* ---------- Filtering ---------- */
       function getSourceScopedItems() {
         return state.selectedSource === "all"
@@ -6722,6 +7018,7 @@
         renderFilterChips(filtered.length);
         renderActivePills();
         renderResultsMeta(filtered);
+        renderLatestDigest();
         renderFeed(filtered);
         syncMobileDockUI();
         scheduleBackToTopUpdate();
@@ -6771,6 +7068,13 @@
             updateFavoritesUI();
             renderAll();
           });
+        }
+
+        if (el.heroLatestBtn) {
+          el.heroLatestBtn.addEventListener("click", jumpToLatestDigest);
+        }
+        if (el.mobileLatestDigestBtn) {
+          el.mobileLatestDigestBtn.addEventListener("click", jumpToLatestDigest);
         }
 
         if (el.viewModeSwitch) {

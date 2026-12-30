@@ -266,3 +266,50 @@ def test_mobile_reader_prev_next_navigation_no_overflow(
     expect(prev_btn).to_be_visible(timeout=10_000)
     prev_btn.scroll_into_view_if_needed()
     _assert_no_horizontal_overflow(mobile_page)
+
+
+def test_mobile_latest_digest_bar_and_no_overflow(
+    mobile_page: Page, base_url: str, site_data: dict
+) -> None:
+    _goto_mobile_home(mobile_page, base_url)
+    items = site_data["items"]
+    latest_date = max(i["date"] for i in items)
+    latest_count = sum(1 for i in items if i["date"] == latest_date)
+    latest_md = f"{int(latest_date[5:7])}/{int(latest_date[8:10])}"
+
+    bar = mobile_page.locator("#mobileLatestDigest")
+    btn = mobile_page.locator("#mobileLatestDigestBtn")
+    expect(bar).to_be_visible()
+    expect(btn).to_be_visible()
+    expect(btn).to_contain_text(f"{latest_count} 則")
+    assert btn.evaluate("el => el.getBoundingClientRect().height") >= 30
+    _assert_no_horizontal_overflow(mobile_page)
+
+    # Tapping filters to latest_date and hides the bar so it doesn't duplicate the active pill
+    btn.click()
+    expect(mobile_page.locator("article.card")).to_have_count(latest_count)
+    expect(bar).to_be_hidden()
+    expect(mobile_page.locator("#activePillsRow")).to_contain_text(f"日期：{latest_date}")
+    _assert_no_horizontal_overflow(mobile_page)
+
+    # Clearing the date pill brings the digest bar back
+    mobile_page.locator('#activePillsRow button[data-clear-type="day"]').click()
+    expect(bar).to_be_visible()
+    expect(mobile_page.locator("article.card")).to_have_count(len(items))
+
+    # Simulate today-synced updates state via route intercept
+    mocked = dict(site_data)
+    mocked["last_synced_at"] = f"{latest_date}T08:45:00+08:00"
+    mobile_page.route(
+        "**/data.json",
+        lambda route: route.fulfill(
+            content_type="application/json",
+            body=__import__("json").dumps(mocked, ensure_ascii=False),
+        ),
+    )
+    mobile_page.goto(base_url, wait_until="domcontentloaded")
+    expect(bar).to_be_visible(timeout=10_000)
+    expect(bar).to_have_class(re.compile(r"\bis-today\b"))
+    expect(bar).to_contain_text(f"今日 {latest_md} 新上線")
+    _assert_no_horizontal_overflow(mobile_page)
+    mobile_page.unroute("**/data.json")

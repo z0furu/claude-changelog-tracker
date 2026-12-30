@@ -61,3 +61,13 @@
   - 實測深／淺色模式及懸停狀態對比度皆通過 WCAG 2.2 AA 4.5:1 標準（深色預設：進度 `9.61:1`／方向與日期 `8.94:1`／標題與返頂 `16.24:1`、深色懸停 `5.03:1`；淺色預設：進度 `7.75:1`／方向與日期 `6.9:1`／標題與返頂 `16.67:1`）。
 - **影響檔案**：`index.html`、`tests/test_e2e_desktop.py`、`tests/test_e2e_mobile.py`、`OPTIMIZATION_LOG.md`
 - **驗證結果**：`.venv/bin/pytest -v` 全數通過（31/31 passed，含新增的閱讀器上下篇連續導覽、篇次顯示、URL 替換、焦點轉移、深連結關閉復原與手機版零水平溢出測試），並完成桌機深／淺色（1280px）與手機深色（390px）視覺截圖確認。
+
+## 2026-12-30 — 首屏「今日／最新更新速覽」＋ 一鍵篩選最新日
+- **改動摘要**：
+  - 針對使用者每日點擊 Telegram 通知或收合左側日期時間軸瀏覽時，無法於首屏立即確認「今日是否有新更新」與「最新批次數量／來源／全譯篇數」的痛點，新增 `formatMonthDay()`、`getLatestDigestStats()`、`renderLatestDigest()` 與 `jumpToLatestDigest()`：依 `data.json` 的 `last_synced_at` 與最新項目日期自動區分「今日有新更新（綠色 `.is-today` 狀態）」、「今日無新更新・最近更新日」與一般最新日三種情境，並於 `title`／`aria-label` 提供完整來源組成、繁中全譯篇數與圖解張數摘要。
+  - **桌機版**：於 `#heroStats` 新增可點擊的 `#heroLatestBtn` 膠囊（具 `aria-pressed`、`tabular-nums` 與 `min-height: 28px`，與相鄰統計膠囊等高齊平）；1440px 單行呈現不擋主視覺星芒、1024px 自動優雅換行。點擊後自動清除來源與其他篩選條件並只看最新日，再點一次即可切回全部更新。
+  - **手機版（`<= 680px`）**：由於行動版隱藏大型 Hero，於 `.control-strip` 下方（非 sticky 區，不佔用捲動高度）新增單列緊湊型 `#mobileLatestDigest` 速覽列與 `#mobileLatestDigestBtn`（`min-height: 30px`）；僅在未套用篩選／搜尋／收藏時顯示，點擊篩選最新日後自動隱藏以避免與啟動條件膠囊重複，清除條件後立即恢復，首屏仍完整保留 2 張更新卡片且零水平溢出。
+  - 將 `.hero-latest-pill` 與 `.mobile-latest-btn` 納入 `prefers-reduced-motion: reduce` 規則，補充桌機與手機 Playwright E2E 回歸測試（涵蓋真實無新更新日與 route 模擬今日新上線雙狀態）。
+  - 實測深／淺色模式及各種狀態對比度皆通過 WCAG 2.2 AA 4.5:1 標準（桌機深色：預設 `9.89:1`／選取 `7.36:1`／今日更新 `10.79:1`；桌機淺色：預設 `7.69:1`／選取 `5.79:1`／今日更新 `6.34:1`；手機深色：狀態 `9.61:1`／按鈕 `16.24:1`／今日狀態 `12.22:1`／今日按鈕 `9.85:1`；手機淺色今日：狀態 `7.13:1`／按鈕 `6.34:1`）。
+- **影響檔案**：`index.html`、`tests/test_e2e_desktop.py`、`tests/test_e2e_mobile.py`、`OPTIMIZATION_LOG.md`
+- **驗證結果**：`.venv/bin/pytest -v` 全數通過（33/33 passed，含新增的桌機 Hero 與手機速覽列顯隱、一鍵篩選與切換復原、今日更新狀態模擬及零水平溢出測試），並完成桌機深／淺色（1440px）、筆電寬度（1024px）與手機深／淺色（390px）視覺截圖確認。
