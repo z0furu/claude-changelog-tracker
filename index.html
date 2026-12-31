@@ -2497,16 +2497,19 @@
     }
 
     .reader-body {
+      --reader-scale: 1;
+      --reader-code-scale: 1;
+      --reader-line-height: 1.82;
       overflow-y: auto;
-      padding: 24px 28px 36px;
-      font-size: 0.96rem;
-      line-height: 1.82;
+      padding: 20px 28px 36px;
+      font-size: calc(0.96rem * var(--reader-scale, 1));
+      line-height: var(--reader-line-height, 1.82);
       color: var(--text-primary);
     }
 
-    .reader-body h1 { font-family: var(--font-serif); font-size: 1.55rem; margin: 0 0 14px; line-height: 1.28; }
-    .reader-body h2 { font-family: var(--font-serif); font-size: 1.28rem; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
-    .reader-body h3 { font-size: 1.06rem; margin: 22px 0 8px; color: var(--accent); }
+    .reader-body h1 { font-family: var(--font-serif); font-size: calc(1.55rem * var(--reader-scale, 1)); margin: 0 0 14px; line-height: 1.28; }
+    .reader-body h2 { font-family: var(--font-serif); font-size: calc(1.28rem * var(--reader-scale, 1)); margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .reader-body h3 { font-size: calc(1.06rem * var(--reader-scale, 1)); margin: 22px 0 8px; color: var(--accent); }
     .reader-body p { margin: 0 0 14px; overflow-wrap: anywhere; }
     .reader-body ul, .reader-body ol { margin: 0 0 16px; padding-left: 22px; }
     .reader-body li { margin-bottom: 6px; overflow-wrap: anywhere; }
@@ -2527,7 +2530,7 @@
       color: #e6edf9;
       overflow-x: auto;
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: calc(0.82rem * var(--reader-code-scale, 1));
       line-height: 1.6;
     }
     .reader-code-block {
@@ -2623,7 +2626,7 @@
       width: 100%;
       border-collapse: collapse;
       margin: 14px 0 18px;
-      font-size: 0.86rem;
+      font-size: calc(0.86rem * var(--reader-scale, 1));
       display: block;
       overflow-x: auto;
     }
@@ -2639,6 +2642,84 @@
       outline: 2px solid var(--accent);
       outline-offset: 4px;
       border-radius: 4px;
+    }
+
+    /* Reader Font Size Controls */
+    .reader-prefs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin: 0 0 12px;
+    }
+    .reader-prefs-label {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      user-select: none;
+    }
+    .reader-font-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      flex-shrink: 0;
+    }
+    .reader-font-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      min-height: 28px;
+      padding: 0 9px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .reader-font-btn.reader-font-reset {
+      min-width: 50px;
+      color: var(--text-secondary);
+    }
+    .reader-font-btn.reader-font-reset.is-custom {
+      background: var(--bg-surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-xs);
+    }
+    .reader-font-btn:hover:not([aria-disabled="true"]) {
+      background: var(--bg-hover);
+      color: var(--accent);
+    }
+    .reader-font-btn.reader-font-reset.is-custom:hover {
+      background: var(--bg-surface);
+      color: var(--accent-hover);
+    }
+    .reader-font-btn[aria-disabled="true"] {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     /* Reader Estimated Reading Time & Collapsible Chapter TOC */
@@ -3786,17 +3867,20 @@
       }
       #closeReaderBtn { display: none; }
       .reader-body {
-        padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
-        font-size: 0.95rem;
+        padding: 14px 16px calc(36px + env(safe-area-inset-bottom));
+        font-size: calc(0.95rem * var(--reader-scale, 1));
         overscroll-behavior: contain;
       }
+      .reader-prefs-bar { margin-bottom: 10px; }
+      .reader-font-btn { min-width: 42px; min-height: 36px; font-size: 0.8rem; }
+      .reader-font-btn.reader-font-reset { min-width: 54px; }
       .reader-toc-summary { padding: 10px 12px; gap: 6px; font-size: 0.85rem; }
       .reader-toc-count, .reader-toc-meta { font-size: 0.74rem; }
       .reader-body ol.reader-toc-list.two-col { grid-template-columns: 1fr; }
       .reader-toc-link { min-height: 40px; padding: 8px 9px; }
       .reader-code-head { padding: 6px 8px 6px 12px; }
       .reader-code-copy-btn { min-height: 34px; padding: 0 11px; font-size: 0.76rem; }
-      .reader-body .reader-code-block pre { padding: 12px 13px; font-size: 0.8rem; }
+      .reader-body .reader-code-block pre { padding: 12px 13px; font-size: calc(0.8rem * var(--reader-code-scale, 1)); }
       .reader-article-nav { grid-template-columns: 1fr; }
       .reader-article-nav-btn { min-height: 62px; padding: 11px 13px; }
       .reader-article-nav-btn.is-next { grid-column: auto; text-align: left; }
@@ -3946,6 +4030,7 @@
       .diagram-img-btn,
       .diagram-img-btn img,
       .reader-body img,
+      .reader-font-btn,
       .reader-toc-summary,
       .reader-toc-chevron,
       .reader-toc-link,
@@ -4772,6 +4857,14 @@
       const VIEW_MODE_STORAGE_KEY = "claude-changelog-view-mode";
       const SHOW_EMPTY_DAYS_STORAGE_KEY = "claude-changelog-show-empty-days";
       const DIAGRAM_ORIG_COLOR_KEY = "claude-changelog-diagram-orig";
+      const READER_FONT_STORAGE_KEY = "claude-changelog-reader-font";
+      const READER_FONT_DEFAULT_IDX = 1;
+      const READER_FONT_LEVELS = [
+        { key: "sm", label: "90%", scale: 0.9, codeScale: 0.94, lineHeight: 1.78 },
+        { key: "md", label: "100%", scale: 1, codeScale: 1, lineHeight: 1.82 },
+        { key: "lg", label: "112%", scale: 1.12, codeScale: 1.06, lineHeight: 1.8 },
+        { key: "xl", label: "125%", scale: 1.25, codeScale: 1.12, lineHeight: 1.76 },
+      ];
       const INITIAL_TAG_LIMIT = 12;
 
       // Firebase Web App config (public client config; access is protected by Firestore Auth Rules)
@@ -4804,6 +4897,7 @@
         sidebarCollapsed: false,
         showEmptyDays: true,
         lightboxOrigColor: false,
+        readerFontIdx: READER_FONT_DEFAULT_IDX,
         showAllTags: false,
         filterPanelOpen: false,
         activeReaderItemId: null,
@@ -4952,6 +5046,84 @@
           saved = localStorage.getItem(DIAGRAM_ORIG_COLOR_KEY) === "1";
         } catch (_) {}
         applyLightboxColorMode(saved, false);
+      }
+
+      function applyReaderFontScale(nextIdx, persist = true) {
+        const maxIdx = READER_FONT_LEVELS.length - 1;
+        const clamped = Math.min(maxIdx, Math.max(0, Number.isFinite(nextIdx) ? nextIdx : READER_FONT_DEFAULT_IDX));
+        const level = READER_FONT_LEVELS[clamped];
+        state.readerFontIdx = clamped;
+        if (el.readerBody) {
+          el.readerBody.setAttribute("data-font-scale", level.key);
+          el.readerBody.style.setProperty("--reader-scale", String(level.scale));
+          el.readerBody.style.setProperty("--reader-code-scale", String(level.codeScale));
+          el.readerBody.style.setProperty("--reader-line-height", String(level.lineHeight));
+
+          const decBtn = el.readerBody.querySelector('button[data-reader-font-step="-1"]');
+          const incBtn = el.readerBody.querySelector('button[data-reader-font-step="1"]');
+          const resetBtn = el.readerBody.querySelector("button[data-reader-font-reset]");
+          const liveEl = el.readerBody.querySelector("#readerFontLive");
+
+          if (decBtn) {
+            const atMin = clamped === 0;
+            decBtn.setAttribute("aria-disabled", String(atMin));
+            decBtn.setAttribute("title", atMin ? `已達最小字級（${level.label}）` : `縮小文章字級（目前 ${level.label}）`);
+          }
+          if (incBtn) {
+            const atMax = clamped === maxIdx;
+            incBtn.setAttribute("aria-disabled", String(atMax));
+            incBtn.setAttribute("title", atMax ? `已達最大字級（${level.label}）` : `放大文章字級（目前 ${level.label}）`);
+          }
+          if (resetBtn) {
+            const isCustom = clamped !== READER_FONT_DEFAULT_IDX;
+            resetBtn.textContent = level.label;
+            resetBtn.classList.toggle("is-custom", isCustom);
+            resetBtn.setAttribute(
+              "aria-label",
+              isCustom ? `目前字級 ${level.label}，點擊重設為標準字級 100%` : "目前為標準字級 100%"
+            );
+            resetBtn.setAttribute(
+              "title",
+              isCustom ? `點擊重設為標準字級（100%）` : "標準字級（100%）"
+            );
+          }
+          if (liveEl && persist) {
+            liveEl.textContent = `文章字級已調整為 ${level.label}`;
+          }
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(READER_FONT_STORAGE_KEY, level.key);
+          } catch (_) {}
+        }
+      }
+
+      function initReaderFontScale() {
+        let savedIdx = READER_FONT_DEFAULT_IDX;
+        try {
+          const savedKey = localStorage.getItem(READER_FONT_STORAGE_KEY);
+          const found = READER_FONT_LEVELS.findIndex((lv) => lv.key === savedKey);
+          if (found >= 0) savedIdx = found;
+        } catch (_) {}
+        applyReaderFontScale(savedIdx, false);
+      }
+
+      function buildReaderPrefsBarHtml() {
+        const level = READER_FONT_LEVELS[state.readerFontIdx] || READER_FONT_LEVELS[READER_FONT_DEFAULT_IDX];
+        const atMin = state.readerFontIdx === 0;
+        const atMax = state.readerFontIdx === READER_FONT_LEVELS.length - 1;
+        const isCustom = state.readerFontIdx !== READER_FONT_DEFAULT_IDX;
+        return `
+          <div class="reader-prefs-bar" role="region" aria-label="閱讀字級設定">
+            <span class="reader-prefs-label">閱讀字級</span>
+            <div class="reader-font-controls" role="group" aria-label="調整文章字級">
+              <button type="button" class="reader-font-btn" data-reader-font-step="-1" aria-label="縮小文章字級" aria-disabled="${atMin}" title="${atMin ? `已達最小字級（${level.label}）` : `縮小文章字級（目前 ${level.label}）`}">A−</button>
+              <button type="button" class="reader-font-btn reader-font-reset${isCustom ? " is-custom" : ""}" data-reader-font-reset="1" aria-label="${isCustom ? `目前字級 ${level.label}，點擊重設為標準字級 100%` : "目前為標準字級 100%"}" title="${isCustom ? "點擊重設為標準字級（100%）" : "標準字級（100%）"}">${escapeHtml(level.label)}</button>
+              <button type="button" class="reader-font-btn" data-reader-font-step="1" aria-label="放大文章字級" aria-disabled="${atMax}" title="${atMax ? `已達最大字級（${level.label}）` : `放大文章字級（目前 ${level.label}）`}">A＋</button>
+            </div>
+            <span class="sr-only" id="readerFontLive" aria-live="polite"></span>
+          </div>
+        `;
       }
 
       /* ---------- Collapsible Desktop Sidebar ---------- */
@@ -6135,7 +6307,8 @@
           const diagramBlock = item.diagram
             ? `<div class="diagram-card"><div class="diagram-card-head"><span>一張圖看懂</span><span class="diagram-zoom-hint">點擊放大</span></div><button type="button" class="diagram-img-btn" data-zoom-diagram="${escapeHtml(item.diagram)}"><img src="${escapeHtml(item.diagram)}" alt="一張圖看懂：${escapeHtml(item.title)}" /></button></div>`
             : "";
-          el.readerBody.innerHTML = diagramBlock + tocHtml + articleHtml + bottomNavHtml;
+          el.readerBody.innerHTML = buildReaderPrefsBarHtml() + diagramBlock + tocHtml + articleHtml + bottomNavHtml;
+          applyReaderFontScale(state.readerFontIdx, false);
           el.readerBody.scrollTop = 0;
           if (options.focusTitle) {
             el.readerTitle.focus({ preventScroll: true });
@@ -7451,6 +7624,19 @@
         }
         el.readerOverlay.addEventListener("click", (e) => {
           if (e.target === el.readerOverlay) closeTranslationReader();
+          const fontStepBtn = e.target.closest("button[data-reader-font-step]");
+          if (fontStepBtn) {
+            if (fontStepBtn.getAttribute("aria-disabled") === "true") return;
+            const delta = Number(fontStepBtn.getAttribute("data-reader-font-step")) || 0;
+            applyReaderFontScale(state.readerFontIdx + delta);
+            return;
+          }
+          if (e.target.closest("button[data-reader-font-reset]")) {
+            if (state.readerFontIdx !== READER_FONT_DEFAULT_IDX) {
+              applyReaderFontScale(READER_FONT_DEFAULT_IDX);
+            }
+            return;
+          }
           const tocLink = e.target.closest("a[data-reader-jump]");
           if (tocLink) {
             e.preventDefault();
@@ -7821,6 +8007,7 @@
 
       initTheme();
       initLightboxColorMode();
+      initReaderFontScale();
       initHeroMotion();
       loadFavorites();
       updateFavoritesUI();

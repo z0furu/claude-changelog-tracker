@@ -313,3 +313,47 @@ def test_mobile_latest_digest_bar_and_no_overflow(
     expect(bar).to_contain_text(f"今日 {latest_md} 新上線")
     _assert_no_horizontal_overflow(mobile_page)
     mobile_page.unroute("**/data.json")
+
+
+def test_mobile_reader_font_size_controls_no_overflow(
+    mobile_page: Page, base_url: str, site_data: dict
+) -> None:
+    readable = [i for i in site_data["items"] if i.get("translation_path")]
+    assert readable
+    target_item = readable[0]
+
+    mobile_page.goto(
+        f"{base_url}/?item={target_item['id']}&view=reader",
+        wait_until="domcontentloaded",
+    )
+    overlay = mobile_page.locator("#readerOverlay")
+    expect(overlay).to_have_class(re.compile(r"\bopen\b"), timeout=10_000)
+
+    body = mobile_page.locator("#readerBody")
+    dec_btn = body.locator('button[data-reader-font-step="-1"]')
+    reset_btn = body.locator("button[data-reader-font-reset]")
+    inc_btn = body.locator('button[data-reader-font-step="1"]')
+    expect(reset_btn).to_have_text("100%", timeout=10_000)
+    assert inc_btn.evaluate("el => el.getBoundingClientRect().height") >= 36
+    assert dec_btn.evaluate("el => el.getBoundingClientRect().height") >= 36
+    _assert_no_horizontal_overflow(mobile_page)
+
+    # Enlarge to max 125% and ensure zero horizontal overflow in document & readerBody
+    inc_btn.click()
+    inc_btn.click()
+    expect(reset_btn).to_have_text("125%")
+    expect(body).to_have_attribute("data-font-scale", "xl")
+    _assert_no_horizontal_overflow(mobile_page)
+    body_overflow = mobile_page.evaluate(
+        "() => { const b = document.getElementById('readerBody'); return b ? b.scrollWidth - b.clientWidth : 0; }"
+    )
+    assert body_overflow <= 1, f"Reader body horizontal overflow at 125% font: {body_overflow}px"
+
+    # Shrink to 90% and reset to 100%
+    reset_btn.click()
+    dec_btn.click()
+    expect(reset_btn).to_have_text("90%")
+    _assert_no_horizontal_overflow(mobile_page)
+    reset_btn.click()
+    expect(reset_btn).to_have_text("100%")
+    mobile_page.evaluate("() => localStorage.removeItem('claude-changelog-reader-font')")

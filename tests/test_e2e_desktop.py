@@ -694,3 +694,78 @@ def test_desktop_hero_latest_digest_pill(
     expect(pill).to_have_class(re.compile(r"\bis-today\b"))
     expect(pill).to_contain_text(f"今日 {latest_md} 新上線 {latest_count} 則")
     desktop_page.unroute("**/data.json")
+
+
+def test_reader_font_size_controls_and_persistence(
+    desktop_page: Page, base_url: str, site_data: dict
+) -> None:
+    readable = [i for i in site_data["items"] if i.get("translation_path")]
+    assert len(readable) >= 2
+    first_item, second_item = readable[0], readable[1]
+
+    desktop_page.goto(
+        f"{base_url}/?item={first_item['id']}&view=reader",
+        wait_until="domcontentloaded",
+    )
+    overlay = desktop_page.locator("#readerOverlay")
+    expect(overlay).to_have_class(re.compile(r"\bopen\b"), timeout=10_000)
+
+    body = desktop_page.locator("#readerBody")
+    dec_btn = body.locator('button[data-reader-font-step="-1"]')
+    reset_btn = body.locator("button[data-reader-font-reset]")
+    inc_btn = body.locator('button[data-reader-font-step="1"]')
+    expect(reset_btn).to_have_text("100%", timeout=10_000)
+    expect(body).to_have_attribute("data-font-scale", "md")
+    base_size = body.locator("p").first.evaluate("el => parseFloat(getComputedStyle(el).fontSize)")
+    assert base_size > 12
+
+    # Step up twice: 100% -> 112% -> 125% (max boundary keeps focus via aria-disabled)
+    inc_btn.click()
+    expect(reset_btn).to_have_text("112%")
+    expect(reset_btn).to_have_class(re.compile(r"\bis-custom\b"))
+    expect(body).to_have_attribute("data-font-scale", "lg")
+    lg_size = body.locator("p").first.evaluate("el => parseFloat(getComputedStyle(el).fontSize)")
+    assert lg_size > base_size + 1.0
+
+    inc_btn.focus()
+    desktop_page.keyboard.press("Enter")
+    expect(reset_btn).to_have_text("125%")
+    expect(inc_btn).to_have_attribute("aria-disabled", "true")
+    expect(inc_btn).to_be_focused()
+    xl_size = body.locator("p").first.evaluate("el => parseFloat(getComputedStyle(el).fontSize)")
+    assert xl_size > lg_size + 1.0
+    assert (
+        desktop_page.evaluate("() => localStorage.getItem('claude-changelog-reader-font')")
+        == "xl"
+    )
+
+    # Next article retains chosen font size
+    body.locator(".reader-article-nav-btn.is-next").click()
+    expect(desktop_page.locator("#readerTitle")).to_have_text(second_item["title"], timeout=10_000)
+    expect(body).to_have_attribute("data-font-scale", "xl")
+    expect(reset_btn).to_have_text("125%")
+
+    # Reload persists chosen font size
+    desktop_page.reload(wait_until="domcontentloaded")
+    expect(overlay).to_have_class(re.compile(r"\bopen\b"), timeout=10_000)
+    expect(body).to_have_attribute("data-font-scale", "xl")
+    expect(reset_btn).to_have_text("125%")
+
+    # Reset button returns to 100%
+    reset_btn.click()
+    expect(reset_btn).to_have_text("100%")
+    expect(body).to_have_attribute("data-font-scale", "md")
+    expect(reset_btn).not_to_have_class(re.compile(r"\bis-custom\b"))
+
+    # Step down to min 90%
+    dec_btn.click()
+    expect(reset_btn).to_have_text("90%")
+    expect(dec_btn).to_have_attribute("aria-disabled", "true")
+    sm_size = body.locator("p").first.evaluate("el => parseFloat(getComputedStyle(el).fontSize)")
+    assert sm_size < base_size - 0.8
+
+    # Restore default and clear preference
+    reset_btn.click()
+    expect(reset_btn).to_have_text("100%")
+    desktop_page.locator("#closeReaderBtn").click()
+    desktop_page.evaluate("() => localStorage.removeItem('claude-changelog-reader-font')")
