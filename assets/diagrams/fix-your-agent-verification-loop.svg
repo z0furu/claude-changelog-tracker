@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="32" y="40" font-size="22" font-weight="800" fill="#1B1917">一張圖看懂：修好 Coding Agent 驗證迴圈（＋ Addy 複利心法）</text>
+  <text x="32" y="63" font-size="12.5" fill="#545049">Ben Holmes（Warp）三層驗證升級架構 × Addy Osmani 漏網 Bug 閉環強化｜2026-12-29 / 12-31</text>
+  <rect x="744" y="18" width="184" height="30" rx="15" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="836" y="38" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">實戰教學｜Best practices</text>
+
+  <!-- Card 1: Lean -->
+  <rect x="32" y="80" width="288" height="256" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="80" width="288" height="6" rx="3" fill="#0F6B58"/>
+  <rect x="48" y="98" width="122" height="22" rx="11" fill="#E6F6F1"/>
+  <text x="109" y="113" font-size="11.5" font-weight="700" fill="#0F6B58" text-anchor="middle">1. Make it Lean</text>
+  <text x="178" y="113" font-size="11.5" font-weight="700" fill="#545049">精簡測試雜草</text>
+
+  <text x="48" y="142" font-size="12.5" font-weight="700" fill="#1B1917">拔除三大壞模式</text>
+  <text x="48" y="162" font-size="11.3" fill="#545049">• 刪掉與 HTML/CSS 強耦合快照</text>
+  <text x="48" y="180" font-size="11.3" fill="#545049">• 淘汰失真自造 Mock，改 Playwright</text>
+  <text x="48" y="198" font-size="11.3" fill="#545049">• 只重測關鍵流程，不測低價值頁</text>
+
+  <line x1="48" y1="214" x2="304" y2="214" stroke="#EFE9DF" stroke-width="1"/>
+  <text x="48" y="234" font-size="12" font-weight="700" fill="#0F6B58">Warp 行銷站實測成效（/tdd 盤點）</text>
+  <rect x="48" y="246" width="120" height="44" rx="7" fill="#F4EFE6"/>
+  <text x="108" y="264" font-size="11" fill="#545049" text-anchor="middle">測試數量精簡</text>
+  <text x="108" y="282" font-size="13.5" font-weight="800" fill="#1B1917" text-anchor="middle">340 → 122</text>
+  <rect x="178" y="246" width="126" height="44" rx="7" fill="#E6F6F1"/>
+  <text x="241" y="264" font-size="11" fill="#0F6B58" text-anchor="middle">CI 速度提升 ~6x</text>
+  <text x="241" y="282" font-size="13.5" font-weight="800" fill="#0F6B58" text-anchor="middle">102s → 17.5s</text>
+  <text x="48" y="316" font-size="11" fill="#545049">Agent 會複製既有習慣，先整理範本</text>
+
+  <!-- Card 2: Fast -->
+  <rect x="336" y="80" width="288" height="256" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="336" y="80" width="288" height="6" rx="3" fill="#B45309"/>
+  <rect x="352" y="98" width="122" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="413" y="113" font-size="11.5" font-weight="700" fill="#B45309" text-anchor="middle">2. Make it Fast</text>
+  <text x="482" y="113" font-size="11.5" font-weight="700" fill="#545049">加速靜態檢查</text>
+
+  <text x="352" y="142" font-size="12.5" font-weight="700" fill="#1B1917">工具鏈升級三招</text>
+  <text x="352" y="162" font-size="11.3" fill="#545049">• 升級：Jest→Vitest、TS v5→v7</text>
+  <text x="352" y="180" font-size="11.3" fill="#545049">• 混合 Rust Linter：Oxlint / Biome</text>
+  <text x="352" y="198" font-size="11.3" fill="#545049">• 開 eslint --cache ＋ CI 分片平行</text>
+
+  <line x1="352" y1="214" x2="608" y2="214" stroke="#EFE9DF" stroke-width="1"/>
+  <text x="352" y="234" font-size="12" font-weight="700" fill="#B45309">Warp 大型專案實測成效</text>
+  <rect x="352" y="246" width="124" height="44" rx="7" fill="#F4EFE6"/>
+  <text x="414" y="264" font-size="11" fill="#545049" text-anchor="middle">冷快取 Lint -33%</text>
+  <text x="414" y="282" font-size="13.5" font-weight="800" fill="#1B1917" text-anchor="middle">74s → 50s</text>
+  <rect x="484" y="246" width="124" height="44" rx="7" fill="#FEF3C7"/>
+  <text x="546" y="264" font-size="11" fill="#B45309" text-anchor="middle">啟用快取重跑</text>
+  <text x="546" y="282" font-size="13.5" font-weight="800" fill="#B45309" text-anchor="middle">&lt; 2 秒</text>
+  <text x="352" y="316" font-size="11" fill="#545049">15–20 分鐘迭代縮短至幾分鐘內完成</text>
+
+  <!-- Card 3: Robust -->
+  <rect x="640" y="80" width="288" height="256" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="640" y="80" width="288" height="6" rx="3" fill="#3730A3"/>
+  <rect x="656" y="98" width="134" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="723" y="113" font-size="11.5" font-weight="700" fill="#3730A3" text-anchor="middle">3. Make it Robust</text>
+  <text x="798" y="113" font-size="11.5" font-weight="700" fill="#545049">補齊覆蓋死角</text>
+
+  <circle cx="668" cy="144" r="9" fill="#3730A3"/>
+  <text x="668" y="148" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">A</text>
+  <text x="684" y="143" font-size="12" font-weight="700" fill="#1B1917">Computer-Use QA Agent</text>
+  <text x="684" y="159" font-size="11" fill="#545049">合併前 Mock 錄影；合併後 Staging 回滾</text>
+
+  <circle cx="668" cy="190" r="9" fill="#3730A3"/>
+  <text x="668" y="194" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">B</text>
+  <text x="684" y="189" font-size="12" font-weight="700" fill="#1B1917">Property Testing（fast-check / Fuzz）</text>
+  <text x="684" y="205" font-size="11" fill="#545049">定義不變量規則，隨機跑 5,000 次找反例</text>
+
+  <circle cx="668" cy="236" r="9" fill="#3730A3"/>
+  <text x="668" y="240" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">C</text>
+  <text x="684" y="235" font-size="12" font-weight="700" fill="#1B1917">Model Checking（TLA+ / TLA-ts）</text>
+  <text x="684" y="251" font-size="11" fill="#545049">窮舉 46,826 狀態抓出同步 Race Condition</text>
+
+  <circle cx="668" cy="282" r="9" fill="#6366F1"/>
+  <text x="668" y="286" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">D</text>
+  <text x="684" y="281" font-size="12" font-weight="700" fill="#1B1917">前沿：數學證明語言</text>
+  <text x="684" y="297" font-size="11" fill="#545049">Bend / Anthropic Rattle（AnTT）/ Blood</text>
+  <text x="656" y="320" font-size="10.8" fill="#3730A3" font-weight="600">→ 從 80–90% 案例抽測邁向接近 100% 規則覆蓋</text>
+
+  <!-- Addy Osmani Supplement Card -->
+  <rect x="32" y="350" width="896" height="122" rx="10" fill="#FFFFFF" stroke="#C96442" stroke-width="1.4"/>
+  <rect x="32" y="350" width="6" height="122" rx="3" fill="#C96442"/>
+  <rect x="52" y="362" width="214" height="22" rx="11" fill="#FAEAE2"/>
+  <text x="159" y="377" font-size="11.5" font-weight="700" fill="#C96442" text-anchor="middle">Addy Osmani 補充：複利進化閉環</text>
+  <text x="278" y="377" font-size="11.5" fill="#545049">每當有 Bug 漏網，就同步升級驗證迴圈——並持續由人類審查驗證層本身</text>
+
+  <!-- 4-step horizontal loop inside Addy card -->
+  <rect x="52" y="394" width="186" height="62" rx="8" fill="#FBF8F3" stroke="#E6DFD3"/>
+  <text x="145" y="415" font-size="12" font-weight="700" fill="#1B1917" text-anchor="middle">1. Review 抓到漏網 Bug</text>
+  <text x="145" y="434" font-size="10.8" fill="#545049" text-anchor="middle">先請 Agent 修正程式碼</text>
+  <text x="145" y="449" font-size="10.8" fill="#545049" text-anchor="middle">但絕不只停在修完就結束</text>
+
+  <text x="250" y="430" font-size="16" font-weight="800" fill="#C96442" text-anchor="middle">→</text>
+
+  <rect x="262" y="394" width="206" height="62" rx="8" fill="#FBF8F3" stroke="#E6DFD3"/>
+  <text x="365" y="415" font-size="12" font-weight="700" fill="#1B1917" text-anchor="middle">2. 追問「為何測試沒抓到」</text>
+  <text x="365" y="434" font-size="10.8" fill="#545049" text-anchor="middle">沒實際啟動 App？</text>
+  <text x="365" y="449" font-size="10.8" fill="#545049" text-anchor="middle">還是測試本身也寫錯假設？</text>
+
+  <text x="480" y="430" font-size="16" font-weight="800" fill="#C96442" text-anchor="middle">→</text>
+
+  <rect x="492" y="394" width="214" height="62" rx="8" fill="#FAEAE2" stroke="#E6C3B4"/>
+  <text x="599" y="415" font-size="12" font-weight="700" fill="#C96442" text-anchor="middle">3. 固化成永久防線</text>
+  <text x="599" y="434" font-size="10.8" fill="#545049" text-anchor="middle">轉成 Property Test、Lint 規則</text>
+  <text x="599" y="449" font-size="10.8" fill="#545049" text-anchor="middle">或寫進 verify skill 必跑步驟</text>
+
+  <text x="718" y="430" font-size="16" font-weight="800" fill="#C96442" text-anchor="middle">→</text>
+
+  <rect x="730" y="394" width="182" height="62" rx="8" fill="#FBF8F3" stroke="#E6DFD3"/>
+  <text x="821" y="415" font-size="12" font-weight="700" fill="#1B1917" text-anchor="middle">4. 人類續審驗證層</text>
+  <text x="821" y="434" font-size="10.8" fill="#545049" text-anchor="middle">不假設檢查機制完美</text>
+  <text x="821" y="449" font-size="10.8" fill="#0F6B58" font-weight="700" text-anchor="middle">每道防線替未來 Agent 複利</text>
+
+  <!-- Bottom Takeaway Banner -->
+  <rect x="32" y="484" width="896" height="42" rx="10" fill="#C96442"/>
+  <text x="480" y="510" font-size="14.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">核心結論：寫程式已自動化，真正決定交付速度的是「精簡 × 快速 × 嚴謹 × 會隨 Bug 進化的驗證迴圈」</text>
+</svg>

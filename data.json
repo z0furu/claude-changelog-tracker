@@ -4,6 +4,32 @@
   "tracked_since": "2026-12-04",
   "items": [
     {
+      "id": "claude-dev-fix-your-agent-verification-loop",
+      "source": "claude-dev-blog",
+      "date": "2026-12-31",
+      "title": "It's Time to Fix Your Agent Verification Loop (+ Addy Osmani)",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Best practices",
+        "Verification Loop",
+        "Testing",
+        "QA Agents",
+        "Property Testing",
+        "Formal Verification",
+        "Code Review"
+      ],
+      "summary": "Warp DevEx 工程負責人 Ben Holmes（@BHolmesDev）發表長文拆解如何突破 AI 寫碼後的 Code Review 信任瓶頸，從 Lean（修剪壞測試、CI 加速 6 倍）、Fast（Oxlint/Biome＋快取＋分片，冷快取省 33%、追跑 <2 秒）到 Robust（Computer-Use QA Agent、fast-check 屬性測試、TLA+ 模型檢查與 Bend/Rattle 數學驗證）全面升級驗證迴圈；Addy Osmani（@addyosmani）轉發補充關鍵「複利進化閉環」：每次有 Bug 漏網，修完後必追問為何測試沒抓到，將洞見轉為屬性測試、lint 規則或 verify skill，並持續由人類審查驗證層本身。",
+      "mechanism": "【Ben Holmes 三大升級支柱（Warp 實戰數據）】\n1. Lean（精簡測試雜草）：Agent 會複製專案既有壞測試。以 Matt Pocock 的 `/tdd` skill 刪掉與 HTML/CSS 強耦合的快照與失真自造 Mock，關鍵流程改用真實 Playwright，Warp 行銷站測試從 340 → 122，CI 從 102s 降至 17.5s（快近 6 倍）。\n2. Fast（加速工具鏈）：升級 Jest→Vitest、ESLint→Oxlint/Biome、TypeScript v5→v7，搭配 `eslint --cache` 與 CI 平行分片；Warp 最大專案冷快取 lint 從 74s 降至 50s（-33%），啟用快取重跑 <2 秒。\n3. Robust（補齊覆蓋死角）：\n   - QA Agent：Pre-merge 於 Mock 沙盒附截圖／錄影至 PR；Post-merge 於 Staging 實測並於異常時自動開 Revert PR（Factory Blueprint）。\n   - Property Testing：`fast-check`／Go fuzzing 定義不變量，對 Hubble.md 跑 5,000 次 round-trip 立刻抓出 8 個邊界 Bug。\n   - Model Checking：`TLA+`／`TLA-ts` 窮舉狀態機（46,826 個狀態）揪出離線同步競態條件；前沿語言 Bend、Anthropic Rattle（AnTT）、Blood 走向數學證明。\n\n【Addy Osmani 補充：隨每次漏網 Bug 複利進化】\n1. Review 遇到漏網 Bug 時，請 Agent 修完後立刻追問：「為什麼你自己的測試沒抓到？」（是否沒實際啟動 App，或測試本身與程式碼犯了同一個錯誤假設）。\n2. 把檢討結果轉化成新的 Property Test、Lint 規則，或寫進 Agent 的 `verify` skill 成為明確檢查步驟。\n3. 持續讓人類審查驗證層本身，不假設測試與檢查機制完美無缺。\n4. 讓 Agent 自檢之所以一年來歷久不衰，正因它具備複利效應——每加一道防線都在幫未來所有 Agent 提升品質。",
+      "plans": "本文整合自 Ben Holmes 發表於 Warp Blog（2026-12-29）與 X（@BHolmesDev）的完整文章，以及 Addy Osmani 發表於 X（@addyosmani，2026-12-31）的延伸補充，皆為公開免費閱讀。所介紹的 `/tdd`、Playwright、Vitest、Oxlint、`fast-check`、TLA+ 與 `verify` skill 方法論不限方案，適用於 Claude Code 及各類 Coding Agent 工作流。",
+      "setup": "建議由低門檻到深層逐步落地：\n1. Day 1（立刻降噪提速）：以 `/tdd` 審視並刪除與實作耦合的脆弱單元測試；開啟 `eslint --cache`、導入 Oxlint／Vitest 或調整 CI 分片。\n2. Week 1（建立 Addy 複利習慣）：每次 Code Review 抓到漏網 Bug，固定追問 Agent「為何測試漏掉」，並將解法沉澱為 `fast-check` 屬性測試、lint 規則或 `.claude/skills/verify` 檢查步驟。\n3. Month 1（進階防線）：為關鍵流程建立 Computer-Use QA Agent（PR 附截圖／錄影、Staging 自動回滾）；針對多端同步或高風險狀態邏輯再評估 TLA+／TLA-ts。\n\n相關連結：\n- Warp 全文：https://www.warp.dev/blog/fix-your-agent-verification-loop\n- Ben Holmes 原推文：https://x.com/bholmesdev/status/2138010573598032078\n- Addy Osmani 補充推文：https://x.com/addyosmani/status/2138534760326774900",
+      "url": "https://www.warp.dev/blog/fix-your-agent-verification-loop",
+      "author": "Ben Holmes（Warp）＋ Addy Osmani 補充",
+      "category": "Best practices",
+      "diagram": "./assets/diagrams/fix-your-agent-verification-loop.svg",
+      "translation_path": "./guides/fix-your-agent-verification-loop.md"
+    },
+    {
       "id": "claude-resources-webinar-claude-workshop-level-1-finance",
       "source": "claude-resources",
       "date": "2026-12-29",
