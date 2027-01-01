@@ -769,3 +769,79 @@ def test_reader_font_size_controls_and_persistence(
     expect(reset_btn).to_have_text("100%")
     desktop_page.locator("#closeReaderBtn").click()
     desktop_page.evaluate("() => localStorage.removeItem('claude-changelog-reader-font')")
+
+
+def test_content_badges_quick_actions_and_filter(
+    desktop_page: Page, base_url: str, site_data: dict
+) -> None:
+    _goto_home(desktop_page, base_url)
+    items = site_data["items"]
+    tr_count = sum(1 for i in items if i.get("translation_path"))
+    diag_count = sum(1 for i in items if i.get("diagram"))
+    assert tr_count > 0 and diag_count > 0
+
+    # Collapse the first card if auto-expanded so we verify quick actions on a collapsed card
+    first_tr_card = desktop_page.locator("article.card:has(.card-reader-btn)").first
+    first_header = first_tr_card.locator(".card-header")
+    if first_header.get_attribute("aria-expanded") == "true":
+        first_header.click()
+    expect(first_header).to_have_attribute("aria-expanded", "false")
+
+    # Quick diagram button opens lightbox directly without expanding the card
+    diag_btn = first_tr_card.locator(".card-diagram-btn")
+    expect(diag_btn).to_be_visible()
+    diag_btn.click()
+    expect(desktop_page.locator("#lightboxOverlay")).to_have_class(re.compile(r"\bopen\b"))
+    desktop_page.locator("#closeLightboxBtn").click()
+    expect(desktop_page.locator("#lightboxOverlay")).not_to_have_class(re.compile(r"\bopen\b"))
+    expect(first_header).to_have_attribute("aria-expanded", "false")
+
+    # Quick reader button opens full translation directly without expanding the card
+    reader_btn = first_tr_card.locator(".card-reader-btn")
+    expect(reader_btn).to_be_visible()
+    reader_btn.click()
+    expect(desktop_page.locator("#readerOverlay")).to_have_class(re.compile(r"\bopen\b"))
+    expect(desktop_page.locator("#readerBody")).not_to_have_text(re.compile(r"^\s*$"), timeout=10_000)
+    desktop_page.locator("#closeReaderBtn").click()
+    expect(desktop_page.locator("#readerOverlay")).not_to_have_class(re.compile(r"\bopen\b"))
+    expect(first_header).to_have_attribute("aria-expanded", "false")
+
+    # Content format filter chips in #filterPanel
+    desktop_page.locator("#filterToggleBtn").click()
+    group = desktop_page.locator("#contentFilterGroup")
+    expect(group).to_be_visible()
+    tr_chip = desktop_page.locator('#contentChipWrap button[data-content="translation"]')
+    diag_chip = desktop_page.locator('#contentChipWrap button[data-content="diagram"]')
+    expect(tr_chip).to_contain_text(str(tr_count))
+    expect(diag_chip).to_contain_text(str(diag_count))
+
+    tr_chip.click()
+    expect(tr_chip).to_have_attribute("aria-pressed", "true")
+    desktop_page.locator("#applyFilterBtn").click()
+    expect(desktop_page.locator("article.card")).to_have_count(tr_count)
+    expect(desktop_page.locator("#filterBadgeCount")).to_have_text("1")
+    expect(desktop_page.locator("#activePillsRow")).to_contain_text("含繁中全譯")
+
+    # Removing the active pill restores full list
+    desktop_page.locator('#activePillsRow button[data-clear-type="content"]').click()
+    expect(desktop_page.locator("article.card")).to_have_count(len(items))
+
+    # On a source without translations/diagrams, the content filter group hides automatically
+    no_content_src = next(
+        (
+            src
+            for src in ("claude-changelog", "claude-code-changelog", "claude-code-docs")
+            if not any(
+                (i.get("source") or "claude-changelog") == src
+                and (i.get("translation_path") or i.get("diagram"))
+                for i in items
+            )
+        ),
+        None,
+    )
+    if no_content_src:
+        desktop_page.locator(f'#sourceBar button[data-source="{no_content_src}"]').click()
+        desktop_page.locator("#filterToggleBtn").click()
+        expect(group).to_be_hidden()
+        desktop_page.locator("#closeFilterBtn").click()
+        desktop_page.locator('#sourceBar button[data-source="all"]').click()

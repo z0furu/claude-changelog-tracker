@@ -1915,6 +1915,8 @@
       gap: 8px;
     }
 
+    .filter-group[hidden] { display: none; }
+
     .filter-group-label {
       font-size: 0.76rem;
       font-weight: 700;
@@ -2263,7 +2265,7 @@
 
     .card-meta-row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       user-select: none;
@@ -2274,6 +2276,8 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
+      min-width: 0;
+      flex: 1;
     }
 
     .source-badge {
@@ -2319,6 +2323,72 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+    }
+
+    .card-diagram-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 24px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .card-diagram-btn:hover,
+    .card-diagram-btn:focus-visible {
+      background: var(--bg-accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      color: var(--accent);
+    }
+
+    html[data-theme="dark"] .card-diagram-btn:hover,
+    html[data-theme="dark"] .card-diagram-btn:focus-visible {
+      color: var(--accent-hover);
+    }
+
+    .card-reader-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    html[data-theme="dark"] .card-reader-btn {
+      color: var(--accent-hover);
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .card-reader-btn:hover,
+    .card-reader-btn:focus-visible {
+      background: var(--accent-fill);
+      border-color: var(--accent-fill);
+      color: var(--accent-ink);
+    }
+
+    .card-compact-tr-badge {
+      display: none;
     }
 
     /* Visual Concept Diagram & Full Translation Reader */
@@ -3773,12 +3843,34 @@
 
       /* Thumb-friendly Card Layout */
       .card-header { padding: 13px 14px 11px; }
-      .card-meta-row { flex-wrap: wrap; gap: 6px; }
-      .card-actions-right { gap: 4px; margin-left: auto; }
+      .card-meta-row { flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
+      .card-actions-right { gap: 4px; margin-left: 0; }
+      .card-actions-right .card-reader-btn,
       .card-actions-right .fav-icon-btn,
       .card-actions-right .share-icon-btn,
       .card-actions-right .ext-icon-link {
         display: none;
+      }
+      .card-diagram-btn { min-height: 26px; padding: 2px 9px; font-size: 0.72rem; }
+      .feed.compact-mode .card:not(.expanded) .card-compact-tr-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 26px;
+        padding: 2px 9px;
+        border-radius: 999px;
+        border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+        background: var(--bg-accent-soft);
+        color: var(--accent);
+        font-family: inherit;
+        font-size: 0.72rem;
+        font-weight: 600;
+        line-height: 1.3;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      html[data-theme="dark"] .feed.compact-mode .card:not(.expanded) .card-compact-tr-badge {
+        color: var(--accent-hover);
       }
       .chevron-btn { width: 30px; height: 30px; }
       .card-body { padding: 14px 14px; }
@@ -4021,6 +4113,8 @@
       }
       .card,
       .card-body-wrap,
+      .card-diagram-btn,
+      .card-reader-btn,
       .source-slider-pill,
       .source-tab,
       .btn,
@@ -4680,6 +4774,11 @@
           <div class="chip-wrap" id="statusChipWrap"></div>
         </div>
 
+        <div class="filter-group" id="contentFilterGroup">
+          <span class="filter-group-label">內容形式</span>
+          <div class="chip-wrap" id="contentChipWrap"></div>
+        </div>
+
         <div class="filter-group">
           <span class="filter-group-label">熱門標籤（可多選）</span>
           <div class="chip-wrap" id="tagChipWrap"></div>
@@ -4835,6 +4934,10 @@
   <script>
     (() => {
       const STATUS_ORDER = ["GA", "Beta", "整合上線", "退役", "改版", "政策更新", "教學指南"];
+      const CONTENT_FILTER_DEFS = [
+        { key: "translation", label: "含繁中全譯", field: "translation_path" },
+        { key: "diagram", label: "含一張圖看懂", field: "diagram" },
+      ];
       const SOURCE_DEFS = [
         { key: "all", label: "全部" },
         { key: "claude-changelog", label: "主站日誌" },
@@ -4889,6 +4992,7 @@
         dateFrom: "",
         dateTo: "",
         selectedStatuses: new Set(),
+        selectedContent: new Set(),
         selectedTags: new Set(),
         expandedIds: new Set(),
         favorites: new Set(),
@@ -4958,6 +5062,8 @@
         dateFromInput: document.getElementById("dateFromInput"),
         dateToInput: document.getElementById("dateToInput"),
         statusChipWrap: document.getElementById("statusChipWrap"),
+        contentFilterGroup: document.getElementById("contentFilterGroup"),
+        contentChipWrap: document.getElementById("contentChipWrap"),
         tagChipWrap: document.getElementById("tagChipWrap"),
         resultSummary: document.getElementById("resultSummary"),
         viewModeSwitch: document.getElementById("viewModeSwitch"),
@@ -6103,6 +6209,7 @@
         state.dateFrom = "";
         state.dateTo = "";
         state.selectedStatuses.clear();
+        state.selectedContent.clear();
         state.selectedTags.clear();
         el.searchInput.value = "";
         el.searchClearBtn.classList.remove("visible");
@@ -6507,6 +6614,7 @@
           !state.dateFrom &&
           !state.dateTo &&
           state.selectedStatuses.size === 0 &&
+          state.selectedContent.size === 0 &&
           state.selectedTags.size === 0;
 
         if (el.heroLatestBtn) {
@@ -6542,6 +6650,7 @@
             Boolean(state.dateFrom) ||
             Boolean(state.dateTo) ||
             state.selectedStatuses.size > 0 ||
+            state.selectedContent.size > 0 ||
             state.selectedTags.size > 0;
           el.mobileLatestDigest.classList.toggle("visible", !hasAnyFilter);
           el.mobileLatestDigest.classList.toggle("is-today", stats.hasTodayUpdates);
@@ -6577,6 +6686,7 @@
           !state.dateFrom &&
           !state.dateTo &&
           state.selectedStatuses.size === 0 &&
+          state.selectedContent.size === 0 &&
           state.selectedTags.size === 0;
         exitSharedFocusMode();
         state.selectedSource = "all";
@@ -6585,6 +6695,7 @@
         state.dateFrom = "";
         state.dateTo = "";
         state.selectedStatuses.clear();
+        state.selectedContent.clear();
         state.selectedTags.clear();
         el.searchInput.value = "";
         el.searchClearBtn.classList.remove("visible");
@@ -6623,6 +6734,8 @@
             if (state.dateTo && item.date > state.dateTo) return false;
           }
           if (state.selectedStatuses.size > 0 && !state.selectedStatuses.has(item.status)) return false;
+          if (state.selectedContent.has("translation") && !item.translation_path) return false;
+          if (state.selectedContent.has("diagram") && !item.diagram) return false;
           if (state.selectedTags.size > 0) {
             const itemTags = new Set(item.tags || []);
             for (const tag of state.selectedTags) {
@@ -6653,6 +6766,7 @@
         let count = 0;
         if (state.dateFrom || state.dateTo) count += 1;
         count += state.selectedStatuses.size;
+        count += state.selectedContent.size;
         count += state.selectedTags.size;
         return count;
       }
@@ -6820,6 +6934,26 @@
           })
           .join("");
 
+        if (el.contentChipWrap && el.contentFilterGroup) {
+          const contentItems = CONTENT_FILTER_DEFS.map((def) => ({
+            ...def,
+            count: scoped.filter((item) => Boolean(item[def.field])).length,
+            selected: state.selectedContent.has(def.key),
+          }));
+          const showGroup = contentItems.some((c) => c.count > 0 || c.selected);
+          el.contentFilterGroup.hidden = !showGroup;
+          el.contentChipWrap.innerHTML = contentItems
+            .map(
+              (c) => `
+              <button type="button" class="chip ${c.selected ? "selected" : ""}" data-content="${escapeHtml(c.key)}" aria-pressed="${c.selected}">
+                <span>${escapeHtml(c.label)}</span>
+                <span class="chip-count">${c.count}</span>
+              </button>
+            `
+            )
+            .join("");
+        }
+
         const sortedTags = Array.from(tagCounts.entries()).sort(
           (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
         );
@@ -6870,6 +7004,11 @@
         }
         for (const st of state.selectedStatuses) {
           pills.push(`<button type="button" class="active-pill" data-clear-type="status" data-clear-val="${escapeHtml(st)}">${escapeHtml(st)} ✕</button>`);
+        }
+        for (const def of CONTENT_FILTER_DEFS) {
+          if (state.selectedContent.has(def.key)) {
+            pills.push(`<button type="button" class="active-pill" data-clear-type="content" data-clear-val="${escapeHtml(def.key)}">${escapeHtml(def.label)} ✕</button>`);
+          }
         }
         for (const tag of state.selectedTags) {
           pills.push(`<button type="button" class="active-pill" data-clear-type="tag" data-clear-val="${escapeHtml(tag)}">#${escapeHtml(tag)} ✕</button>`);
@@ -7027,6 +7166,15 @@
         const authorHtml = item.author
           ? `<span class="author-meta">・${escapeHtml(item.author)}</span>`
           : "";
+        const diagramQuickBtnHtml = item.diagram
+          ? `<button type="button" class="card-diagram-btn" data-zoom-diagram="${escapeHtml(item.diagram)}" data-zoom-alt="${escapeHtml(item.title)}" title="直接放大檢視「一張圖看懂」圖解" aria-label="放大檢視「一張圖看懂」圖解：${escapeHtml(item.title)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>圖解</span></button>`
+          : "";
+        const compactTrBadgeHtml = item.translation_path
+          ? `<button type="button" class="card-compact-tr-badge" data-open-reader="${escapeHtml(item.id)}" aria-label="閱讀完整繁體中文翻譯：${escapeHtml(item.title)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>全譯</span></button>`
+          : "";
+        const desktopReaderBtnHtml = item.translation_path
+          ? `<button type="button" class="card-reader-btn" data-open-reader="${escapeHtml(item.id)}" title="直接開啟完整繁體中文翻譯" aria-label="閱讀完整繁體中文翻譯：${escapeHtml(item.title)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>閱讀全譯</span></button>`
+          : "";
         const diagramHtml = item.diagram
           ? `
             <div class="diagram-card">
@@ -7062,9 +7210,12 @@
                 <div class="card-badges">
                   <span class="source-badge source-${escapeHtml(srcKey)}">${escapeHtml(srcLabel)}</span>
                   <span class="status-badge ${escapeHtml(statusClass)}">${escapeHtml(item.status)}</span>
+                  ${diagramQuickBtnHtml}
+                  ${compactTrBadgeHtml}
                   ${authorHtml}
                 </div>
                 <div class="card-actions-right">
+                  ${desktopReaderBtnHtml}
                   <button
                     type="button"
                     class="fav-icon-btn ${isFav ? "favorited" : ""}"
@@ -7205,6 +7356,7 @@
         state.dateFrom = "";
         state.dateTo = "";
         state.selectedStatuses.clear();
+        state.selectedContent.clear();
         state.selectedTags.clear();
         el.searchInput.value = "";
         el.searchClearBtn.classList.remove("visible");
@@ -7268,6 +7420,7 @@
           state.dateFrom = "";
           state.dateTo = "";
           state.selectedStatuses.clear();
+          state.selectedContent.clear();
           state.selectedTags.clear();
           el.dateFromInput.value = "";
           el.dateToInput.value = "";
@@ -7444,6 +7597,17 @@
           renderAll();
         });
 
+        if (el.contentChipWrap) {
+          el.contentChipWrap.addEventListener("click", (e) => {
+            const chip = e.target.closest("button[data-content]");
+            if (!chip) return;
+            const key = chip.getAttribute("data-content");
+            if (state.selectedContent.has(key)) state.selectedContent.delete(key);
+            else state.selectedContent.add(key);
+            renderAll();
+          });
+        }
+
         el.tagChipWrap.addEventListener("click", (e) => {
           if (e.target.closest("#toggleAllTagsBtn")) {
             state.showAllTags = !state.showAllTags;
@@ -7482,6 +7646,7 @@
             el.dateToInput.value = "";
           }
           if (type === "status") state.selectedStatuses.delete(val);
+          if (type === "content") state.selectedContent.delete(val);
           if (type === "tag") state.selectedTags.delete(val);
           renderAll();
         });

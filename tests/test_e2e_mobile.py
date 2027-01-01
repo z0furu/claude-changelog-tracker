@@ -357,3 +357,47 @@ def test_mobile_reader_font_size_controls_no_overflow(
     reset_btn.click()
     expect(reset_btn).to_have_text("100%")
     mobile_page.evaluate("() => localStorage.removeItem('claude-changelog-reader-font')")
+
+
+def test_mobile_content_badges_compact_and_filter_no_overflow(
+    mobile_page: Page, base_url: str, site_data: dict
+) -> None:
+    _goto_mobile_home(mobile_page, base_url)
+    items = site_data["items"]
+    tr_count = sum(1 for i in items if i.get("translation_path"))
+    assert tr_count > 0
+
+    first_card = mobile_page.locator("article.card:has(.card-diagram-btn)").first
+    diag_btn = first_card.locator(".card-diagram-btn")
+    expect(diag_btn).to_be_visible()
+    assert diag_btn.evaluate("el => el.getBoundingClientRect().height") >= 24
+    # Desktop reader button and compact-only badge stay hidden in standard mobile view
+    expect(first_card.locator(".card-reader-btn")).to_be_hidden()
+    expect(first_card.locator(".card-compact-tr-badge")).to_be_hidden()
+    _assert_no_horizontal_overflow(mobile_page)
+
+    # Compact mobile mode surfaces the quick full-translation pill cleanly with no overflow
+    mobile_page.locator('#viewModeSwitch button[data-view-mode="compact"]').click()
+    compact_tr = first_card.locator(".card-compact-tr-badge")
+    expect(compact_tr).to_be_visible()
+    assert compact_tr.evaluate("el => el.getBoundingClientRect().height") >= 24
+    _assert_no_horizontal_overflow(mobile_page)
+
+    compact_tr.click()
+    expect(mobile_page.locator("#readerOverlay")).to_have_class(re.compile(r"\bopen\b"))
+    expect(mobile_page.locator("#readerBody")).not_to_have_text(re.compile(r"^\s*$"), timeout=10_000)
+    mobile_page.locator("#readerBackBtn").click()
+    expect(mobile_page.locator("#readerOverlay")).not_to_have_class(re.compile(r"\bopen\b"))
+
+    # Filter bottom sheet filters by full translation and keeps zero overflow
+    mobile_page.locator("#dockFilterBtn").click()
+    tr_chip = mobile_page.locator('#contentChipWrap button[data-content="translation"]')
+    expect(tr_chip).to_be_visible()
+    tr_chip.click()
+    mobile_page.locator("#applyFilterBtn").click()
+    expect(mobile_page.locator("article.card")).to_have_count(tr_count)
+    _assert_no_horizontal_overflow(mobile_page)
+
+    mobile_page.locator("#clearFiltersBtn").click()
+    expect(mobile_page.locator("article.card")).to_have_count(len(items))
+    mobile_page.evaluate("() => localStorage.removeItem('claude-changelog-view-mode')")
