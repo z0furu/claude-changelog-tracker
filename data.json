@@ -4,6 +4,30 @@
   "tracked_since": "2026-12-04",
   "items": [
     {
+      "id": "claude-dev-how-to-take-your-life-back-in-1-weekend",
+      "source": "claude-dev-blog",
+      "date": "2027-01-02",
+      "title": "How to take your life back in 1 weekend",
+      "status": "教學指南",
+      "tags": [
+        "Claude 教學",
+        "Perspectives",
+        "Time Management",
+        "Intentionality",
+        "AI Prompts",
+        "Productivity"
+      ],
+      "summary": "Anthropic Claude Code 工程主管 Addy Osmani（@addyosmani）在 X 發表深度長文，從「報復性熬夜」切入，借用法律概念「逆權侵佔（Adverse Possession）」剖析未曾反對的雜事如何佔據人生，點破忙碌常是害怕發現自己平庸的藏身處，並引用美國 2.3 萬人 AI 生產力調查（95% 的人把 AI 省下的時間拿去做更多工作），指出在執行變廉價的 AI 時代，真正的瓶頸在於「知道自己想要什麼」；文末提供一套紙筆執行的單一週末重整計畫與 3 組實戰 AI 提示詞。",
+      "mechanism": "【四大核心診斷（I–V）】\n1. 佔屋小時（逆權侵佔）：時間不是被搶走的，而是為了逃避一分鐘的尷尬或焦躁隨口說「好」，讓未來的自己買單；若長期只抱怨卻從不反對，雜事就會從「客人」變成「屋主」。\n2. 忙碌是害怕平庸的藏身處：空出時間真正動手做夢寐以求的事會帶來不適，許多人於是躲進塞滿的行事曆與「偽進度」（上第四堂課、研究設備卻零產出）。\n3. 主動給予 vs. 被偷走：逆權侵佔的例外是「只要地主主動說 Yes，對方就永遠只是客人」。衡量時間不是看有沒有生產力，而是是否出於主動選擇——浪費時間可以，但別邊浪費邊愧疚。\n4. AI 時代的新瓶頸：23,000 名美國人調查顯示 3/4 認為 AI 省下工作時間，但 95% 拿去做更多工作；沒有預先指定用途的空檔，會立刻被離你最近的雜事填滿。\n\n【單一週末三步驟行動指南（VI，用紙筆勿打字）＋ 3 組 AI Prompt】\n1. 週六早上（盤點）：逐晚寫下過去一週的行為並當作「邀約」重審，圈出耗時最多、回饋最少的 3 件事，追問「它在幫我逃避什麼？消失會失落還是解脫？」，搭配 Prompt 1 讓 AI 以最多 7 題拷問揪出你閃躲的問題。\n2. 週六晚上（定錨）：先決定時間用途再戒舊習慣，選出 2 個外人可判斷是否完成的具體目標（1 件想打造/學習的事 ＋ 1 位被冷落的人或純粹休息）。\n3. 週日早上（戒一排二）：用 Prompt 2 練習連續給出兩次不附理由的「不」，當場退訂或簡短平靜拒絕至少 1 件事；為 2 個目標排定時段與「最糟狀態也能做的最小第一步」，確保至少 1 件「另一端有人等你」，以 Prompt 3 用最近最糟的一週壓力測試計畫，睡前先做 10 分鐘。",
+      "plans": "本文為 Addy Osmani 發表於 X（@addyosmani）的公開長文（X Article），免費閱讀。文中所附 3 組反思與計畫壓力測試 Prompt 為純自然語言提示詞，不限方案與工具，可直接用於 Claude、Claude Code 或其他 AI 對話助手。",
+      "setup": "可於任一週末用紙筆執行，或先從「今晚精簡版」開始：\n1. 今晚立即版：拿紙寫下接下來一段時間要做什麼並照表執行，順手刪掉從未真正點頭說 Yes 的雜事。\n2. 完整週末版：依序完成週六早上盤點（搭配 Prompt 1 深拷問）→ 週六晚上定錨 2 項具體目標 → 週日早上當場戒掉 1 件事（Prompt 2 練說不）並排入時段（Prompt 3 壓測計畫），睡前先動手 10 分鐘。\n\n相關連結：\n- X 原文貼文：https://x.com/addyosmani/status/2139272807393689985\n- X 長文直達：https://x.com/i/article/2138117142180659201\n- 文中引用｜Cornell Law（Adverse Possession）：https://www.law.cornell.edu/wex/adverse_possession\n- 文中引用｜AI Productivity 調查：https://techandsociety.ai/work/03-ai-productivity.html",
+      "url": "https://x.com/addyosmani/status/2139272807393689985",
+      "author": "Addy Osmani",
+      "category": "Perspectives",
+      "diagram": "./assets/diagrams/how-to-take-your-life-back-in-1-weekend.svg",
+      "translation_path": "./guides/how-to-take-your-life-back-in-1-weekend.md"
+    },
+    {
       "id": "claude-dev-fix-your-agent-verification-loop",
       "source": "claude-dev-blog",
       "date": "2026-12-31",

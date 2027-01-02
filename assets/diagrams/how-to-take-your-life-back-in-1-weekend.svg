@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Noto Sans TC', 'PingFang TC', -apple-system, sans-serif">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF6F0"/>
+
+  <!-- Header -->
+  <text x="32" y="40" font-size="22" font-weight="800" fill="#1B1917">一張圖看懂：用 1 個週末把人生拿回來（有意識地拿回時間）</text>
+  <text x="32" y="63" font-size="12.5" fill="#545049">Addy Osmani（@addyosmani，Claude Code @ Anthropic）X 長文深度整理｜2027-01-02</text>
+  <rect x="744" y="18" width="184" height="30" rx="15" fill="#FAEAE2" stroke="#C96442" stroke-width="1"/>
+  <text x="836" y="38" font-size="13" font-weight="700" fill="#C96442" text-anchor="middle">實戰教學｜Perspectives</text>
+
+  <!-- Row 1: 4 Diagnostic Mental Models -->
+  <!-- Card 1 -->
+  <rect x="32" y="80" width="214" height="170" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="32" y="80" width="214" height="6" rx="3" fill="#C96442"/>
+  <rect x="46" y="96" width="108" height="22" rx="11" fill="#FAEAE2"/>
+  <text x="100" y="111" font-size="11.2" font-weight="700" fill="#C96442" text-anchor="middle">I–II. 佔屋小時</text>
+  <text x="46" y="138" font-size="12.5" font-weight="700" fill="#1B1917">不反對，所有權就易主</text>
+  <text x="46" y="158" font-size="11" fill="#545049">• 借喻法律「逆權侵佔」</text>
+  <text x="46" y="176" font-size="11" fill="#545049">• 怕 1 分鐘尷尬說 Yes，</text>
+  <text x="55" y="191" font-size="11" fill="#545049">換來未來的你持續買單</text>
+  <text x="46" y="210" font-size="11" fill="#545049">• 光抱怨不改，等同默許</text>
+  <text x="46" y="236" font-size="10.8" font-weight="700" fill="#C96442">→ 每天花時間做什麼就在練什麼</text>
+
+  <!-- Card 2 -->
+  <rect x="259" y="80" width="214" height="170" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="259" y="80" width="214" height="6" rx="3" fill="#B45309"/>
+  <rect x="273" y="96" width="114" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="330" y="111" font-size="11.2" font-weight="700" fill="#B45309" text-anchor="middle">III. 忙碌藏身處</text>
+  <text x="273" y="138" font-size="12.5" font-weight="700" fill="#1B1917">寧願忙碌，怕發現平庸</text>
+  <text x="273" y="158" font-size="11" fill="#545049">• 空閒會逼問：你真要什麼？</text>
+  <text x="273" y="176" font-size="11" fill="#545049">• 行程爆滿＝無人質疑的藉口</text>
+  <text x="273" y="194" font-size="11" fill="#545049">• 警惕「偽進度」：聽課、</text>
+  <text x="282" y="209" font-size="11" fill="#545049">挑設備卻始終零具體產出</text>
+  <text x="273" y="236" font-size="10.8" font-weight="700" fill="#B45309">→ 永遠停在「正要開始」的十年</text>
+
+  <!-- Card 3 -->
+  <rect x="486" y="80" width="214" height="170" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="486" y="80" width="214" height="6" rx="3" fill="#0F6B58"/>
+  <rect x="500" y="96" width="120" height="22" rx="11" fill="#E6F6F1"/>
+  <text x="560" y="111" font-size="11.2" font-weight="700" fill="#0F6B58" text-anchor="middle">IV. 給予 vs 偷走</text>
+  <text x="500" y="138" font-size="12.5" font-weight="700" fill="#1B1917">主動說 Yes 就仍是主人</text>
+  <text x="500" y="158" font-size="11" fill="#545049">• 別用「有沒有生產力」評分</text>
+  <text x="500" y="176" font-size="11" fill="#545049">• 問「這小時是我選的嗎？」</text>
+  <text x="500" y="194" font-size="11" fill="#545049">• 浪費時間可以，別邊滑邊愧疚</text>
+  <text x="500" y="212" font-size="11" fill="#545049">• 別跟休息開戰，改做明確選擇</text>
+  <text x="500" y="236" font-size="10.8" font-weight="700" fill="#0F6B58">→ 要嘛盡情說 Yes，要嘛說 No</text>
+
+  <!-- Card 4 -->
+  <rect x="713" y="80" width="215" height="170" rx="10" fill="#FFFFFF" stroke="#E6DFD3"/>
+  <rect x="713" y="80" width="215" height="6" rx="3" fill="#3730A3"/>
+  <rect x="727" y="96" width="120" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="787" y="111" font-size="11.2" font-weight="700" fill="#3730A3" text-anchor="middle">V. AI 時代新瓶頸</text>
+  <text x="727" y="138" font-size="12.5" font-weight="700" fill="#1B1917">無計畫的空檔立刻被填滿</text>
+  <rect x="727" y="149" width="187" height="36" rx="6" fill="#EEF2FF"/>
+  <text x="820" y="164" font-size="10.6" fill="#545049" text-anchor="middle">美國 2.3 萬人 AI 生產力調查</text>
+  <text x="820" y="179" font-size="12.2" font-weight="800" fill="#3730A3" text-anchor="middle">95% 把省下時間拿去多工作</text>
+  <text x="727" y="204" font-size="11" fill="#545049">• 執行變廉價後，稀缺的是方向</text>
+  <text x="727" y="236" font-size="10.8" font-weight="700" fill="#3730A3">→ 先決定用途，再清出時間</text>
+
+  <!-- Row 2: VI. 1-Weekend Action Playbook + 3 AI Prompts -->
+  <rect x="32" y="264" width="896" height="206" rx="10" fill="#FFFFFF" stroke="#C96442" stroke-width="1.3"/>
+  <rect x="32" y="264" width="6" height="206" rx="3" fill="#C96442"/>
+  <rect x="52" y="276" width="218" height="22" rx="11" fill="#FAEAE2"/>
+  <text x="161" y="291" font-size="11.5" font-weight="700" fill="#C96442" text-anchor="middle">VI. 單一週末行動指南（用紙筆）</text>
+  <text x="282" y="291" font-size="11.5" fill="#545049">不打字防自我修飾，搭配 3 組實戰 AI Prompt 拷問、練說不、找計畫破綻</text>
+
+  <!-- Step 1: Sat Morning -->
+  <rect x="52" y="308" width="268" height="148" rx="8" fill="#FBF8F3" stroke="#E6DFD3"/>
+  <rect x="64" y="318" width="124" height="20" rx="10" fill="#FAEAE2"/>
+  <text x="126" y="332" font-size="11" font-weight="700" fill="#C96442" text-anchor="middle">1. 週六早上｜盤點</text>
+  <text x="64" y="355" font-size="11.5" font-weight="700" fill="#1B1917">看清過去一週放進了什麼</text>
+  <text x="64" y="373" font-size="10.8" fill="#545049">• 逐晚一句紀錄，當成「邀約」重審</text>
+  <text x="64" y="389" font-size="10.8" fill="#545049">• 圈出最耗時卻回饋最少的 3 件事</text>
+  <text x="64" y="405" font-size="10.8" fill="#545049">• 追問：逃避什麼？消失會失落或解脫？</text>
+  <rect x="64" y="416" width="244" height="30" rx="5" fill="#FFFFFF" stroke="#E6C3B4"/>
+  <text x="74" y="435" font-size="10.6" font-weight="700" fill="#C96442">AI Prompt 1：7 題深拷問，揪出閃躲問題</text>
+
+  <text x="334" y="388" font-size="18" font-weight="800" fill="#C96442" text-anchor="middle">→</text>
+
+  <!-- Step 2: Sat Night -->
+  <rect x="348" y="308" width="234" height="148" rx="8" fill="#FBF8F3" stroke="#E6DFD3"/>
+  <rect x="360" y="318" width="124" height="20" rx="10" fill="#E6F6F1"/>
+  <text x="422" y="332" font-size="11" font-weight="700" fill="#0F6B58" text-anchor="middle">2. 週六晚上｜定錨</text>
+  <text x="360" y="355" font-size="11.5" font-weight="700" fill="#1B1917">先指定用途，再戒舊習慣</text>
+  <text x="360" y="373" font-size="10.8" fill="#545049">• 沒人知道也想學／想做的事？</text>
+  <text x="360" y="389" font-size="10.8" fill="#545049">• 只分到剩餘精力的人想要什麼？</text>
+  <text x="360" y="405" font-size="10.8" fill="#545049">• 只選 2 項具體目標（外人可驗證）</text>
+  <rect x="360" y="416" width="210" height="30" rx="5" fill="#FFFFFF" stroke="#B7E4D8"/>
+  <text x="370" y="435" font-size="10.6" font-weight="700" fill="#0F6B58">1 件打造/學習 ＋ 1 位重要的人/休息</text>
+
+  <text x="596" y="388" font-size="18" font-weight="800" fill="#C96442" text-anchor="middle">→</text>
+
+  <!-- Step 3: Sun Morning -->
+  <rect x="610" y="308" width="302" height="148" rx="8" fill="#FBF8F3" stroke="#E6DFD3"/>
+  <rect x="622" y="318" width="154" height="20" rx="10" fill="#EEF2FF"/>
+  <text x="699" y="332" font-size="11" font-weight="700" fill="#3730A3" text-anchor="middle">3. 週日早上｜戒一排二</text>
+  <text x="622" y="355" font-size="11.5" font-weight="700" fill="#1B1917">當場退訂拒絕，排進最小第一步</text>
+  <text x="622" y="373" font-size="10.8" fill="#545049">• 立刻戒掉 1 件（簡短平靜說不，免長文）</text>
+  <text x="622" y="389" font-size="10.8" fill="#545049">• 2 件事排時段＋至少 1 件「有人等你」</text>
+  <text x="622" y="405" font-size="10.8" fill="#545049">• 睡前先做 10 分鐘（今晚版：寫一小時照做）</text>
+  <rect x="622" y="416" width="278" height="30" rx="5" fill="#FFFFFF" stroke="#C7D2FE"/>
+  <text x="632" y="435" font-size="10.6" font-weight="700" fill="#3730A3">AI Prompt 2 練連說兩次不｜Prompt 3 壓測計畫</text>
+
+  <!-- Bottom Takeaway Banner -->
+  <rect x="32" y="484" width="896" height="42" rx="10" fill="#C96442"/>
+  <text x="480" y="510" font-size="14.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">VII. 奏效的訊號：當你的白天屬於自己，你就不再需要靠熬夜來偷回夜晚</text>
+</svg>
