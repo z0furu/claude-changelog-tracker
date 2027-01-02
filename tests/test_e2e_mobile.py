@@ -401,3 +401,41 @@ def test_mobile_content_badges_compact_and_filter_no_overflow(
     mobile_page.locator("#clearFiltersBtn").click()
     expect(mobile_page.locator("article.card")).to_have_count(len(items))
     mobile_page.evaluate("() => localStorage.removeItem('claude-changelog-view-mode')")
+
+
+def test_mobile_date_range_presets_no_overflow(
+    mobile_page: Page, base_url: str, site_data: dict
+) -> None:
+    from datetime import date, timedelta
+
+    _goto_mobile_home(mobile_page, base_url)
+    items = site_data["items"]
+    sync_date = date.fromisoformat(site_data["last_synced_at"][:10])
+    latest_item_date = max(date.fromisoformat(i["date"]) for i in items)
+    anchor = max(sync_date, latest_item_date)
+    start_14 = (anchor - timedelta(days=13)).isoformat()
+    end_14 = anchor.isoformat()
+    cnt_14 = sum(1 for i in items if start_14 <= i["date"] <= end_14)
+
+    mobile_page.locator("#dockFilterBtn").click()
+    preset_wrap = mobile_page.locator("#datePresetWrap")
+    expect(preset_wrap).to_be_visible()
+    btn_14 = preset_wrap.locator('button[data-date-preset="14d"]')
+    expect(btn_14).to_be_visible()
+    assert btn_14.evaluate("el => el.getBoundingClientRect().height") >= 30
+    _assert_no_horizontal_overflow(mobile_page)
+
+    btn_14.click()
+    expect(btn_14).to_have_attribute("aria-pressed", "true")
+    expect(mobile_page.locator("#dateFromInput")).to_have_value(start_14)
+    expect(mobile_page.locator("#dateToInput")).to_have_value(end_14)
+    mobile_page.locator("#applyFilterBtn").click()
+
+    expect(mobile_page.locator("article.card")).to_have_count(cnt_14)
+    expect(mobile_page.locator("#mobileLatestDigest")).to_be_hidden()
+    expect(mobile_page.locator("#activePillsRow")).to_contain_text("近 14 天")
+    _assert_no_horizontal_overflow(mobile_page)
+
+    mobile_page.locator("#clearFiltersBtn").click()
+    expect(mobile_page.locator("article.card")).to_have_count(len(items))
+    expect(mobile_page.locator("#mobileLatestDigest")).to_be_visible()

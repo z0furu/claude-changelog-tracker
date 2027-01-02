@@ -1924,6 +1924,12 @@
       letter-spacing: 0.03em;
     }
 
+    .date-preset-wrap {
+      margin-bottom: 2px;
+    }
+
+    .date-preset-wrap[hidden] { display: none; }
+
     .date-range-group {
       display: flex;
       align-items: center;
@@ -1936,6 +1942,11 @@
       font-family: var(--font-mono);
       font-size: 0.82rem;
       padding: 0 10px;
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] .date-input {
+      color-scheme: dark;
     }
 
     .date-sep { font-size: 0.82rem; color: var(--text-muted); }
@@ -1974,9 +1985,13 @@
     }
 
     .chip-count {
-      opacity: 0.72;
+      opacity: 0.9;
       font-family: var(--font-mono);
       font-size: 0.7rem;
+    }
+
+    .chip.selected .chip-count {
+      opacity: 1;
     }
 
     .tag-expand-btn {
@@ -3835,6 +3850,14 @@
         gap: 6px;
         margin-bottom: 14px;
       }
+      .date-preset-wrap:not([hidden]) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .date-preset-wrap .chip {
+        min-height: 34px;
+        justify-content: center;
+      }
 
       .mobile-latest-digest.visible { display: flex; }
       .results-meta { flex-wrap: wrap; gap: 6px 8px; font-size: 0.78rem; padding: 2px 2px 0; }
@@ -4135,6 +4158,7 @@
       .hero-latest-pill,
       .mobile-latest-btn,
       .back-to-top-btn,
+      .chip,
       .lightbox-canvas,
       .lightbox-canvas img {
         transition-duration: 150ms !important;
@@ -4762,6 +4786,7 @@
 
         <div class="filter-group">
           <span class="filter-group-label">日期區間</span>
+          <div class="chip-wrap date-preset-wrap" id="datePresetWrap" role="group" aria-label="快速日期區間"></div>
           <div class="date-range-group">
             <input type="date" id="dateFromInput" class="input-control date-input" aria-label="起始日期" />
             <span class="date-sep">至</span>
@@ -4938,6 +4963,12 @@
         { key: "translation", label: "含繁中全譯", field: "translation_path" },
         { key: "diagram", label: "含一張圖看懂", field: "diagram" },
       ];
+      const DATE_RANGE_PRESET_DEFS = [
+        { key: "7d", label: "近 7 天", days: 7 },
+        { key: "14d", label: "近 14 天", days: 14 },
+        { key: "30d", label: "近 30 天", days: 30 },
+        { key: "90d", label: "近 90 天", days: 90 },
+      ];
       const SOURCE_DEFS = [
         { key: "all", label: "全部" },
         { key: "claude-changelog", label: "主站日誌" },
@@ -5059,6 +5090,7 @@
         dockFilterBadge: document.getElementById("dockFilterBadge"),
         dockFavBtn: document.getElementById("dockFavBtn"),
         dockFavBadge: document.getElementById("dockFavBadge"),
+        datePresetWrap: document.getElementById("datePresetWrap"),
         dateFromInput: document.getElementById("dateFromInput"),
         dateToInput: document.getElementById("dateToInput"),
         statusChipWrap: document.getElementById("statusChipWrap"),
@@ -6559,6 +6591,39 @@
         return `${Number(dateStr.slice(5, 7))}/${Number(dateStr.slice(8, 10))}`;
       }
 
+      function shiftDateStr(dateStr, deltaDays) {
+        if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return "";
+        const d = new Date(`${dateStr}T00:00:00Z`);
+        if (Number.isNaN(d.getTime())) return "";
+        d.setUTCDate(d.getUTCDate() + deltaDays);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function getDateRangeAnchor() {
+        let latestItemDate = "";
+        for (const item of state.items) {
+          if (item.date && item.date > latestItemDate) latestItemDate = item.date;
+        }
+        const syncDate = extractDatePart(state.lastSyncedAt) || "";
+        if (syncDate && (!latestItemDate || syncDate > latestItemDate)) return syncDate;
+        return latestItemDate || null;
+      }
+
+      function getDateRangePresets() {
+        const anchor = getDateRangeAnchor();
+        if (!anchor) return [];
+        return DATE_RANGE_PRESET_DEFS.map((def) => ({
+          ...def,
+          from: shiftDateStr(anchor, -(def.days - 1)),
+          to: anchor,
+        })).filter((p) => Boolean(p.from && p.to));
+      }
+
+      function findActiveDatePreset(presets = getDateRangePresets()) {
+        if (!state.dateFrom || !state.dateTo) return null;
+        return presets.find((p) => p.from === state.dateFrom && p.to === state.dateTo) || null;
+      }
+
       function getLatestDigestStats() {
         if (!state.items.length) return null;
         let latestDate = "";
@@ -6921,6 +6986,24 @@
           }
         }
 
+        if (el.datePresetWrap) {
+          const presets = getDateRangePresets();
+          el.datePresetWrap.hidden = presets.length === 0;
+          el.datePresetWrap.innerHTML = presets
+            .map((p) => {
+              const count = scoped.filter((item) => item.date >= p.from && item.date <= p.to).length;
+              const selected = state.dateFrom === p.from && state.dateTo === p.to;
+              const tip = `${p.label}（${p.from} 至 ${p.to}），共 ${count} 則`;
+              return `
+                <button type="button" class="chip ${selected ? "selected" : ""}" data-date-preset="${escapeHtml(p.key)}" aria-pressed="${selected}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}">
+                  <span>${escapeHtml(p.label)}</span>
+                  <span class="chip-count">${count}</span>
+                </button>
+              `;
+            })
+            .join("");
+        }
+
         const statuses = STATUS_ORDER.filter((s) => statusCounts.has(s) || state.selectedStatuses.has(s));
         el.statusChipWrap.innerHTML = statuses
           .map((s) => {
@@ -6999,7 +7082,10 @@
           pills.push(`<button type="button" class="active-pill" data-clear-type="day">日期：${escapeHtml(state.selectedDay)} ✕</button>`);
         }
         if (state.dateFrom || state.dateTo) {
-          const label = `${state.dateFrom || "起"} ~ ${state.dateTo || "今"}`;
+          const activePreset = findActiveDatePreset();
+          const label = activePreset
+            ? `${activePreset.label}（${formatMonthDay(activePreset.from)}–${formatMonthDay(activePreset.to)}）`
+            : `${state.dateFrom || "起"} ~ ${state.dateTo || "今"}`;
           pills.push(`<button type="button" class="active-pill" data-clear-type="range">區間：${escapeHtml(label)} ✕</button>`);
         }
         for (const st of state.selectedStatuses) {
@@ -7564,16 +7650,50 @@
           });
         }
 
-        el.dateFromInput.addEventListener("change", (e) => {
-          state.dateFrom = e.target.value;
+        const handleDateInputChange = (field, rawVal) => {
+          state[field] = rawVal;
           state.selectedDay = null;
+          if (state.dateFrom && state.dateTo && state.dateFrom > state.dateTo) {
+            const tmp = state.dateFrom;
+            state.dateFrom = state.dateTo;
+            state.dateTo = tmp;
+            el.dateFromInput.value = state.dateFrom;
+            el.dateToInput.value = state.dateTo;
+            showToast("起始日晚於結束日，已自動對調區間");
+          }
           renderAll();
+        };
+
+        if (el.datePresetWrap) {
+          el.datePresetWrap.addEventListener("click", (e) => {
+            const chip = e.target.closest("button[data-date-preset]");
+            if (!chip) return;
+            const key = chip.getAttribute("data-date-preset");
+            const preset = getDateRangePresets().find((p) => p.key === key);
+            if (!preset) return;
+            const isSame = state.dateFrom === preset.from && state.dateTo === preset.to;
+            state.selectedDay = null;
+            if (isSame) {
+              state.dateFrom = "";
+              state.dateTo = "";
+            } else {
+              state.dateFrom = preset.from;
+              state.dateTo = preset.to;
+            }
+            el.dateFromInput.value = state.dateFrom;
+            el.dateToInput.value = state.dateTo;
+            renderAll();
+            const refreshed = el.datePresetWrap.querySelector(`button[data-date-preset="${key}"]`);
+            if (refreshed) refreshed.focus({ preventScroll: true });
+          });
+        }
+
+        el.dateFromInput.addEventListener("change", (e) => {
+          handleDateInputChange("dateFrom", e.target.value);
         });
 
         el.dateToInput.addEventListener("change", (e) => {
-          state.dateTo = e.target.value;
-          state.selectedDay = null;
-          renderAll();
+          handleDateInputChange("dateTo", e.target.value);
         });
 
         el.toggleExpandAllBtn.addEventListener("click", () => {

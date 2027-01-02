@@ -845,3 +845,84 @@ def test_content_badges_quick_actions_and_filter(
         expect(group).to_be_hidden()
         desktop_page.locator("#closeFilterBtn").click()
         desktop_page.locator('#sourceBar button[data-source="all"]').click()
+
+
+def test_date_range_presets_and_reversed_swap(
+    desktop_page: Page, base_url: str, site_data: dict
+) -> None:
+    from datetime import date, timedelta
+
+    _goto_home(desktop_page, base_url)
+    items = site_data["items"]
+    sync_date = date.fromisoformat(site_data["last_synced_at"][:10])
+    latest_item_date = max(date.fromisoformat(i["date"]) for i in items)
+    anchor = max(sync_date, latest_item_date)
+
+    desktop_page.locator("#filterToggleBtn").click()
+    preset_wrap = desktop_page.locator("#datePresetWrap")
+    expect(preset_wrap).to_be_visible()
+
+    expected_counts = {}
+    for days in (7, 14, 30, 90):
+        start = (anchor - timedelta(days=days - 1)).isoformat()
+        end = anchor.isoformat()
+        cnt = sum(1 for i in items if start <= i["date"] <= end)
+        expected_counts[f"{days}d"] = (start, end, cnt)
+        btn = preset_wrap.locator(f'button[data-date-preset="{days}d"]')
+        expect(btn).to_be_visible()
+        expect(btn).to_have_attribute("aria-pressed", "false")
+        expect(btn.locator(".chip-count")).to_have_text(str(cnt))
+
+    # Select 7d preset: syncs date inputs, keeps focus, updates active pill and results
+    start_7, end_7, cnt_7 = expected_counts["7d"]
+    btn_7 = preset_wrap.locator('button[data-date-preset="7d"]')
+    btn_7.click()
+    expect(btn_7).to_have_attribute("aria-pressed", "true")
+    expect(btn_7).to_be_focused()
+    expect(desktop_page.locator("#dateFromInput")).to_have_value(start_7)
+    expect(desktop_page.locator("#dateToInput")).to_have_value(end_7)
+    desktop_page.locator("#applyFilterBtn").click()
+    expect(desktop_page.locator("article.card")).to_have_count(cnt_7)
+    expect(desktop_page.locator("#filterBadgeCount")).to_have_text("1")
+    expect(desktop_page.locator("#activePillsRow")).to_contain_text("近 7 天")
+
+    # Counts update dynamically when switching source scope
+    cc_src = "claude-code-changelog"
+    cc_cnt_30 = sum(
+        1
+        for i in items
+        if (i.get("source") or "claude-changelog") == cc_src
+        and expected_counts["30d"][0] <= i["date"] <= expected_counts["30d"][1]
+    )
+    desktop_page.locator(f'#sourceBar button[data-source="{cc_src}"]').click()
+    desktop_page.locator("#filterToggleBtn").click()
+    expect(
+        preset_wrap.locator('button[data-date-preset="30d"] .chip-count')
+    ).to_have_text(str(cc_cnt_30))
+
+    # Clicking the active preset again toggles it off
+    desktop_page.locator('#sourceBar button[data-source="all"]').click()
+    btn_7 = preset_wrap.locator('button[data-date-preset="7d"]')
+    if not btn_7.is_visible():
+        desktop_page.locator("#filterToggleBtn").click()
+    expect(btn_7).to_have_attribute("aria-pressed", "true")
+    btn_7.click()
+    expect(btn_7).to_have_attribute("aria-pressed", "false")
+    expect(desktop_page.locator("#dateFromInput")).to_have_value("")
+    expect(desktop_page.locator("#dateToInput")).to_have_value("")
+
+    # Reversed manual dates auto-swap and notify via toast instead of returning empty
+    earlier = (anchor - timedelta(days=20)).isoformat()
+    later = (anchor - timedelta(days=2)).isoformat()
+    expected_custom = sum(1 for i in items if earlier <= i["date"] <= later)
+    desktop_page.locator("#dateFromInput").fill(later)
+    desktop_page.locator("#dateToInput").fill(earlier)
+    expect(desktop_page.locator("#dateFromInput")).to_have_value(earlier)
+    expect(desktop_page.locator("#dateToInput")).to_have_value(later)
+    expect(desktop_page.locator("#toastBanner")).to_contain_text("已自動對調區間")
+    desktop_page.locator("#applyFilterBtn").click()
+    expect(desktop_page.locator("article.card")).to_have_count(expected_custom)
+    expect(desktop_page.locator("#activePillsRow")).to_contain_text(f"{earlier} ~ {later}")
+
+    desktop_page.locator("#clearFiltersBtn").click()
+    expect(desktop_page.locator("article.card")).to_have_count(len(items))
